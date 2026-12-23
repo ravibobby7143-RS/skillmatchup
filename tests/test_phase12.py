@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from skillmatchup import gate, security
+from skillmatchup import gate, sandbox, security
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD = "Skill" + "Radar"
@@ -101,3 +101,35 @@ def test_the_export_hides_ids_and_finds_names_everywhere(plant: str, tmp_path: P
     log = subprocess.run(["git", "log", "--format=%an|%ae|%cn|%ce|%ad"], cwd=out, capture_output=True, text=True,
                          check=True).stdout.strip()
     assert log.startswith("|".join([gate.HOLDER, gate.HOLDER_MAIL] * 2)) and log.endswith("+0000")
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="needs the macOS sandbox")
+def test_homebrews_python_can_load_its_libraries_and_nothing_else(tmp_path: Path,
+                                                                 monkeypatch: pytest.MonkeyPatch) -> None:
+    """Public CI, 2026-12-23: sqlite3 could not be imported, so a right SQL answer scored 0."""
+    cellar = tmp_path.resolve() / "home+brew" / "Cellar"
+    lib = cellar / "sqlite" / "3.51" / "lib"
+    names = {"lib": lib / "libsqlite3.dylib", "other file": lib / "notes.txt", "deeper": lib / "x" / "a.dylib",
+             "config": cellar / "sqlite" / "3.51" / "etc.dylib", "outside": cellar.parent / "etc" / "lib" / "a.dylib",
+             "no match for a dot or plus": tmp_path.resolve() / "homeebrew/Cellar/a/1/lib/a.dylib"}
+    for p in names.values():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("x", encoding="utf-8")
+    work = tmp_path / "work"
+    work.mkdir()
+    (work / "probe.py").write_text(f"""
+import json
+out = {{}}
+for k, p in {({k: str(p) for k, p in names.items()})!r}.items():
+    try:
+        out[k] = open(p).read()
+    except OSError:
+        out[k] = "denied"
+print(json.dumps(out))
+""", encoding="utf-8")
+    real = sandbox.interpreter_dirs()
+    denied = json.loads(sandbox.run(["python3", "probe.py"], work, tmp_path / "ctl1").stdout)
+    assert set(denied.values()) == {"denied"}  # another Python: no Homebrew folder is opened
+    monkeypatch.setattr(sandbox, "interpreter_dirs", lambda: [*real, str(cellar / "python@3.14" / "3.14.1" / "F")])
+    got = json.loads(sandbox.run(["python3", "probe.py"], work, tmp_path / "ctl2").stdout)
+    assert got.pop("lib") == "x" and set(got.values()) == {"denied"}

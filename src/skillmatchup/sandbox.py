@@ -65,6 +65,20 @@ PYTHON_PARTS = ("bin", "lib", "lib64", "include", "share", "Resources", "Python"
 PACKAGE = Path(__file__).resolve().parent
 
 
+def homebrew_libraries() -> str:
+    """Homebrew's Python loads sqlite, openssl and others from their own folders next to it: only those library files
+    become readable, nothing else of Homebrew (public CI, 2026-12-23: a right SQL answer scored 0)."""
+    cellars = {str(p) for d in interpreter_dirs() for p in Path(d).parents if p.name == "Cellar"}
+    rules = []
+    for c in sorted(cellars):
+        _sb_str(c)  # refuses what cannot be written in a profile
+        plain = "".join(x if x.isalnum() or x in "/_-" else f"[{x}]" for x in c)
+        if "[^]" in plain:
+            raise SandboxUnavailable(f"path not representable in a sandbox profile: {c!r}")
+        rules.append(f'(allow file-read* (regex #"^{plain}/[^/]+/[^/]+/lib/[^/]+[.]dylib$"))')
+    return "\n".join(rules)
+
+
 def answers() -> str:
     """SkillMatchup itself is never readable in the sandbox: a normal install puts it, with the reference solutions of
     every eval task, next to the Python that sandboxed code uses (audit S9-I-1). Any other installed copy counts too."""
@@ -92,6 +106,7 @@ def profile(workdir: Path) -> str:
         "(allow file-read-metadata)",  # stat() only - lets path resolution work; directory listings stay denied
         '(allow file-read* (literal "/"))',
         f"(allow file-read* {reads})",
+        homebrew_libraries(),
         answers(),
         f"(allow file-read* file-write* (subpath {_sb_str(w)}))",
         # the (unsandboxed) claude CLI runs with cwd = work dir and reads project settings/memory from it: sandboxed

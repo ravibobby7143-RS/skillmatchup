@@ -38,6 +38,9 @@ prompt now states — see loop 2.)
   were kept, no `.gitattributes`, five passages in the documents.
 - **Audit round 2** (four PASS). Low, fixed afterwards: tests for the export's new checks, times in UTC in all exported
   live records, two passages in the documents.
+- **First public CI run**: Linux and Windows passed with Python 3.11 to 3.14. On macOS with Homebrew's Python the sandbox
+  kept Python from loading Homebrew's sqlite, so a right SQL answer scored 0. The library files (`.dylib`) of Homebrew are
+  readable now when Python itself comes from there, nothing else.
 
 ## Phase 11 — GitHub login and presentation
 
