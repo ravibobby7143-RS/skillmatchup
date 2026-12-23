@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 11865,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-560c1b4a9305",
+ "total_cost_usd": 0.0692741,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 11576,
+  "cache_read_input_tokens": 55761,
+  "output_tokens": 1737,
+  "output_tokens_details": {
+   "thinking_tokens": 15
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11576,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 1737,
+   "cacheReadInputTokens": 55761,
+   "cacheCreationInputTokens": 11576,
+   "webSearchRequests": 0,
+   "costUSD": 0.0692741,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 15,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11576,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx`, but I couldn't recalculate it. The skill's recalc step needs LibreOffice, which isn't installed here, so the Days in transit formulas have no cached values yet. Excel will calculate them when you open the file. I did read the saved file back and checked the dates and formulas.\n\n- **Dates:** All ten date cells in B2:C6 are now real Excel dates formatted `yyyy-mm-dd`. The inputs were slash dates, ISO dates, `12-Mar-2026` and `March 20, 2026`. I read slash dates as month/day/year, so `03/04/2026` is 2026-03-04 and `06/05/2026` is 2026-06-05.\n- **New column:** D1 says \"Days in transit\", with the same style as the other headers. D2:D6 hold `=C2-B2` through `=C6-B6`, formatted as whole numbers.\n- **Expected results:** By my arithmetic they should come to 5, 3, 9, 13 and 30 days.\n- **Column widths:** I widened B to D to 16 so the dates and the new header aren't cut off.",
+ "ttft_ms": 975,
+ "type": "result",
+ "duration_ms": 12849,
+ "uuid": "redacted-1253d7e7fba5",
+ "ttft_stream_ms": 417,
+ "time_to_request_ms": 43,
+ "first_content_frame_ms": 418,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

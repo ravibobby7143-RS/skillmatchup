@@ -1,0 +1,39 @@
+{
+ "what": "optional GitHub login, live",
+ "code": [
+  "acb04f9b4727f32e6784667d9ad9ba638f5a749f",
+  "e437bdfadab8e319b3dacadb45c80743d6ffa04e"
+ ],
+ "at": "2026-12-23T19:47:04+00:00",
+ "without": {
+  "signed_in": false,
+  "source": null,
+  "github_says_limit": 60,
+  "discover_exit": 0,
+  "requests": 64,
+  "hosts": [
+   "api.github.com",
+   "skills.sh"
+  ],
+  "quota_ran_out": true,
+  "token_in_output": false,
+  "token_in_files": [],
+  "token_in_log": false
+ },
+ "with_gh": {
+  "signed_in": true,
+  "source": "gh",
+  "github_says_limit": 5000,
+  "discover_exit": 0,
+  "requests": 215,
+  "hosts": [
+   "api.github.com",
+   "skills.sh"
+  ],
+  "quota_ran_out": false,
+  "token_in_output": false,
+  "token_in_files": [],
+  "token_in_log": false
+ },
+ "passed": true
+}

@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 19649,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-a362e506a7f4",
+ "total_cost_usd": 0.07701780000000001,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 11941,
+  "cache_read_input_tokens": 68258,
+  "output_tokens": 2240,
+  "output_tokens_details": {
+   "thinking_tokens": 86
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11941,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2240,
+   "cacheReadInputTokens": 68258,
+   "cacheCreationInputTokens": 11941,
+   "webSearchRequests": 0,
+   "costUSD": 0.07701780000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 86,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11941,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "### \ud83d\udcca Spreadsheet \u2014 \u26d4 not deliverable\n\nI saved `out.xlsx` with the new sheet, but the required recalculation check didn't run, so I haven't confirmed the formula results. `recalc.py` stopped with \"LibreOffice not found\". `uv` also isn't available here, so I ran the script with `python3`. The saved file has no cached formula values. Excel will calculate them when you open it.\n\n**What's in `out.xlsx`**\n- The workbook now has three sheets: `Q1 Sales`, `Q2 Sales` and the new `H1 Summary`. I didn't change the two quarter sheets.\n- `H1 Summary` has the headers `Region` and `H1 Revenue` in row 1.\n- `A2:A6` holds the regions in `Q1 Sales` order: North, South, East, West, Central.\n- `B2:B6` use SUMIF lookups on the region name. Here is the North row:\n  `=SUMIF('Q1 Sales'!$A$2:$A$6,A2,'Q1 Sales'!$B$2:$B$6)+SUMIF('Q2 Sales'!$A$2:$A$6,A2,'Q2 Sales'!$B$2:$B$6)`\n- `A7` is `Total` and `B7` is `=SUM(B2:B6)`.\n- I made the headers and the Total row bold, set both column widths to 14, and froze row 1.\n\nI used lookups because `Q2 Sales` lists the regions in a different order (West, Central, North, East, South). A plain `'Q1 Sales'!B2+'Q2 Sales'!B2` would have added the wrong regions together.\n\nI read the formulas back and they're structurally correct. By hand, the expected H1 totals are:\n\n| Region | H1 Revenue |\n|---|---|\n| North | 2510 |\n| South | 1670 |\n| East | 2935 |\n| West | 1600 |\n| Central | 1695 |\n| Total | 10410 |\n\nTo finish the check, install LibreOffice and run `recalc.py` on `out.xlsx`.",
+ "ttft_ms": 1529,
+ "type": "result",
+ "duration_ms": 20698,
+ "uuid": "redacted-720ab40f1530",
+ "ttft_stream_ms": 1036,
+ "time_to_request_ms": 28,
+ "first_content_frame_ms": 1037,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

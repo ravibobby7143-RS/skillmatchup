@@ -1,0 +1,100 @@
+{
+ "skill": "test-driven-development",
+ "task": "C04_write_tests",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 89.36,
+ "tokens": 218831,
+ "cost_usd": 0.018956510000000003,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "tests_run",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "passes_on_the_correct_code",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_accents_dropped_not_stripped",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_case_kept",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_digits_lost",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_empty_not_handled",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_first_word_not_cut",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_off_by_one_too_long",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_off_by_one_too_short",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_skips_a_long_word_and_goes_on",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_no_error_for_zero",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "catches_default_limit_changed",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "624c52c57782d2f304a2271bfea2685c24634212e6e06197f34e99cdc7cd55d4",
+ "denials": 1
+}

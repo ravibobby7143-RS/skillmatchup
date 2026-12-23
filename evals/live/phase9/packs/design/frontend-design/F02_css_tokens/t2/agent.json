@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 28439,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00657363,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 14326,
+  "cache_read_input_tokens": 29363,
+  "output_tokens": 6828,
+  "output_tokens_details": {
+   "thinking_tokens": 4777
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14326,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 6828,
+   "cacheReadInputTokens": 29363,
+   "cacheCreationInputTokens": 14326,
+   "webSearchRequests": 0,
+   "costUSD": 0.00657363,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4777,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14326,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.css` in the current directory. It has a `:root` rule with all five tokens from `tokens.json`, and every rule and declaration from `styles.css` is still there.\n\n**Replaced (matched a token):**\n- `#FFF` \u2192 `var(--color-surface)` (in `#fade` and `.white`)\n- `#1A1A2E` \u2192 `var(--color-text)`\n- `#0055CC` and `#05c` (expands to `#0055cc`) \u2192 `var(--color-brand)`\n- `white` \u2192 `var(--color-surface)`\n- `rgb(204, 0, 0)` and `#c00` \u2192 `var(--color-danger)`\n- `#00000080` (box-shadow) and `rgba(0, 0, 0, 0.5)` (alpha 0.5 \u2192 128 = 0x80) \u2192 `var(--color-overlay)`\n- `#fff` and `#0055cc` inside the `linear-gradient`\n\n**Left alone:**\n- `#0055cd` in `.btn:hover`: close to brand, not equal.\n- `#123456` in the gradient: no matching token.\n- The comment `/* brand is #0055cc \u2026 */`.\n- `url(\"sprite.svg#fff\")` and `content: \"#ffffff\"`: URL and string.\n- Selectors such as `#fade` and `.white`.\n\nThe skill file was about visual design and didn't apply to this task, so I didn't use it.",
+ "ttft_ms": 905,
+ "type": "result",
+ "duration_ms": 28633,
+ "uuid": "redacted-dd8f750b0777",
+ "ttft_stream_ms": 505,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 506,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

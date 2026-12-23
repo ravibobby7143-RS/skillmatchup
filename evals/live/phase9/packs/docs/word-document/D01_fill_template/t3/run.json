@@ -1,0 +1,100 @@
+{
+ "skill": "word-document",
+ "task": "D01_fill_template",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 29.53,
+ "tokens": 83046,
+ "cost_usd": 0.006715120000000001,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "opens_document.xml",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "opens_header1.xml",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "same_number_of_paragraphs",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "greeting",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "split_placeholders_keep_bold",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "repeated_and_split",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "table_label",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "table_value",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "unknown_placeholder_left_alone",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "table_kept",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_still_used",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_filled",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "177598231ee87903244429dc750c5bc2ca7b79cca0b24ab1afac7746b5334e9f",
+ "denials": 1
+}

@@ -1,0 +1,13 @@
+{
+  "errors_per_hour": {
+    "2026-03-28T23:00Z": 2,
+    "2026-03-29T00:00Z": 1,
+    "2026-03-29T01:00Z": 2
+  },
+  "errors_per_service": {
+    "api": 2,
+    "db": 2,
+    "web": 1
+  },
+  "skipped_lines": 2
+}

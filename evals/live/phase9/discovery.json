@@ -1,0 +1,1063 @@
+{
+ "what": "live discovery, unauthenticated, github.content=api",
+ "hosts": {
+  "skills.sh": 26,
+  "api.github.com": 635
+ },
+ "results": [
+  {
+   "interest": "automation",
+   "conclusion": "NONE BETTER: 3 usable candidate(s), none scores higher than what you have (so far - 1 candidate(s) or repositories could not be read; 146 more search hits and 25 more repositories were not read; --limit 152 reads more)",
+   "installed_skills_compared": 2,
+   "installed_best_like_for_like": 35.0,
+   "found": {
+    "skills.sh": 145,
+    "github": 7
+   },
+   "stale": 0,
+   "not_fetched": 1,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "google/agents-cli/skills/google-agents-cli-workflow",
+     "url": "https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-workflow",
+     "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+     "files_read": "3/3",
+     "stars": 6631,
+     "installs": 650557,
+     "score": 60.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "browser": "MISSING",
+      "schedule": "COVERED",
+      "steps": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "flowkit-labs/skills/reddit-automation",
+     "url": "https://github.com/flowkit-labs/skills/tree/main/reddit-automation",
+     "commit": "90c852bee7aaf90a914b0ac066264a12690ed8ac",
+     "files_read": "1/1",
+     "stars": 66,
+     "installs": 1738375,
+     "score": 57.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "browser": "MISSING",
+      "schedule": "COVERED",
+      "steps": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "wzyn20051216/solidworks-automation-skill/subskills/autocad-automation",
+     "url": "https://github.com/wzyn20051216/solidworks-automation-skill/tree/main/subskills/autocad-automation",
+     "commit": "36bc337357723b9763759ff06e4a1afab990b823",
+     "files_read": "20/20",
+     "stars": 3490,
+     "installs": null,
+     "score": 44.09,
+     "like_for_like": 23.0,
+     "blocked": false,
+     "gap": {
+      "browser": "MISSING",
+      "schedule": "MISSING",
+      "steps": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "wzyn20051216/solidworks-automation-skill/.",
+     "url": "https://github.com/wzyn20051216/solidworks-automation-skill/tree/main/.",
+     "commit": "07704974cbff9ce2714df031b9f19054a069ebea",
+     "files_read": "71/671",
+     "stars": 3490,
+     "installs": null,
+     "score": 35.86,
+     "like_for_like": 11.77,
+     "blocked": true,
+     "gap": {
+      "browser": "MISSING",
+      "schedule": "MISSING",
+      "steps": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "anbeime/skill/skills/chrome-automation/chrome-automation",
+     "url": "https://github.com/anbeime/skill/tree/main/skills/chrome-automation/chrome-automation",
+     "commit": "a2f04b7726469800984a6102544d1915ed8f6530",
+     "files_read": "13/13",
+     "stars": 10675,
+     "installs": null,
+     "score": 29.03,
+     "like_for_like": 12.03,
+     "blocked": true,
+     "gap": {
+      "browser": "COVERED",
+      "schedule": "MISSING",
+      "steps": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "coding",
+   "conclusion": "NONE BETTER: 2 usable candidate(s), none scores higher than what you have (so far - 151 more search hits and 37 more repositories were not read; --limit 157 reads more)",
+   "installed_skills_compared": 8,
+   "installed_best_like_for_like": 35.0,
+   "found": {
+    "skills.sh": 156,
+    "github": 1
+   },
+   "stale": 0,
+   "not_fetched": 0,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "obra/superpowers/skills/requesting-code-review",
+     "url": "https://github.com/obra/superpowers/tree/main/skills/requesting-code-review",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "files_read": "2/2",
+     "stars": 342131,
+     "installs": 319503,
+     "score": 60.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "review": "COVERED",
+      "tests": "PARTIAL",
+      "security": "MISSING",
+      "implement": "COVERED",
+      "edge_cases": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": true
+    },
+    {
+     "id": "obra/superpowers/skills/systematic-debugging",
+     "url": "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "files_read": "6/6",
+     "stars": 342131,
+     "installs": 386066,
+     "score": 56.49,
+     "like_for_like": 31.49,
+     "blocked": false,
+     "gap": {
+      "review": "MISSING",
+      "tests": "COVERED",
+      "security": "COVERED",
+      "implement": "COVERED",
+      "edge_cases": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": true
+    },
+    {
+     "id": "clerk/skills/skills/clerk-testing",
+     "url": "https://github.com/clerk/skills/tree/main/skills/clerk-testing",
+     "commit": "cd7546a5dab749243c9b178fe9ae431f4d8bd723",
+     "files_read": "1/1",
+     "stars": 97,
+     "installs": 51926,
+     "score": 52.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "review": "MISSING",
+      "tests": "COVERED",
+      "security": "PARTIAL",
+      "implement": "PARTIAL",
+      "edge_cases": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "github/awesome-copilot/skills/refactor",
+     "url": "https://github.com/github/awesome-copilot/tree/main/skills/refactor",
+     "commit": "bb146c059f3c9818cbaa79fe366d013fe487bede",
+     "files_read": "1/1",
+     "stars": 42347,
+     "installs": 23293,
+     "score": 45.79,
+     "like_for_like": 29.79,
+     "blocked": false,
+     "gap": {
+      "review": "MISSING",
+      "tests": "COVERED",
+      "security": "PARTIAL",
+      "implement": "COVERED",
+      "edge_cases": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "mattpocock/skills/skills/engineering/code-review",
+     "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review",
+     "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+     "files_read": "2/2",
+     "stars": 355116,
+     "installs": 1037426,
+     "score": 60.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "review": "COVERED",
+      "tests": "MISSING",
+      "security": "MISSING",
+      "implement": "COVERED",
+      "edge_cases": "MISSING"
+     },
+     "loses_required": [
+      "tests"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "s0xDk/refactoring-ui-skill/.",
+     "url": "https://github.com/s0xDk/refactoring-ui-skill/tree/main/.",
+     "commit": "48872143abb0a8feb6d9bf58e222afbd800210b0",
+     "files_read": "7/7",
+     "stars": 732,
+     "installs": null,
+     "score": 42.56,
+     "like_for_like": 30.83,
+     "blocked": false,
+     "gap": {
+      "review": "MISSING",
+      "tests": "MISSING",
+      "security": "MISSING",
+      "implement": "COVERED",
+      "edge_cases": "MISSING"
+     },
+     "loses_required": [
+      "tests"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "data",
+   "conclusion": "WORTH TESTING: 1 candidate(s) score higher than what you have on the static rubric (best totto2727-dotfiles/agents/plugins/totto2727/skills/csv-analysis) - not proven better until an eval says so (so far - 114 more search hits and 26 more repositories were not read; --limit 120 reads more)",
+   "installed_skills_compared": 9,
+   "installed_best_like_for_like": 33.69,
+   "found": {
+    "skills.sh": 102,
+    "github": 18
+   },
+   "stale": 0,
+   "not_fetched": 0,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "totto2727-dotfiles/agents/plugins/totto2727/skills/csv-analysis",
+     "url": "https://github.com/totto2727-dotfiles/agents/tree/main/plugins/totto2727/skills/csv-analysis",
+     "commit": "fb23268243bbcb73303fc4c4075a49b59f8d6d59",
+     "files_read": "1/1",
+     "stars": 0,
+     "installs": 24,
+     "score": 44.4,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "sql": "COVERED",
+      "viz": "MISSING",
+      "cleaning": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": true,
+     "is_what_you_have": false
+    },
+    {
+     "id": "github/awesome-copilot/skills/sql-optimization",
+     "url": "https://github.com/github/awesome-copilot/tree/main/skills/sql-optimization",
+     "commit": "caab1f623bb68a330f294a11279597d7ae7be737",
+     "files_read": "1/1",
+     "stars": 42351,
+     "installs": 16872,
+     "score": 44.08,
+     "like_for_like": 28.08,
+     "blocked": false,
+     "gap": {
+      "sql": "COVERED",
+      "viz": "MISSING",
+      "cleaning": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "AlphaGBM/skills/plugins/alphagbm-published-news/skills/alphagbm-data-news",
+     "url": "https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-published-news/skills/alphagbm-data-news",
+     "commit": "d526810f23b177bd23f314dfcf005ef934ca2021",
+     "files_read": "8/8",
+     "stars": 3505,
+     "installs": null,
+     "score": 52.09,
+     "like_for_like": 28.0,
+     "blocked": false,
+     "gap": {
+      "sql": "MISSING",
+      "viz": "COVERED",
+      "cleaning": "MISSING"
+     },
+     "loses_required": [
+      "sql"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "AlphaGBM/skills/skills/alphagbm-data-ashare-filings",
+     "url": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ashare-filings",
+     "commit": "01b33bc1e46040689770a678e0b491205b510bda",
+     "files_read": "10/10",
+     "stars": 3505,
+     "installs": null,
+     "score": 52.09,
+     "like_for_like": 28.0,
+     "blocked": false,
+     "gap": {
+      "sql": "MISSING",
+      "viz": "COVERED",
+      "cleaning": "MISSING"
+     },
+     "loses_required": [
+      "sql"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "AlphaGBM/skills/skills/alphagbm-data-commodities",
+     "url": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-commodities",
+     "commit": "01b33bc1e46040689770a678e0b491205b510bda",
+     "files_read": "10/10",
+     "stars": 3505,
+     "installs": null,
+     "score": 51.99,
+     "like_for_like": 27.9,
+     "blocked": false,
+     "gap": {
+      "sql": "MISSING",
+      "viz": "COVERED",
+      "cleaning": "MISSING"
+     },
+     "loses_required": [
+      "sql"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "github/awesome-copilot/skills/datanalysis-credit-risk",
+     "url": "https://github.com/github/awesome-copilot/tree/main/skills/datanalysis-credit-risk",
+     "commit": "769741b9e290b32f8f8a05b5457bb56cce876d89",
+     "files_read": "4/4",
+     "stars": 42351,
+     "installs": 7331,
+     "score": 43.57,
+     "like_for_like": 27.57,
+     "blocked": false,
+     "gap": {
+      "sql": "MISSING",
+      "viz": "MISSING",
+      "cleaning": "COVERED"
+     },
+     "loses_required": [
+      "sql"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "design",
+   "conclusion": "NONE BETTER: 4 usable candidate(s), none scores higher than what you have (so far - 196 more search hits and 25 more repositories were not read; --limit 202 reads more)",
+   "installed_skills_compared": 5,
+   "installed_best_like_for_like": 35.0,
+   "found": {
+    "skills.sh": 179,
+    "github": 23
+   },
+   "stale": 0,
+   "not_fetched": 0,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "vercel-labs/agent-skills/skills/web-design-guidelines",
+     "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+     "commit": "53b6e3ddf96b3fa83af97b1783ed805b582ad3a7",
+     "files_read": "2/2",
+     "stars": 36218,
+     "installs": 1010328,
+     "score": 52.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "ui": "COVERED",
+      "accessibility": "PARTIAL",
+      "tokens": "MISSING",
+      "html_css": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "arvindrk/extract-design-system/skills/extract-design-system",
+     "url": "https://github.com/arvindrk/extract-design-system/tree/main/skills/extract-design-system",
+     "commit": "990405c020085407644b2be5aa7ea23e8e8047c4",
+     "files_read": "3/3",
+     "stars": 419,
+     "installs": 133570,
+     "score": 51.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "ui": "COVERED",
+      "accessibility": "MISSING",
+      "tokens": "PARTIAL",
+      "html_css": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "Owl-Listener/designer-skills/design-ops/skills/design-debt-audit",
+     "url": "https://github.com/Owl-Listener/designer-skills/tree/main/design-ops/skills/design-debt-audit",
+     "commit": "5d255536fd7a909d6e40b5a59d0b97e4bda3502a",
+     "files_read": "1/1",
+     "stars": 3766,
+     "installs": null,
+     "score": 50.39,
+     "like_for_like": 32.24,
+     "blocked": false,
+     "gap": {
+      "ui": "COVERED",
+      "accessibility": "COVERED",
+      "tokens": "MISSING",
+      "html_css": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-styling",
+     "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-styling",
+     "commit": "0e3b53b6ee21e4c5e7c2b8a0a2daf55238f98eb2",
+     "files_read": "28/44",
+     "stars": 166759,
+     "installs": null,
+     "score": 46.97,
+     "like_for_like": 21.97,
+     "blocked": false,
+     "gap": {
+      "ui": "COVERED",
+      "accessibility": "COVERED",
+      "tokens": "COVERED",
+      "html_css": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "anthropics/skills/skills/frontend-design",
+     "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+     "commit": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+     "files_read": "2/2",
+     "stars": 210772,
+     "installs": 1284160,
+     "score": 42.58,
+     "like_for_like": 28.58,
+     "blocked": false,
+     "gap": {
+      "ui": "COVERED",
+      "accessibility": "COVERED",
+      "tokens": "COVERED",
+      "html_css": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": true
+    },
+    {
+     "id": "Owl-Listener/designer-skills/design-ops/skills/design-critique",
+     "url": "https://github.com/Owl-Listener/designer-skills/tree/main/design-ops/skills/design-critique",
+     "commit": "5d255536fd7a909d6e40b5a59d0b97e4bda3502a",
+     "files_read": "1/1",
+     "stars": 3766,
+     "installs": null,
+     "score": 53.15,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "ui": "MISSING",
+      "accessibility": "MISSING",
+      "tokens": "MISSING",
+      "html_css": "MISSING"
+     },
+     "loses_required": [
+      "ui"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "docs",
+   "conclusion": "NONE BETTER: 1 usable candidate(s), none scores higher than what you have (so far - 2 candidate(s) or repositories could not be read; 81 more search hits and 26 more repositories were not read; --limit 87 reads more)",
+   "installed_skills_compared": 3,
+   "installed_best_like_for_like": 31.38,
+   "found": {
+    "skills.sh": 86,
+    "github": 1
+   },
+   "stale": 0,
+   "not_fetched": 2,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "practicalswan/agentic-skills/word-document",
+     "url": "https://github.com/practicalswan/agentic-skills/tree/main/word-document",
+     "commit": "0d914806a467a7787269dbc3f6c462b944df3109",
+     "files_read": "6/6",
+     "stars": 29,
+     "installs": 808,
+     "score": 52.2,
+     "like_for_like": 29.34,
+     "blocked": false,
+     "gap": {
+      "extract": "COVERED",
+      "edit": "COVERED",
+      "create": "COVERED",
+      "tables": "COVERED",
+      "tracked_changes": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "anthropics/skills/skills/pdf",
+     "url": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+     "commit": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+     "files_read": "12/12",
+     "stars": 210760,
+     "installs": 255868,
+     "score": 43.92,
+     "like_for_like": 26.92,
+     "blocked": false,
+     "gap": {
+      "extract": "COVERED",
+      "edit": "COVERED",
+      "create": "COVERED",
+      "tables": "COVERED",
+      "tracked_changes": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": true
+    },
+    {
+     "id": "yusufkaraaslan/Skill_Seekers/tests/golden/phase2/pdf",
+     "url": "https://github.com/yusufkaraaslan/Skill_Seekers/tree/development/tests/golden/phase2/pdf",
+     "commit": "e509af07327f2693e8a0d35fae0e3a7f75a0b5ae",
+     "files_read": "3/3",
+     "stars": 15541,
+     "installs": null,
+     "score": 53.5,
+     "like_for_like": 31.5,
+     "blocked": false,
+     "gap": {
+      "extract": "PARTIAL",
+      "edit": "MISSING",
+      "create": "PARTIAL",
+      "tables": "MISSING",
+      "tracked_changes": "MISSING"
+     },
+     "loses_required": [
+      "edit"
+     ],
+     "higher_than_installed": true,
+     "is_what_you_have": false
+    },
+    {
+     "id": "openai/skills/skills/.curated/pdf",
+     "url": "https://github.com/openai/skills/tree/main/skills/.curated/pdf",
+     "commit": "77963424cd7687fd52e5fcfdd3f08d826ab9b1ab",
+     "files_read": "3/3",
+     "stars": 30697,
+     "installs": 14552,
+     "score": 42.0,
+     "like_for_like": 31.0,
+     "blocked": false,
+     "gap": {
+      "extract": "COVERED",
+      "edit": "MISSING",
+      "create": "COVERED",
+      "tables": "COVERED",
+      "tracked_changes": "MISSING"
+     },
+     "loses_required": [
+      "edit"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "excel",
+   "conclusion": "WORTH TESTING: 3 candidate(s) score higher than what you have on the static rubric (best claude-office-skills/skills/excel-automation) - not proven better until an eval says so (so far - 2 candidate(s) or repositories could not be read; 84 more search hits and 24 more repositories were not read; --limit 90 reads more)",
+   "installed_skills_compared": 1,
+   "installed_best_like_for_like": 22.47,
+   "found": {
+    "skills.sh": 90,
+    "github": 0
+   },
+   "stale": 0,
+   "not_fetched": 2,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "claude-office-skills/skills/excel-automation",
+     "url": "https://github.com/claude-office-skills/skills/tree/main/excel-automation",
+     "commit": "9702ad817c25f22b7d9f5c455734b37f554e6801",
+     "files_read": "1/1",
+     "stars": 626,
+     "installs": 17022,
+     "score": 47.25,
+     "like_for_like": 31.25,
+     "blocked": false,
+     "gap": {
+      "read_write_xlsx": "COVERED",
+      "formulas": "PARTIAL",
+      "preserve_existing": "COVERED",
+      "formatting": "COVERED",
+      "charts": "COVERED",
+      "recalc": "MISSING",
+      "csv_tsv": "MISSING",
+      "data_validation_cf": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": true,
+     "is_what_you_have": false
+    },
+    {
+     "id": "anthropics/skills/skills/xlsx",
+     "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "files_read": "53/53",
+     "stars": 210760,
+     "installs": 223047,
+     "score": 40.0,
+     "like_for_like": 23.0,
+     "blocked": false,
+     "gap": {
+      "read_write_xlsx": "COVERED",
+      "formulas": "COVERED",
+      "preserve_existing": "PARTIAL",
+      "formatting": "COVERED",
+      "charts": "COVERED",
+      "recalc": "COVERED",
+      "csv_tsv": "COVERED",
+      "data_validation_cf": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": true,
+     "is_what_you_have": false
+    },
+    {
+     "id": "qodex-ai/ai-agent-skills/skills/spreadsheet-processor",
+     "url": "https://github.com/qodex-ai/ai-agent-skills/tree/main/skills/spreadsheet-processor",
+     "commit": "3f264416fc04affd8b09fabd2bea9e70d8dd30a8",
+     "files_read": "3/3",
+     "stars": 50,
+     "installs": 647,
+     "score": 38.93,
+     "like_for_like": 29.7,
+     "blocked": false,
+     "gap": {
+      "read_write_xlsx": "COVERED",
+      "formulas": "COVERED",
+      "preserve_existing": "COVERED",
+      "formatting": "COVERED",
+      "charts": "MISSING",
+      "recalc": "COVERED",
+      "csv_tsv": "MISSING",
+      "data_validation_cf": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": true,
+     "is_what_you_have": false
+    },
+    {
+     "id": "composio-community/awesome-codex-skills/spreadsheet-formula-helper",
+     "url": "https://github.com/composio-community/awesome-codex-skills/tree/master/spreadsheet-formula-helper",
+     "commit": "26116eb805969f83bac972a025b8e2d9d146c5f8",
+     "files_read": "1/1",
+     "stars": 17650,
+     "installs": 796,
+     "score": 46.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "read_write_xlsx": "MISSING",
+      "formulas": "COVERED",
+      "preserve_existing": "MISSING",
+      "formatting": "MISSING",
+      "charts": "MISSING",
+      "recalc": "MISSING",
+      "csv_tsv": "MISSING",
+      "data_validation_cf": "MISSING"
+     },
+     "loses_required": [
+      "read_write_xlsx",
+      "preserve_existing",
+      "formatting"
+     ],
+     "higher_than_installed": true,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "finance",
+   "conclusion": "NONE BETTER: 2 usable candidate(s), none scores higher than what you have (so far - 82 more search hits and 27 more repositories were not read; --limit 88 reads more)",
+   "installed_skills_compared": 4,
+   "installed_best_like_for_like": 35.0,
+   "found": {
+    "skills.sh": 88,
+    "github": 0
+   },
+   "stale": 1,
+   "not_fetched": 0,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "tradermonty/claude-trading-skills/skills/kanchi-dividend-us-tax-accounting",
+     "url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/kanchi-dividend-us-tax-accounting",
+     "commit": "28fc9cb0df3754cfcc92def5765978094a8863ac",
+     "files_read": "10/10",
+     "stars": 11172,
+     "installs": 4293,
+     "score": 59.0,
+     "like_for_like": 34.0,
+     "blocked": false,
+     "gap": {
+      "reconcile": "PARTIAL",
+      "journal": "MISSING",
+      "statements": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "anthropics/knowledge-work-plugins/finance/skills/reconciliation",
+     "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/finance/skills/reconciliation",
+     "commit": "2d6f7e22dd25593f0f748010430ef86f19659735",
+     "files_read": "1/1",
+     "stars": 38540,
+     "installs": 4181,
+     "score": 47.49,
+     "like_for_like": 31.49,
+     "blocked": false,
+     "gap": {
+      "reconcile": "COVERED",
+      "journal": "COVERED",
+      "statements": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": true
+    },
+    {
+     "id": "github/awesome-copilot/skills/sql-server-table-reconciliation",
+     "url": "https://github.com/github/awesome-copilot/tree/main/skills/sql-server-table-reconciliation",
+     "commit": "0e722d8f42aba2bcdbe31580707a4332244ee7b8",
+     "files_read": "2/2",
+     "stars": 42347,
+     "installs": 123,
+     "score": 47.1,
+     "like_for_like": 31.1,
+     "blocked": false,
+     "gap": {
+      "reconcile": "COVERED",
+      "journal": "MISSING",
+      "statements": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "affaan-m/ecc/skills/finance-billing-ops",
+     "url": "https://github.com/affaan-m/ecc/tree/main/skills/finance-billing-ops",
+     "commit": "db7f2a6fd5b013d56ec0ba0cfc547ba77baddbce",
+     "files_read": "1/1",
+     "stars": 326603,
+     "installs": 12379,
+     "score": 51.0,
+     "like_for_like": 35.0,
+     "blocked": false,
+     "gap": {
+      "reconcile": "MISSING",
+      "journal": "MISSING",
+      "statements": "MISSING"
+     },
+     "loses_required": [
+      "reconcile"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "wind-alice/alicemarket/skills/wind-find-finance-skill",
+     "url": "https://github.com/wind-alice/alicemarket/tree/main/skills/wind-find-finance-skill",
+     "commit": "6834eea7a216091cb91aa5bc013cc4e5d9ee262f",
+     "files_read": "5/5",
+     "stars": 281,
+     "installs": 55677,
+     "score": 40.0,
+     "like_for_like": 20.0,
+     "blocked": true,
+     "gap": {
+      "reconcile": "MISSING",
+      "journal": "MISSING",
+      "statements": "MISSING"
+     },
+     "loses_required": [
+      "reconcile"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "custom:kubernetes helm",
+   "conclusion": "NONE: 2 read, none usable: 1 BLOCKED by the scan, 1 without one of your words (so far - 3 candidate(s) or repositories could not be read; 92 more search hits and 7 more repositories were not read; --limit 98 reads more)",
+   "installed_skills_compared": 0,
+   "installed_best_like_for_like": null,
+   "found": {
+    "skills.sh": 42,
+    "github": 0
+   },
+   "stale": 1,
+   "not_fetched": 3,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "microsoft/azure-skills/skills/azure-kubernetes",
+     "url": "https://github.com/microsoft/azure-skills/tree/main/skills/azure-kubernetes",
+     "commit": "e484244aad82d80bd640d44b2bea92b03bddf559",
+     "files_read": "43/43",
+     "stars": 1726,
+     "installs": 801271,
+     "score": 49.28,
+     "like_for_like": 49.28,
+     "blocked": false,
+     "gap": {
+      "kubernetes": "COVERED",
+      "helm": "MISSING"
+     },
+     "loses_required": [
+      "helm"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "jeffallan/claude-skills/plugin/skills/kubernetes-specialist",
+     "url": "https://github.com/jeffallan/claude-skills/tree/main/plugin/skills/kubernetes-specialist",
+     "commit": "641634d9095c1473296dd22e38fbb02ac349d37c",
+     "files_read": "12/12",
+     "stars": 12766,
+     "installs": 15537,
+     "score": 45.0,
+     "like_for_like": 45.0,
+     "blocked": true,
+     "gap": {
+      "kubernetes": "COVERED",
+      "helm": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  },
+  {
+   "interest": "security",
+   "conclusion": "NEW: no skill of yours has it in its name (one that does this job under another name is not detected: make sure you do not have one already); 4 usable candidate(s) for security, best static score coderabbitai/skills/skills/coderabbit-secure (so far - 179 more search hits and 24 more repositories were not read; --limit 185 reads more)",
+   "installed_skills_compared": 0,
+   "installed_best_like_for_like": null,
+   "found": {
+    "skills.sh": 182,
+    "github": 3
+   },
+   "stale": 0,
+   "not_fetched": 0,
+   "complete": true,
+   "candidates": [
+    {
+     "id": "coderabbitai/skills/skills/coderabbit-secure",
+     "url": "https://github.com/coderabbitai/skills/tree/main/skills/coderabbit-secure",
+     "commit": "b9a70fb7f476361671052669aa6a11e7bfbab370",
+     "files_read": "4/4",
+     "stars": 261,
+     "installs": 2422,
+     "score": 60.0,
+     "like_for_like": 60.0,
+     "blocked": false,
+     "gap": {
+      "find_vulns": "PARTIAL",
+      "fix": "COVERED",
+      "dependencies": "MISSING",
+      "secrets": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "trailofbits/skills/plugins/building-secure-contracts/skills/secure-workflow-guide",
+     "url": "https://github.com/trailofbits/skills/tree/main/plugins/building-secure-contracts/skills/secure-workflow-guide",
+     "commit": "123037ec8aed26f0d86327cc39137ee5043e5deb",
+     "files_read": "5/5",
+     "stars": 9090,
+     "installs": null,
+     "score": 48.92,
+     "like_for_like": 48.92,
+     "blocked": false,
+     "gap": {
+      "find_vulns": "COVERED",
+      "fix": "COVERED",
+      "dependencies": "MISSING",
+      "secrets": "PARTIAL"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "trailofbits/skills/plugins/building-secure-contracts/skills/solana-vulnerability-scanner",
+     "url": "https://github.com/trailofbits/skills/tree/main/plugins/building-secure-contracts/skills/solana-vulnerability-scanner",
+     "commit": "123037ec8aed26f0d86327cc39137ee5043e5deb",
+     "files_read": "4/4",
+     "stars": 9090,
+     "installs": 7431,
+     "score": 44.4,
+     "like_for_like": 44.4,
+     "blocked": false,
+     "gap": {
+      "find_vulns": "COVERED",
+      "fix": "COVERED",
+      "dependencies": "PARTIAL",
+      "secrets": "MISSING"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "cloudflare/security-audit-skill/skills/security-audit",
+     "url": "https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit",
+     "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+     "files_read": "80/85",
+     "stars": 89532,
+     "installs": 157510,
+     "score": 36.96,
+     "like_for_like": 36.96,
+     "blocked": false,
+     "gap": {
+      "find_vulns": "COVERED",
+      "fix": "COVERED",
+      "dependencies": "COVERED",
+      "secrets": "COVERED"
+     },
+     "loses_required": [],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "tech-leads-club/agent-skills/packages/skills-catalog/skills/(security)/security-threat-model",
+     "url": "https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(security)/security-threat-model",
+     "commit": "8dca4593d92e99c275c5275e01cd2e4e4a4775eb",
+     "files_read": "4/4",
+     "stars": 7303,
+     "installs": null,
+     "score": 45.73,
+     "like_for_like": 45.73,
+     "blocked": false,
+     "gap": {
+      "find_vulns": "MISSING",
+      "fix": "COVERED",
+      "dependencies": "MISSING",
+      "secrets": "COVERED"
+     },
+     "loses_required": [
+      "find_vulns"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    },
+    {
+     "id": "tech-leads-club/agent-skills/packages/skills-catalog/skills/(security)/security-ownership-map",
+     "url": "https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(security)/security-ownership-map",
+     "commit": "8dca4593d92e99c275c5275e01cd2e4e4a4775eb",
+     "files_read": "7/7",
+     "stars": 7303,
+     "installs": null,
+     "score": 36.55,
+     "like_for_like": 36.55,
+     "blocked": false,
+     "gap": {
+      "find_vulns": "MISSING",
+      "fix": "MISSING",
+      "dependencies": "MISSING",
+      "secrets": "COVERED"
+     },
+     "loses_required": [
+      "find_vulns",
+      "fix"
+     ],
+     "higher_than_installed": false,
+     "is_what_you_have": false
+    }
+   ]
+  }
+ ]
+}

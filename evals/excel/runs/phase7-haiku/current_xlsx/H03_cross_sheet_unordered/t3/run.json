@@ -1,0 +1,99 @@
+{
+ "skill": "current_xlsx",
+ "task": "H03_cross_sheet_unordered",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 15.18,
+ "tokens": 72392,
+ "cost_usd": 0.00458468,
+ "passed": 11,
+ "total": 12,
+ "ratio": 0.9167,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_row",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "regions_in_q1_order",
+   "family": "values",
+   "ok": false,
+   "detail": "got [\"='Q1 Sales'!A2\", \"='Q1 Sales'!A3\", \"='Q1 Sales'!A4\", \"='Q1 Sales'!A5\", \"='Q1 Sales'!A6\"]",
+   "unsupported": false
+  },
+  {
+   "name": "total_label",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "region_sums_follow_both_quarters",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_follows",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "b7b2acf4af131cc5e08cccd5cb75fb215b660e0a3fa94f7c71edafd7ba465fce"
+}

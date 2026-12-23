@@ -1,0 +1,27 @@
+{
+ "started": "2026-12-22T14:43:05.179328+00:00",
+ "runner": "claude-cli",
+ "trials": 3,
+ "contestants": [
+  {
+   "label": "test-driven-development",
+   "source_url": "https://github.com/obra/superpowers/tree/main/skills/test-driven-development",
+   "skill_dir": "<scratch>/contest/test-driven-development",
+   "tree_hash": "4ca95bd3f3736de5e5069a7628d2761a5d16afd65c1b7d380e253a978ce6be04"
+  },
+  {
+   "label": "refactor",
+   "source_url": "https://github.com/github/awesome-copilot/tree/main/skills/refactor",
+   "skill_dir": "<scratch>/contest/refactor",
+   "tree_hash": "6ad2933af95601d60e8d58b0909816f2fcda4094890111a47768fcd00a091c47"
+  }
+ ],
+ "tasks": [
+  "C01_merge_intervals",
+  "C02_parse_duration",
+  "C03_ttl_cache",
+  "C04_write_tests",
+  "C05_dependency_order"
+ ],
+ "model": "haiku"
+}

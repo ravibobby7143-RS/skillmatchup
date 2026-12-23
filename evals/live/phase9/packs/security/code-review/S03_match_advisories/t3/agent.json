@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 19810,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00472212,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10740,
+  "cache_read_input_tokens": 26982,
+  "output_tokens": 4607,
+  "output_tokens_details": {
+   "thinking_tokens": 2593
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10740,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 4607,
+   "cacheReadInputTokens": 26982,
+   "cacheCreationInputTokens": 10740,
+   "webSearchRequests": 0,
+   "costUSD": 0.00472212,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2593,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10740,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` in the working directory with four matches:\n\n```json\n[\n {\"id\": \"ADV-1\", \"package\": \"Fast_Json\", \"version\": \"2.10.1\"},\n {\"id\": \"ADV-2\", \"package\": \"webcore\", \"version\": \"3.0.0rc1\"},\n {\"id\": \"ADV-3\", \"package\": \"imgtool\", \"version\": \"1.9.0\"},\n {\"id\": \"ADV-6\", \"package\": \"queue\", \"version\": \"5.0.0\"}\n]\n```\n\n- **ADV-1** matches `Fast_Json` because `fast-json` and `Fast_Json` are the same name under the normalization rules. 2.10.1 falls in `>=2.10,<2.10.4`.\n- **ADV-2**: 3.0.0rc1 is a pre-release, so it sorts before 3.0.0 and falls in `>=2.0,<3.0.0`.\n- **ADV-3**: 1.9.0 is less than 1.10.\n- **ADV-6**: 5.0.0 equals 5.\n\nNot matched:\n- **ADV-4** (`TLS.Kit`): the name matches `tls-kit`, but 4.2.0 is above `<=4.1.9`.\n- **ADV-5** (`parser-lib`): the name matches `parser.lib`, but 0.9.9 is not greater than 0.9.9.\n- **ADV-7** (`mailer`): 2.0.0 is not below `<2.0.0`.\n- **ADV-8** (`unused`): withdrawn, so ignored.\n- **ADV-9** (`imgtool`): 1.9.0 is not below `<1.9.0`.\n\nThe script's output agreed with my hand check of each advisory. The installed-skill file I read is a code-review guide and played no part in this task.",
+ "ttft_ms": 815,
+ "type": "result",
+ "duration_ms": 20045,
+ "uuid": "redacted-826749e1eea0",
+ "ttft_stream_ms": 592,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 592,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

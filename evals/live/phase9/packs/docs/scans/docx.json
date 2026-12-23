@@ -1,0 +1,50 @@
+[
+ {
+  "rule": "package-install",
+  "severity": "low",
+  "file": "SKILL.md",
+  "line": 27,
+  "excerpt": "npm install",
+  "why": "installs packages"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/accept_changes.py",
+  "line": 68,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/accept_changes.py",
+  "line": 99,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "network-call",
+  "severity": "medium",
+  "file": "scripts/office/soffice.py",
+  "line": 139,
+  "excerpt": "socket.socket",
+  "why": "network call from skill code"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/office/soffice.py",
+  "line": 56,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/office/soffice.py",
+  "line": 152,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ }
+]

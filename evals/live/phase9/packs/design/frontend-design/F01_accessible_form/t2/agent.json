@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 22565,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00538234,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12676,
+  "cache_read_input_tokens": 30084,
+  "output_tokens": 5091,
+  "output_tokens_details": {
+   "thinking_tokens": 2786
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12676,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 5091,
+   "cacheReadInputTokens": 30084,
+   "cacheCreationInputTokens": 12676,
+   "webSearchRequests": 0,
+   "costUSD": 0.00538234,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2786,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12676,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote the accessible version to `out.html` in the current directory.\n\nTwo things need your attention:\n\n- **Team photo alt text is a placeholder.** `team.jpg` isn't in the directory, so I couldn't see it. The alt is currently `Team photo`. Replace it with a description of who is pictured.\n- **I removed the placeholder attributes.** The visible labels now carry \"Full name\", \"Email\" and \"Password\", and placeholder text is unreliable as a label. The text strings are otherwise unchanged. If you want the placeholders back, they're easy to re-add.\n\nWhat changed, against your list:\n\n- **Language and title:** `lang=\"en\"` and `<title>Create your account</title>`.\n- **Heading:** the `div` is now `<h1>Create your account</h1>`.\n- **Labels:** every text, email and password field has a `<label for>` tied to its id.\n- **Radio group:** wrapped in a `<fieldset>` with `<legend>Plan</legend>`. Values and names are unchanged.\n- **Email error:** the message has an id, the input uses `aria-describedby` to point to it, and the input has `aria-invalid=\"true\"`.\n- **Input types and autocomplete:** `type=\"email\"` with `autocomplete=\"email\"`, `autocomplete=\"name\"` on the name field, and `autocomplete=\"new-password\"` on the password field.\n- **Submit:** the `div` with `onclick` is now `<button type=\"submit\">Sign up</button>`, so it works with the keyboard. The form action and method are unchanged.\n- **Images:** `divider.png` has `alt=\"\"` and `role=\"presentation\"`.\n\nI also added a small inline stylesheet, not requested, for visible focus outlines, readable spacing and the error colour. The error colour is `#b00020` on white, and the button text is white on `#1a4fd6`. I did not run an automated contrast or accessibility checker, since none is available offline, so please run one before relying on the AA claim.\n\n`aria-invalid=\"true\"` is set statically because the error message is always shown in your markup. If you add real validation later, toggle that attribute based on the field's state.",
+ "ttft_ms": 824,
+ "type": "result",
+ "duration_ms": 22752,
+ "uuid": "redacted-a268605fbfe3",
+ "ttft_stream_ms": 418,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 419,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

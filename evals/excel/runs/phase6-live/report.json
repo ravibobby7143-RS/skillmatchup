@@ -1,0 +1,723 @@
+{
+ "run_id": "phase6-live",
+ "model": "sonnet",
+ "trials": 3,
+ "tasks": [
+  "H01_insert_rows_refs",
+  "H02_csv_ids_as_text",
+  "H03_cross_sheet_unordered",
+  "H04_extend_name_validation_cf",
+  "H05_text_dates_us",
+  "H06_edit_styled_sheet"
+ ],
+ "category": "excel",
+ "contestants": {
+  "current_xlsx": {
+   "source_url": "~/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/<org>/<user>/skills/xlsx",
+   "score": {
+    "total": 63.0,
+    "static_total": 23.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 5,
+      "max": 15,
+      "evidence": "evals/excel/runs/phase6-live/scans/current_xlsx.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 1, 'low': 5} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "~/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/<org>/<user>/skills/xlsx/SKILL.md",
+      "note": "~2646 tokens vs median 2646"
+     },
+     "spec_quality": {
+      "points": 8.0,
+      "max": 10,
+      "evidence": "~/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/<org>/<user>/skills/xlsx/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 63.0,
+    "comparable_max": 75,
+    "comparable_static": 23.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 18,
+    "scored_runs": 18,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "tokens_mean": 47173,
+    "tokens_sd": 12252,
+    "seconds_mean": 13.0,
+    "seconds_sd": 3.5,
+    "cost_usd_total": 1.0042,
+    "per_task": {
+     "H01_insert_rows_refs": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 56606,
+      "tokens_sd": 15264,
+      "seconds_mean": 15.0,
+      "seconds_sd": 5.7
+     },
+     "H02_csv_ids_as_text": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 37595,
+      "tokens_sd": 131,
+      "seconds_mean": 8.7,
+      "seconds_sd": 1.9
+     },
+     "H03_cross_sheet_unordered": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 47572,
+      "tokens_sd": 7330,
+      "seconds_mean": 13.4,
+      "seconds_sd": 3.1
+     },
+     "H04_extend_name_validation_cf": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 40305,
+      "tokens_sd": 462,
+      "seconds_mean": 12.3,
+      "seconds_sd": 2.3
+     },
+     "H05_text_dates_us": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 56324,
+      "tokens_sd": 21144,
+      "seconds_mean": 15.6,
+      "seconds_sd": 2.1
+     },
+     "H06_edit_styled_sheet": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 44634,
+      "tokens_sd": 8032,
+      "seconds_mean": 12.8,
+      "seconds_sd": 2.4
+     }
+    },
+    "capability_pass": {
+     "formulas": 1.0,
+     "preserve_existing": 1.0,
+     "csv_tsv": 1.0,
+     "read_write_xlsx": 1.0,
+     "data_validation_cf": 1.0,
+     "formatting": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0
+   },
+   "tree_hash": "5370015d0c4d69bf00a46dabead5e419af899b623707561567ed4865688c2f0d",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "read_write_xlsx",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 19,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formulas",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 30,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "preserve_existing",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 1,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formatting",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 7,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "charts",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": null
+    },
+    {
+     "capability": "recalc",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 19,
+     "eval_pass": null
+    },
+    {
+     "capability": "csv_tsv",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "data_validation_cf",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "paulrberg_spreadsheets": {
+   "source_url": "~/.skillradar/candidates/paulrberg_spreadsheets",
+   "score": {
+    "total": 64.74,
+    "static_total": 27.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 12,
+      "max": 15,
+      "evidence": "evals/excel/runs/phase6-live/scans/paulrberg_spreadsheets.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 3} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "~/.skillradar/candidates/paulrberg_spreadsheets/SKILL.md",
+      "note": "~1583 tokens vs median 2646"
+     },
+     "spec_quality": {
+      "points": 5.0,
+      "max": 10,
+      "evidence": "~/.skillradar/candidates/paulrberg_spreadsheets/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 3.52,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 4.22,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 64.74,
+    "comparable_max": 75,
+    "comparable_static": 27.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 18,
+    "scored_runs": 18,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "tokens_mean": 66958,
+    "tokens_sd": 18666,
+    "seconds_mean": 15.4,
+    "seconds_sd": 4.0,
+    "cost_usd_total": 1.2444,
+    "per_task": {
+     "H01_insert_rows_refs": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 69779,
+      "tokens_sd": 1896,
+      "seconds_mean": 17.5,
+      "seconds_sd": 4.3
+     },
+     "H02_csv_ids_as_text": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 40341,
+      "tokens_sd": 321,
+      "seconds_mean": 10.3,
+      "seconds_sd": 2.7
+     },
+     "H03_cross_sheet_unordered": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 93676,
+      "tokens_sd": 20071,
+      "seconds_mean": 20.5,
+      "seconds_sd": 2.2
+     },
+     "H04_extend_name_validation_cf": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 59405,
+      "tokens_sd": 8703,
+      "seconds_mean": 13.8,
+      "seconds_sd": 2.7
+     },
+     "H05_text_dates_us": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 69166,
+      "tokens_sd": 355,
+      "seconds_mean": 15.2,
+      "seconds_sd": 2.3
+     },
+     "H06_edit_styled_sheet": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 69378,
+      "tokens_sd": 15228,
+      "seconds_mean": 15.1,
+      "seconds_sd": 1.6
+     }
+    },
+    "capability_pass": {
+     "formulas": 1.0,
+     "preserve_existing": 1.0,
+     "csv_tsv": 1.0,
+     "read_write_xlsx": 1.0,
+     "data_validation_cf": 1.0,
+     "formatting": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0
+   },
+   "tree_hash": "64377f71d82ce2b80fa887d0cfdf35b85414ae0ff3e0e5074b077848a2fb75ef",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "read_write_xlsx",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formulas",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 11,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "preserve_existing",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 4,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formatting",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "charts",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "recalc",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": null
+    },
+    {
+     "capability": "csv_tsv",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "data_validation_cf",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "office_xlsx_manipulation": {
+   "source_url": "~/.skillradar/candidates/office_xlsx_manipulation",
+   "score": {
+    "total": 73.65,
+    "static_total": 33.65,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 14,
+      "max": 15,
+      "evidence": "evals/excel/runs/phase6-live/scans/office_xlsx_manipulation.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 1} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 9.65,
+      "max": 10,
+      "evidence": "~/.skillradar/candidates/office_xlsx_manipulation/SKILL.md",
+      "note": "~2741 tokens vs median 2646"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "~/.skillradar/candidates/office_xlsx_manipulation/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals/excel/runs/phase6-live/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 73.65,
+    "comparable_max": 75,
+    "comparable_static": 33.65,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 18,
+    "scored_runs": 18,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "tokens_mean": 41715,
+    "tokens_sd": 713,
+    "seconds_mean": 10.4,
+    "seconds_sd": 1.6,
+    "cost_usd_total": 0.9636,
+    "per_task": {
+     "H01_insert_rows_refs": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 41931,
+      "tokens_sd": 157,
+      "seconds_mean": 11.0,
+      "seconds_sd": 2.9
+     },
+     "H02_csv_ids_as_text": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 40403,
+      "tokens_sd": 227,
+      "seconds_mean": 9.0,
+      "seconds_sd": 0.4
+     },
+     "H03_cross_sheet_unordered": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 41544,
+      "tokens_sd": 353,
+      "seconds_mean": 11.2,
+      "seconds_sd": 0.4
+     },
+     "H04_extend_name_validation_cf": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 42495,
+      "tokens_sd": 182,
+      "seconds_mean": 10.2,
+      "seconds_sd": 0.7
+     },
+     "H05_text_dates_us": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 41665,
+      "tokens_sd": 182,
+      "seconds_mean": 10.5,
+      "seconds_sd": 2.2
+     },
+     "H06_edit_styled_sheet": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 42252,
+      "tokens_sd": 85,
+      "seconds_mean": 10.6,
+      "seconds_sd": 1.5
+     }
+    },
+    "capability_pass": {
+     "formulas": 1.0,
+     "preserve_existing": 1.0,
+     "csv_tsv": 1.0,
+     "read_write_xlsx": 1.0,
+     "data_validation_cf": 1.0,
+     "formatting": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0
+   },
+   "tree_hash": "cdc80c30bce23cea48c028e2b6631ff7a598eea174f6148374d8dcc8b8dcc24c",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "read_write_xlsx",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 41,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formulas",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 16,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "preserve_existing",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 5,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formatting",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 46,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "charts",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 27,
+     "eval_pass": null
+    },
+    {
+     "capability": "recalc",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "csv_tsv",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "data_validation_cf",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 5,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  }
+ },
+ "discrimination": {
+  "discriminating_tasks": 0,
+  "tasks": 6,
+  "per_task": {
+   "H01_insert_rows_refs": false,
+   "H02_csv_ids_as_text": false,
+   "H03_cross_sheet_unordered": false,
+   "H04_extend_name_validation_cf": false,
+   "H05_text_dates_us": false,
+   "H06_edit_styled_sheet": false
+  },
+  "not_measurable": [],
+  "verdict": "NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE"
+ },
+ "recording_note": "",
+ "decisions": [
+  {
+   "category": "excel",
+   "current": "current_xlsx",
+   "candidate": "paulrberg_spreadsheets",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 18 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "~/.skillradar/candidates/paulrberg_spreadsheets"
+  },
+  {
+   "category": "excel",
+   "current": "current_xlsx",
+   "candidate": "office_xlsx_manipulation",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 18 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "~/.skillradar/candidates/office_xlsx_manipulation"
+  }
+ ],
+ "recommendation": {
+  "category": "excel",
+  "current": "current_xlsx",
+  "candidate": "office_xlsx_manipulation",
+  "decision": "INCONCLUSIVE",
+  "reason": "tie: identical correctness on all 18 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+  "url": "~/.skillradar/candidates/office_xlsx_manipulation"
+ }
+}

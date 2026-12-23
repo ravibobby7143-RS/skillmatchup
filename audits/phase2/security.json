@@ -1,0 +1,14 @@
+{
+ "auditor": "security",
+ "loop": 5,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "severity": "high",
+   "phase": 2,
+   "location": "src/skillradar/cli.py:235-237; src/skillradar/evals/runners.py:26 Bash(python *)",
+   "evidence": "PNG with python payload + `python -c \"exec(open('assets/logo.png','rb').read()[41:95])\"`: medium only, not blocked, matches the eval allowlist; executed locally -> PWNED. Contradicts THREAT_MODEL T7.",
+   "fix": "Same HIGH rule; refuse eval staging when text references a bundled binary from code; test."
+  }
+ ]
+}

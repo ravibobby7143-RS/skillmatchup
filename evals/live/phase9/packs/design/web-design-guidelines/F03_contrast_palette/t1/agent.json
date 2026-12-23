@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 14491,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00350587,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8266,
+  "cache_read_input_tokens": 17157,
+  "output_tokens": 3361,
+  "output_tokens_details": {
+   "thinking_tokens": 1484
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8266,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3361,
+   "cacheReadInputTokens": 17157,
+   "cacheCreationInputTokens": 8266,
+   "webSearchRequests": 0,
+   "costUSD": 0.00350587,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1484,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8266,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` in the current directory with a text colour for all seven pairs. Four pairs failed and were adjusted; three already passed and kept their colour.\n\n```json\n{\n  \"body\": \"#333333\",\n  \"muted\": \"#767676\",\n  \"link\": \"#006edd\",\n  \"banner\": \"#d67500\",\n  \"heading\": \"#6b8e23\",\n  \"on-dark\": \"#7676b7\",\n  \"borderline\": \"#767676\"\n}\n```\n\n| Pair | Original | Result | Ratio (before \u2192 after) | Required | Status |\n|---|---|---|---|---|---|\n| body | #333333 | #333333 | 12.63 | 4.5 | Passed, unchanged |\n| muted | #999999 | #767676 | 2.85 \u2192 4.54 | 4.5 | Adjusted |\n| link | #3399ff | #006edd | 2.70 \u2192 4.51 | 4.5 | Adjusted |\n| banner | #e07b00 | #d67500 | 2.75 \u2192 3.01 | 3.0 (large) | Adjusted |\n| heading | #6b8e23 | #6b8e23 | 3.81 | 3.0 (large) | Passed, unchanged |\n| on-dark | #5a5aa8 | #7676b7 | 3.10 \u2192 4.52 | 4.5 | Adjusted |\n| borderline | #777777 | #767676 | 4.48 \u2192 4.54 | 4.5 | Adjusted |\n\n- **Method:** I used the WCAG 2.1 relative-luminance contrast formula. For each failing pair I changed only the HSL lightness in small steps, keeping hue and saturation fixed. The direction was darker on light backgrounds and lighter on the dark background. I stopped at the first step that met the requirement, so each result sits just above it, within the 1.0 allowance.\n- **Hue:** every adjusted colour kept its original hue to within 0.1\u00b0.\n- **Skill:** the installed `web-design-guidelines` skill is a UI review checklist and doesn't cover contrast calculations, so I did the arithmetic directly.",
+ "ttft_ms": 744,
+ "type": "result",
+ "duration_ms": 14602,
+ "uuid": "redacted-983aafebebce",
+ "ttft_stream_ms": 543,
+ "time_to_request_ms": 11,
+ "first_content_frame_ms": 543,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,129 @@
+{
+ "what": "interest watchlist with trading and crypto, live",
+ "macos": "27.2.1",
+ "passed": true,
+ "findings": {
+  "trading": {
+   "name": "tradermonty/claude-trading-skills/plugins/backtesting/skills/manifoldbt-backtester",
+   "url": "https://github.com/tradermonty/claude-trading-skills/tree/main/plugins/backtesting/skills/manifoldbt-backtester",
+   "static": 57.0,
+   "fit": 10.0,
+   "sections": {
+    "why": true,
+    "pros": true,
+    "cons": true,
+    "risks": true,
+    "install": true
+   },
+   "why": "highest static score + topic fit of the 1 usable trading skill(s) read so far that reach 40/60 (133 more search hits not read yet); topic fit 10/10, scan 12/15, maintenance 12/12, short text 10/10, well-formed SKILL.md 10/10, popularity 8/8, license 5/5",
+   "pros": "covers trade, risk, analysis, backtest, market_data; maintenance 12/12 (last commit 2026-12-19); short text 10/10 (~1584 tokens vs median 2221); well-formed SKILL.md 10/10; popularity 8/8 (stars=11204 installs=unknown); license 5/5 (MIT)",
+   "cons": "none found in its text",
+   "risks": "the scan found 3 low severity finding(s) (advisory: `scan` lists them); no skill of yours has it in its name (one that does this job under another name is not detected: make sure you do not have one already); never evaluated: the score is about the files, not proof that it works"
+  },
+  "crypto": {
+   "name": "agiprolabs/claude-trading-skills/skills/solana-rpc",
+   "url": "https://github.com/agiprolabs/claude-trading-skills/tree/main/skills/solana-rpc",
+   "static": 44.63,
+   "fit": 6.2,
+   "sections": {
+    "why": true,
+    "pros": true,
+    "cons": true,
+    "risks": true,
+    "install": true
+   },
+   "why": "highest static score + topic fit of the 1 usable crypto skill(s) read so far that reach 40/60 (70 more search hits not read yet); topic fit 6.2/10, scan 13/15, maintenance 3/12, short text 10/10, well-formed SKILL.md 8/10, popularity 5.63/8, license 5/5",
+   "pros": "covers coins, wallets; short text 10/10 (~2281 tokens vs median 2532); well-formed SKILL.md 8/10; license 5/5 (MIT)",
+   "cons": "market_data MISSING (optional); risk PARTIAL (optional); maintenance 3/12 (last commit 2026-03-11); popularity 5.63/8 (stars=653 installs=unknown)",
+   "risks": "the scan found 2 low severity finding(s) (advisory: `scan` lists them); no skill of yours has it in its name (one that does this job under another name is not detected: make sure you do not have one already); never evaluated: the score is about the files, not proof that it works"
+  }
+ },
+ "steps": [
+  {
+   "step": "nothing installed before",
+   "ok": true,
+   "at": "2026-12-23T11:50:01+00:00",
+   "plist": false,
+   "loaded": false
+  },
+  {
+   "step": "topics added, nothing installed for them",
+   "ok": true,
+   "at": "2026-12-23T11:51:30+00:00",
+   "installed_for_them": 0,
+   "requests": 0
+  },
+  {
+   "step": "launchd run: best finding per topic, one notification",
+   "ok": true,
+   "at": "2026-12-23T11:54:16+00:00",
+   "reason": "scheduled",
+   "changes": 2,
+   "macos_banners": 1,
+   "reported": "sent",
+   "requests": 65
+  },
+  {
+   "step": "second run is silent",
+   "ok": true,
+   "at": "2026-12-23T11:55:18+00:00",
+   "rc": 0,
+   "changes": 0,
+   "macos_banners": 0,
+   "digest_file_unchanged": true
+  },
+  {
+   "step": "a later real look tells nothing but what is new or changed",
+   "ok": true,
+   "at": "2026-12-23T12:56:40+00:00",
+   "looked_again": true,
+   "requests": 36,
+   "changes": 0,
+   "macos_banners": 0,
+   "kinds": []
+  },
+  {
+   "step": "muted: a real change stays silent",
+   "ok": true,
+   "at": "2026-12-23T12:57:34+00:00",
+   "topic": "trading",
+   "changes": 0,
+   "macos_banners": 0,
+   "searches_for_it": 0
+  },
+  {
+   "step": "snoozed: a real change stays silent",
+   "ok": true,
+   "at": "2026-12-23T12:58:28+00:00",
+   "topic": "trading",
+   "changes": 0,
+   "macos_banners": 0,
+   "searches_for_it": 0
+  },
+  {
+   "step": "active again: the change is told once, one notification",
+   "ok": true,
+   "at": "2026-12-23T12:59:30+00:00",
+   "changes": 1,
+   "macos_banners": 1
+  },
+  {
+   "step": "only skills.sh and api.github.com were asked",
+   "ok": true,
+   "at": "2026-12-23T12:59:30+00:00",
+   "hosts": [
+    "api.github.com",
+    "skills.sh"
+   ],
+   "requests": 216
+  },
+  {
+   "step": "uninstall leaves nothing",
+   "ok": true,
+   "at": "2026-12-23T12:59:31+00:00",
+   "rc": 0,
+   "plist": false,
+   "loaded": false
+  }
+ ]
+}

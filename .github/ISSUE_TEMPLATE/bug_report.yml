@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems do not belong here: use **Security > Report a vulnerability**.
+        Please remove private skill names and home-folder paths from what you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes:
+      label: Commands to reproduce it
+      render: shell
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Output of `skillmatchup --version`
+    validations: {required: true}
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options: [macOS, Linux, Windows]
+    validations: {required: true}
+  - type: input
+    id: python
+    attributes:
+      label: Python version

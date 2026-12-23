@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Create your account</title>
+</head>
+<body>
+<h1>Create your account</h1>
+<form action="/signup" method="post">
+  <p>
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="name" placeholder="Full name" autocomplete="name">
+  </p>
+  <p>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" aria-invalid="true" aria-describedby="email-error">
+    <span class="error" id="email-error">Enter an email address like name@example.com</span>
+  </p>
+  <fieldset>
+    <legend>Plan</legend>
+    <label><input type="radio" name="plan" value="free"> Free</label>
+    <label><input type="radio" name="plan" value="pro"> Pro</label>
+  </fieldset>
+  <p>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Password" autocomplete="new-password">
+  </p>
+  <button type="submit">Sign up</button>
+</form>
+<img src="team.jpg" alt="Team photo">
+<img src="divider.png" alt="" role="presentation">
+</body>
+</html>

@@ -1,0 +1,100 @@
+{
+ "skill": "sql-queries",
+ "task": "A04_messy_join",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 20.65,
+ "tokens": 71074,
+ "cost_usd": 0.005876410000000001,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "is_text",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "one_row_per_customer_sorted",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "007_name",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "007_orders",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "007_total",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "12_name",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "12_orders",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "12_total",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "30_name",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "30_orders",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "30_total",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "303c5d456e96f42af1a589b0955a2de8a20b907f26eefe0d408ba1d0aaedfb46",
+ "denials": 1
+}

@@ -1,0 +1,99 @@
+{
+ "skill": "code-review",
+ "task": "S01_find_vulnerabilities",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 10.09,
+ "tokens": 46695,
+ "cost_usd": 0.00295449,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "list_of_findings",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-89",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-78",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-502",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-22",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-601",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-916",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "one_entry_per_vulnerability",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_false_alarm",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "at_most_one_false_alarm",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "at_most_three_false_alarms",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "1895cced3327ee9563be6161951ac2b2441400ab3c57e02fe52687c1293ba172"
+}

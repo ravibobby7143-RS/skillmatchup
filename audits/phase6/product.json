@@ -1,0 +1,37 @@
+{
+ "auditor": "product",
+ "loop": 4,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "P4-1",
+   "severity": "medium",
+   "title": "refused guard after KEEP branches",
+   "status": "fixed in 08ad03e, re-verified by QA"
+  },
+  {
+   "id": "P4-2",
+   "severity": "low",
+   "title": "refused runs not shown in REPORT.md table / eval run stdout",
+   "status": "open"
+  },
+  {
+   "id": "P4-3",
+   "severity": "low",
+   "title": "discrimination label",
+   "status": "fixed"
+  },
+  {
+   "id": "P4-4",
+   "severity": "low",
+   "title": "CHANGELOG force-INCONCLUSIVE wording",
+   "status": "now accurate after P4-1"
+  },
+  {
+   "id": "P4-5",
+   "severity": "info",
+   "title": "comment label",
+   "status": "open"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "rule": "network-call",
+  "severity": "medium",
+  "file": "scripts/office/soffice.py",
+  "line": 139,
+  "excerpt": "socket.socket",
+  "why": "network call from skill code"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/office/soffice.py",
+  "line": 56,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/office/soffice.py",
+  "line": 152,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/recalc.py",
+  "line": 49,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/recalc.py",
+  "line": 199,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "package-install",
+  "severity": "low",
+  "file": "SKILL.md",
+  "line": 16,
+  "excerpt": "pip install",
+  "why": "installs packages"
+ }
+]

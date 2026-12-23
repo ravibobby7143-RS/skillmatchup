@@ -1,0 +1,14 @@
+{
+ "auditor": "architect",
+ "loop": 5,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "severity": "medium",
+   "phase": 4,
+   "location": "src/skillradar/provenance.py:136-141,157 resolve (DELETE uncommitted on prior/None returns); src/skillradar/cli.py:89-94 --confirm branch; consumers digest.py:151, cli.py:405, cli.py:446",
+   "evidence": "stale3.sh: lock A, lock file deleted, provenance --no-prompt prints 'foo UNKNOWN', new-process current_upstream = ownerA. stale2.sh: lock removed + --confirm ownerB -> rows (ownerA lock 1),(ownerB user 1); current_upstream = ownerA, also after a plain re-run.",
+   "fix": "conn.commit() right after the DELETE; --confirm branch deletes lock/metadata rows when none are re-derived; tests with a fresh db.connect() between runs for (a) no source -> None, (b) --confirm B -> B, (c) stored user + re-run -> B."
+  }
+ ]
+}

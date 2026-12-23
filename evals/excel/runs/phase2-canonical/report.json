@@ -1,0 +1,707 @@
+{
+ "run_id": "phase2-canonical",
+ "model": "sonnet",
+ "trials": 2,
+ "tasks": [
+  "T01_total_row",
+  "T02_preserve_formulas",
+  "T03_margin_column",
+  "T04_formatting",
+  "T05_csv_import",
+  "T06_sumif_summary",
+  "T07_fix_div0",
+  "T08_keep_validation",
+  "T09_bar_chart",
+  "T10_named_range"
+ ],
+ "category": "excel",
+ "contestants": {
+  "current_xlsx": {
+   "source_url": "installed: ~/.claude/skills/synced/*/xlsx (anthropics/skills skills/xlsx)",
+   "score": {
+    "total": 80.0,
+    "static_total": 40.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 5,
+      "max": 15,
+      "evidence": "evals/excel/runs/phase2-canonical/scans/current_xlsx.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 1, 'low': 5} - 0 findings does NOT mean safe; this run was recorded before the phase-6 sandbox existed (the agent ran unsandboxed)"
+     },
+     "maintenance": {
+      "points": 9.0,
+      "max": 12,
+      "evidence": "https://github.com/anthropics/skills/commits/main/skills/xlsx",
+      "note": "last commit 2026-11-16"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
+      "note": "~2646 tokens vs median 2646"
+     },
+     "spec_quality": {
+      "points": 8.0,
+      "max": 10,
+      "evidence": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 8.0,
+      "max": 8,
+      "evidence": "https://github.com/anthropics/skills",
+      "note": "stars=210191 installs=221950"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "https://github.com/anthropics/skills/blob/main/skills/xlsx/LICENSE.txt",
+      "note": "None"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 80.0,
+    "comparable_max": 100,
+    "comparable_static": 40.0,
+    "excluded_unknown": []
+   },
+   "eval": {
+    "runs": 20,
+    "scored_runs": 20,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "tokens_mean": 234624,
+    "tokens_sd": 68481,
+    "seconds_mean": 33.1,
+    "seconds_sd": 38.9,
+    "cost_usd_total": 1.3603,
+    "per_task": {
+     "T01_total_row": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T02_preserve_formulas": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T03_margin_column": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T04_formatting": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T05_csv_import": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T06_sumif_summary": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T07_fix_div0": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T08_keep_validation": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T09_bar_chart": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T10_named_range": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     }
+    },
+    "capability_pass": {
+     "formulas": 1.0,
+     "read_write_xlsx": 1.0,
+     "preserve_existing": 1.0,
+     "formatting": 1.0,
+     "csv_tsv": 1.0,
+     "data_validation_cf": 1.0,
+     "charts": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0
+   },
+   "tree_hash": "de998e896bf0f21b9de6dffad82b86c2e7f549c7c54f917b67694af05b2cdfc5",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "read_write_xlsx",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 19,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formulas",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 30,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "preserve_existing",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 1,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formatting",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 7,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "charts",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "recalc",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 19,
+     "eval_pass": null
+    },
+    {
+     "capability": "csv_tsv",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "data_validation_cf",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "paulrberg_spreadsheets": {
+   "source_url": "https://github.com/paulrberg/agent-skills/tree/main/skills/spreadsheets",
+   "score": {
+    "total": 88.3,
+    "static_total": 50.53,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 12,
+      "max": 15,
+      "evidence": "evals/excel/runs/phase2-canonical/scans/paulrberg_spreadsheets.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 3} - 0 findings does NOT mean safe; this run was recorded before the phase-6 sandbox existed (the agent ran unsandboxed)"
+     },
+     "maintenance": {
+      "points": 12.0,
+      "max": 12,
+      "evidence": "https://github.com/paulrberg/agent-skills/commits/main/skills/spreadsheets",
+      "note": "last commit 2026-12-14"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "https://raw.githubusercontent.com/paulrberg/agent-skills/main/skills/spreadsheets/SKILL.md",
+      "note": "~1583 tokens vs median 2646"
+     },
+     "spec_quality": {
+      "points": 5.0,
+      "max": 10,
+      "evidence": "https://raw.githubusercontent.com/paulrberg/agent-skills/main/skills/spreadsheets/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 6.53,
+      "max": 8,
+      "evidence": "https://github.com/paulrberg/agent-skills",
+      "note": "stars=108 installs=284"
+     },
+     "license": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "https://github.com/paulrberg/agent-skills/blob/main/LICENSE",
+      "note": "MIT"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 3.86,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 3.91,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 88.3,
+    "comparable_max": 100,
+    "comparable_static": 50.53,
+    "excluded_unknown": []
+   },
+   "eval": {
+    "runs": 20,
+    "scored_runs": 20,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "tokens_mean": 303702,
+    "tokens_sd": 51413,
+    "seconds_mean": 42.3,
+    "seconds_sd": 38.6,
+    "cost_usd_total": 1.742,
+    "per_task": {
+     "T01_total_row": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T02_preserve_formulas": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T03_margin_column": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T04_formatting": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T05_csv_import": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T06_sumif_summary": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T07_fix_div0": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T08_keep_validation": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T09_bar_chart": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T10_named_range": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     }
+    },
+    "capability_pass": {
+     "formulas": 1.0,
+     "read_write_xlsx": 1.0,
+     "preserve_existing": 1.0,
+     "formatting": 1.0,
+     "csv_tsv": 1.0,
+     "data_validation_cf": 1.0,
+     "charts": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0
+   },
+   "tree_hash": "fbaff439c26517887da0eaff4f4250cbc734118f22f1da8a8fe7a517e544a18f",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "read_write_xlsx",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formulas",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 11,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "preserve_existing",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 4,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formatting",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "charts",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "recalc",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": null
+    },
+    {
+     "capability": "csv_tsv",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "data_validation_cf",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "office_xlsx_manipulation": {
+   "source_url": "https://github.com/claude-office-skills/skills/tree/main/xlsx-manipulation",
+   "score": {
+    "total": 89.65,
+    "static_total": 49.65,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 14,
+      "max": 15,
+      "evidence": "evals/excel/runs/phase2-canonical/scans/office_xlsx_manipulation.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 1} - 0 findings does NOT mean safe; this run was recorded before the phase-6 sandbox existed (the agent ran unsandboxed)"
+     },
+     "maintenance": {
+      "points": 3.0,
+      "max": 12,
+      "evidence": "https://github.com/claude-office-skills/skills/commits/main/xlsx-manipulation",
+      "note": "last commit 2026-01-30"
+     },
+     "token_efficiency": {
+      "points": 9.65,
+      "max": 10,
+      "evidence": "https://raw.githubusercontent.com/claude-office-skills/skills/main/xlsx-manipulation/SKILL.md",
+      "note": "~2741 tokens vs median 2646"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "https://raw.githubusercontent.com/claude-office-skills/skills/main/xlsx-manipulation/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 8.0,
+      "max": 8,
+      "evidence": "https://github.com/claude-office-skills/skills",
+      "note": "stars=625 installs=7419"
+     },
+     "license": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "https://github.com/claude-office-skills/skills/blob/main/LICENSE",
+      "note": "MIT"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "evals\\excel\\runs\\phase2-canonical\\results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 89.65,
+    "comparable_max": 100,
+    "comparable_static": 49.65,
+    "excluded_unknown": []
+   },
+   "eval": {
+    "runs": 20,
+    "scored_runs": 20,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "tokens_mean": 195231,
+    "tokens_sd": 44143,
+    "seconds_mean": 23.7,
+    "seconds_sd": 38.7,
+    "cost_usd_total": 1.3441,
+    "per_task": {
+     "T01_total_row": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T02_preserve_formulas": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T03_margin_column": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T04_formatting": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T05_csv_import": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T06_sumif_summary": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T07_fix_div0": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T08_keep_validation": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T09_bar_chart": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     },
+     "T10_named_range": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0
+     }
+    },
+    "capability_pass": {
+     "formulas": 1.0,
+     "read_write_xlsx": 1.0,
+     "preserve_existing": 1.0,
+     "formatting": 1.0,
+     "csv_tsv": 1.0,
+     "data_validation_cf": 1.0,
+     "charts": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0
+   },
+   "tree_hash": "6897e40c8e1770402ee00456aa92eda8039a9cca854444bf19a5c130bad062b5",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "read_write_xlsx",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 41,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formulas",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 16,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "preserve_existing",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 5,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "formatting",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 46,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "charts",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 27,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "recalc",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "csv_tsv",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "data_validation_cf",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 5,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  }
+ },
+ "discrimination": {
+  "discriminating_tasks": 0,
+  "tasks": 10,
+  "per_task": {
+   "T01_total_row": false,
+   "T02_preserve_formulas": false,
+   "T03_margin_column": false,
+   "T04_formatting": false,
+   "T05_csv_import": false,
+   "T06_sumif_summary": false,
+   "T07_fix_div0": false,
+   "T08_keep_validation": false,
+   "T09_bar_chart": false,
+   "T10_named_range": false
+  },
+  "not_measurable": [],
+  "verdict": "NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE (decisions are INCONCLUSIVE)"
+ },
+ "recording_note": "Recording provenance (disclosed in loop 5; corrects a false loop-4 CHANGELOG claim):\n\n- 9 of 10 tasks (all except T05) were recorded when the candidate skill directories hashed\n  `paulrberg_spreadsheets` = `4d821971\u2026`, `office_xlsx_manipulation` = `0db8e06e\u2026` (`skill_hashes.json` as committed in\n  `eba9e0a`). Those directories then also contained SkillRadar's own generated `scan.json`.\n- T05 was re-recorded live in audit loop 2 (`rerecorded.json`), when the hashes were `fbaff439\u2026` / `6897e40c\u2026`.\n- `skill_hashes.json` holds the loop-2 values (`fbaff439\u2026` / `6897e40c\u2026`), i.e. it was written at the T05\n  re-record, NOT when the other 9 tasks were recorded. Loop 2 compared the two trees and found SkillRadar's\n  `scan.json` to be the only difference, but that comparison is not reproducible from this repository alone.\n  `current_xlsx` is `de998e89\u2026` throughout.\n",
+ "decisions": [
+  {
+   "category": "excel",
+   "current": "current_xlsx",
+   "candidate": "paulrberg_spreadsheets",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 20 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "https://github.com/paulrberg/agent-skills/tree/main/skills/spreadsheets"
+  },
+  {
+   "category": "excel",
+   "current": "current_xlsx",
+   "candidate": "office_xlsx_manipulation",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 20 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "https://github.com/claude-office-skills/skills/tree/main/xlsx-manipulation"
+  }
+ ],
+ "recommendation": {
+  "category": "excel",
+  "current": "current_xlsx",
+  "candidate": "office_xlsx_manipulation",
+  "decision": "INCONCLUSIVE",
+  "reason": "tie: identical correctness on all 20 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+  "url": "https://github.com/claude-office-skills/skills/tree/main/xlsx-manipulation"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 20891,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00618341,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 15400,
+  "cache_read_input_tokens": 101131,
+  "output_tokens": 4181,
+  "output_tokens_details": {
+   "thinking_tokens": 1487
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15400,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 4181,
+   "cacheReadInputTokens": 101131,
+   "cacheCreationInputTokens": 15400,
+   "webSearchRequests": 0,
+   "costUSD": 0.00618341,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1487,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 15400,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.py` in the current directory, with `parse_duration(text)` following the spec. Both spec examples give the right result: `1h30m` returns 5400 and `-1h5s` returns -3605.\n\nI ran it against a set of valid and invalid inputs, and all of them behave as the spec describes. The first run had a bug: the whitespace set was built from literal backslashes and the letters t, r, n, f, v. I fixed it and re-ran the tests.\n\nChoices I made where the spec is silent:\n- **Whitespace:** \"spaces\" means space, tab, newline, carriage return, form feed and vertical tab, stripped only at the ends of the text.\n- **Unit without a number:** `s` alone is rejected, since each unit needs a number before it.\n- **Leading zeros:** `01h` is accepted as a whole number.\n- **Negative zero:** `-0s` returns 0.\n- **Case:** `1D2h3M4S` is accepted, since the spec allows upper or lower case.\n\nThe `skill/SKILL.md` refactoring guide did not affect this task, so I did not apply it.",
+ "ttft_ms": 1113,
+ "type": "result",
+ "duration_ms": 21272,
+ "uuid": "redacted-1017eb86e767",
+ "ttft_stream_ms": 792,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 793,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

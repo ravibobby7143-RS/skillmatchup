@@ -1,0 +1,19 @@
+[
+ {
+  "task": "T05_csv_import",
+  "at": "2026-12-20T21:55:56.058539+00:00",
+  "model": "haiku",
+  "records": 6,
+  "statuses": [
+   "ok"
+  ],
+  "ratios": {
+   "current_xlsx#t1": 1.0,
+   "paulrberg_spreadsheets#t1": 1.0,
+   "office_xlsx_manipulation#t1": 1.0,
+   "current_xlsx#t2": 1.0,
+   "paulrberg_spreadsheets#t2": 1.0,
+   "office_xlsx_manipulation#t2": 1.0
+  }
+ }
+]

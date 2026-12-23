@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 12112,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-2805e1f647d8",
+ "total_cost_usd": 0.00431129,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 11741,
+  "cache_read_input_tokens": 58039,
+  "output_tokens": 2763,
+  "output_tokens_details": {
+   "thinking_tokens": 517
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11741,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 2763,
+   "cacheReadInputTokens": 58039,
+   "cacheCreationInputTokens": 11741,
+   "webSearchRequests": 0,
+   "costUSD": 0.00431129,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 517,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11741,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the result as `out.xlsx` in the current directory. I couldn't recalculate it here because LibreOffice isn't installed, so I checked the formulas by reading them back.\n\n**Ledger sheet**\n- Freight (125.50) is now row 6 and Insurance (80.25) is row 7, with the existing rows shifted down. The new rows use the same cell formatting as row 5.\n- Total moved to row 14 and is now `=SUM(B2:B13)`, so it covers all twelve entries.\n\n**Report sheet**\n- `B1` (Total spend) is now `=Ledger!B14`.\n- `B2` (Utilities) is now `=Ledger!B11`, because Utilities moved from row 9 to row 11.\n- `B3` (Utilities share) is still `=B2/B1` and needed no change.\n\nThe expected results are a total of 28,877.85 and a Utilities share of about 1.69%. The file is set to recalculate fully when opened, so Excel will show these values on first open. Any later change to an amount flows through the Total and the Report.",
+ "ttft_ms": 945,
+ "type": "result",
+ "duration_ms": 13386,
+ "uuid": "redacted-77ad0124dc71",
+ "ttft_stream_ms": 542,
+ "time_to_request_ms": 31,
+ "first_content_frame_ms": 543,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

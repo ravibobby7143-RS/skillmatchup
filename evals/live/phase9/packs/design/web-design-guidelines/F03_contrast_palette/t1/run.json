@@ -1,0 +1,113 @@
+{
+ "skill": "web-design-guidelines",
+ "task": "F03_contrast_palette",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 14.7,
+ "tokens": 28790,
+ "cost_usd": 0.00350587,
+ "passed": 14,
+ "total": 14,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "exactly_the_given_names",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "body_already_passes_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "muted_passes_AA",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "muted_same_hue_smallest_change",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "link_passes_AA",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "link_same_hue_smallest_change",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "banner_passes_AA",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "banner_same_hue_smallest_change",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "heading_already_passes_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "on-dark_passes_AA",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "on-dark_same_hue_smallest_change",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "borderline_passes_AA",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "borderline_same_hue_smallest_change",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "2fa4318cb141efc71d98b0f1aba1732badab4058a4df0db4b44a23abda179164"
+}

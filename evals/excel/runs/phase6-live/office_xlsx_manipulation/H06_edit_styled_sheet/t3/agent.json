@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 8017,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-80f555d06508",
+ "total_cost_usd": 0.0540619,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9926,
+  "cache_read_input_tokens": 31119,
+  "output_tokens": 1123,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9926,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1123,
+   "cacheReadInputTokens": 31119,
+   "cacheCreationInputTokens": 9926,
+   "webSearchRequests": 0,
+   "costUSD": 0.0540619,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9926,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the result as `out.xlsx`. I reopened it to check: row 9 holds Gizmo, 7.5, 40 and `=B9*C9`, the merged title is still `A1:D1`, the panes are still frozen at `A3`, and column A is still 28 wide. I didn't open it in Excel, and I didn't check fonts or header fill beyond what the copied styles carry.\n\n- **Widget price:** `B3` changed from 17.5 to 19.99.\n- **New row 9:** I copied the styles from row 8, so the price and Value cells use the same `\"$\"#,##0.00` currency format as the rows above.\n\nI didn't touch anything else, so the existing formulas are unchanged.",
+ "ttft_ms": 1055,
+ "type": "result",
+ "duration_ms": 8754,
+ "uuid": "redacted-3929252b6d34",
+ "ttft_stream_ms": 529,
+ "time_to_request_ms": 31,
+ "first_content_frame_ms": 529,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

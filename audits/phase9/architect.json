@@ -1,0 +1,39 @@
+{
+ "auditor": "architect",
+ "loop": 24,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "A9-ZA-1",
+   "phase": 9,
+   "severity": "low",
+   "title": "The fix for failed evals (P9-Z-1) does not reach other_evals: after an edit, or when your skill was the candidate, a failed eval is shown as a plain INCONCLUSIVE and hides an older real verdict",
+   "evidence": "src/skillradar/digest.py:695-722 (other_evals) sorts by _settled only and never calls failed() or _verdict(); src/skillradar/check.py:307 handles only decisions about the exact installed hash. Reproduced with the setup of test_a_first_eval_that_failed_does_not_count_as_one (every run times out). (1) Failed eval, then a line added to the installed SKILL.md: `check` prints '1 docs candidate(s) not yet evaluated against it' together with 'note: evaluated against cand before you edited it: INCONCLUSIVE', without saying that the eval gave no result. (2) The same failed eval reported with `--current cand`: 'evaluated against cand: INCONCLUSIVE (yours was the candidate)' next to 'not yet evaluated against it'. (3) KEEP on version v1, edit, failed eval on v2, edit: `check` says 'No action needed' and its only note is 'evaluated against cand before you edited it: INCONCLUSIVE [r3]'. The KEEP of r2, which is why evaluated() treats the candidate as closed, is not shown. Only the text is wrong: no wrong REPLACE, and evaluated() itself gives the right answer.",
+   "fix": "In other_evals sort by (_verdict(d), _settled(d)) so that a failed eval never takes the place of a real verdict, and use the 'gave no result: run it again' wording when failed(d)."
+  },
+  {
+   "id": "A9-ZA-2",
+   "phase": 9,
+   "severity": "low",
+   "title": "A danger that was told while a file was unreadable, then fixed, then came back is never told again if the skill is fully readable at that point",
+   "evidence": "src/skillradar/digest.py:599-617 (told_in_part, note_told): note_told only ever adds to `told`, and partial_findings never removes a finding that is gone. Only a complete look clears it. Reproduced with the scheduled digest called through cli.main and a faked notifier: skill docx with n.sh and l.md; chmod 0 l.md and n.sh = EVIL -> 1 notification; n.sh made harmless, digest run -> still 1; n.sh = EVIL again and l.md readable again, digest run -> still 1 notification, and the event is recorded as emitted, so later runs stay silent too. prune_state promises that 'a resolved condition that comes back is reported again'. `check` still lists the finding. Contrived, because the danger has to come back in the same interval in which the file becomes readable.",
+   "fix": "For every skill read in part, set `told` to the already told keys that are still found now plus the new ones, also when nothing new was found."
+  },
+  {
+   "id": "A9-ZA-3",
+   "phase": 9,
+   "severity": "low",
+   "title": "What a complete look found is remembered before the digest is written: if writing fails and a file of that skill then becomes unreadable, the danger is not told until the file can be read again",
+   "evidence": "src/skillradar/cli.py:1051 calls note_findings before write_digest (cli.py:1056), while mark_emitted comes after the write so that an unwritten alert is never lost. partial_findings then treats the unreported finding as 'there at the last complete look'. Reproduced: n.sh = EVIL; `digest --offline --out <a regular file>/x.txt` returns 2 and nothing is written; chmod 0 on another file of the skill; three scheduled digests -> 0 notifications; the file made readable again -> 1. Control without the failed write: 1 notification while the file is still unreadable.",
+   "fix": "Call note_findings after write_digest, next to note_told and mark_emitted. told_in_part already runs before it, so the order of those two stays the same."
+  },
+  {
+   "id": "A9-ZA-4",
+   "phase": 9,
+   "severity": "low",
+   "title": "The same danger in identical copies counts as several changes while a file in them may not be read",
+   "evidence": "src/skillradar/digest.py:619-637 (partial_findings) emits one event per folder with the path in the key, while security_events groups identical copies by tree hash. Reproduced: identical docx skills in .claude/skills and .agents/skills, both with l.md chmod 0 and the same n.sh = EVIL -> one notification 'SkillRadar: 2 changes' and two entries in the digest that differ only in the evidence path. Nothing is missed.",
+   "fix": "Group the partial events by remembered tree hash and set of new finding keys, and list every location in one event, as security_events does."
+  }
+ ]
+}

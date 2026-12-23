@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 15268,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-f9caa203a902",
+ "total_cost_usd": 0.00436334,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 11257,
+  "cache_read_input_tokens": 44844,
+  "output_tokens": 3325,
+  "output_tokens_details": {
+   "thinking_tokens": 1287
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11257,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 3325,
+   "cacheReadInputTokens": 44844,
+   "cacheCreationInputTokens": 11257,
+   "webSearchRequests": 0,
+   "costUSD": 0.00436334,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1287,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11257,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Recalculation could not run: LibreOffice is not installed in this sandbox. I checked the output by reading it back instead.\n\nThe conversions are in `out.xlsx`, with Raw column B converted and column A untouched.\n\n| Ref | Original text | Stored value | Format |\n|---|---|---|---|\n| R1 | `1,234.50` | 1234.5 | #,##0.00 |\n| R2 | `(300.00)` | -300 | #,##0.00 |\n| R3 | `$2,000` | 2000 | #,##0.00 |\n| R4 | `  45 ` | 45 | #,##0.00 |\n| R5 | `12.5%` | 0.125 | 0.0% |\n| R6 | `-7.25` | -7.25 | #,##0.00 |\n| R7 | `n/a` | empty | |\n| R8 | `$(1,050.75)` | -1050.75 | #,##0.00 |\n| R9 | `-` | empty | |\n| R10 | `0.10` | 0.1 | #,##0.00 |\n\n- **A12** is `Total` and **B12** is `=SUM(B2:B11)`, formatted #,##0.00. Its expected value is 1,921.725, which I worked out by hand because the formula has no cached result yet. Excel or LibreOffice will compute it on open.\n- **Percent cell:** I used the 0.0% format for R5, so it shows as 12.5%. The total includes it as 0.125, so the sum mixes that percentage in with the currency amounts. If you want the total to exclude it, tell me and I'll change it.\n- **Empty cells:** R7 and R9 are blank but keep General format. This does not affect the total.",
+ "ttft_ms": 839,
+ "type": "result",
+ "duration_ms": 16138,
+ "uuid": "redacted-5e3363ba98ca",
+ "ttft_stream_ms": 477,
+ "time_to_request_ms": 28,
+ "first_content_frame_ms": 477,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

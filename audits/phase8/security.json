@@ -1,0 +1,23 @@
+{
+ "auditor": "security",
+ "loop": 7,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "S8-D-1",
+   "phase": 8,
+   "severity": "medium",
+   "title": "created-folders.json is never retired: any later rollback of an unrelated plan sets aside folders the user made themselves at those paths, and says 'that this plan had created'",
+   "evidence": "src/skillradar/apply.py:675-679 runs _tidy_created for every *.work/created-folders.json whose plan has no open journal rows, after every rollback, forever. _tidy_created (683-704) matches folders by path string only (d.exists() and _empty_dir(d)). It never records the identity of the folder it created, and it never removes or marks the json once its folders are gone. Reproduction (scratch clone at HEAD, scripts/h.py stale-created): plan Z installs skills/team/a, which creates team/. Rolling back Z sets team/ aside, as intended. The user then makes their own skills/team/newskill/scripts/ (empty so far). An unrelated plan Y installs skills/other, then is applied and rolled back. Y's rollback output includes 'set aside the empty folder .../skills/team that this plan had created', and skills/team is gone from the skills folder (tree after: []). Nothing is deleted: the folder is renamed into quarantine/<Z>.work/. Impact is limited to folder trees holding only empty folders and .DS_Store files. Still, a rollback moves a user-created path that neither plan touched, the message is wrong, and this can happen at any later time, including through a parent that later became a symlink (the paths are re-resolved).",
+   "fix": "Record each created folder's identity (st_dev, st_ino) in created-folders.json when it is created, and set aside only a folder whose identity still matches. Once every listed folder has been set aside or found missing or non-empty, rename the json (e.g. to created-folders.done.json) so it is never consulted again. Add a regression test for a recreated folder."
+  },
+  {
+   "id": "S8-D-2",
+   "phase": 8,
+   "severity": "low",
+   "title": "An install apply refused at the same-volume check has already created the target's parent folders, but says 'nothing was changed'",
+   "evidence": "src/skillradar/apply.py:411-416: created-folders.json is written and target.parent.mkdir(parents=True) runs before _check_movable(stage, target) at line 416. That check raises for a skills root on another volume than SKILLRADAR_HOME, with the message '... could not be undone atomically - nothing was changed'. The same applies to the _copy_tree / hash-mismatch refusals at 417-426. Reproduction (scripts/h.py refuse-creates; the cross-volume case was simulated by patching _dev for the user-home paths, because the only other writable volume on this machine is the owner's external disk): install plan into skills/deep/er/a. apply raises the 'different volumes ... nothing was changed' error, yet skills/deep and skills/deep/er now exist and the journal has 0 rows. The folders are empty, and the next rollback of any plan tidies them (through S8-D-1's loop). No user data is affected.",
+   "fix": "Run the same-volume and permission check on the nearest existing ancestor of target.parent BEFORE creating any folder (_dev already walks up to an existing parent). Or, on any refusal after the mkdir, set the just-created folders aside again before raising, so the message stays true."
+  }
+ ]
+}

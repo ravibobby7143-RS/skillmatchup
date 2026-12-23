@@ -1,0 +1,10 @@
+[
+ {
+  "rule": "package-install",
+  "severity": "low",
+  "file": "examples/report-generation-example.md",
+  "line": 711,
+  "excerpt": "npm install",
+  "why": "installs packages"
+ }
+]

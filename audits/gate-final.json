@@ -1,0 +1,216 @@
+{
+ "phase": "all",
+ "verdict": "FAIL",
+ "checks": [
+  {
+   "id": "[p1] P1.1 docs committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "[p1] P1.2 rubric = 100, popularity <= 10",
+   "ok": true,
+   "detail": "total=100"
+  },
+  {
+   "id": "[p1] P1.3 schema has DATA_MODEL tables",
+   "ok": true,
+   "detail": "missing set()"
+  },
+  {
+   "id": "[p1] P1.4a >= 8 threats, each mapped to a test id",
+   "ok": true,
+   "detail": "10 threats; unmapped []"
+  },
+  {
+   "id": "[p1] P1.4b every threat-model test id exists and passes",
+   "ok": true,
+   "detail": "36/36 named tests passed"
+  },
+  {
+   "id": "[p2] P2.1 ten tasks, >=3 families each (measured on reference results), all 4 overall",
+   "ok": true,
+   "detail": "10 tasks; <3 families: []"
+  },
+  {
+   "id": "[p2] P2.2 every checker has a passing positive and a failing negative",
+   "ok": true,
+   "detail": "3/3 named tests passed"
+  },
+  {
+   "id": "[p2] P2.3 safe evaluator, typed Unsupported",
+   "ok": true,
+   "detail": "3/3 named tests passed"
+  },
+  {
+   "id": "[p2] P2.7 writes only inside sandbox (detector proven able to fail)",
+   "ok": true,
+   "detail": "3/3 named tests passed"
+  },
+  {
+   "id": "[p2] P2.8 provenance exact/fuzzy/one-time confirm",
+   "ok": true,
+   "detail": "3/3 named tests passed"
+  },
+  {
+   "id": "[p2] P2.4 real run: installed vs GitHub skills x 10 tasks x >=2 trials in every (skill, task)",
+   "ok": true,
+   "detail": "skills=['current_xlsx', 'office_xlsx_manipulation', 'paulrberg_spreadsheets'] trials=[1, 2] records=60"
+  },
+  {
+   "id": "[p2] P2.4b replay reproduces recorded ratio, per-check results and output hashes",
+   "ok": true,
+   "detail": "mismatches []"
+  },
+  {
+   "id": "[p2] P2.5 report with variance + evidence",
+   "ok": true,
+   "detail": "~\\OneDrive - <org>\\Desktop\\TaskList\\Claude\\RB PERSONA\\skillradar\\evals\\excel\\runs\\phase2-canonical\\report.json"
+  },
+  {
+   "id": "[p2] P2.6 recommendation valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "[p2] P2.6b decision rules (blocked/missing/tie/threshold)",
+   "ok": true,
+   "detail": "2/2 named tests passed"
+  },
+  {
+   "id": "[p3] P3.1 categories",
+   "ok": true,
+   "detail": "['automation', 'coding', 'data', 'design', 'excel', 'finance', 'memory']"
+  },
+  {
+   "id": "[p3] P3.2 skills.sh + GitHub behind netguard, consent, offline",
+   "ok": true,
+   "detail": "3/3 named tests passed"
+  },
+  {
+   "id": "[p3] P3.3 components with evidence; stars never win",
+   "ok": true,
+   "detail": "2/2 named tests passed"
+  },
+  {
+   "id": "[p3] P3.4 gap check; missing required loses",
+   "ok": true,
+   "detail": "2/2 named tests passed"
+  },
+  {
+   "id": "[p3] P3.5 hygiene report on real inventory",
+   "ok": true,
+   "detail": "276 skills, generated 2026-12-20T21:56:54.992697+00:00"
+  },
+  {
+   "id": "[p3] P3.5b duplicates/unused/token budget logic",
+   "ok": true,
+   "detail": "3/3 named tests passed"
+  },
+  {
+   "id": "[p3] P3.6 plan is dry-run",
+   "ok": true,
+   "detail": "1/1 named tests passed"
+  },
+  {
+   "id": "[p4] P4.1 apply needs a plan; evidence-gated; shows scripts",
+   "ok": true,
+   "detail": "4/4 named tests passed"
+  },
+  {
+   "id": "[p4] P4.2 quarantine + byte-identical rollback, never delete, failure restores",
+   "ok": true,
+   "detail": "3/3 named tests passed"
+  },
+  {
+   "id": "[p4] P4.3 copy-only install; unscannable refused",
+   "ok": true,
+   "detail": "2/2 named tests passed"
+  },
+  {
+   "id": "[p4] P4.4 change-only digest",
+   "ok": true,
+   "detail": "4/4 named tests passed"
+  },
+  {
+   "id": "[p4] P4.5 schedule printed, absolute interpreter",
+   "ok": true,
+   "detail": "2/2 named tests passed"
+  },
+  {
+   "id": "[p5] P5.1 timed demo < 300 s, clean clone + fresh venv, of the code at HEAD",
+   "ok": true,
+   "detail": "evals\\demo\\demo-output.txt: DEMO OK in 174s; fresh venv=True; recorded commit=e2c59e52e5 code==HEAD=True"
+  },
+  {
+   "id": "[p5] P5.2/5.3 release files",
+   "ok": true,
+   "detail": "missing []"
+  },
+  {
+   "id": "[p5] P5.3 five names with evidence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "[common] G0.1 pytest",
+   "ok": true,
+   "detail": "364 passed (min 65); rc=0"
+  },
+  {
+   "id": "[common] G0.2 ruff",
+   "ok": true,
+   "detail": "All checks passed!"
+  },
+  {
+   "id": "[common] G0.3 mypy --strict",
+   "ok": true,
+   "detail": "Success: no issues found in 23 source files"
+  },
+  {
+   "id": "[common] G0.4 secret scan",
+   "ok": true,
+   "detail": "0 findings"
+  },
+  {
+   "id": "[common] G0.5 pip-audit",
+   "ok": true,
+   "detail": "no known vulnerabilities"
+  },
+  {
+   "id": "[common] G0.6 no eval/exec/shell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "[common] G0.7 network only via netguard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "[p1] G0.8 four auditors PASS",
+   "ok": true,
+   "detail": "{\"architect\": \"PASS\", \"security\": \"PASS\", \"qa\": \"PASS\", \"product\": \"PASS\"}"
+  },
+  {
+   "id": "[p2] G0.8 four auditors PASS",
+   "ok": false,
+   "detail": "{\"architect\": \"PASS\", \"security\": \"PASS\", \"qa\": \"FAIL\", \"product\": \"FAIL\"}"
+  },
+  {
+   "id": "[p3] G0.8 four auditors PASS",
+   "ok": false,
+   "detail": "{\"architect\": \"PASS\", \"security\": \"FAIL\", \"qa\": \"PASS\", \"product\": \"PASS\"}"
+  },
+  {
+   "id": "[p4] G0.8 four auditors PASS",
+   "ok": false,
+   "detail": "{\"architect\": \"FAIL\", \"security\": \"FAIL\", \"qa\": \"PASS\", \"product\": \"PASS\"}"
+  },
+  {
+   "id": "[p5] G0.8 four auditors PASS",
+   "ok": false,
+   "detail": "{\"architect\": \"PASS\", \"security\": \"PASS\", \"qa\": \"FAIL\", \"product\": \"FAIL\"}"
+  }
+ ]
+}

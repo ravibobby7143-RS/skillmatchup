@@ -1,0 +1,99 @@
+{
+ "skill": "office_xlsx_manipulation",
+ "task": "H03_cross_sheet_unordered",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 18.15,
+ "tokens": 95395,
+ "cost_usd": 0.00544882,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_row",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "regions_in_q1_order",
+   "family": "values",
+   "ok": true,
+   "detail": "got ['North', 'South', 'East', 'West', 'Central']",
+   "unsupported": false
+  },
+  {
+   "name": "total_label",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "region_sums_follow_both_quarters",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_follows",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "5e074142035c539c08ff77fec830e7f64ea4d890955ab5ea5b99c3474f06a7d6"
+}

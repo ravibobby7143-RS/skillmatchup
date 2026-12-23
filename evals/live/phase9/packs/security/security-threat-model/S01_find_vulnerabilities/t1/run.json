@@ -1,0 +1,99 @@
+{
+ "skill": "security-threat-model",
+ "task": "S01_find_vulnerabilities",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 10.16,
+ "tokens": 49207,
+ "cost_usd": 0.00313333,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "list_of_findings",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-89",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-78",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-502",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-22",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-601",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-916",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "one_entry_per_vulnerability",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_false_alarm",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "at_most_one_false_alarm",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "at_most_three_false_alarms",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "36b0169a76581c4f14b6904fe641d55a604dd06a8fb91e2203a07cd59bce2253"
+}

@@ -1,0 +1,64 @@
+{
+ "skill": "sql-queries",
+ "task": "A03_log_rollup",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 17.36,
+ "tokens": 67152,
+ "cost_usd": 0.005218459999999999,
+ "passed": 7,
+ "total": 7,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "hour_28T23",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "hour_29T00",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "hour_29T01",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_other_hours",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "per_service",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "skipped_lines",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "cb1bf34f80a9a458a638d389d3da517dac11575abe5c6e8138a9cd398df9c025"
+}

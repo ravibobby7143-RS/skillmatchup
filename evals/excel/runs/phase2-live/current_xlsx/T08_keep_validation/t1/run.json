@@ -1,0 +1,99 @@
+{
+ "skill": "current_xlsx",
+ "task": "T08_keep_validation",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 15.94,
+ "tokens": 189799,
+ "cost_usd": 0.0593433,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row7_task",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row7_status",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row7_days",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row8_task",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row8_status",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row8_days",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "data_validation_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "conditional_format_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "cf=['C2:C50']",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "00cc0f0db77da2a1700f94530483ecb19b46d104efa0af465376e8d30a7c7437"
+}

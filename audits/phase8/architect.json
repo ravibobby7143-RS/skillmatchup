@@ -1,0 +1,23 @@
+{
+ "auditor": "architect",
+ "loop": 13,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "A8-J-1",
+   "phase": 8,
+   "severity": "medium",
+   "title": "A folder skipped by tidy because another open plan needed it is never tidied afterwards: an accepted rollback order leaves an empty folder that was not there at the start, and a later install of a skill with that name is refused",
+   "evidence": "src/skillradar/apply.py:689-693: `_tidy_created` skips a created folder whose key is in `needed`. Only the plan that created the folder records it (apply.py:411; a later install into the existing folder records nothing), so once the needing plan is rolled back nothing tidies it. Reproduction (<scratch>/targeted.py T1, on a clone of HEAD d249428): the skills folder starts with no pack/. Install A creates pack/a (and pack/). Install B adds pack/b. `rollback A` runs first; _later_owner accepts this order, and tidy skips pack/ because B needs it. `rollback B` then succeeds. The end state is ['pack'], where the start state was []. Next, `apply` of a plan installing a skill named pack fails with 'target exists and is not part of the plan: <t>/uh/.claude/skills/pack'. Only a re-run of `rollback A` (which the user has no reason to run) prints 'set aside the empty folder ... pack' and restores the start state. My extended fuzz (<scratch>/fuzz_full.py: any order, interrupts at os.rename/os.mkdir/commit, full tree comparison) hit this in 37 of 2,602 runnable chains. Every one was this leftover and was cleared by re-running the first plan's rollback. Newest-first order does not hit it.",
+   "fix": "When tidy skips a folder because an open plan needs it, hand the folder over: append it to that plan's created-folders.json, or keep a global pending-tidy list. Alternatively, after any successful rollback, run _tidy_created for every plan that has no open rows. Add any-order chain tests where the folder's creator is rolled back first."
+  },
+  {
+   "id": "A8-J-2",
+   "phase": 8,
+   "severity": "low",
+   "title": "A restore interrupted right after its empty-folder set-aside becomes stuck with a low-level move error if the folder reappears with .DS_Store or nested empty folders",
+   "evidence": "src/skillradar/apply.py:639 now accepts a place holding nested empty folders or .DS_Store (_empty_dir) during the preflight. At :663 the set-aside is skipped when `empty-folder-<jid>` already exists from the interrupted run. os.rename onto a non-empty folder then fails, after the preflight has passed. Reproduction (<scratch>/targeted.py T2): retire pack; create an empty pack/ with .DS_Store; KeyboardInterrupt on the second os.rename of the rollback (after the set-aside, before the restore); Finder-style recreation of pack/.DS_Store. Every retry then fails with 'could not move <t>/srh/quarantine/<plan>/pack -> <t>/uh/.claude/skills/pack: Directory not empty; that move did not happen', where it should give a clean 'cannot restore ... move it away yourself' refusal. In a replace plan the install row would already have been set aside earlier in that run. No data is lost: the original stays in quarantine, and the user can move the folder away. The precondition (interrupt in a narrow window plus the folder reappearing) is unlikely. Before this change the strict _empty_dir refused such a place cleanly in the preflight.",
+   "fix": "Name the spare uniquely (e.g. empty-folder-<jid>-<n>), or check in the preflight that the spare is free when the place is not literally empty. Otherwise refuse with the normal 'cannot restore' message, before any move."
+  }
+ ]
+}

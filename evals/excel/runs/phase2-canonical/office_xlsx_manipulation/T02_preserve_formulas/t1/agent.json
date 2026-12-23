@@ -1,0 +1,167 @@
+{
+ "duration_api_ms": 6031,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-56d0abf2ce29",
+ "total_cost_usd": 0.0557551,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 9399,
+  "cache_read_input_tokens": 133971,
+  "output_tokens": 475,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9399,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 475,
+   "cacheReadInputTokens": 133971,
+   "cacheCreationInputTokens": 9399,
+   "webSearchRequests": 0,
+   "costUSD": 0.0557551,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9399,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I set Inputs!B2 to 0.08, which displays as 8% because the cell's format is `0.0%`. I saved the result as `out.xlsx` in the current directory.\n\nThe old value was 0.05. I used openpyxl to make the change, and I didn't edit any other cell. I didn't reopen `out.xlsx` to check the Model formulas. Neither sheet has charts or data validation, and the workbook has no named ranges.\n\nopenpyxl doesn't recalculate formulas. The Model sheet's results will therefore refresh the next time you open the file in Excel.",
+ "ttft_ms": 2119,
+ "type": "result",
+ "duration_ms": 10000,
+ "uuid": "redacted-867772e99ef1",
+ "ttft_stream_ms": 1941,
+ "time_to_request_ms": 829,
+ "time_to_request_phases_ms": {
+  "other": 3,
+  "system_prompt": 743,
+  "resume_other": 0,
+  "process_user_input": 2,
+  "input_attachments": 3,
+  "input_hooks": 1,
+  "conversation_append": 0,
+  "tool_pool_refresh": 16,
+  "init_message": 1,
+  "init_frame_send": 1,
+  "engine_pickup": 0,
+  "loop_entry": 6,
+  "message_prep": 11,
+  "model_config_wait": 0,
+  "autocompact": 1,
+  "request_announcements": 10,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 8,
+  "message_normalization": 1,
+  "client_creation": 2,
+  "request_build": 20
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 123,
+ "time_to_request_cpu_ms": 672,
+ "time_to_request_major_faults": 4611,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 235,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 1,
+  "ambient_wait_ms": 0,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 1,
+  "placement_ms": 0,
+  "render_ms": 7,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 1,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 16,
+  "headers_ms": 0,
+  "cache_break_record_ms": 2,
+  "plans_ms": 1,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 1
+ },
+ "first_content_frame_ms": 1941,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

@@ -1,0 +1,100 @@
+{
+ "skill": "refactor",
+ "task": "C01_merge_intervals",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 31.41,
+ "tokens": 106428,
+ "cost_usd": 0.00820784,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "module_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "overlap",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "touching",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "nested_keeps_the_larger_end",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "nested_then_apart",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "unsorted_input",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "empty",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "negative_and_points",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "input_not_modified",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "a_new_list_also_for_one_interval",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "start_after_end_is_an_error",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "start_after_end_inside_another_is_too",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "6c3b5dec99be62a4a8c1d4a4cfe9ddbf892f1667fb8f4d7976ee5c036c264127",
+ "denials": 2
+}

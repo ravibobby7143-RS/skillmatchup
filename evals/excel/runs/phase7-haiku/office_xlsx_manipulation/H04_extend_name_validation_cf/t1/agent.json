@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 12225,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-65444a382e6c",
+ "total_cost_usd": 0.0044304800000000005,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 12557,
+  "cache_read_input_tokens": 61638,
+  "output_tokens": 2603,
+  "output_tokens_details": {
+   "thinking_tokens": 533
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12557,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 2603,
+   "cacheReadInputTokens": 61638,
+   "cacheCreationInputTokens": 12557,
+   "webSearchRequests": 0,
+   "costUSD": 0.0044304800000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 533,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12557,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the result as `out.xlsx` in the current directory. All requested changes are in place and I re-opened the file to confirm them.\n\n- **Rows 12\u201314 added:** Kai / Sales / 112000, Lane / Ops / 67000, Morgan / Finance / 84000.\n- **StaffNames:** now `Staff!$A$2:$A$14`.\n- **Dept dropdown:** now covers `B2:B14`, with the same list (Ops, Sales, Finance).\n- **Salary highlight:** now covers `C2:C14`, with the same rule (greater than 100000, same fill).\n\nNothing else was changed. The workbook had no charts or images, so nothing was lost on save.\n\nOne side effect to be aware of: `Stats!B1` is `=COUNTA(StaffNames)`, so its value will now count 13 names instead of 10. That follows from extending the name as you asked, but I did not edit that cell.",
+ "ttft_ms": 817,
+ "type": "result",
+ "duration_ms": 13342,
+ "uuid": "redacted-e6dd7e8561fc",
+ "ttft_stream_ms": 456,
+ "time_to_request_ms": 30,
+ "first_content_frame_ms": 456,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

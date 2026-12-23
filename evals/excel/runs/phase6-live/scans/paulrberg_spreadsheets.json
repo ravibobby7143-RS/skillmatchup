@@ -1,0 +1,26 @@
+[
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/peek.py",
+  "line": 460,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/profile.py",
+  "line": 34,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ },
+ {
+  "rule": "subprocess",
+  "severity": "low",
+  "file": "scripts/recalc.py",
+  "line": 85,
+  "excerpt": "subprocess.run",
+  "why": "spawns processes"
+ }
+]

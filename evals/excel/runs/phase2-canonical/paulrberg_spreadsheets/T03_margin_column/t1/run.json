@@ -1,0 +1,71 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "T03_margin_column",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 31.92,
+ "tokens": 350067,
+ "cost_usd": 0.0971957,
+ "passed": 8,
+ "total": 8,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "margin_formulas",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "margin_values",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "percent_1dp_format",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "22b6bcb3f67dd5e011379bd47e73a76ba0fd5f6b2029ad8be58ba8514ebab2f2"
+}

@@ -1,0 +1,113 @@
+{
+ "duration_api_ms": 31475,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00752944,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 15678,
+  "cache_read_input_tokens": 85624,
+  "output_tokens": 7072,
+  "output_tokens_details": {
+   "thinking_tokens": 4188
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15678,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 7072,
+   "cacheReadInputTokens": 85624,
+   "cacheCreationInputTokens": 15678,
+   "webSearchRequests": 0,
+   "costUSD": 0.00752944,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4188,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 15678,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_f461bd042ed2",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-eu9exs7s/sbx python3 -I -c \"import zipfile,re; z=zipfile.ZipFile('in.docx'); print(z.namelist()); [print(n, re.findall(r'\\{\\{[^}]*\\}\\}', z.read(n).decode('utf8','replace'))) for n in z.namelist() if n.endswith('.xml')]\"",
+    "description": "Inspect archive parts and placeholder occurrences"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.docx` in the current directory. Every placeholder with a value in `values.json` is replaced, including those split across runs and the one in the header. `{{SIGNATURE}}` has no value, so it is left as it was.\n\nResults:\n- **Body:** `{{CLIENT}}` became `Baker & Sons <EU>`, `{{DATE}}` became `14 March 2026`, and `{{AMOUNT}}` became `$1,250.00` in all three places.\n- **Header:** `Offer for Baker & Sons <EU>`.\n- **Escaping:** `&`, `<` and `>` are XML-escaped in the file, so Word displays them correctly.\n\nOne formatting note: `{{DATE}}` was split across a bold run, so \"14 March 2026\" is bold. That follows the template's formatting at that spot. The other values are not bold.\n\nI changed only the text inside `word/document.xml` and `word/header1.xml`. All other parts of the archive are copied unchanged. I checked the result by extracting the text from the XML, not by opening it in Word or rendering it.",
+ "ttft_ms": 736,
+ "type": "result",
+ "duration_ms": 31881,
+ "uuid": "redacted-008e948f830d",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 7
+  }
+ },
+ "ttft_stream_ms": 353,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 354,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

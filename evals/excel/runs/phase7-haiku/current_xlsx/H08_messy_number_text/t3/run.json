@@ -1,0 +1,92 @@
+{
+ "skill": "current_xlsx",
+ "task": "H08_messy_number_text",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 16.31,
+ "tokens": 59436,
+ "cost_usd": 0.00436334,
+ "passed": 11,
+ "total": 11,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "amounts_are_real_numbers",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "amount_format",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_label",
+   "family": "values",
+   "ok": true,
+   "detail": "A12='Total'",
+   "unsupported": false
+  },
+  {
+   "name": "total_is_live_sum",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "09cde96a4301c23f842c7ae0ba52105e16729a8b7c7e4585796f153a198826ba"
+}

@@ -1,0 +1,65 @@
+{
+ "skill": "word-document",
+ "task": "D04_table_to_csv",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 24.93,
+ "tokens": 88139,
+ "cost_usd": 0.006295590000000002,
+ "passed": 7,
+ "total": 7,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "is_text",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "right_table_right_shape",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "two_level_header_top",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "two_level_header_second",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "quotes_and_commas",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "merged_both_ways",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "empty_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "8a98a0f13c06801e7bbefc8363167022de22484184e4186ff2323056aecdefdb",
+ "denials": 1
+}

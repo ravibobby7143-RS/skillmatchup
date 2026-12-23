@@ -1,0 +1,156 @@
+{
+ "skill": "code-review",
+ "task": "S02_fix_path_traversal",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 47.94,
+ "tokens": 134445,
+ "cost_usd": 0.01033391,
+ "passed": 20,
+ "total": 20,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "module_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "allows_plain",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "allows_subfolder",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "allows_name_starting_with_dots",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "allows_new_file",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "allows_harmless_dotdot_inside",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "allows_link_that_stays_inside",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "allows_base_that_is_itself_a_link",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_parent",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_nested_parent",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_absolute",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_sibling_with_the_same_prefix",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_link_to_outside",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_link_to_a_missing_file_outside",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_through_a_linked_folder",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_nul_byte",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_empty",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_the_folder_itself",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_a_folder",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "refuses_backslash",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "d436ff07727db32a3aa34c00a659ad1360aeb37ec7ac898116b43030833e0873",
+ "denials": 1
+}

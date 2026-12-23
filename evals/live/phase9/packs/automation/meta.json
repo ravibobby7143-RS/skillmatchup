@@ -1,0 +1,26 @@
+{
+ "started": "2026-12-22T16:09:55.386691+00:00",
+ "runner": "claude-cli",
+ "trials": 3,
+ "contestants": [
+  {
+   "label": "sql-queries",
+   "source_url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/data/skills/sql-queries",
+   "skill_dir": "<scratch>/contest/sql-queries",
+   "tree_hash": "8d816b5ede4e32a32b00abfbfb079eb23eb99fb913cd4fecd28adca57514fcde"
+  },
+  {
+   "label": "csv-analysis",
+   "source_url": "https://github.com/totto2727-dotfiles/agents/tree/main/plugins/totto2727/skills/csv-analysis",
+   "skill_dir": "<scratch>/contest/csv-analysis",
+   "tree_hash": "7107b7df8c41f56c65b5497781f94cc2a5f2088571f795a1735209a8fce27e51"
+  }
+ ],
+ "tasks": [
+  "A01_sql_report",
+  "A02_cron_next_runs",
+  "A03_log_rollup",
+  "A04_messy_join"
+ ],
+ "model": "haiku"
+}

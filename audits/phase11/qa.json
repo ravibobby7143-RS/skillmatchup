@@ -1,0 +1,39 @@
+{
+ "auditor": "qa",
+ "loop": 5,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "Q11-E-1",
+   "phase": 11,
+   "severity": "low",
+   "title": "Without a sandbox `check` still prints a coding/security/automation eval in one branch: 'holds another version now: evaluate that one'. LIMITS.md says `check` does not suggest them",
+   "evidence": "Commit a2c4663, src/skillradar/check.py:303-317. The re-evaluation branch uses _eval_note() but never asks can_decide(); only the 'unevaluated candidates' branch (:414) does. Reproduced in pytest with a fake agent: (1) with the real sandbox, `eval run --suite coding --trials 3` and `eval report` give REPLACE for code-review; (2) one line is added to the candidate's SKILL.md and sandbox.SANDBOX_EXEC is pointed at a path that does not exist; (3) `check` prints 'REVIEW code-review ... holds another version now: evaluate that one before you replace anything', 'eval run is NOT sandboxed on this system', and the command `eval run --suite coding --trials 3 ...`. In the same setup that eval ends 'INCONCLUSIVE - no OS sandbox to run the produced code in'. docs/LIMITS.md says '`eval run` warns before it asks, and `check` does not suggest them'. Low: a REPLACE for these suites cannot be produced without the sandbox, so the state needs a SkillRadar home folder brought over from a Mac, and `eval run` still warns before it asks.",
+   "fix": "In that branch, when can_decide(d['category']) is false, give no commands and use the no_eval() text, as the other branch does. Add a test."
+  },
+  {
+   "id": "Q11-E-2",
+   "phase": 11,
+   "severity": "low",
+   "title": "The A11-D-1 fix does not cover its case (a): without an earlier `discover`, two lock files naming different repositories with identical SKILL.md still resolve to the older source",
+   "evidence": "Commit a2c4663, src/skillradar/digest.py:247-255 (_proven). It compares only upstreams that are already stored, and the runs below never came to an unknown source, so the tie rule did not apply. Reproduced in pytest with the Signed fixture; old/one and new/two hold the same skills/helm-deploy/SKILL.md, and the HTTP cache was emptied before each digest. Day 1: one lock file names old/one, `digest --allow-upstream-check`. Day 2: the other lock file names new/two, digest. Day 3: one upstream changes, digest. Result without `discover`, whichever lock file came first: the source is old/one on every day. If old/one changes, the digest reports [update_available] and `check` prints UPDATE. If new/two (the last install) changes, neither reports anything. With `discover \"kubernetes helm\"` first, the source becomes unknown from day 2 in all 4 combinations, as docs/LIMITS.md describes. Low: it needs the same skill in both lock files from two repositories with identical text, and an update is only suggested, never made.",
+   "fix": "When lock files disagree, fetch the upstream of every disagreeing entry in the digest's update check before _proven decides, or treat an entry whose upstream was never read as undecided. Add the no-`discover` variant to the tests."
+  },
+  {
+   "id": "Q11-E-3",
+   "phase": 11,
+   "severity": "low",
+   "title": "The report of a coding/security/automation eval made without a sandbox advises another run that cannot decide either",
+   "evidence": "Commit a2c4663, src/skillradar/report.py:220-221. Reproduced with sandbox.SANDBOX_EXEC pointing nowhere, both skills pinned, a fake agent, `eval run --suite coding --trials 3 --yes`, then `eval report --current current`. The decision is right: 'INCONCLUSIVE - some checks could not be evaluated (no OS sandbox to run the produced code in)'. The report then says 'Ceiling effect: every skill scored 1.00 on every task' and 'Next: add tasks that discriminate between these skills, or re-run with a weaker model'. The fake agent gave the current skill the naive answers; with the sandbox the same setup gave a paired difference of +0.602. So the 1.00 only means that the code was not graded, and a weaker model would use the plan again without a decision. Low: `eval run` warned before the run, and the decision is correct.",
+   "fix": "When unsupported_code is above 0, leave out the ceiling sentence and say 'Next: run this eval on macOS, or compare the skills yourself'."
+  },
+  {
+   "id": "Q11-E-4",
+   "phase": 11,
+   "severity": "low",
+   "title": "Two release documents do not match the code: the release notes say notifications need macOS, and the checklist's gate command can never PASS",
+   "evidence": "Commit a2c4663. (a) docs/releases/v0.1.0.md:19 says 'Notifications and sandboxed evals need macOS.' With sys.platform='linux' and notify-send present, digest._notify_cmd('t','x') returns ['notify-send','t','x']; README and docs/LIMITS.md (corrected in loop 4) say that Linux uses notify-send, untested, and that email and webhook work everywhere. (b) docs/RELEASE_CHECKLIST.md:3 asks for `uv run skillradar gate --phase all` -> PASS with G0.5 PASS (not SKIP). Without --online, G0.5 is always SKIP, and gate.run('all') with every other check stubbed to PASS and G0.5 skipped returns FAIL. CONTRIBUTING.md and PUBLISH_PLAN.md already use --online.",
+   "fix": "(a) 'Desktop notifications were tested on macOS only; sandboxed evals need macOS.' (b) Add --online to the command in the checklist."
+  }
+ ]
+}

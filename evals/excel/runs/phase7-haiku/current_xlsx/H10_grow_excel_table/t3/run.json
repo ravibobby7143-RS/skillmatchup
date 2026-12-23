@@ -1,0 +1,99 @@
+{
+ "skill": "current_xlsx",
+ "task": "H10_grow_excel_table",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 21.2,
+ "tokens": 119799,
+ "cost_usd": 0.006729720000000001,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "new_rows_9_to_11",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "amount_formula_on_new_rows",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "table_grew_to_A1_D11",
+   "family": "formatting",
+   "ok": true,
+   "detail": "tables={'OrdersTbl': 'A1:D11'}",
+   "unsupported": false
+  },
+  {
+   "name": "table_filter_matches",
+   "family": "formatting",
+   "ok": true,
+   "detail": "autoFilter=A1:D11",
+   "unsupported": false
+  },
+  {
+   "name": "summary_total_includes_new_rows",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "5e8d7934804891c72ce38870fbf85f092d738a0bb0de394f1b92c19609c4797e"
+}

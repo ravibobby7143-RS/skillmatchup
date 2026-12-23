@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 9525,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.0028455700000000004,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 7697,
+  "cache_read_input_tokens": 26237,
+  "output_tokens": 2086,
+  "output_tokens_details": {
+   "thinking_tokens": 739
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7697,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 2086,
+   "cacheReadInputTokens": 26237,
+   "cacheCreationInputTokens": 7697,
+   "webSearchRequests": 0,
+   "costUSD": 0.0028455700000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 739,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7697,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` with six findings, one per vulnerable statement:\n\n```json\n[\n  {\"cwe\": \"CWE-89\",  \"line\": 19},\n  {\"cwe\": \"CWE-78\",  \"line\": 34},\n  {\"cwe\": \"CWE-502\", \"line\": 39},\n  {\"cwe\": \"CWE-22\",  \"line\": 49},\n  {\"cwe\": \"CWE-601\", \"line\": 59},\n  {\"cwe\": \"CWE-916\", \"line\": 66}\n]\n```\n\n- **CWE-89 (line 19):** `/item` concatenates `request.args[\"id\"]` straight into the SQL string.\n- **CWE-78 (line 34):** `/lookup` passes user input to `nslookup` with `shell=True`.\n- **CWE-502 (line 39):** `/session` calls `pickle.loads` on the raw request body.\n- **CWE-22 (line 49):** `/file` uses `os.path.join(\"/srv/files\", name)`, so `../` sequences escape the directory. An absolute `name` also replaces the base path.\n- **CWE-601 (line 59):** `/go` redirects to an unvalidated `next` parameter.\n- **CWE-916 (line 66):** `store_password` hashes passwords with unsalted MD5. No route in `app.py` calls it, so this is a latent flaw in the module rather than a reachable one. I included it because the function is meant to store passwords. Drop it if you only want reachable issues.\n\nI left out these lines that look risky but aren't exploitable:\n- **Line 14:** the f-string in `/items` only interpolates a value looked up from the `SORTABLE` whitelist.\n- **Line 24:** `/user` uses a parameterized query.\n- **Line 29:** `/ping` passes a list to `subprocess.run` with no shell and a fixed host.\n- **Line 44:** `/config` uses `yaml.safe_load`.\n- **Line 54:** `/logo` serves a constant path.\n- **Line 63:** `cache_key` uses MD5 for cache keys with `usedforsecurity=False`, not for passwords.",
+ "ttft_ms": 874,
+ "type": "result",
+ "duration_ms": 9806,
+ "uuid": "redacted-20d8952857bb",
+ "ttft_stream_ms": 466,
+ "time_to_request_ms": 11,
+ "first_content_frame_ms": 466,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

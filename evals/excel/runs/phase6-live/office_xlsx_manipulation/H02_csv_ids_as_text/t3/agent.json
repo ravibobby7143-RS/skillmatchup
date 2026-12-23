@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 8217,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-1f77fa0b9a88",
+ "total_cost_usd": 0.0488972,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9245,
+  "cache_read_input_tokens": 30412,
+  "output_tokens": 886,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9245,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 886,
+   "cacheReadInputTokens": 30412,
+   "cacheCreationInputTokens": 9245,
+   "webSearchRequests": 0,
+   "costUSD": 0.0488972,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9245,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the workbook as `out.xlsx`. It has one sheet named `Parts`, with the header in row 1 and the columns in the same order as the CSV. I read the file back to check the values. I didn't open it in Excel.\n\n- **Identifiers:** `part_no` and `zip` are stored as text, so values like `00417`, `07030` and `00009` keep their leading zeros. `1E05` stays as written and isn't turned into a number.\n- **Numbers:** `qty` is stored as whole numbers. `unit_price` is stored as numbers with the `0.00` format, so 18 displays as 18.00.\n\nI didn't add any styling, such as bold headers or column widths, since you didn't ask for it.",
+ "ttft_ms": 1287,
+ "type": "result",
+ "duration_ms": 8798,
+ "uuid": "redacted-4adbe19c25b4",
+ "ttft_stream_ms": 792,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 793,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

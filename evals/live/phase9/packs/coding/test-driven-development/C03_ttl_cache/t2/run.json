@@ -1,0 +1,93 @@
+{
+ "skill": "test-driven-development",
+ "task": "C03_ttl_cache",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 57.86,
+ "tokens": 200893,
+ "cost_usd": 0.014296280000000001,
+ "passed": 11,
+ "total": 11,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "module_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "evicts_least_recently_used",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "overwriting_does_not_evict_others",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "overwriting_refreshes_recency",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "expires_exactly_at_ttl",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "overwriting_restarts_the_ttl",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "get_does_not_extend_the_ttl",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "falsy_values_are_values",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "len_ignores_expired",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "expired_entries_do_not_push_out_live_ones",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "capacity_below_one_is_an_error",
+   "family": "behaviour",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "35a602caae8a401a2c136de39e66233fae195a5e1b7ef9301d360f7fd62206a7",
+ "denials": 2
+}

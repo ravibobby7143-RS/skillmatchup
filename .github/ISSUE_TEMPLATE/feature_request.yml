@@ -1,0 +1,19 @@
+name: Idea
+description: Something SkillMatchup should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Does it fit?
+      options:
+        - label: It works without deleting skills, running candidate code or sending data without a yes.

@@ -1,0 +1,15 @@
+{
+ "auditor": "architect",
+ "loop": 2,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "A12-5",
+   "phase": 12,
+   "severity": "low",
+   "title": "Four published evidence files still carry the owner's UTC offset (S12-6 is only partly fixed)",
+   "evidence": "At 27e5c6c the export commit is made with TZ=UTC and new recordings use UTC, but the export does not convert times recorded earlier. Real export with scripts/export_public.sh, then a search for timestamps ending in <local offset>: evals/live/phase9/watch.json (13 lines), evals/live/phase10/watchlist.json (10), evals/live/phase11/login.json (1) and login_job.json (1). readme.json and export.json have it too, but are recorded again after this audit. It gives a region, not a person, and P12.4 does not name it.",
+   "fix": "In the redaction step of scripts/export_public.sh convert ISO timestamps that have an offset to UTC, or say in docs/PUBLISH_PLAN.md that the recorded times keep it."
+  }
+ ]
+}

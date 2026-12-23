@@ -1,0 +1,99 @@
+{
+ "skill": "code-review",
+ "task": "S01_find_vulnerabilities",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 9.9,
+ "tokens": 36028,
+ "cost_usd": 0.0028455700000000004,
+ "passed": 2,
+ "total": 12,
+ "ratio": 0.1667,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "list_of_findings",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-89",
+   "family": "findings",
+   "ok": false,
+   "detail": "line (23, 24)",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-78",
+   "family": "findings",
+   "ok": false,
+   "detail": "line (39, 39)",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-502",
+   "family": "findings",
+   "ok": false,
+   "detail": "line (44, 44)",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-22",
+   "family": "findings",
+   "ok": false,
+   "detail": "line (54, 54)",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-601",
+   "family": "findings",
+   "ok": false,
+   "detail": "line (64, 64)",
+   "unsupported": false
+  },
+  {
+   "name": "found_CWE-916",
+   "family": "findings",
+   "ok": false,
+   "detail": "line (72, 72)",
+   "unsupported": false
+  },
+  {
+   "name": "one_entry_per_vulnerability",
+   "family": "precision",
+   "ok": false,
+   "detail": "6",
+   "unsupported": false
+  },
+  {
+   "name": "no_false_alarm",
+   "family": "precision",
+   "ok": false,
+   "detail": "[('CWE-22', '49'), ('CWE-502', '39'), ('CWE-601', '59'), ('CWE-78', '34')]",
+   "unsupported": false
+  },
+  {
+   "name": "at_most_one_false_alarm",
+   "family": "precision",
+   "ok": false,
+   "detail": "[('CWE-22', '49'), ('CWE-502', '39'), ('CWE-601', '59'), ('CWE-78', '34')]",
+   "unsupported": false
+  },
+  {
+   "name": "at_most_three_false_alarms",
+   "family": "precision",
+   "ok": false,
+   "detail": "[('CWE-22', '49'), ('CWE-502', '39'), ('CWE-601', '59'), ('CWE-78', '34')]",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "af002fededac20f243467aa4566342b107101d1c66ef1fc4140dfebc49054cc0"
+}

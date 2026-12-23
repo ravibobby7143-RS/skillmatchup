@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 8870,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-b01dec2fe904",
+ "total_cost_usd": 0.00371708,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 11576,
+  "cache_read_input_tokens": 47288,
+  "output_tokens": 1856,
+  "output_tokens_details": {
+   "thinking_tokens": 243
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11576,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1856,
+   "cacheReadInputTokens": 47288,
+   "cacheCreationInputTokens": 11576,
+   "webSearchRequests": 0,
+   "costUSD": 0.00371708,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 243,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11576,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added the 'Flat' sheet and saved the result as `out.xlsx` in the current directory.\n\n- **Flat rows:** 10 rows from row 2 down, one per product line of 'Report' in the same order. Each row has its region filled in, and the Subtotal and Grand total rows are left out.\n- **Units:** all numeric.\n- **Totals:** E1 holds \"Total units\" and F1 holds `=SUM(C2:C11)`, which evaluates to 66.\n- **Checks:** Flat has no merged cells. 'Report' has the same values and merged ranges as in.xlsx.\n\nThe formula is a plain value in the file, so it will calculate when the workbook is opened in Excel. I did not open it in Excel to confirm the 66.",
+ "ttft_ms": 886,
+ "type": "result",
+ "duration_ms": 9847,
+ "uuid": "redacted-f85b164acbb5",
+ "ttft_stream_ms": 483,
+ "time_to_request_ms": 31,
+ "first_content_frame_ms": 484,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

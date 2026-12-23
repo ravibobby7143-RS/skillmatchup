@@ -1,0 +1,113 @@
+{
+ "skill": "current_xlsx",
+ "task": "T05_csv_import",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 23.2,
+ "tokens": 240128,
+ "cost_usd": 0.0747351,
+ "passed": 14,
+ "total": 14,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_row",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ids_exact",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "customers_exact",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "amount_2dp_format",
+   "family": "formatting",
+   "ok": true,
+   "detail": "amount cells need number format 0.00",
+   "unsupported": false
+  },
+  {
+   "name": "amount_numeric",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "id_numeric",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "dates_are_dates",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "amounts_exact",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "dates_exact",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row_count",
+   "family": "values",
+   "ok": true,
+   "detail": "rows=12",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "7fe9e6ee64bb80b2a0f68439ef771c55c701ea55e412fc978f430182c850f55b"
+}

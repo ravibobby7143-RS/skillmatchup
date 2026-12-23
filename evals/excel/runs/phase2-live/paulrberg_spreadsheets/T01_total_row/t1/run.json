@@ -1,0 +1,14 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "T01_total_row",
+ "trial": 1,
+ "status": "no_output",
+ "seconds": 27.53,
+ "tokens": 347468,
+ "cost_usd": 0.0947812,
+ "passed": 0,
+ "total": 1,
+ "ratio": 0.0,
+ "checks": [],
+ "output_sha256": null
+}

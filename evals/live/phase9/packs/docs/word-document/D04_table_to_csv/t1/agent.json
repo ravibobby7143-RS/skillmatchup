@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 18388,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00467322,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 11127,
+  "cache_read_input_tokens": 50562,
+  "output_tokens": 3882,
+  "output_tokens_details": {
+   "thinking_tokens": 1827
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11127,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 3882,
+   "cacheReadInputTokens": 50562,
+   "cacheCreationInputTokens": 11127,
+   "webSearchRequests": 0,
+   "costUSD": 0.00467322,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1827,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11127,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.csv` in the current directory. It holds the table under \"Prices\" as 5 rows of 4 fields each, UTF-8, with the same content as my manual reading of the merges.\n\n```\nRegion,2025,2025,Note\nRegion,Q1,Q2,Note\nNorth,\"1,200\",\"1,350\",\"Said \"\"firm\"\"\"\nNorth,80,80,\"flat fee, both quarters\"\nSouth,,910,\n```\n\n- **Vertical merges:** \"Region\" and \"Note\" repeat down their merged rows. \"North\" repeats in the row below it.\n- **Horizontal merges:** \"2025\" and \"80\" each fill both columns they span.\n- **Multi-paragraph cell:** \"flat fee,\" and \"both quarters\" are joined with one space.\n- **Numbers and quoting:** the numbers are kept as printed, including thousands separators. Fields containing commas or quotes are quoted per CSV rules.\n- **Empty cells:** the empty cells in the \"South\" row stay empty.\n\nI didn't use the skill's MCP or script workflow because no Word MCP server is available here. I parsed the document XML directly with Python's standard library, then re-read the output file to check it.",
+ "ttft_ms": 936,
+ "type": "result",
+ "duration_ms": 18798,
+ "uuid": "redacted-bd3cdbdfa32d",
+ "ttft_stream_ms": 571,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 572,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

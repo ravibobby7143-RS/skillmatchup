@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 12333,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-05f5ecb7b9c0",
+ "total_cost_usd": 0.050871099999999995,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8670,
+  "cache_read_input_tokens": 28651,
+  "output_tokens": 1331,
+  "output_tokens_details": {
+   "thinking_tokens": 55
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8670,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1331,
+   "cacheReadInputTokens": 28651,
+   "cacheCreationInputTokens": 8670,
+   "webSearchRequests": 0,
+   "costUSD": 0.050871099999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 55,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8670,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx`. The recalculation step didn't run, because LibreOffice isn't installed here. The D formulas therefore have no cached values yet and will calculate when you open the file in Excel. I also didn't reopen the saved file to check it.\n\n- **Dates:** I converted all ten values in B2:C6 to real dates formatted `yyyy-mm-dd`. The slash dates were read as month/day/year. The other formats in the data (`2026-03-09`, `12-Mar-2026`, `March 20, 2026`) were parsed as written.\n- **New column:** D1 says \"Days in transit\", and D2:D6 hold `=C2-B2` down to `=C6-B6`, formatted as whole numbers.\n- **Expected results:** working from the dates by hand, D2:D6 should come to 5, 3, 9, 13 and 30.\n- **Formatting:** I kept the original Calibri font and widened columns B to D to 16 so the dates fit.",
+ "ttft_ms": 2009,
+ "type": "result",
+ "duration_ms": 13010,
+ "uuid": "redacted-d77759e1baef",
+ "ttft_stream_ms": 1403,
+ "time_to_request_ms": 43,
+ "first_content_frame_ms": 1404,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,19 @@
+{
+ "auditor": "qa",
+ "loop": 4,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "QA4-1",
+   "severity": "high",
+   "title": "quoted date separator rejected (regression from QA3-2)",
+   "status": "fixed in 08ad03e, re-verified PASS"
+  },
+  {
+   "id": "QA4-2",
+   "severity": "low",
+   "title": "discrimination wording says env_blocked",
+   "status": "fixed, re-verified"
+  }
+ ]
+}

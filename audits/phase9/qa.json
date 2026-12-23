@@ -1,0 +1,39 @@
+{
+ "auditor": "qa",
+ "loop": 24,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "Q9-ZA-1",
+   "phase": 9,
+   "severity": "low",
+   "title": "A failed eval still hides an earlier real verdict in `check` once the skill was edited, and `other_evals` still words a failed eval as a plain result (gap in the loop-23 fix P9-Z-1/Q9-Z-1)",
+   "evidence": "src/skillradar/digest.py:731-757, other_evals(): it keeps the newest eval per other skill by _settled only and never looks at _verdict/failed, while evaluated() (:764-766) skips failed ones. Reproduced through the real CLI with the fake World and fake agent of tests/test_phase9.py (docs suite, 3 trials; my file r24-qa/c/tests/test_qa24.py).\n(a) test_A[cur]: installed pdf v1 wins against pdf-pro (r1: KEEP). Edit pdf to v2, run the eval again with every claude call timing out (r2), edit pdf to v3. `check` prints 'evaluated against cand before you edited it: INCONCLUSIVE [.../r2/report.json]' and does not mention r1. `discover docs --offline` says 'ALREADY EVALUATED ... (KEEP): see ... check'. test_G gives the same with the roles swapped in r1: discover says 'KEEP (what you have won)', check shows only the failed r2.\n(b) test_B: only one eval, with the installed skill as the candidate, and it failed. `check` prints '1 docs candidate(s) not yet evaluated against it' directly above 'note: evaluated against cand: INCONCLUSIVE (yours was the candidate)'. It does not say that the run failed. The action itself is right.",
+   "fix": "In other_evals sort by (_verdict(d), _settled(d)), as evaluated() does, so a failed eval never replaces one with a verdict. For a decision where failed(d) is true, write 'gave no result: run it again' instead of the bare INCONCLUSIVE."
+  },
+  {
+   "id": "Q9-ZA-2",
+   "phase": 9,
+   "severity": "low",
+   "title": "`plan`, `apply` and `discover` do not know the 'superseded' mark: they still use a REPLACE that `check` and `eval report` say no longer counts",
+   "evidence": "digest.overruled() (digest.py:926-934, used by apply.py:308-315) compares only evals of the same two versions, and digest.evaluated() (:758-786) returns the decision without looking at d['superseded'].\nReproduced (test_F and test_H): r1 = REPLACE pdf with cand. A newer version of cand is evaluated as r2 and loses (KEEP).\n- `check`: KEEP pdf, 'an earlier version of cand won an eval [r1]; a newer one was evaluated since, and that result counts'.\n- `eval report --run-dir r1` again: 'note: `check` will not use this REPLACE: a newer version of cand was evaluated since'.\n- `plan --report r1/report.json --candidate-label cand --candidate <folder with the old version> --current <pdf> ...`: exit 0, 'PLAN ... decision: REPLACE', without a note. After `trust add`, apply installed the old version (test_F).\n- `discover docs --offline` (test_H: the new version was evaluated from a new folder with --source, and the discover cache still holds the old version): 'already evaluated: REPLACE' and 'ALREADY EVALUATED: 1 candidate(s) score higher ..., and an eval was run for each (REPLACE): see `... check`', but check has no such action.\nLow, because the old version really did win its eval, the user has to name the old report by hand, and apply can be rolled back.",
+   "fix": "Let _refuse_overruled also refuse, or at least print a note in the plan, when the recorded decision for that pair is superseded. In evaluated(), return a text such as 'an earlier version won; a newer one was evaluated since' for a superseded REPLACE."
+  },
+  {
+   "id": "Q9-ZA-3",
+   "phase": 9,
+   "severity": "low",
+   "title": "A newer version of a candidate evaluated from a new folder without --source does not answer the older win: `check` shows REPLACE and 'KEEP - no better skill proven' for the same candidate",
+   "evidence": "digest._same_skill (digest.py:675-694): if the folders differ, both evals must have an https address, otherwise it returns False, although the frontmatter name is the same and the texts are almost identical. The loop-22 fix Q9-Y-6 covers only repository address against folder address.\nReproduced (test_D): discovered candidate a/one/skills/pdf-pro wins r1 (recorded url https://github.com/a/one/tree/main/skills/pdf-pro). A copy with one added line in a new folder is evaluated as r2 without --source (recorded url = the local path) and loses. `check`: '1. REPLACE pdf - an eval showed cand (pdf-pro) is better: ... +0.393', followed by 'note: evaluated against cand: KEEP - no better skill proven (... diff -0.393 ...)'. `digest --offline` announces better_candidate from r1. With --source given in r2 (test_H) the result is correct. Low: README.md:124-125 asks for --source when discover did not fetch the skill, and the version named in the REPLACE did win its eval. The known limit covers only a candidate that was renamed.",
+   "fix": "When one of the two evals has no web address, also accept the same frontmatter name plus alike() texts. Or let `eval run` warn that a contestant has no known address and that its result cannot be linked to earlier evals without --source LABEL=https://..."
+  },
+  {
+   "id": "Q9-ZA-4",
+   "phase": 9,
+   "severity": "low",
+   "title": "The note `eval report` prints after a failed run is wrong in two cases: the report it says 'still counts' is gone, or the good eval is the later one and no new run is needed",
+   "evidence": "src/skillradar/cli.py:587-592: newer.get('unanswered') is handled before newer.get('lost') is looked at, and the text always says 'the earlier eval ... still counts ... run the eval again'.\n(a) test_C: r1 = REPLACE, the folder r1 is deleted, r2 fails. `eval report --run-dir r2`: 'this run says nothing about the skills, so the earlier eval of the same two versions still counts (REPLACE, .../r1/report.json): run the eval again'. `check` right after that says the opposite under NOT CHECKED: 'an eval showed cand (pdf-pro) is better than mine, but its report .../r1/report.json no longer says so (it is gone ...)', and shows no REPLACE.\n(b) test_E: r1 fails, r2 (later) is a valid tie. Printing r1 again says 'the earlier eval ... still counts (INCONCLUSIVE, .../r2/report.json): run the eval again'. r2 is the later run and already answers the question, so this advises another paid eval for nothing.",
+   "fix": "In the 'unanswered' branch: if newer.get('lost'), say that its report is gone and to run the eval again. If the kept eval started later than this run, say 'a later eval of the same two versions counts' without 'run the eval again'."
+  }
+ ]
+}

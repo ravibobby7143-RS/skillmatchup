@@ -1,0 +1,26 @@
+{
+ "started": "2026-12-22T14:43:05.175435+00:00",
+ "runner": "claude-cli",
+ "trials": 3,
+ "contestants": [
+  {
+   "label": "code-review",
+   "source_url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/engineering/skills/code-review",
+   "skill_dir": "<scratch>/contest/code-review",
+   "tree_hash": "0b1378f3ffe9b6238fd75acdba8d780d3338f87619126ae2937c55df18fddcdc"
+  },
+  {
+   "label": "security-threat-model",
+   "source_url": "https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(security)/security-threat-model",
+   "skill_dir": "<scratch>/contest/security-threat-model",
+   "tree_hash": "dbf5c1ffd1d12a84a490f929ef03b27f2fd7c1103d306fcd7326eb6d9ce63cd1"
+  }
+ ],
+ "tasks": [
+  "S01_find_vulnerabilities",
+  "S02_fix_path_traversal",
+  "S03_match_advisories",
+  "S04_secrets_triage"
+ ],
+ "model": "haiku"
+}

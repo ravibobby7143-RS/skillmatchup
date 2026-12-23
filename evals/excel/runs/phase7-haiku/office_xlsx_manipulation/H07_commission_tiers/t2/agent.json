@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 12286,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-104ddafa96c8",
+ "total_cost_usd": 0.00408862,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12262,
+  "cache_read_input_tokens": 34142,
+  "output_tokens": 2588,
+  "output_tokens_details": {
+   "thinking_tokens": 1307
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12262,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 2588,
+   "cacheReadInputTokens": 34142,
+   "cacheCreationInputTokens": 12262,
+   "webSearchRequests": 0,
+   "costUSD": 0.00408862,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1307,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12262,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added the commission column and saved the result as `out.xlsx` in the current directory.\n\n- **C1** is the header `Commission`.\n- **C2:C9** each use `=Bn*INDEX(Rates!$B$2:$B$5,MATCH(Bn,Rates!$A$2:$A$5,1))`. The MATCH finds the highest tier whose Min sales is at or below the rep's sales, and the rate is applied to all of that rep's sales. Because the formulas read from `Rates`, changing a rate there updates the commissions.\n- **A10** is `Total`, and **C10** is `=SUM(C2:C9)`.\n- **C2:C10** use the number format `#,##0.00`.\n- The `Rates` sheet is unchanged.\n\nThe formulas are not cached, so the values appear once the file is opened in Excel or another spreadsheet app that recalculates. By my hand calculation, the total should be about 13,137.43.\n\nThe lookup covers `Rates` rows 2\u20135. If you add a tier below row 5, widen the two ranges in the formulas to include it.",
+ "ttft_ms": 1068,
+ "type": "result",
+ "duration_ms": 13015,
+ "uuid": "redacted-e4ff3eb0b009",
+ "ttft_stream_ms": 753,
+ "time_to_request_ms": 30,
+ "first_content_frame_ms": 754,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

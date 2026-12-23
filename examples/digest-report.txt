@@ -1,0 +1,29 @@
+SkillMatchup digest: not everything could be checked:
+- trading discovery: 2 candidate(s) or repositories could not be read (HTTP 404 for https://api.github.com/repos/alphaonedev/openclaw-graph)
+- crypto discovery: 1 candidate(s) or repositories could not be read (HTTP 404 for https://api.github.com/repos/buruviqis88/agent-skills-kit)
+(status saved to ~/.skillmatchup/digest.status.txt)
+SkillMatchup digest - 2 change(s)
+- [new_candidate] best trading skill found: tradermonty/claude-trading-skills/plugins/backtesting/skills/manifoldbt-backtester (static 57/60, topic fit 10/10, not evaluated)
+    link: https://github.com/tradermonty/claude-trading-skills/tree/main/plugins/backtesting/skills/manifoldbt-backtester
+    why: highest static score + topic fit of the 20 usable trading skill(s) read so far that reach 40/60 (139 more search hits not read yet); topic fit 10/10, scan 12/15, maintenance 12/12, short text 10/10, well-formed SKILL.md 10/10, popularity 8/8, license 5/5
+    pros: covers trade, risk, analysis, backtest, market_data; maintenance 12/12 (last commit 2026-12-19); short text 10/10 (~1584 tokens vs median 2051); well-formed SKILL.md 10/10; popularity 8/8 (stars=11213 installs=unknown); license 5/5 (MIT)
+    cons: none found in its text
+    risks: the scan found 3 low severity finding(s) (advisory: `scan` lists them); no skill of yours has it in its name (one that does this job under another name is not detected: make sure you do not have one already); never evaluated: the score is about the files, not proof that it works
+    install (scan is advisory; trust add shows every file and pins it; plan is a dry-run; apply copies it into your skills folder; rollback removes it again. No eval has shown that it is good):
+      skillmatchup scan ~/.skillmatchup/candidates/tradermonty__claude-trading-skills__plugins__backtesting__skills__manifoldbt-backtester
+      skillmatchup trust add ~/.skillmatchup/candidates/tradermonty__claude-trading-skills__plugins__backtesting__skills__manifoldbt-backtester --source https://github.com/tradermonty/claude-trading-skills/tree/main/plugins/backtesting/skills/manifoldbt-backtester --commit 803998b3ce516d16fe7a2015722c4673cb21ba5d
+      skillmatchup plan --manual-decision INSTALL --reason 'from my watchlist' --url https://github.com/tradermonty/claude-trading-skills/tree/main/plugins/backtesting/skills/manifoldbt-backtester --category trading --candidate ~/.skillmatchup/candidates/tradermonty__claude-trading-skills__plugins__backtesting__skills__manifoldbt-backtester --target-root ~/.claude/skills --name=manifoldbt-backtester
+      skillmatchup apply <plan-id> --accept-manual-override
+      skillmatchup rollback <plan-id>
+- [new_candidate] best crypto skill found: okx/onchainos-skills/skills/okx-defi (static 60/60, topic fit 7.5/10, not evaluated)
+    link: https://github.com/okx/onchainos-skills/tree/main/skills/okx-defi
+    why: highest static score + topic fit of the 17 usable crypto skill(s) read so far that reach 40/60 (58 more search hits not read yet); topic fit 7.5/10, scan 15/15, maintenance 12/12, short text 10/10, well-formed SKILL.md 10/10, popularity 8/8, license 5/5
+    pros: covers coins, market_data, wallets; maintenance 12/12 (last commit 2026-12-18); short text 10/10 (~1333 tokens vs median 2307); well-formed SKILL.md 10/10; popularity 8/8 (stars=360 installs=13263); license 5/5 (MIT)
+    cons: risk MISSING (optional)
+    risks: the scan found nothing, which does not mean it is safe; no skill of yours has it in its name (one that does this job under another name is not detected: make sure you do not have one already); never evaluated: the score is about the files, not proof that it works
+    install (scan is advisory; trust add shows every file and pins it; plan is a dry-run; apply copies it into your skills folder; rollback removes it again. No eval has shown that it is good):
+      skillmatchup scan ~/.skillmatchup/candidates/okx__onchainos-skills__skills__okx-defi
+      skillmatchup trust add ~/.skillmatchup/candidates/okx__onchainos-skills__skills__okx-defi --source https://github.com/okx/onchainos-skills/tree/main/skills/okx-defi --commit a6eaf5ff00d240315313552ca3416aead79c607f
+      skillmatchup plan --manual-decision INSTALL --reason 'from my watchlist' --url https://github.com/okx/onchainos-skills/tree/main/skills/okx-defi --category crypto --candidate ~/.skillmatchup/candidates/okx__onchainos-skills__skills__okx-defi --target-root ~/.claude/skills --name=okx-defi
+      skillmatchup apply <plan-id> --accept-manual-override
+      skillmatchup rollback <plan-id>

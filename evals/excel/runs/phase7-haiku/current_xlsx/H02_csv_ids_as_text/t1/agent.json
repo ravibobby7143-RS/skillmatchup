@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 14800,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-42b4e38842b8",
+ "total_cost_usd": 0.00478745,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 11893,
+  "cache_read_input_tokens": 81975,
+  "output_tokens": 3175,
+  "output_tokens_details": {
+   "thinking_tokens": 512
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11893,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 3175,
+   "cacheReadInputTokens": 81975,
+   "cacheCreationInputTokens": 11893,
+   "webSearchRequests": 0,
+   "costUSD": 0.00478745,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 512,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11893,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I created `out.xlsx` in the current directory with one sheet, `Parts`, and verified its contents by reading the file back.\n\n- **Header:** `part_no, zip, description, qty, unit_price`, in the CSV's order.\n- **Text columns:** `part_no` and `zip` are stored as text with their leading zeros (for example `00417`, `07030`, `00009`). `1E05` stays as written.\n- **qty:** stored as whole numbers.\n- **unit_price:** stored as numbers with the `0.00` format, so `18.00` shows as 18.00. One value, 18, is read back as an integer because Excel stores whole numbers that way. It still displays as 18.00.\n\nThe workbook has no formulas, so there was nothing to recalculate. I used the default font, not Arial. I also briefly saved an incomplete version during the process, but the final file was rebuilt and checked.",
+ "ttft_ms": 803,
+ "type": "result",
+ "duration_ms": 16398,
+ "uuid": "redacted-d856ced3c116",
+ "ttft_stream_ms": 424,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 424,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,14 @@
+{
+ "current_xlsx": {"stars": 210191, "installs": 221950, "last_commit": "2026-11-16", "license": null,
+   "urls": {"repo": "https://github.com/anthropics/skills", "raw": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
+            "license": "https://github.com/anthropics/skills/blob/main/skills/xlsx/LICENSE.txt",
+            "commits": "https://github.com/anthropics/skills/commits/main/skills/xlsx", "scan": "skillradar scan <installed xlsx dir>"}},
+ "paulrberg_spreadsheets": {"stars": 108, "installs": 284, "last_commit": "2026-12-14", "license": "MIT",
+   "urls": {"repo": "https://github.com/paulrberg/agent-skills", "raw": "https://raw.githubusercontent.com/paulrberg/agent-skills/main/skills/spreadsheets/SKILL.md",
+            "license": "https://github.com/paulrberg/agent-skills/blob/main/LICENSE",
+            "commits": "https://github.com/paulrberg/agent-skills/commits/main/skills/spreadsheets", "scan": "~/.skillradar/candidates/paulrberg__agent-skills__skills__spreadsheets/scan.json"}},
+ "office_xlsx_manipulation": {"stars": 625, "installs": 7419, "last_commit": "2026-01-30", "license": "MIT",
+   "urls": {"repo": "https://github.com/claude-office-skills/skills", "raw": "https://raw.githubusercontent.com/claude-office-skills/skills/main/xlsx-manipulation/SKILL.md",
+            "license": "https://github.com/claude-office-skills/skills/blob/main/LICENSE",
+            "commits": "https://github.com/claude-office-skills/skills/commits/main/xlsx-manipulation", "scan": "~/.skillradar/candidates/claude-office-skills__skills__xlsx-manipulation/scan.json"}}
+}

@@ -1,0 +1,35 @@
+{
+ "started": "2026-12-20T20:53:27.583289+00:00",
+ "runner": "claude-cli",
+ "trials": 2,
+ "contestants": [
+  {
+   "label": "current_xlsx",
+   "source_url": "installed: ~/.claude/skills/synced/*/xlsx (anthropics/skills skills/xlsx)",
+   "skill_dir": "%USERPROFILE%\\.claude\\skills\\synced\\<org>_<user>\\xlsx"
+  },
+  {
+   "label": "paulrberg_spreadsheets",
+   "source_url": "https://github.com/paulrberg/agent-skills/tree/main/skills/spreadsheets",
+   "skill_dir": "%USERPROFILE%\\.skillradar\\candidates\\paulrberg__agent-skills__skills__spreadsheets"
+  },
+  {
+   "label": "office_xlsx_manipulation",
+   "source_url": "https://github.com/claude-office-skills/skills/tree/main/xlsx-manipulation",
+   "skill_dir": "%USERPROFILE%\\.skillradar\\candidates\\claude-office-skills__skills__xlsx-manipulation"
+  }
+ ],
+ "tasks": [
+  "T01_total_row",
+  "T02_preserve_formulas",
+  "T03_margin_column",
+  "T04_formatting",
+  "T05_csv_import",
+  "T06_sumif_summary",
+  "T07_fix_div0",
+  "T08_keep_validation",
+  "T09_bar_chart",
+  "T10_named_range"
+ ],
+ "model": "haiku"
+}

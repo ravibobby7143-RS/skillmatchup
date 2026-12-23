@@ -1,0 +1,129 @@
+{
+ "duration_api_ms": 26830,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.007470510000000001,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 17542,
+  "cache_read_input_tokens": 92721,
+  "output_tokens": 6067,
+  "output_tokens_details": {
+   "thinking_tokens": 2480
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17542,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 6067,
+   "cacheReadInputTokens": 92721,
+   "cacheCreationInputTokens": 17542,
+   "webSearchRequests": 0,
+   "costUSD": 0.007470510000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2480,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 17542,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_37e29df660a5",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-6adv2o2p/sbx python3 -c \"import re\nsrc = r'''import re\n\n# One optional group per unit, in the required order d, h, m, s.\n# Digits are ASCII only, and the whole string must match (fullmatch).\n_DURATION_RE = re.compile(\n    r\"(?:([0-9]+)d)?(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?\",\n    re.IGNORECASE,\n)\n\n_SECONDS = (86400, 3600, 60, 1)\n\n\ndef parse_duration(text):\n    # Parse a duration string such as \"1h30m\" into a number of seconds.\n    # Raises ValueError for anything that does not follow the spec.\n    if not isinstance(text, str):\n        raise ValueError(\"duration must be a string, got \" + type(text).__name__)\n\n    body = text.strip(\" \")\n    sign = 1\n    if body.startswith(\"-\"):\n        sign = -1\n        body = body[1:]\n\n    match = _DURATION_RE.fullmatch(body)\n    if match is None or all(group is None for group in match.groups()):\n        raise ValueError(\"invalid duration: \" + repr(text))\n\n    total = 0\n    for group, factor in zip(match.groups(), _SECONDS):\n        if group is not None:\n            total += int(group) * factor\n    return sign * total\n'''\nopen('out.py', 'w').write(src)\nprint('written')\"",
+    "description": "Write out.py with the parse_duration module"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_19d030b26cd6",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-6adv2o2p/sbx python3 -c \"import out\nok = {'1h30m': 5400, '-1h5s': -3605, ' 2d ': 172800, '1D2H3M4S': 93784, ' -5m': -300, '0s': 0, '-0s': 0, '10s': 10, '1d1s': 86401, '7m': 420}\nfor k, v in ok.items():\n    assert out.parse_duration(k) == v, (k, out.parse_duration(k), v)\nbad = ['', ' ', '-', '90', '1m1h', '1h1h', 'h', '1h 30m', '- 1h', '--1h', '+1h', '1.5h', '1hm', '1x', '-1h-5s', 5, None, 3600, b'1h', '1h\\n', '\\u0661h']\nfor b in bad:\n    try:\n        out.parse_duration(b)\n    except ValueError:\n        continue\n    raise AssertionError('no error for ' + repr(b))\nprint('all checks passed')\"",
+    "description": "Run out.py against spec examples and invalid inputs"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_d043173c9044",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-6adv2o2p/sbx python3 -c 'src = r\"\"\"import re\n\n# One optional group per unit, in the required order d, h, m, s.\n# Digits are ASCII only, and the whole string must match (fullmatch).\n_DURATION_RE = re.compile(\n    r\"(?:([0-9]+)d)?(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?\",\n    re.IGNORECASE,\n)\n\n_SECONDS = (86400, 3600, 60, 1)\n\n\ndef parse_duration(text):\n    # Parse a duration string such as \"1h30m\" into a number of seconds.\n    # Raises ValueError for anything that does not follow the spec.\n    if not isinstance(text, str):\n        raise ValueError(\"duration must be a string, got \" + type(text).__name__)\n\n    body = text.strip(\" \")\n    sign = 1\n    if body.startswith(\"-\"):\n        sign = -1\n        body = body[1:]\n\n    match = _DURATION_RE.fullmatch(body)\n    if match is None or all(group is None for group in match.groups()):\n        raise ValueError(\"invalid duration: \" + repr(text))\n\n    total = 0\n    for group, factor in zip(match.groups(), _SECONDS):\n        if group is not None:\n            total += int(group) * factor\n    return sign * total\n\"\"\"\nopen(\"out.py\", \"w\").write(src)\nprint(\"written\")'",
+    "description": "Write out.py with the parse_duration module"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.py` in the current directory. It implements `parse_duration(text)` to the rules in `spec.txt`, and a test run against the spec's examples and invalid inputs passed.\n\nBehavior:\n- **Units:** `d`, `h`, `m`, `s`, in either case, each at most once and in that order (`1h30m` \u2192 `5400`, `-1h5s` \u2192 `-3605`).\n- **Format:** whole numbers only, with ASCII digits, no spaces between parts, and at least one unit required. A full-string regex match enforces this.\n- **Sign:** one leading `-` makes the result negative. A `-` followed by a space or another `-` is rejected.\n- **Whitespace:** only spaces around the whole text are stripped, as the spec says. Tabs and newlines are not stripped, so `\"1h\\n\"` raises `ValueError`.\n- **Non-strings:** anything other than `str`, including `bytes`, raises `ValueError`.\n\nThe skill in `./skill/` is a general refactoring guide, so I used it only as background. I did not refactor or test anything beyond the new module.",
+ "ttft_ms": 1127,
+ "type": "result",
+ "duration_ms": 27127,
+ "uuid": "redacted-ae966be6b4b6",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 3
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 5
+  }
+ },
+ "ttft_stream_ms": 662,
+ "time_to_request_ms": 18,
+ "first_content_frame_ms": 662,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

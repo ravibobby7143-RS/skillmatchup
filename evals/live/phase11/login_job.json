@@ -1,0 +1,26 @@
+{
+ "what": "a launchd job with the login of gh, live",
+ "at": "2026-12-23T19:49:37+00:00",
+ "code": [
+  "acb04f9b4727f32e6784667d9ad9ba638f5a749f",
+  "e437bdfadab8e319b3dacadb45c80743d6ffa04e"
+ ],
+ "started_by_launchd_and_running": true,
+ "github_answers": 120,
+ "without_a_login_at_most": 60,
+ "exit_codes": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "token_in_job_environment": false,
+ "requests": 139,
+ "requests_left_as_the_job_saw_it": 4502.0,
+ "token_in_output": false,
+ "token_in_files": [],
+ "job_left_behind": false,
+ "passed": true
+}

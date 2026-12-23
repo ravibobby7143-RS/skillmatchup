@@ -1,0 +1,10 @@
+[
+ {
+  "rule": "package-install",
+  "severity": "low",
+  "file": "SKILL.md",
+  "line": 488,
+  "excerpt": "pip install",
+  "why": "installs packages"
+ }
+]

@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 8636,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-332b2bc7ecf9",
+ "total_cost_usd": 0.00370374,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 11635,
+  "cache_read_input_tokens": 47424,
+  "output_tokens": 1803,
+  "output_tokens_details": {
+   "thinking_tokens": 344
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11635,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1803,
+   "cacheReadInputTokens": 47424,
+   "cacheCreationInputTokens": 11635,
+   "webSearchRequests": 0,
+   "costUSD": 0.00370374,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 344,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11635,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added the `Flat` sheet and saved the result as `out.xlsx` in the current directory.\n\n`Flat` has 10 product rows, from row 2 down, in the same order as `Report`. The region is written on every row, and the Subtotal and Grand total rows are left out. There are no merged cells. Units are numeric. `E1` says \"Total units\" and `F1` is `=SUM(C2:C11)`.\n\nI re-opened the saved file to check it. `Report` still has the same merged ranges and formulas as the input, so it is unchanged. I did not open the file in Excel, so the `F1` formula has not been calculated in a spreadsheet application yet.",
+ "ttft_ms": 475,
+ "type": "result",
+ "duration_ms": 9622,
+ "uuid": "redacted-395460b02a0a",
+ "ttft_stream_ms": 377,
+ "time_to_request_ms": 29,
+ "first_content_frame_ms": 377,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

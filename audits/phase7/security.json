@@ -1,0 +1,39 @@
+{
+ "auditor": "security",
+ "loop": 4,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "S7-V-1",
+   "phase": 7,
+   "severity": "medium",
+   "title": "Candidate file names are printed raw in the plan file list and the trust-add confirmation, so an untrusted candidate can hide or spoof a file in the list the user is told to review",
+   "evidence": "src/skillradar/apply.py:63 `lines += [f\"    - {s}\" for s in code]` and src/skillradar/cli.py:329-330 `print(f\"  - {x}\")` do not call safe(). Repro (temp SKILLRADAR_HOME/USER_HOME): candidate dir with SKILL.md, README.md and a file named 'payload.py\\x1b[1A\\x1b[2K\\r'. `skillradar plan --manual-decision REPLACE ... --candidate <dir>` and `trust add <dir> --source https://github.com/o/r` both print `- payload.py^[[1A^[[2K^M` (cat -v), with the raw ESC bytes reaching the terminal. On a real terminal this erases or overwrites the line above it, so the listed files no longer match what is pinned and installed. The advisory scan reports 0 findings. Only the '3 files' count still hints at it.",
+   "fix": "Wrap every file name, path and URL in Plan.text (apply.py:44,56,57,58,63 and the pin source_url) and in the cmd_trust file listing in invoke.safe(). Refuse to plan or trust a candidate when invoke.unsafe() is true for any file name, matching the staging refusal for special files."
+  },
+  {
+   "id": "S7-V-2",
+   "phase": 7,
+   "severity": "medium",
+   "title": "The `provenance --confirm` ambiguity hint (fixed in S7-L3-1) prints folder paths that contain control characters",
+   "evidence": "src/skillradar/cli.py:98 uses shlex.quote(str(s.path)). shlex.quote does not escape control bytes, and this branch has no unsafe() check (unlike the proposals branch at :129). Repro: a second 'dupskill' in folder 'dd\\x1b]0;PWNTITLE\\x07\\x1b[2K'. `provenance --confirm dupskill <url>` prints `--confirm '/.../skills/dd^[]0;PWNTITLE^G^[[2K' ...` to stderr, which sets the terminal title and erases the line. The hint also lists the app-managed plugin-cache copy as a confirm target.",
+   "fix": "For a path where unsafe(str(s.path)) is true, print only safe(path) plus 'rename the folder first' with no runnable command, as at cli.py:129-131. Optionally leave app-managed copies out of the hint."
+  },
+  {
+   "id": "S7-V-3",
+   "phase": 7,
+   "severity": "medium",
+   "title": "The `check` NOT CHECKED section prints symlinked skill-folder names raw",
+   "evidence": "check.py:301 builds the line from _tilde(x) for the symlink paths, and render() at check.py:367 prints not_checked items without safe(). Repro: symlink '~/.claude/skills/lnk\\x1b[2J\\x1b]0;OWNED\\x07evil' pointing to a folder with SKILL.md. `skillradar check` prints `...skills/lnk^[[2J^[]0;OWNED^Gevil` (cat -v), which clears the screen and sets the title. Every other check field goes through safe(). This also contradicts the report's 'no command shown' handling for control characters.",
+   "fix": "Use safe(_tilde(x)) at check.py:302, or apply safe() to each not_checked item in render()."
+  },
+  {
+   "id": "S7-V-4",
+   "phase": 7,
+   "severity": "low",
+   "title": "Text output of hygiene, scan and retire still shows author-controlled names and paths unescaped",
+   "evidence": "hygiene: cli.py:361 duplicate member paths and cli.py:376/380 u['name']. Repro: frontmatter name 'esc\\x1b[2Jname' prints `esc^[[2Jname` in `skillradar hygiene`, and bidi U+202E/U+200B print raw there although inventory escapes them. scan: cli.py:222 prints x.file raw. Repro: file 'f\\x1b[2Jx.sh' in the scanned dir gives `[critical] remote-exec-pipe f^[[2Jx.sh:5`. retire: apply.py:44 prints the quarantine paths raw. Repro: `retire '<skills>/esc\\x1b]0;TITLE\\x07name'` prints `esc^[]0;TITLE^Gname` in the plan and again in the apply confirmation.",
+   "fix": "Pass these fields through invoke.safe() in cmd_hygiene, cmd_scan and Plan.text (retire branch). Add regression tests next to test_every_printed_path_is_quoted_and_displayed_safely."
+  }
+ ]
+}

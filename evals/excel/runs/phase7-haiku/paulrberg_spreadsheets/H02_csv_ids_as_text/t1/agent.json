@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 13938,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-5d679e15b22b",
+ "total_cost_usd": 0.00470162,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13530,
+  "cache_read_input_tokens": 46612,
+  "output_tokens": 3057,
+  "output_tokens_details": {
+   "thinking_tokens": 1109
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13530,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 3057,
+   "cacheReadInputTokens": 46612,
+   "cacheCreationInputTokens": 13530,
+   "webSearchRequests": 0,
+   "costUSD": 0.00470162,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1109,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13530,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I created `out.xlsx` in the current directory with one sheet, `Parts`. I read it back to check it.\n\n- **Header:** `part_no, zip, description, qty, unit_price`, in the CSV's order and spelling, bolded, with row 1 frozen.\n- **`part_no` and `zip`:** stored as text, so leading zeros are kept (`00417`, `07030`, `00009`, `00501`, `0042`, `10001`). `1E05` is also kept as written, not read as a number.\n- **`qty`:** stored as whole numbers (12, 4, 7, 30, 100, 15).\n- **`unit_price`:** stored as numbers with the `0.00` format, so they display as 3.50, 18.00, 1.10, 2.25, 0.40, 6.75. The cell for 18.00 holds the value 18, which displays as 18.00.\n\nThe workbook has no formulas, so I did not run the LibreOffice recalculation step.",
+ "ttft_ms": 1116,
+ "type": "result",
+ "duration_ms": 14747,
+ "uuid": "redacted-b240c4f1ce58",
+ "ttft_stream_ms": 733,
+ "time_to_request_ms": 29,
+ "first_content_frame_ms": 733,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

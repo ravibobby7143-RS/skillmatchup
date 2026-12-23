@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 10589,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-0b4d1f8625cf",
+ "total_cost_usd": 0.055316599999999994,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9639,
+  "cache_read_input_tokens": 29746,
+  "output_tokens": 1377,
+  "output_tokens_details": {
+   "thinking_tokens": 49
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9639,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1377,
+   "cacheReadInputTokens": 29746,
+   "cacheCreationInputTokens": 9639,
+   "webSearchRequests": 0,
+   "costUSD": 0.055316599999999994,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 49,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9639,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added Kai, Lane and Morgan as rows 12\u201314 on the Staff sheet and saved the result as `out.xlsx`. I reloaded the saved file and checked the three range changes and the last new row (A14 reads Morgan). I did not open it in Excel or look at how the highlight renders.\n\n- **Named range:** `StaffNames` now points to `Staff!$A$2:$A$14`.\n- **Dept dropdown:** it now covers `B2:B14`.\n- **Salary highlight:** the greater-than-100000 rule now covers `C2:C14`.\n\nThe new rows copy the formatting of row 11. I changed nothing else, and I didn't open the Stats sheet.",
+ "ttft_ms": 1184,
+ "type": "result",
+ "duration_ms": 11302,
+ "uuid": "redacted-4c07239b7995",
+ "ttft_stream_ms": 658,
+ "time_to_request_ms": 29,
+ "first_content_frame_ms": 659,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

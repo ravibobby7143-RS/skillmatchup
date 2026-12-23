@@ -1,0 +1,64 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "T07_fix_div0",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 45.91,
+ "tokens": 294321,
+ "cost_usd": 0.08123159999999999,
+ "passed": 7,
+ "total": 7,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "guarded_formulas",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_errors_correct_values",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "inputs_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "ea59febdb4a51653eca4bf065b99f80e5351a0bc71bf53d7ecdc5c12492ad094"
+}

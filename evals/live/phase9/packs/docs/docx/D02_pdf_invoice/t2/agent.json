@@ -1,0 +1,113 @@
+{
+ "duration_api_ms": 13807,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00483175,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 13297,
+  "cache_read_input_tokens": 68945,
+  "output_tokens": 2963,
+  "output_tokens_details": {
+   "thinking_tokens": 1058
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13297,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2963,
+   "cacheReadInputTokens": 68945,
+   "cacheCreationInputTokens": 13297,
+   "webSearchRequests": 0,
+   "costUSD": 0.00483175,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1058,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13297,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_73ab6fa77d19",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-lzzvkdub/sbx python3 -c \"print(open('in.pdf','rb').read().decode('latin-1'))\"",
+    "description": "Print raw contents of in.pdf"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` in the current directory with the invoice data from `in.pdf`.\n\nThe invoice is `INV-2041`, dated 2026-03-09 and due 2026-04-08. The total is 1410.5, and the four lines are in page order:\n\n1. Monitor arm, dual: qty 10, amount 1050.0\n2. Docking station (refurbished): qty 3, amount 285.5\n3. On-site setup: qty 2, amount 120.0\n4. Credit: late delivery: qty 1, amount -45.0 (from the parenthesised `(45.00)`)\n\nThe \"Carried forward\" row on page 1 and the \"Brought forward\" row on page 2 (both 1,335.50) are not included as lines. The line amounts sum to the printed total: 1050 + 285.5 + 120 \u2212 45 = 1410.5.\n\n`pdftotext` isn't installed here, so I read the PDF's content streams directly with Python and zlib. The dates came from the page's stated DD/MM/YYYY convention. The skill installed for this task covers Word documents and didn't apply.",
+ "ttft_ms": 879,
+ "type": "result",
+ "duration_ms": 14290,
+ "uuid": "redacted-c7b23ccb6da9",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 6
+  }
+ },
+ "ttft_stream_ms": 471,
+ "time_to_request_ms": 11,
+ "first_content_frame_ms": 472,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,14 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "T07_fix_div0",
+ "trial": 1,
+ "status": "no_output",
+ "seconds": 18.83,
+ "tokens": 243372,
+ "cost_usd": 0.0779668,
+ "passed": 0,
+ "total": 1,
+ "ratio": 0.0,
+ "checks": [],
+ "output_sha256": null
+}

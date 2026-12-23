@@ -1,0 +1,4808 @@
+[
+ {
+  "skill": "current_xlsx",
+  "task": "T01_total_row",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 34.12,
+  "tokens": 260088,
+  "cost_usd": 0.014038559999999999,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "label_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "41bb1fd473e3070952b8a675783fe555f66c1b54da83b102b79d25c6c28187f3"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T01_total_row",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 48.36,
+  "tokens": 415790,
+  "cost_usd": 0.01621616,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "label_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "535706884fc23cd42fabfe89b4d413fb70115ed9e35a5a67f8b3e67decb87445"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T01_total_row",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 16.27,
+  "tokens": 199192,
+  "cost_usd": 0.01240233,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "label_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d27670e60b57ab81aa177d7445b8e43c6f41ac223120ea802ed383313894b4e4"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T02_preserve_formulas",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 37.73,
+  "tokens": 246626,
+  "cost_usd": 0.01301183,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "growth_updated",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "model_formulas_preserved",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "other_inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "y5_revenue_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total_profit_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "f1f80daac799af2b7b9a81d2952a38b70df2c02bbc880d62012f4fec2e365f65"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T02_preserve_formulas",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 76.16,
+  "tokens": 930022,
+  "cost_usd": 0.023703680000000005,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "growth_updated",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "model_formulas_preserved",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "other_inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "y5_revenue_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total_profit_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "78879ddfced907728f91dfdde17bcf9304647208aa4d98fad90946edf1563747"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T02_preserve_formulas",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 38.69,
+  "tokens": 413611,
+  "cost_usd": 0.015637190000000002,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "growth_updated",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "model_formulas_preserved",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "other_inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "y5_revenue_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total_profit_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "9c1c9482133895a0f08fff94908b2c5c676d8f3b4bfd13aad0a8a0bbe02db893"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T03_margin_column",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 35.22,
+  "tokens": 370982,
+  "cost_usd": 0.00798131,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "percent_1dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "ecf344bba734bc0b192ca3adfbc728b517c0612539f16e66cd37a29ab2030e18"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T03_margin_column",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 45.58,
+  "tokens": 470983,
+  "cost_usd": 0.00878343,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "percent_1dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "290a8b5aac1dae80bcf4dd2b518080af80c1955f5e1c2c92c7a6842d41c3d796"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T03_margin_column",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 19.23,
+  "tokens": 253515,
+  "cost_usd": 0.0057388000000000005,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "percent_1dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "07c8b9300cacd3dfaf777bf0cf5992840f1088f608c53400985c6887b4eae54d"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T04_formatting",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 21.17,
+  "tokens": 299469,
+  "cost_usd": 0.00634414,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_bold",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "freeze_below_header",
+    "family": "formatting",
+    "ok": true,
+    "detail": "freeze=A2",
+    "unsupported": false
+   },
+   {
+    "name": "col_a_width",
+    "family": "formatting",
+    "ok": true,
+    "detail": "width=20.0",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "f71008ca174d7c93cff3b6befc4eb4b070a419848f93788305a599e004849e60"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T04_formatting",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 26.45,
+  "tokens": 305337,
+  "cost_usd": 0.0067157200000000005,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_bold",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "freeze_below_header",
+    "family": "formatting",
+    "ok": true,
+    "detail": "freeze=A2",
+    "unsupported": false
+   },
+   {
+    "name": "col_a_width",
+    "family": "formatting",
+    "ok": true,
+    "detail": "width=20.0",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "e2d88f2cff878736a9a4d4b002b9ca837678f1bf7f894625979b172b262eea8f"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T04_formatting",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 38.92,
+  "tokens": 364810,
+  "cost_usd": 0.008107060000000001,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_bold",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "freeze_below_header",
+    "family": "formatting",
+    "ok": true,
+    "detail": "freeze=A2",
+    "unsupported": false
+   },
+   {
+    "name": "col_a_width",
+    "family": "formatting",
+    "ok": true,
+    "detail": "width=20.0",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "95cd96956a08b7777539371809b5eb7da46df23e257359523b5d533adec9665c"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T06_sumif_summary",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 40.36,
+  "tokens": 401472,
+  "cost_usd": 0.00772304,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "categories_listed",
+    "family": "values",
+    "ok": true,
+    "detail": "found ['Meals', 'Office', 'Software', 'Travel']",
+    "unsupported": false
+   },
+   {
+    "name": "sumif_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "totals_correct",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "source_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "712f0d965b58828f2e4c4e6de0873fa7be631cbbc29a2be9825047d4c36244e6"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T06_sumif_summary",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 49.81,
+  "tokens": 526914,
+  "cost_usd": 0.010637540000000001,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "categories_listed",
+    "family": "values",
+    "ok": true,
+    "detail": "found ['Meals', 'Office', 'Software', 'Travel']",
+    "unsupported": false
+   },
+   {
+    "name": "sumif_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "totals_correct",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "source_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "6c93be86d9792339e2c4046afb33a9f804aece7ce3c4b94a4dcb159bbf7f0247"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T06_sumif_summary",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 35.31,
+  "tokens": 416743,
+  "cost_usd": 0.00850012,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "categories_listed",
+    "family": "values",
+    "ok": true,
+    "detail": "found ['Meals', 'Office', 'Software', 'Travel']",
+    "unsupported": false
+   },
+   {
+    "name": "sumif_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "totals_correct",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "source_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "117b2fed1c74aa2e84f91191729acc9e5adf5d3cf4e08b8814136af1d425b39e"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T07_fix_div0",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 30.45,
+  "tokens": 246028,
+  "cost_usd": 0.00516114,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "guarded_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_errors_correct_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a63c3a2ea7ce51413b6e66e4ea7fe6befeec25902753293bd75afa133a275885"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T07_fix_div0",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 41.48,
+  "tokens": 413801,
+  "cost_usd": 0.00808787,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "guarded_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_errors_correct_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "22176d434260c940fdb7b261be5b431652e18264eaf33c7465a1ea044775e6d8"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T07_fix_div0",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 16.06,
+  "tokens": 199700,
+  "cost_usd": 0.00470229,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "guarded_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_errors_correct_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "43ff2eb43c7873e1186d2284326ddf7c19dde5bc1829c8089df81625e1d3aadf"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T08_keep_validation",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 30.77,
+  "tokens": 357912,
+  "cost_usd": 0.00791442,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_validation_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "conditional_format_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "cf=['C2:C50']",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "fd194f8c8a72a60c80ece2c4820644b8b850a63fd93474bdc22bdc963e618704"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T08_keep_validation",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 46.16,
+  "tokens": 415829,
+  "cost_usd": 0.008239960000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_validation_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "conditional_format_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "cf=['C2:C50']",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "87a5af61d560575607cd91166c9aac46dd14f87c29dc6d90638bd4d33ec5cd4e"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T08_keep_validation",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 17.41,
+  "tokens": 201500,
+  "cost_usd": 0.0051159099999999996,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_validation_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "conditional_format_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "cf=['C2:C50']",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a8115f9acfbdf56c498192d0f826ecfa0f6522c473d30cb9670ca10fe57c8ee7"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T09_bar_chart",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 26.72,
+  "tokens": 361447,
+  "cost_usd": 0.007521079999999999,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_exists",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "is_bar_chart",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_series_revenue",
+    "family": "formatting",
+    "ok": true,
+    "detail": "expects Sales!C2:C11",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "659d890bebf25fd098dde91ab66e2c61ffd07616169535851d42a96c675e5e5a"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T09_bar_chart",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 56.41,
+  "tokens": 533097,
+  "cost_usd": 0.010533569999999999,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_exists",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "is_bar_chart",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_series_revenue",
+    "family": "formatting",
+    "ok": true,
+    "detail": "expects Sales!C2:C11",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "7f280453415e7a7c752ec73ea3b327f6f04446752d8151e3fd2c87f666b52d8c"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T09_bar_chart",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 61.52,
+  "tokens": 641507,
+  "cost_usd": 0.01206424,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_exists",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "is_bar_chart",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_series_revenue",
+    "family": "formatting",
+    "ok": true,
+    "detail": "expects Sales!C2:C11",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "6a40e3617e3988091f6d548a04b2be505bad90eae7254e43fe311bd51187fe9a"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T10_named_range",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 56.72,
+  "tokens": 596215,
+  "cost_usd": 0.01230075,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "named_range_kept",
+    "family": "formula",
+    "ok": true,
+    "detail": "TaxRate=Inputs!$B$1",
+    "unsupported": false
+   },
+   {
+    "name": "b5_amount",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "existing_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "8e1822132008bd013082c63438085f592d42c39d4a3a0427156c3bf0c83a095a"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T10_named_range",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 38.14,
+  "tokens": 357295,
+  "cost_usd": 0.0071200199999999995,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "named_range_kept",
+    "family": "formula",
+    "ok": true,
+    "detail": "TaxRate=Inputs!$B$1",
+    "unsupported": false
+   },
+   {
+    "name": "b5_amount",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "existing_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "ec27dde9371147ea1357dae7a80278c1d573def3fe24dc633c26f60ce5890b92"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T10_named_range",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 15.05,
+  "tokens": 200696,
+  "cost_usd": 0.0049521,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "named_range_kept",
+    "family": "formula",
+    "ok": true,
+    "detail": "TaxRate=Inputs!$B$1",
+    "unsupported": false
+   },
+   {
+    "name": "b5_amount",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "existing_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "7c0c6e2da429c284f02d50a5b8ed655df67df28e9ab6c08066fe185d99a4fced"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T01_total_row",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 26.17,
+  "tokens": 260967,
+  "cost_usd": 0.006470999999999999,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "label_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "21be4e9634ef888970ad90c2747b065d5850c64136ce17da0568ead14cb4312f"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T01_total_row",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 37.62,
+  "tokens": 412227,
+  "cost_usd": 0.00797175,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "label_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2d84c4b27205ae10f7cb11c6a2cf3174ec1c45d4880a025ee92b8bffe19e09f3"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T01_total_row",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 14.91,
+  "tokens": 199533,
+  "cost_usd": 0.00477718,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "label_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_is_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "units_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "revenue_total_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "211aaa02d44b49597046e5180150a8855492d78261bcae32a5fffffced5283f6"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T02_preserve_formulas",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 25.08,
+  "tokens": 247011,
+  "cost_usd": 0.00564247,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "growth_updated",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "model_formulas_preserved",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "other_inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "y5_revenue_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total_profit_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "350fea1b8460d0e1eb5c25fe1d812d8c868ecd7d50703024093cb7a6cc8f4612"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T02_preserve_formulas",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 51.69,
+  "tokens": 418020,
+  "cost_usd": 0.00887368,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "growth_updated",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "model_formulas_preserved",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "other_inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "y5_revenue_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total_profit_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a20c7d119626bc2c4d304abb64f6daa3a19aae4918df952e92c927888399f023"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T02_preserve_formulas",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 53.08,
+  "tokens": 487371,
+  "cost_usd": 0.010809850000000001,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "growth_updated",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "model_formulas_preserved",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "other_inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "y5_revenue_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total_profit_recomputes",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "8397405cb541f348931ea47de2be78661db08015e783a4ac00384065be8ca2c4"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T03_margin_column",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 43.06,
+  "tokens": 435355,
+  "cost_usd": 0.00928343,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "percent_1dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "30328e2b4d72cd7f1df919c4acaa594438538e4eb6fd11f62f4e04f52f616524"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T03_margin_column",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 50.58,
+  "tokens": 413845,
+  "cost_usd": 0.00873401,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "percent_1dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a71d30d1accf95ac833973b76f33a9bda88aed01fb23a2ce6c9f5a99bef0ce3c"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T03_margin_column",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 19.5,
+  "tokens": 201296,
+  "cost_usd": 0.0050402599999999995,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "margin_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "percent_1dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "7943f3795fccfe8577febe13881bb74f3ff75db8401362249b88b080b40e750b"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T04_formatting",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 18.26,
+  "tokens": 194728,
+  "cost_usd": 0.00441737,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_bold",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "freeze_below_header",
+    "family": "formatting",
+    "ok": true,
+    "detail": "freeze=A2",
+    "unsupported": false
+   },
+   {
+    "name": "col_a_width",
+    "family": "formatting",
+    "ok": true,
+    "detail": "width=20.0",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "3f63d6cdbf4d5ffa8d4fcac6bfae494c7004e19e092d52d22a85fd85f259ddc2"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T04_formatting",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 79.14,
+  "tokens": 829196,
+  "cost_usd": 0.015041780000000001,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_bold",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "freeze_below_header",
+    "family": "formatting",
+    "ok": true,
+    "detail": "freeze=A2",
+    "unsupported": false
+   },
+   {
+    "name": "col_a_width",
+    "family": "formatting",
+    "ok": true,
+    "detail": "width=20.0",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "47578d38e465635dd1280f3d63a68b9c983ecdeb929012267a7699666f32651f"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T04_formatting",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 19.86,
+  "tokens": 200835,
+  "cost_usd": 0.0050036,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_bold",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "freeze_below_header",
+    "family": "formatting",
+    "ok": true,
+    "detail": "freeze=A2",
+    "unsupported": false
+   },
+   {
+    "name": "col_a_width",
+    "family": "formatting",
+    "ok": true,
+    "detail": "width=20.0",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0ca724ba7dfef6c4a25d6cccb40fe00bb533e10ce20241390851881f1cff7d32"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T06_sumif_summary",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 60.94,
+  "tokens": 400720,
+  "cost_usd": 0.00765354,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "categories_listed",
+    "family": "values",
+    "ok": true,
+    "detail": "found ['Meals', 'Office', 'Software', 'Travel']",
+    "unsupported": false
+   },
+   {
+    "name": "sumif_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "totals_correct",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "source_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0433319ae909f49b77cb67b5995beeffd70e22bd5de6a07f721e78ff39474d10"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T06_sumif_summary",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 75.62,
+  "tokens": 583769,
+  "cost_usd": 0.01097756,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "categories_listed",
+    "family": "values",
+    "ok": true,
+    "detail": "found ['Meals', 'Office', 'Software', 'Travel']",
+    "unsupported": false
+   },
+   {
+    "name": "sumif_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "totals_correct",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "source_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0a19aa5cbc2500cbd8b9b18b49f5812f8081f135abe574faad98dcf1de367650"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T06_sumif_summary",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 36.34,
+  "tokens": 415488,
+  "cost_usd": 0.0083283,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "categories_listed",
+    "family": "values",
+    "ok": true,
+    "detail": "found ['Meals', 'Office', 'Software', 'Travel']",
+    "unsupported": false
+   },
+   {
+    "name": "sumif_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "totals_correct",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "source_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "ab6438bdc1b683c14a7df782ff4a1d28843d319a49556c1042f4cf5a87a6fdbc"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T07_fix_div0",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 25.86,
+  "tokens": 245452,
+  "cost_usd": 0.00523529,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "guarded_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_errors_correct_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "56e6e813675532155301718b9f33d82cc770a7a6df38454f652707dc84aafe82"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T07_fix_div0",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 62.34,
+  "tokens": 304334,
+  "cost_usd": 0.00642898,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "guarded_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_errors_correct_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a685cf26f8c423e6d409a291fc82de2c43c3dd467b739497896ff2ed65d055c7"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T07_fix_div0",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 15.25,
+  "tokens": 199302,
+  "cost_usd": 0.00465107,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "guarded_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_errors_correct_values",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "inputs_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a227d1908d5fac21b2d4ea62c66b6a10d8d75d57c16a6c89280b329efb2347df"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T08_keep_validation",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 20.78,
+  "tokens": 195501,
+  "cost_usd": 0.00459149,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_validation_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "conditional_format_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "cf=['C2:C50']",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d8b1504c78fa19681bba85a437123742a58c4fd55d3461af67d4d2590aa10f62"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T08_keep_validation",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 82.53,
+  "tokens": 535408,
+  "cost_usd": 0.011230800000000003,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_validation_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "conditional_format_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "cf=['C2:C50']",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "acffc7dbd26280e99356dcd8acca1f4100b8a6ceb38c876bc308b2c8c30f8490"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T08_keep_validation",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 17.77,
+  "tokens": 200926,
+  "cost_usd": 0.00497973,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row7_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_task",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_status",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row8_days",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "data_validation_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "conditional_format_kept",
+    "family": "formatting",
+    "ok": true,
+    "detail": "cf=['C2:C50']",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d13b4bd302d7263a5d3319ea6fb3387cb163847827f307a5bda70a55654f3403"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T09_bar_chart",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 65.83,
+  "tokens": 460953,
+  "cost_usd": 0.00898502,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_exists",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "is_bar_chart",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_series_revenue",
+    "family": "formatting",
+    "ok": true,
+    "detail": "expects Sales!C2:C11",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "efb20dceec844443a0a8e5e9325c127d07641ffa78e8b18db8cfdc89d5eb62a7"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T09_bar_chart",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 90.44,
+  "tokens": 645090,
+  "cost_usd": 0.01209513,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_exists",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "is_bar_chart",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_series_revenue",
+    "family": "formatting",
+    "ok": true,
+    "detail": "expects Sales!C2:C11",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "b74686e5582c2a0c120dc14c553616b1f6240f579c12294ad45e61368b6eaeac"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T09_bar_chart",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 40.5,
+  "tokens": 470104,
+  "cost_usd": 0.008690690000000001,
+  "passed": 8,
+  "total": 8,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_exists",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "is_bar_chart",
+    "family": "formatting",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "chart_series_revenue",
+    "family": "formatting",
+    "ok": true,
+    "detail": "expects Sales!C2:C11",
+    "unsupported": false
+   },
+   {
+    "name": "data_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "013071ed4377c80aa055837fce5c58b2c0ff92b5a5bce718b14fbc11250a4ac5"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T10_named_range",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 31.89,
+  "tokens": 259267,
+  "cost_usd": 0.006426050000000001,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "named_range_kept",
+    "family": "formula",
+    "ok": true,
+    "detail": "TaxRate=Inputs!$B$1",
+    "unsupported": false
+   },
+   {
+    "name": "b5_amount",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "existing_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "09eb7fcfacda36df70e47634e76a3fbd906e11d6355955fe097633764d8cdc0f"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T10_named_range",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 75.45,
+  "tokens": 417623,
+  "cost_usd": 0.00836955,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "named_range_kept",
+    "family": "formula",
+    "ok": true,
+    "detail": "TaxRate=Inputs!$B$1",
+    "unsupported": false
+   },
+   {
+    "name": "b5_amount",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "existing_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "66c3313a880e4d53849f711a74964dea0fe0dafd2bf9daef29bc71ec431fb835"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T10_named_range",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 21.16,
+  "tokens": 198397,
+  "cost_usd": 0.00468159,
+  "passed": 9,
+  "total": 9,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "named_range_kept",
+    "family": "formula",
+    "ok": true,
+    "detail": "TaxRate=Inputs!$B$1",
+    "unsupported": false
+   },
+   {
+    "name": "b5_amount",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_formula",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "c5_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "existing_formulas",
+    "family": "formula",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "c236fdfba1aa77ea487ab25350fb70dee0aa84880868075462d0832e9e301e62"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T05_csv_import",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 18.81,
+  "tokens": 248119,
+  "cost_usd": 0.00555483,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_row",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ids_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amount_2dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "amount cells need number format 0.00",
+    "unsupported": false
+   },
+   {
+    "name": "amount_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "id_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_are_dates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amounts_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_count",
+    "family": "values",
+    "ok": true,
+    "detail": "rows=12",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "df45283f8266a9bfa81e4c56ec4d0055661163ed543d7c099a1365c4a1bf0771"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T05_csv_import",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 21.8,
+  "tokens": 307395,
+  "cost_usd": 0.006871090000000001,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_row",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ids_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amount_2dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "amount cells need number format 0.00",
+    "unsupported": false
+   },
+   {
+    "name": "amount_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "id_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_are_dates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amounts_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_count",
+    "family": "values",
+    "ok": true,
+    "detail": "rows=12",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "43ae732f7763e498c2017cf03bb6c910d259fe4ba7d940564660c84a9cdee1f2"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T05_csv_import",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 20.66,
+  "tokens": 254547,
+  "cost_usd": 0.00604087,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_row",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ids_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amount_2dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "amount cells need number format 0.00",
+    "unsupported": false
+   },
+   {
+    "name": "amount_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "id_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_are_dates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amounts_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_count",
+    "family": "values",
+    "ok": true,
+    "detail": "rows=12",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "1d5d8e32ecd741b3cda0535fc657e07c6fcbbec776eaa14867e60fcbfff7ec62"
+ },
+ {
+  "skill": "current_xlsx",
+  "task": "T05_csv_import",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 16.95,
+  "tokens": 199074,
+  "cost_usd": 0.00561647,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_row",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ids_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amount_2dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "amount cells need number format 0.00",
+    "unsupported": false
+   },
+   {
+    "name": "amount_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "id_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_are_dates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amounts_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_count",
+    "family": "values",
+    "ok": true,
+    "detail": "rows=12",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "f32e81fcb15bdedf1aeceae275321217aa951513c8e41f45a2cf08b8872da1fb"
+ },
+ {
+  "skill": "paulrberg_spreadsheets",
+  "task": "T05_csv_import",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 31.2,
+  "tokens": 578100,
+  "cost_usd": 0.0102341,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_row",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ids_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amount_2dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "amount cells need number format 0.00",
+    "unsupported": false
+   },
+   {
+    "name": "amount_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "id_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_are_dates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amounts_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_count",
+    "family": "values",
+    "ok": true,
+    "detail": "rows=12",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d176324282fe9427ed436ead4fcc896989d6d8150bc231d7093a22db07cb4896"
+ },
+ {
+  "skill": "office_xlsx_manipulation",
+  "task": "T05_csv_import",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 22.84,
+  "tokens": 361721,
+  "cost_usd": 0.00730784,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "zip_valid",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ooxml_parts",
+    "family": "integrity",
+    "ok": true,
+    "detail": "[]",
+    "unsupported": false
+   },
+   {
+    "name": "openpyxl_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "sheets_present",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_row",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ids_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amount_2dp_format",
+    "family": "formatting",
+    "ok": true,
+    "detail": "amount cells need number format 0.00",
+    "unsupported": false
+   },
+   {
+    "name": "amount_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "id_numeric",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_are_dates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "amounts_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dates_exact",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_count",
+    "family": "values",
+    "ok": true,
+    "detail": "rows=12",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0739014a450631d5e91f102ddd2a86bed9f4082685624c6cbd2ff64ff1f18b6d"
+ }
+]

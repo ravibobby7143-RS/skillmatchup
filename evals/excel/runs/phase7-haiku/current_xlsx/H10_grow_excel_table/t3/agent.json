@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 19606,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-82abb895aa71",
+ "total_cost_usd": 0.006729720000000001,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 16684,
+  "cache_read_input_tokens": 98282,
+  "output_tokens": 4817,
+  "output_tokens_details": {
+   "thinking_tokens": 1196
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16684,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 4817,
+   "cacheReadInputTokens": 98282,
+   "cacheCreationInputTokens": 16684,
+   "webSearchRequests": 0,
+   "costUSD": 0.006729720000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1196,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16684,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 12,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added SO-108, SO-109 and SO-110 as rows 9\u201311 of OrdersTbl and saved the result as `out.xlsx`. I could not recalculate the file, so the formulas have no stored values yet.\n\n- **Orders, rows 9\u201311:** Order, Qty and Price are filled in as you gave them. Amount is `=B9*C9`, `=B10*C10` and `=B11*C11`, the same pattern as the rows above.\n- **Table:** OrdersTbl now covers A1:D11, and its autofilter range was extended to match.\n- **Summary:** the total is now `=SUM(Orders!D2:D11)`, so it includes the new rows.\n\nThe expected Total amount is **1278.95**, which I checked by hand (758.47 from the original seven orders plus 520.48 from the new three). I could not confirm it in the file because LibreOffice is not installed here, so the recalc step failed. Excel should calculate the formulas when you open `out.xlsx`.\n\nNothing else in the workbook was changed. The rebuilt file keeps the same sheets, table style and cell values, and the input `in.xlsx` is untouched.",
+ "ttft_ms": 741,
+ "type": "result",
+ "duration_ms": 21009,
+ "uuid": "redacted-b40304f86739",
+ "ttft_stream_ms": 359,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 361,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,65 @@
+{
+ "skill": "sql-queries",
+ "task": "A01_sql_report",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 20.27,
+ "tokens": 71135,
+ "cost_usd": 0.00560837,
+ "passed": 7,
+ "total": 7,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "query_runs",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "four_columns",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "every_customer_once",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "customers_without_orders_show_zero",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "order_counts",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "net_amounts",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row_order",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "a1249f6f009d5f1cfcf9d66b938cd123094a1595f2af53e46ab11dc6effe9665",
+ "denials": 1
+}

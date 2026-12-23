@@ -1,0 +1,71 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "T06_sumif_summary",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 49.81,
+ "tokens": 526914,
+ "cost_usd": 0.010637540000000001,
+ "passed": 8,
+ "total": 8,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "categories_listed",
+   "family": "values",
+   "ok": true,
+   "detail": "found ['Meals', 'Office', 'Software', 'Travel']",
+   "unsupported": false
+  },
+  {
+   "name": "sumif_formulas",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "totals_correct",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "source_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "6c93be86d9792339e2c4046afb33a9f804aece7ce3c4b94a4dcb159bbf7f0247"
+}

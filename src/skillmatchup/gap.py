@@ -1,0 +1,180 @@
+"""Capability gap check: COVERED / PARTIAL / MISSING per capability, before any replace."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+COVERED, PARTIAL, MISSING = "COVERED", "PARTIAL", "MISSING"
+
+
+@dataclass(frozen=True)
+class Capability:
+    id: str
+    required: bool
+    patterns: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Category:
+    id: str
+    queries: tuple[str, ...]
+    relevance: tuple[str, ...]  # a hit must match one of these in name/description
+    capabilities: tuple[Capability, ...]
+
+
+def _c(id_: str, req: bool, *pats: str) -> Capability:
+    return Capability(id_, req, pats)
+
+
+CATEGORIES: dict[str, Category] = {
+    "excel": Category("excel", ("excel", "xlsx", "spreadsheet"), (r"\bexcel\b", r"xlsx", r"spreadsheet"), (
+        _c("read_write_xlsx", True, r"\bopenpyxl\b", r"\.xlsx\b", r"\bworkbook\b"),
+        _c("formulas", True, r"\bformulas?\b", r"=SUM\(", r"\bSUMIF"),
+        _c("preserve_existing", True, r"\bpreserv", r"existing (formulas|formatting|template)", r"keep_vba",
+           r"do not (overwrite|hardcode)", r"\btemplate"),
+        _c("formatting", True, r"number_format", r"\bformatting\b", r"\bfont\b", r"\bbold\b", r"\bstyles?\b"),
+        _c("charts", False, r"\bcharts?\b", r"BarChart|LineChart"),
+        _c("recalc", False, r"\brecalc", r"libreoffice", r"recalculat"),
+        _c("csv_tsv", False, r"\bcsv\b", r"\btsv\b"),
+        _c("data_validation_cf", False, r"data validation", r"conditional format"),
+    )),
+    "docs": Category("docs", ("pdf", "docx", "word document"),
+                     (r"\bpdfs?\b|\bdocx\b|word.?doc",), (
+        _c("extract", True, r"\bextract", r"\bread(ing)?\b", r"\bpars(e|ing)\b"),
+        _c("edit", True, r"\bedit", r"\bmodif", r"\bfill", r"\breplac", r"\brotat", r"\bmerg"),
+        _c("create", False, r"\bcreat", r"\bgenerat"),
+        _c("tables", False, r"\btables?\b"),
+        _c("tracked_changes", False, r"tracked changes?", r"\bredlin", r"w:ins|w:del"),
+    )),
+    "security": Category("security", ("security audit", "vulnerability", "secure code"),
+                         (r"secur|vulnerab|pentest|threat|owasp|\bsast\b|secrets?.?scan",), (
+        _c("find_vulns", True, r"vulnerab", r"\binjection\b", r"\bowasp\b", r"\bcwe\b"),
+        _c("fix", True, r"\bfix", r"\bremediat", r"\bmitigat", r"\bpatch"),
+        _c("dependencies", False, r"\bdependenc", r"\badvisor", r"\bcve\b"),
+        _c("secrets", False, r"\bsecrets?\b", r"\bcredential", r"\bapi keys?\b"),
+    )),
+    "coding": Category("coding", ("code review", "refactor", "debugging", "testing"),
+                       # not every "...-review" skill is about code (a contract or pipeline review is not)
+                       (r"\bcod(e|ing)\b|refactor|debug|\btest|\btdd\b|pull.?request",), (
+        _c("review", False, r"\breview"), _c("tests", True, r"\btests?\b"), _c("security", False, r"secur"),
+        _c("implement", True, r"\bimplement", r"\bfix", r"\brefactor", r"\bwrit(e|ing)\b"),
+        _c("edge_cases", False, r"edge.?cases?", r"\bboundar", r"\binvalid\b"),
+    )),
+    "memory": Category("memory", ("memory", "knowledge base", "notes"), (r"memor|knowledge|notes?",), (
+        _c("persist", True, r"persist|store|save"), _c("recall", True, r"recall|retriev|search"),
+    )),
+    "finance": Category("finance", ("finance", "accounting", "reconciliation"),
+                        (r"financ|\baccounting\b|reconcil|ledger|journal.?entr",), (
+        _c("reconcile", True, r"reconcil"), _c("journal", False, r"journal entr"),
+        _c("statements", False, r"balance sheet|income statement|p&l"),
+    )),
+    "trading": Category("trading", ("trading", "stock analysis", "backtesting"),
+                        (r"\btrad(e|es|ing|er|ers)\b|trading|\bstocks?\b|backtest",), (
+        _c("trade", True, r"\btrad(e|es|ing|er|ers)\b", r"\bstocks?\b", r"\bbacktest"),
+        _c("risk", False, r"stop.?loss", r"position.?siz", r"\bdrawdown", r"risk management"),
+        _c("analysis", False, r"technical analysis", r"\bindicators?\b", r"\brsi\b", r"moving average"),
+        _c("backtest", False, r"\bbacktest"),
+        _c("market_data", False, r"market data", r"\bohlcv?\b", r"\bprices?\b", r"\bquotes?\b"),
+    )),
+    # "crypto" in a name is as often cryptography: the text must be about coins (seen live: CTF and CryptoKit skills)
+    "crypto": Category("crypto", ("crypto", "cryptocurrency", "defi"),
+                       (r"crypto(?!graph|kit|logy)|bitcoin|\bbtc\b|ethereum|\bdefi\b|blockchain|\bweb3\b|solana",), (
+        _c("coins", True, r"\bbitcoin", r"\bbtc\b", r"\bethereum\b", r"cryptocurrenc", r"\bdefi\b", r"\bon-?chain\b",
+           r"\bblockchain", r"\bweb3\b", r"\bsolana\b", r"\bstablecoin", r"\baltcoin"),
+        _c("market_data", False, r"market data", r"\bprices?\b", r"\bvolume\b", r"market cap"),
+        _c("risk", False, r"\brisks?\b", r"\bscams?\b", r"\brug.?pull", r"stop.?loss"),
+        _c("wallets", False, r"\bwallets?\b", r"\btransactions?\b"),
+    )),
+    "design": Category("design", ("frontend design", "ui design", "design system"), (r"design|\bui\b|frontend",), (
+        _c("ui", True, r"\bui\b|interface|component"), _c("accessibility", False, r"accessib|wcag|a11y|contrast"),
+        _c("tokens", False, r"design tokens?", r"css variables?", r"--[a-z]+-[a-z]+", r"\bpalette\b"),
+        _c("html_css", False, r"\bhtml\b", r"\bcss\b"),
+    )),
+    "data": Category("data", ("data analysis", "sql", "csv analysis"), (r"\bdata\b|sql|analy",), (
+        _c("sql", True, r"\bsql\b"), _c("viz", False, r"chart|plot|visuali"),
+        _c("cleaning", False, r"\bclean", r"\bdedup", r"\bduplicat", r"\bnulls?\b|missing values?"),
+    )),
+    "automation": Category("automation", ("automation", "workflow", "browser automation"),
+                           (r"automat|workflow|playwright|browser",), (
+        _c("browser", False, r"browser|playwright|puppeteer"), _c("schedule", False, r"cron|schedul"),
+        _c("steps", True, r"workflow|steps?|pipeline"),
+    )),
+}
+
+
+CUSTOM = "custom:"
+_STOP = frozenset("a an and or the for of in on to with my me i skill skills agent agents claude better best new find "
+                  "tool tools help that this from by using use about how do does did what which when where why who can "
+                  "could should would will want need needs please make get is are be it its we us our you your me some "
+                  "any good great something someone like more most very really just also at as if so".split())
+
+
+def _terms(text: str) -> list[str]:
+    out: list[str] = []
+    for w in re.findall(r"[\w+#.-]+", text.lower()):
+        w = w.strip(".-")
+        if len(w) >= 2 and w not in _STOP and w not in out:
+            out.append(w)
+    return out[:6]
+
+
+def category_id(text: str) -> str:
+    """A built-in category name, or `custom:<text>` for any other interest. Raises ValueError on unusable text."""
+    t = " ".join(text.removeprefix(CUSTOM).split())
+    if t.lower() in CATEGORIES:
+        return t.lower()
+    if not t or len(t) > 80 or not all(c.isprintable() for c in t) or not _terms(t):
+        raise ValueError("an interest is a category name or 1-80 printable characters with at least one real word, "
+                         "e.g. \"kubernetes helm\"")
+    return CUSTOM + t.lower()
+
+
+def category(cid: str) -> Category:
+    """The built-in category, or one derived from the user's own words: every word is a capability a candidate must
+    show (COVERED / PARTIAL / MISSING in its SKILL.md), and a hit must contain at least one of them."""
+    if cid in CATEGORIES:
+        return CATEGORIES[cid]
+    if not cid.startswith(CUSTOM):
+        raise KeyError(cid)
+    text = category_id(cid).removeprefix(CUSTOM)
+    terms = _terms(text)
+    pats = [r"(?<!\w)" + re.escape(w[:-1] if len(w) > 4 and w.endswith("s") else w) for w in terms]
+    return Category(cid, (text,), tuple(pats), tuple(Capability(w, True, (p,)) for w, p in zip(terms, pats,
+                                                                                               strict=True)))
+
+
+@dataclass
+class GapRow:
+    capability: str
+    required: bool
+    status: str
+    text_hits: int
+    eval_pass: float | None
+
+
+def check(category: str, skill_text: str, eval_pass_by_cap: dict[str, float] | None = None,
+          required_override: set[str] | None = None) -> list[GapRow]:
+    """Text evidence + eval evidence. Eval evidence (when present) dominates text claims:
+    pass >= 0.8 COVERED, 0.5-0.8 PARTIAL, < 0.5 MISSING. Without evals: >=2 pattern hits COVERED,
+    1 hit PARTIAL, 0 MISSING."""
+    cat = _category(category)
+    rows: list[GapRow] = []
+    for cap in cat.capabilities:
+        hits = sum(len(re.findall(p, skill_text, re.I)) for p in cap.patterns)
+        ev = (eval_pass_by_cap or {}).get(cap.id)
+        if ev is not None:
+            status = COVERED if ev >= 0.8 else PARTIAL if ev >= 0.5 else MISSING
+        else:
+            status = COVERED if hits >= 2 else PARTIAL if hits == 1 else MISSING
+        req = cap.required if required_override is None else cap.id in required_override
+        rows.append(GapRow(cap.id, req, status, hits, ev))
+    return rows
+
+
+_category = category  # `check` has a parameter of the same name
+
+
+def loses(rows: list[GapRow]) -> list[str]:
+    """Required capabilities the candidate is MISSING -> it loses regardless of score."""
+    return [r.capability for r in rows if r.required and r.status == MISSING]

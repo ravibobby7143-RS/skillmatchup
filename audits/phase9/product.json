@@ -1,0 +1,23 @@
+{
+ "auditor": "product",
+ "loop": 24,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "P9-ZA-1",
+   "phase": 9,
+   "severity": "low",
+   "title": "After a failed eval, `check` keeps saying 'the last eval against cand gave no result: run it again' even when a newer version of that candidate was evaluated successfully since. The note stands next to the proven REPLACE or the final tie, and running the eval again does not remove it",
+   "evidence": "src/skillradar/check.py:307-309 (new in loop 23) prints the note for every failed decision about the installed tree hash. It never asks whether a later eval of the same candidate, in a newer version, gave a verdict. Decisions are one per pair of versions, so the failed pair stays in decisions.json. For a lost REPLACE this question is asked through digest._newer_version (digest.py:694) and `superseded`; for a failed eval it is not.\n\nReproduction (pytest in a clone of 613589f, fake World plus the fake agents of tests/test_phase9.py, online scheduled job): `pdf` is installed and a/one offers pdf-pro. Steps: `discover docs --yes`; `eval run`/`eval report` r1 in which claude times out; upstream pdf-pro gets a new SKILL.md; the daily job refreshes the candidate folder ('changed docs candidate', 1 notification); the same eval command as r2, which works.\n\n(a) r2 is a win, `check` prints:\n  1. REPLACE pdf / why: an eval showed cand (pdf-pro) is better ... / note: the last eval against cand gave no result (claude or the grader failed or timed out in 12 current / 12 candidate runs ...; re-run): run it again [.../r1/report.json]\n(b) r2 is a tie: 'No action needed', and the KEEP note begins 'the last eval against cand gave no result (...): run it again [.../r1/report.json]; evaluated against cand: INCONCLUSIVE - no better skill proven (tie ...) [.../r2/report.json]'. Running the eval once more (r3, also a tie) leaves the first sentence unchanged.\n\nThe sentence is false (the last eval was r2 or r3). The version it asks about is no longer in the candidate folder, and each retry costs 24 claude runs. Two failed versions give the same note twice. Rated low because label, commands, digest, notification and `discover` were right in every variant, the note is gone once the replacement is applied, and it needs an upstream change between the failure and the retry.",
+   "fix": "In check.analyse, print the failed-eval note only if no later decision with a verdict exists for the same candidate in another version (for example `not any(digest._newer_version(d, x) for x in decisions)`), and only for the newest failed eval per candidate. Add a test: failed eval, candidate changes, second eval wins or ties, then 'gave no result' must not be in `check`."
+  },
+  {
+   "id": "P9-ZA-2",
+   "phase": 9,
+   "severity": "low",
+   "title": "A failed eval is shown as a normal result as soon as you edit the skill: 'evaluated against cand before you edited it: INCONCLUSIVE', directly under '1 candidate(s) not yet evaluated against it'",
+   "evidence": "src/skillradar/digest.py:731-752, other_evals() does not use failed(), while evaluated() has skipped failed evals since loop 23. The two therefore disagree about the same eval.\n\nReproduction (same setup): r1 with all 24 runs timed out. `check` is right: REVIEW 'not yet evaluated' plus 'the last eval against cand gave no result ... run it again'. Then add one line to the installed pdf/SKILL.md and run `check` again:\n  1. REVIEW pdf / why: 1 docs candidate(s) not yet evaluated against it ... / note: evaluated against cand before you edited it: INCONCLUSIVE [.../r1/report.json]\nThe reason (claude failed) is gone, and the two lines contradict each other. The REVIEW action and its commands stay correct.",
+   "fix": "In other_evals(), leave out decisions for which failed(d) is true, or word them as 'an eval against X before you edited it gave no result'. Extend test_a_first_eval_that_failed_does_not_count_as_one with an edit after the failed run."
+  }
+ ]
+}

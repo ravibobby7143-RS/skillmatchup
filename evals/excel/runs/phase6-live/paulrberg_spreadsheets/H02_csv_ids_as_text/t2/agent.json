@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 9718,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-12741c88bf39",
+ "total_cost_usd": 0.055785600000000005,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10541,
+  "cache_read_input_tokens": 28756,
+  "output_tokens": 1073,
+  "output_tokens_details": {
+   "thinking_tokens": 48
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10541,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1073,
+   "cacheReadInputTokens": 28756,
+   "cacheCreationInputTokens": 10541,
+   "webSearchRequests": 0,
+   "costUSD": 0.055785600000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 48,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10541,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the workbook as `out.xlsx`. It has one sheet, `Parts`, with the header row exactly as in the CSV (`part_no, zip, description, qty, unit_price`) and 6 data rows. I read the file back and checked the values, but I didn't run the skill's `recalc.py` check or look at the file in Excel.\n\n- **`part_no` and `zip`:** stored as text, so leading zeros and values like `1E05` stay exactly as written.\n- **`qty`:** stored as whole numbers.\n- **`unit_price`:** stored as numbers with the `0.00` format, so 18 displays as 18.00 and 0.4 as 0.40.",
+ "ttft_ms": 1571,
+ "type": "result",
+ "duration_ms": 10310,
+ "uuid": "redacted-908b4f12d87a",
+ "ttft_stream_ms": 1028,
+ "time_to_request_ms": 30,
+ "first_content_frame_ms": 1029,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

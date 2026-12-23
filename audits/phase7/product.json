@@ -1,0 +1,23 @@
+{
+ "auditor": "product",
+ "loop": 5,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "P7-R-1",
+   "phase": 7,
+   "severity": "medium",
+   "title": "UPDATE: the printed `plan` line has no --category, and is refused, when the installed skill's name matches no category",
+   "evidence": "Temp home <scratch>/scratchpad/pr4. Installed skill `sheets` has metadata.source https://github.com/acme/tools/tree/main/sheets, and a candidates row (category excel) holds a different SKILL.md for that URL. `skillradar check` prints UPDATE with `uv run skillradar plan --manual-decision REPLACE --reason 'upstream update' --url https://github.com/acme/tools/tree/main/sheets --candidate <new folder> --current .../sheets --target-root ... --name sheets`, with no --category. I pasted it in zsh after `trust add` succeeded (rc=0). It printed `plan needs --report <run>/report.json --candidate-label X (evidence-backed), or a MANUAL OVERRIDE with --manual-decision --reason --url --category`, rc=2, so apply and rollback cannot follow. Cause: check.py ~line 221 takes `cats = discovery.categories_of([s.name])`, which matches the name only, and cli.py:406 requires --category. The same flow with a skill named `xlsx-tools` prints `--category excel` and trust add -> plan -> apply --accept-manual-override -> rollback all succeed (scratchpad/pr5). This is old behaviour, not part of the P7-V-1 fix. It is not high because `discover` only stores candidates whose upstream folder name matches the category, so a normal user reaches it only when the installed name differs from that name or the candidate was requested explicitly.",
+   "fix": "When categories_of(name) is empty, take --category from the matching candidates row (digest.upstream_row / the candidates.category column). Otherwise print `--category <category>` as a placeholder rather than leaving it out."
+  },
+  {
+   "id": "P7-R-2",
+   "phase": 7,
+   "severity": "low",
+   "title": "REPLACE built from an old recorded run with no known https upstream: the `link:` line still shows the candidate's local folder",
+   "evidence": "Scratchpad pr1, home h2: a run recorded the way it was before the fix (decision url and meta source_url = local folder) and no candidates row. `skillradar check` correctly prints `trust add ... --source <https URL of better> --commit <40-hex sha>`, but the REPLACE block's `link:` line is `/private/tmp/.../pr1/cands/better`. Source: check.py analyse, `[url or d[\"url\"], d[\"report\"]]`. Nothing is run from it, so it does not cause a wrong command.",
+   "fix": "Leave the local path out of links when url is None, or label it 'local candidate folder'."
+  }
+ ]
+}

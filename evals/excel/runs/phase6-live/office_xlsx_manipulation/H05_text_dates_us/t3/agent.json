@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 7633,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-896231660b17",
+ "total_cost_usd": 0.0531207,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9731,
+  "cache_read_input_tokens": 30607,
+  "output_tokens": 1112,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9731,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1112,
+   "cacheReadInputTokens": 30607,
+   "cacheCreationInputTokens": 9731,
+   "webSearchRequests": 0,
+   "costUSD": 0.0531207,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9731,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the result as `out.xlsx`. All ten date cells in B2:C6 are now real Excel dates formatted `yyyy-mm-dd`. I checked the converted values by reading the file back, but I haven't opened it in Excel, so the formulas haven't been calculated.\n\n- **Slash dates:** I read them as month/day/year. For example, `05/06/2026` became 2026-05-06, and `06/05/2026` became 2026-06-05.\n- **Other formats:** The ISO dates (`2026-03-09`), `12-Mar-2026` and `March 20, 2026` were also converted.\n- **New column:** D1 reads \"Days in transit\". D2:D6 hold `=C2-B2` through `=C6-B6`, formatted as whole numbers.\n\nI also widened columns B, C and D slightly so the dates and header fit.",
+ "ttft_ms": 1029,
+ "type": "result",
+ "duration_ms": 8381,
+ "uuid": "redacted-b35bc8564553",
+ "ttft_stream_ms": 555,
+ "time_to_request_ms": 30,
+ "first_content_frame_ms": 555,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

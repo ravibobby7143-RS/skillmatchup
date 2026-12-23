@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 9974,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-86d23b65bd65",
+ "total_cost_usd": 0.05683680000000001,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10109,
+  "cache_read_input_tokens": 31248,
+  "output_tokens": 1326,
+  "output_tokens_details": {
+   "thinking_tokens": 46
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10109,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1326,
+   "cacheReadInputTokens": 31248,
+   "cacheCreationInputTokens": 10109,
+   "webSearchRequests": 0,
+   "costUSD": 0.05683680000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 46,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10109,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added Kai, Lane and Morgan to `Staff` as rows 12\u201314 and saved the result as `out.xlsx`. I reloaded the saved file and checked the three ranges, and rows 12\u201314 are in place. I didn't open it in Excel.\n\n- **StaffNames:** now `Staff!$A$2:$A$14`.\n- **Dept dropdown:** now covers `B2:B14`.\n- **Salary highlight:** the greater-than-100000 rule now covers `C2:C14`.\n\nI didn't touch anything else. The new rows keep the same default formatting as the existing ones.",
+ "ttft_ms": 1286,
+ "type": "result",
+ "duration_ms": 10737,
+ "uuid": "redacted-bcf8c7027c89",
+ "ttft_stream_ms": 736,
+ "time_to_request_ms": 30,
+ "first_content_frame_ms": 736,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

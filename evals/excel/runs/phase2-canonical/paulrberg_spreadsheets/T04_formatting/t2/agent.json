@@ -1,0 +1,187 @@
+{
+ "duration_api_ms": 10857,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-9fe4890954b6",
+ "total_cost_usd": 0.0857527,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 11057,
+  "cache_read_input_tokens": 283107,
+  "output_tokens": 1319,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11057,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 1319,
+   "cacheReadInputTokens": 283107,
+   "cacheCreationInputTokens": 11057,
+   "webSearchRequests": 0,
+   "costUSD": 0.0857527,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11057,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_ea7da62b2686",
+   "tool_input": {
+    "command": "@'\nfrom openpyxl import load_workbook\nfrom openpyxl.styles import Font\nfrom copy import copy\nwb=load_workbook(\"in.xlsx\")\nws=wb[\"Data\"]\nfor c in ws[1]:\n    f=copy(c.font); f.b=True; c.font=f\nws.freeze_panes=\"A2\"\nw=ws.column_dimensions[\"A\"].width\nif w is None or w<20: ws.column_dimensions[\"A\"].width=20\nwb.save(\"out.xlsx\")\nwb=load_workbook(\"out.xlsx\");ws=wb[\"Data\"]\nprint(ws.freeze_panes,ws.column_dimensions[\"A\"].width,ws[\"A1\"].font.b,ws.max_row,ws.max_column)\n'@ | uv run --with openpyxl python -\nuv run ./skill/scripts/recalc.py out.xlsx"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "### \ud83d\udcca Spreadsheet \u2014 \u2705 updated\n\nI saved `out.xlsx` in the current directory. The recalculation check couldn't run, so that validation is missing.\n\n- **Header:** row 1 (A1:D1) is bold.\n- **Freeze panes:** set at `A2`, so row 1 stays visible.\n- **Column A:** width set to 20. It was narrower before.\n- **Data:** unchanged. The `Data` sheet still has 16 rows and 4 columns. I only changed formatting, and I didn't compare cell values against `in.xlsx`.\n\nI reopened `out.xlsx` and confirmed the freeze pane, the column width and the bold header.\n\nThe skill's `recalc.py` step failed with \"LibreOffice not found\", so I couldn't run it. That step only recalculates formulas, and this edit didn't touch any.",
+ "ttft_ms": 1297,
+ "type": "result",
+ "duration_ms": 25950,
+ "uuid": "redacted-87ebe5008e6d",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 2,
+   "sent": 0,
+   "may_change": 3
+  }
+ },
+ "ttft_stream_ms": 1092,
+ "time_to_request_ms": 605,
+ "time_to_request_phases_ms": {
+  "other": 3,
+  "system_prompt": 513,
+  "resume_other": 0,
+  "process_user_input": 2,
+  "input_attachments": 3,
+  "input_hooks": 2,
+  "conversation_append": 0,
+  "tool_pool_refresh": 14,
+  "init_message": 2,
+  "init_frame_send": 0,
+  "engine_pickup": 1,
+  "loop_entry": 4,
+  "message_prep": 9,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 6,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 9,
+  "message_normalization": 1,
+  "client_creation": 4,
+  "request_build": 31
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 101,
+ "time_to_request_cpu_ms": 641,
+ "time_to_request_major_faults": 1302,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 18,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 1,
+  "ambient_wait_ms": 0,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 1,
+  "placement_ms": 0,
+  "render_ms": 8,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 1,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 20,
+  "headers_ms": 0,
+  "cache_break_record_ms": 7,
+  "plans_ms": 1,
+  "retry_setup_ms": 1,
+  "sent_build_ms": 2,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 1,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 1093,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

@@ -1,0 +1,194 @@
+{
+ "duration_api_ms": 15047,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-53e9fc06218e",
+ "total_cost_usd": 0.0747351,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 9084,
+  "cache_read_input_tokens": 229491,
+  "output_tokens": 1543,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9084,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1543,
+   "cacheReadInputTokens": 229491,
+   "cacheCreationInputTokens": 9084,
+   "webSearchRequests": 0,
+   "costUSD": 0.0747351,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9084,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_69d45f20ea02",
+   "tool_input": {
+    "command": "Get-Content orders.csv -TotalCount 8; (Get-Content orders.csv | Measure-Object -Line).Lines; Get-ChildItem"
+   }
+  },
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_51d6438774f8",
+   "tool_input": {
+    "command": "@'\nimport csv, datetime\nfrom openpyxl import Workbook\nfrom openpyxl.styles import Font\nwb=Workbook(); ws=wb.active; ws.title='Orders'\nf=Font(name='Arial')\ndef num(s):\n    try: return int(s)\n    except ValueError: return float(s)\nfor i,row in enumerate(csv.reader(open('orders.csv',newline='',encoding='utf-8-sig'))):\n    if i==0: ws.append(row); continue\n    r=[num(row[0]), datetime.datetime.strptime(row[1],'%Y-%m-%d'), float(row[2])]+row[3:]\n    ws.append(r)\nfor row in ws.iter_rows():\n    for c in row: c.font=Font(name='Arial',bold=(c.row==1))\nfor r in range(2,ws.max_row+1):\n    ws.cell(r,2).number_format='yyyy-mm-dd'; ws.cell(r,3).number_format='0.00'\nfor col,w in zip('ABCD',(10,12,10,12)): ws.column_dimensions[col].width=w\nwb.save('out.xlsx'); print(ws.max_row)\n'@ | python -I -; "
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I converted `orders.csv` to `out.xlsx` in the current directory. It has one sheet named `Orders` with the header in row 1 and 12 data rows. I didn't reopen the saved file to check it.\n\n- **Ids and amounts:** stored as numbers, not text.\n- **Dates:** the date column holds real Excel dates, shown as `yyyy-mm-dd`.\n- **Amounts:** formatted with `0.00`.\n- **Extras you didn't ask for:** I set the font to Arial, made the header bold, and widened the columns.",
+ "ttft_ms": 2288,
+ "type": "result",
+ "duration_ms": 22151,
+ "uuid": "redacted-42c9f62f7d97",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 2
+  },
+  "not_refused": {
+   "read_only": 1,
+   "sent": 0,
+   "may_change": 3
+  }
+ },
+ "ttft_stream_ms": 1719,
+ "time_to_request_ms": 561,
+ "time_to_request_phases_ms": {
+  "other": 7,
+  "system_prompt": 462,
+  "resume_other": 0,
+  "process_user_input": 2,
+  "input_attachments": 3,
+  "input_hooks": 2,
+  "conversation_append": 0,
+  "tool_pool_refresh": 14,
+  "init_message": 1,
+  "init_frame_send": 1,
+  "engine_pickup": 0,
+  "loop_entry": 9,
+  "message_prep": 12,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 8,
+  "query_setup": 1,
+  "model_gates": 0,
+  "tool_schema_build": 11,
+  "message_normalization": 1,
+  "client_creation": 2,
+  "request_build": 24
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 78,
+ "time_to_request_cpu_ms": 578,
+ "time_to_request_major_faults": 1892,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 16,
+  "major_faults": 36,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 1,
+  "ambient_wait_ms": 1,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 1,
+  "placement_ms": 0,
+  "render_ms": 10,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 1,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 19,
+  "headers_ms": 0,
+  "cache_break_record_ms": 3,
+  "plans_ms": 0,
+  "retry_setup_ms": 1,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 1
+ },
+ "first_content_frame_ms": 1720,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

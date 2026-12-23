@@ -1,0 +1,21 @@
+{
+ "auditor": "product",
+ "loop": 5,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "severity": "low",
+   "phase": 2,
+   "location": "evals/excel/facts.json current_xlsx license null; rubric.license_points",
+   "evidence": "'license: 0.0/5 \u2014 None' in committed reports; null scored 0, contrary to the footnote's 'unknown never 0'.",
+   "fix": "record actual license; treat null as n/a or label explicitly."
+  },
+  {
+   "severity": "low",
+   "phase": 2,
+   "location": "src/skillradar/report.py rubric components section",
+   "evidence": "components excluded from comparable total are not marked per line.",
+   "fix": "mark excluded lines."
+  }
+ ]
+}

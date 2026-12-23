@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 13145,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-1ba3e73d095d",
+ "total_cost_usd": 0.053704,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9794,
+  "cache_read_input_tokens": 30920,
+  "output_tokens": 1142,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9794,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1142,
+   "cacheReadInputTokens": 30920,
+   "cacheCreationInputTokens": 9794,
+   "webSearchRequests": 0,
+   "costUSD": 0.053704,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9794,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added Freight (125.50) and Insurance (80.25) as rows 6 and 7 on the Ledger sheet and shifted the old rows 6\u201312 down by two. The result is saved as `out.xlsx`. I only read the formulas back from the saved file. I haven't opened it in Excel or recalculated it.\n\n- **Total row:** it is now row 14, and its formula is `=SUM(B2:B13)`, so it covers the new rows. It still updates if any amount changes.\n- **Report sheet:**\n  - Total spend is now `=Ledger!B14`.\n  - The Utilities line is now `=Ledger!B11`, because Utilities moved down two rows.\n  - Utilities share (`=B2/B1`) didn't need changing.\n\nopenpyxl doesn't adjust formulas when it inserts rows, so I updated the Total and Report formulas by hand. The sheets had no merged cells, named ranges, charts or tables to worry about.",
+ "ttft_ms": 2207,
+ "type": "result",
+ "duration_ms": 13953,
+ "uuid": "redacted-fd69e78c3e71",
+ "ttft_stream_ms": 1678,
+ "time_to_request_ms": 135,
+ "first_content_frame_ms": 1678,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

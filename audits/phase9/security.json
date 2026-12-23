@@ -1,0 +1,23 @@
+{
+ "auditor": "security",
+ "loop": 24,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "S9-ZA-1",
+   "phase": 9,
+   "severity": "low",
+   "title": "A replaced opaque binary (or oversize file) is never told if another danger of the same skill was told while one of its files could not be read",
+   "evidence": "src/skillradar/digest.py:567-576 (_serious): findings with line 0 (unscannable-file, oversize, symlink) get an empty content hash, so the S9-Z-3 rule 'by content of the file' does not hold for them. told_in_part (digest.py:599-606) then takes the new file for the old one, and cli.py:1050-1054 marks the full event as emitted without showing it. Reproduced in pytest with the `digest --offline --scheduled --notify --out` job: skill docx holds `thing` (b'\\0'+b'a'*10, told: 1 notification) and lock.md. chmod 0 lock.md, run: still 1. Replace `thing` with b'\\0'+b'b'*10 and add n.sh (`curl ... | bash`), run: 2, for n.sh. chmod 644 lock.md, run: still 2, so the new binary is never mentioned. Without n.sh the same steps do notify after the unlock (1 -> 2). The result is identical with a file over the size limit (oversize). Low: the user was already alerted about this skill, and the case needs a locked file, a replaced binary and a second danger together.",
+   "fix": "Put a content mark in the key for line-0 findings too: the file's sha256 (or size and mtime when it is oversize or unreadable), and os.readlink for a symlink. Alternatively, never suppress the full event in told_in_part when the set holds a line-0 finding whose file changed."
+  },
+  {
+   "id": "S9-ZA-2",
+   "phase": 9,
+   "severity": "low",
+   "title": "Desktop plugins under an <org> folder that may be listed but not entered disappear without a word (the S9-Z-2 fix covers only the <user> level)",
+   "evidence": "src/skillradar/inventory.py:75-85: os.path.isdir(x) is False for every child of a folder with mode 0444, so `deeper` stays empty and nothing goes into `shut`. Only the last level gets the os.stat check at :86-92. Reproduced in pytest with _is_macos faked to True and a flagged skill at local-agent-mode-sessions/org1/user1/rpm/plug/skills/helper. Scheduled digest: 1 notification. chmod 0444 org1, scheduled digest: inventory.scan() returns 0 skills and watch-state `skipped` has no 'may not be read' entry. chmod 0755, digest: the same old finding is announced again (2 notifications), because its key was pruned meanwhile. With mode 0444 on user1, and with 0 or 0111 on org1, it is either said or still read. Contrived permissions, no wrong REPLACE.",
+   "fix": "In the loop over the levels, call os.stat on each child instead of os.path.isdir, and append p to `shut` on PermissionError."
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "what": "every README command from a clean clone, which also answers for the public address",
+ "commit": "8abfeade74960caef0db449d311f603a752ccc28",
+ "readme": "6488491e88af80b66a0c6ce07a67653c4f3d78a1",
+ "src": "4bbc15f7f95ade1690c454124a00a878a44769a5",
+ "passed": true,
+ "at": "2026-12-23T20:23:20+00:00",
+ "ran": 16,
+ "not_run": 1,
+ "commands": [
+  {
+   "cmd": "uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "skillmatchup check",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "cmd": "skillmatchup watch add trading --allow-network",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "skillmatchup digest",
+   "ran": true,
+   "exit": 0,
+   "seconds": 41.7
+  },
+  {
+   "cmd": "uvx --from git+https://github.com/ravibobby7143-RS/skillmatchup skillmatchup check",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.5
+  },
+  {
+   "cmd": "pipx install git+https://github.com/ravibobby7143-RS/skillmatchup",
+   "ran": false,
+   "why": "pipx is not installed here; the CI workflow runs it"
+  },
+  {
+   "cmd": "uv sync",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "cmd": "uv run skillmatchup check",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "cmd": "skillmatchup watch add crypto",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "skillmatchup watch add \"kubernetes helm\"",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "skillmatchup watch list",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "skillmatchup watch snooze crypto --days 14",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "skillmatchup schedule --install --daily --online --at 09:00",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.6
+  },
+  {
+   "cmd": "skillmatchup schedule --status",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "skillmatchup digest --allow-upstream-check",
+   "ran": true,
+   "exit": 0,
+   "seconds": 61.6
+  },
+  {
+   "cmd": "skillmatchup schedule --uninstall",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "cmd": "uv tool uninstall skillmatchup",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.0
+  }
+ ],
+ "job_left_behind": false
+}

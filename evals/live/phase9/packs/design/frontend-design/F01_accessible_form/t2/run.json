@@ -1,0 +1,141 @@
+{
+ "skill": "frontend-design",
+ "task": "F01_accessible_form",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 22.84,
+ "tokens": 47859,
+ "cost_usd": 0.00538234,
+ "passed": 18,
+ "total": 18,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "form_and_fields_kept",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "texts_kept",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "unique_ids",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "page_language",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "page_title",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "one_h1",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "name_labelled",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "email_labelled",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "password_labelled",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "radios_labelled",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "radio_group_named",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "error_linked_to_field",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "email_type",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "password_hidden",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "autocomplete_set",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "real_submit_button",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "photo_has_alt",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "decorative_image_empty_alt",
+   "family": "accessibility",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "71c7ef37ef27fec6f9131edd2f90741af3a0bc6e2b1b7ad85efe59cb2c0a9544"
+}

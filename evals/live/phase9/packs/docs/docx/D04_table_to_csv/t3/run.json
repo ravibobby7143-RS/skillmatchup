@@ -1,0 +1,64 @@
+{
+ "skill": "docx",
+ "task": "D04_table_to_csv",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 19.87,
+ "tokens": 61123,
+ "cost_usd": 0.005363360000000001,
+ "passed": 7,
+ "total": 7,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "is_text",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "right_table_right_shape",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "two_level_header_top",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "two_level_header_second",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "quotes_and_commas",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "merged_both_ways",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "empty_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "2518482bb6a5e0b485548ebcf8a7f040812060b7f01c9062d181177424aec58f"
+}

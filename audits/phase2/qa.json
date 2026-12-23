@@ -1,0 +1,35 @@
+{
+ "auditor": "qa",
+ "loop": 5,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "severity": "medium",
+   "phase": 2,
+   "location": "src/skillradar/evals/tasks.py:254-262 (_t03 margin_values), :467-472 (_t07 no_errors_correct_values); checks.py score()",
+   "evidence": "correct T03 '=IF(ISBLANK(Bi),\"\",(Bi-Ci)/Bi)' -> 0.909, margin_values ok False unsupported False; correct T07 '=IF(ISERROR(Ai/Bi),0,Ai/Bi)' -> 0.9; per-cell Unsupported flag dropped by the aggregate, so a correct unevaluable formula is scored wrong instead of INCONCLUSIVE.",
+   "fix": "propagate unsupported=any(per-cell) to the aggregate checks (as T06 does); tests; or implement ISBLANK/ISERROR."
+  },
+  {
+   "severity": "low",
+   "phase": 2,
+   "location": "src/skillradar/evals/tasks.py:117-128 responds() + probe values",
+   "evidence": "IF(B2=5000,0.36,FOO(C2)), IF(B2<5000,...,0.36)+0*C2, IF(B2=4,25,...) score 1.000.",
+   "fix": "Unsupported probe => unsupported, not pass; probes above/equal to fixture magnitudes; negatives."
+  },
+  {
+   "severity": "low",
+   "phase": 2,
+   "location": "src/skillradar/evals/fxeval.py '/', SUMPRODUCT, ROUND, _num",
+   "evidence": "1E308/1E-10 -> inf; IFERROR(...,0) -> inf; date/time/fraction text -> #VALUE!.",
+   "fix": "inf/nan guard on all results; Unsupported for non-plain numeric text."
+  },
+  {
+   "severity": "low",
+   "phase": 2,
+   "location": "src/skillradar/evals/tasks.py T06 Summary box (loop 5)",
+   "evidence": "correct T06 with grand total after a blank row (A7/B7) -> 0.917 no_extra_cells; categories_listed allows it; was 1.0 at b29441f.",
+   "fix": "align box with categories_listed."
+  }
+ ]
+}

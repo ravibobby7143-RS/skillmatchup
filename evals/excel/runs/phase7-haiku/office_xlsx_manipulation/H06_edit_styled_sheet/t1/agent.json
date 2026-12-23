@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 13165,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-0782115b7567",
+ "total_cost_usd": 0.00507745,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 14243,
+  "cache_read_input_tokens": 78195,
+  "output_tokens": 2891,
+  "output_tokens_details": {
+   "thinking_tokens": 394
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14243,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2891,
+   "cacheReadInputTokens": 78195,
+   "cacheCreationInputTokens": 14243,
+   "webSearchRequests": 0,
+   "costUSD": 0.00507745,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 394,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14243,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the result as `out.xlsx` in the current directory.\n\n- **Widget:** price changed from 17.50 to 19.99. Nothing else in rows 1\u20138 changed.\n- **Gizmo (new row 9):** Item \"Gizmo\", Price 7.50, Qty 40, and Value `=B9*C9`. Row 9 copies the formatting of row 8: Calibri 11, the `\"$\"#,##0.00` currency format on Price and Value, and the same alignment and borders.\n- **Kept as-is:** the merged title A1:D1, the header fill and bold text, the frozen panes at A3, the column widths (A = 28, D = 14), and the existing `=B*C` formulas.\n\nI checked the output by reading it back. The only cell whose value or key styling differs from the input in rows 1\u20138 is B3, which is the intended price change. The input has no charts, images, or comments, so nothing else was lost in saving.",
+ "ttft_ms": 1031,
+ "type": "result",
+ "duration_ms": 14527,
+ "uuid": "redacted-334a7a02f1b8",
+ "ttft_stream_ms": 671,
+ "time_to_request_ms": 29,
+ "first_content_frame_ms": 671,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 26608,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-e9c52cd98def",
+ "total_cost_usd": 0.00787978,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 17277,
+  "cache_read_input_tokens": 173948,
+  "output_tokens": 5365,
+  "output_tokens_details": {
+   "thinking_tokens": 879
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17277,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 5365,
+   "cacheReadInputTokens": 173948,
+   "cacheCreationInputTokens": 17277,
+   "webSearchRequests": 0,
+   "costUSD": 0.00787978,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 879,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 17277,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved out.xlsx with the new 'Flat' sheet, but I could not run the recalculation check because LibreOffice is not installed in this sandbox.\n\n**What's in 'Flat'** (header in A1:C1, 10 data rows in A2:C11):\n\n| Region | Product | Units |\n|---|---|---|\n| North | Apples | 10 |\n| North | Pears | 4 |\n| North | Plums | 7 |\n| South | Apples | 12 |\n| South | Figs | 3 |\n| East | Apples | 5 |\n| East | Pears | 9 |\n| East | Kiwis | 2 |\n| East | Figs | 6 |\n| West | Plums | 8 |\n\n- The region is written on every row and the sheet has no merged cells. Subtotal and Grand total rows are left out.\n- Units are stored as numbers.\n- E1 is `Total units` and F1 is `=SUM(C2:C11)`. By hand, that comes to 66.\n- I bolded the header, froze row 1 and widened the columns. These are formatting choices beyond the spec.\n\n**Report sheet:** I did not edit its contents. Its merged ranges (A1:C1, A3:A5, A7:A8, A10:A13) and the A1:C17 dimensions are unchanged. openpyxl does not keep cached formula results, so the Subtotal and Grand total cells on 'Report' will show values only after Excel or another spreadsheet app recalculates the file. Opening it in Excel should do this automatically.\n\n**Not verified:** I could not run `recalc.py` because LibreOffice is not installed here (`brew install --cask libreoffice` would fix that). The formulas are simple and I checked the cell contents by reading them back, but the recalculation audit has not run.",
+ "ttft_ms": 875,
+ "type": "result",
+ "duration_ms": 28612,
+ "uuid": "redacted-020c3d194c57",
+ "ttft_stream_ms": 559,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 559,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

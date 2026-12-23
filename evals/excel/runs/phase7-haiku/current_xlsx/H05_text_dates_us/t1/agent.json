@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 11394,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-b029f51e7b1b",
+ "total_cost_usd": 0.0041945,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 11463,
+  "cache_read_input_tokens": 57020,
+  "output_tokens": 2661,
+  "output_tokens_details": {
+   "thinking_tokens": 470
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11463,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 2661,
+   "cacheReadInputTokens": 57020,
+   "cacheCreationInputTokens": 11463,
+   "webSearchRequests": 0,
+   "costUSD": 0.0041945,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 470,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11463,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the result as `out.xlsx` in the current directory, but I could not recalculate it. LibreOffice isn't installed here, so the Days in transit cells have no cached values yet. I set the file to recalculate when Excel opens it.\n\n**What changed on the Shipments sheet:**\n\n| Row | Order | Shipped (B) | Delivered (C) | Days in transit (D) |\n|---|---|---|---|---|\n| 2 | SO-101 | 2026-03-04 | 2026-03-09 | `=C2-B2` |\n| 3 | SO-102 | 2026-03-09 | 2026-03-12 | `=C3-B3` |\n| 4 | SO-103 | 2026-04-11 | 2026-04-20 | `=C4-B4` |\n| 5 | SO-104 | 2026-03-20 | 2026-04-02 | `=C5-B5` |\n| 6 | SO-105 | 2026-05-06 | 2026-06-05 | `=C6-B6` |\n\n- **Dates:** Slash dates were read as month/day/year, so `03/04/2026` is March 4. The other formats were `2026-03-09`, `12-Mar-2026` and `March 20, 2026`. All 10 cells are now real Excel dates shown as yyyy-mm-dd.\n- **Header and formulas:** D1 is \"Days in transit\". D2:D6 hold the subtraction formulas, formatted as whole numbers.\n- **Font:** I set Arial throughout, with the header row in bold. The original file used the default font.\n\n**Expected results when Excel recalculates:** 5, 3, 9, 13 and 30 days. I worked these out by hand from the dates, which is how I checked that the formulas point at the right rows.",
+ "ttft_ms": 772,
+ "type": "result",
+ "duration_ms": 12619,
+ "uuid": "redacted-0c12eecd22eb",
+ "ttft_stream_ms": 413,
+ "time_to_request_ms": 28,
+ "first_content_frame_ms": 413,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

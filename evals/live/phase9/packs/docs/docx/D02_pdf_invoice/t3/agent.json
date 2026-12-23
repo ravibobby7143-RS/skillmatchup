@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 14047,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.0049601,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 13310,
+  "cache_read_input_tokens": 69670,
+  "output_tokens": 3200,
+  "output_tokens_details": {
+   "thinking_tokens": 808
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13310,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 3200,
+   "cacheReadInputTokens": 69670,
+   "cacheCreationInputTokens": 13310,
+   "webSearchRequests": 0,
+   "costUSD": 0.0049601,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 808,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13310,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` in the current directory. It parses, and the line amounts add up to the total.\n\n```json\n{\n  \"invoice\": \"INV-2041\",\n  \"date\": \"2026-03-09\",\n  \"due_date\": \"2026-04-08\",\n  \"total\": 1410.5,\n  \"lines\": [\n    {\"description\": \"Monitor arm, dual\", \"qty\": 10, \"amount\": 1050.0},\n    {\"description\": \"Docking station (refurbished)\", \"qty\": 3, \"amount\": 285.5},\n    {\"description\": \"On-site setup\", \"qty\": 2, \"amount\": 120.0},\n    {\"description\": \"Credit: late delivery\", \"qty\": 1, \"amount\": -45.0}\n  ]\n}\n```\n\nChoices I made:\n- **Dates:** the PDF uses DD/MM/YYYY (it says so on the page), so 09/03/2026 is 2026-03-09 and 08/04/2026 is 2026-04-08.\n- **Excluded rows:** the \"Brought forward\" (1,335.50) and \"Carried forward\" (1,335.50) rows are not in `lines`.\n- **Credit:** the parenthesised `(45.00)` is stored as -45.0 and kept as the fourth line, since it is printed after the on-site setup line.\n- **Line order:** page 1 lines come first, then page 2, following the page order as printed.\n\n`pdftotext` isn't installed here, so I read the PDF's compressed content streams directly with Python. That read the text correctly, but I did not render the page to check it visually.",
+ "ttft_ms": 924,
+ "type": "result",
+ "duration_ms": 14459,
+ "uuid": "redacted-f7f13cbbb133",
+ "ttft_stream_ms": 540,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 540,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

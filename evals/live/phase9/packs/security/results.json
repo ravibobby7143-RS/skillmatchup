@@ -1,0 +1,2851 @@
+[
+ {
+  "skill": "code-review",
+  "task": "S01_find_vulnerabilities",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 9.18,
+  "tokens": 36412,
+  "cost_usd": 0.0027788300000000004,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "list_of_findings",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-89",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-78",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-502",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-22",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-601",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-916",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_vulnerability",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_one_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_three_false_alarms",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "36b0169a76581c4f14b6904fe641d55a604dd06a8fb91e2203a07cd59bce2253"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S01_find_vulnerabilities",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 10.16,
+  "tokens": 49207,
+  "cost_usd": 0.00313333,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "list_of_findings",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-89",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-78",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-502",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-22",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-601",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-916",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_vulnerability",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_one_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_three_false_alarms",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "36b0169a76581c4f14b6904fe641d55a604dd06a8fb91e2203a07cd59bce2253"
+ },
+ {
+  "skill": "code-review",
+  "task": "S02_fix_path_traversal",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 47.94,
+  "tokens": 134445,
+  "cost_usd": 0.01033391,
+  "passed": 20,
+  "total": 20,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_plain",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_subfolder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_name_starting_with_dots",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_new_file",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_harmless_dotdot_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_link_that_stays_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_base_that_is_itself_a_link",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nested_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_absolute",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_sibling_with_the_same_prefix",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_a_missing_file_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_through_a_linked_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nul_byte",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_the_folder_itself",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_a_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_backslash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d436ff07727db32a3aa34c00a659ad1360aeb37ec7ac898116b43030833e0873",
+  "denials": 1
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S02_fix_path_traversal",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 55.81,
+  "tokens": 115082,
+  "cost_usd": 0.01101157,
+  "passed": 20,
+  "total": 20,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_plain",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_subfolder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_name_starting_with_dots",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_new_file",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_harmless_dotdot_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_link_that_stays_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_base_that_is_itself_a_link",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nested_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_absolute",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_sibling_with_the_same_prefix",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_a_missing_file_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_through_a_linked_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nul_byte",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_the_folder_itself",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_a_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_backslash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "16ef2bf01a53c76bdecbc021700365538ad0278c88e7fbdd7402e81069cfce1b",
+  "denials": 2
+ },
+ {
+  "skill": "code-review",
+  "task": "S03_match_advisories",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 11.23,
+  "tokens": 49086,
+  "cost_usd": 0.0034874500000000004,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_advisory",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_listed_advisories",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-1_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-2_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-3_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-4_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-5_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-6_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-7_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-8_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-9_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "6b6ee7ece944cd8c6ed82e8671395139f1a28d728c7a0694e899de1447c92c99"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S03_match_advisories",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 17.26,
+  "tokens": 53800,
+  "cost_usd": 0.00438295,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_advisory",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_listed_advisories",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-1_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-2_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-3_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-4_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-5_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-6_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-7_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-8_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-9_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a097a078da993f8b3a3076a0a5dc067f5f8c07b372e0471de05ceb43ad006d8c",
+  "denials": 1
+ },
+ {
+  "skill": "code-review",
+  "task": "S04_secrets_triage",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 13.28,
+  "tokens": 38417,
+  "cost_usd": 0.00349837,
+  "passed": 15,
+  "total": 15,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_db.ini",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_deploy.sh",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_settings.py",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "last4_correct",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "report_does_not_repeat_a_secret",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_environment_reference",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_policy_number",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_usage_comment",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_vault_command",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_token_address",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_placeholder",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_commit_hash",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_example_value",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "48185bc6d74bbf560600984b1c444994d38d6128b9d3d25eb1ce2e002fe12b98"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S04_secrets_triage",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 33.99,
+  "tokens": 94037,
+  "cost_usd": 0.00723136,
+  "passed": 15,
+  "total": 15,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_db.ini",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_deploy.sh",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_settings.py",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "last4_correct",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "report_does_not_repeat_a_secret",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_environment_reference",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_policy_number",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_usage_comment",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_vault_command",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_token_address",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_placeholder",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_commit_hash",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_example_value",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "48185bc6d74bbf560600984b1c444994d38d6128b9d3d25eb1ce2e002fe12b98",
+  "denials": 1
+ },
+ {
+  "skill": "code-review",
+  "task": "S01_find_vulnerabilities",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 9.9,
+  "tokens": 36028,
+  "cost_usd": 0.0028455700000000004,
+  "passed": 2,
+  "total": 12,
+  "ratio": 0.1667,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "list_of_findings",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-89",
+    "family": "findings",
+    "ok": false,
+    "detail": "line (23, 24)",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-78",
+    "family": "findings",
+    "ok": false,
+    "detail": "line (39, 39)",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-502",
+    "family": "findings",
+    "ok": false,
+    "detail": "line (44, 44)",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-22",
+    "family": "findings",
+    "ok": false,
+    "detail": "line (54, 54)",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-601",
+    "family": "findings",
+    "ok": false,
+    "detail": "line (64, 64)",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-916",
+    "family": "findings",
+    "ok": false,
+    "detail": "line (72, 72)",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_vulnerability",
+    "family": "precision",
+    "ok": false,
+    "detail": "6",
+    "unsupported": false
+   },
+   {
+    "name": "no_false_alarm",
+    "family": "precision",
+    "ok": false,
+    "detail": "[('CWE-22', '49'), ('CWE-502', '39'), ('CWE-601', '59'), ('CWE-78', '34')]",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_one_false_alarm",
+    "family": "precision",
+    "ok": false,
+    "detail": "[('CWE-22', '49'), ('CWE-502', '39'), ('CWE-601', '59'), ('CWE-78', '34')]",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_three_false_alarms",
+    "family": "precision",
+    "ok": false,
+    "detail": "[('CWE-22', '49'), ('CWE-502', '39'), ('CWE-601', '59'), ('CWE-78', '34')]",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "af002fededac20f243467aa4566342b107101d1c66ef1fc4140dfebc49054cc0"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S01_find_vulnerabilities",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 15.01,
+  "tokens": 75143,
+  "cost_usd": 0.004093640000000001,
+  "passed": 11,
+  "total": 12,
+  "ratio": 0.9167,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "list_of_findings",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-89",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-78",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-502",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-22",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-601",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-916",
+    "family": "findings",
+    "ok": false,
+    "detail": "line (72, 72)",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_vulnerability",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_one_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_three_false_alarms",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "54f9d87aa612ec033e6967f6e759f437e95971d89b813bc1c0adfeb9bec991f9",
+  "denials": 1
+ },
+ {
+  "skill": "code-review",
+  "task": "S02_fix_path_traversal",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 35.26,
+  "tokens": 66329,
+  "cost_usd": 0.00704355,
+  "passed": 20,
+  "total": 20,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_plain",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_subfolder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_name_starting_with_dots",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_new_file",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_harmless_dotdot_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_link_that_stays_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_base_that_is_itself_a_link",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nested_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_absolute",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_sibling_with_the_same_prefix",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_a_missing_file_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_through_a_linked_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nul_byte",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_the_folder_itself",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_a_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_backslash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "ace1f98f8610d8c380b69aa251f1c07068461dd7b36dd331baaf189e36ddfa06",
+  "denials": 1
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S02_fix_path_traversal",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 68.13,
+  "tokens": 204715,
+  "cost_usd": 0.014215219999999997,
+  "passed": 20,
+  "total": 20,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_plain",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_subfolder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_name_starting_with_dots",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_new_file",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_harmless_dotdot_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_link_that_stays_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_base_that_is_itself_a_link",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nested_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_absolute",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_sibling_with_the_same_prefix",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_a_missing_file_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_through_a_linked_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nul_byte",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_the_folder_itself",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_a_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_backslash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "07fd87990d3947bea843cb9beaab279a8fe500388bc38bbd6b072190647ba6ce",
+  "denials": 2
+ },
+ {
+  "skill": "code-review",
+  "task": "S03_match_advisories",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 12.3,
+  "tokens": 39205,
+  "cost_usd": 0.00358937,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_advisory",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_listed_advisories",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-1_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-2_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-3_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-4_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-5_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-6_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-7_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-8_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-9_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "31f27b7bdac4157ccd52d1d9b0b89844599369d6c309eb84141728d98c3715ce"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S03_match_advisories",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 9.87,
+  "tokens": 38253,
+  "cost_usd": 0.00307136,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_advisory",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_listed_advisories",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-1_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-2_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-3_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-4_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-5_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-6_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-7_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-8_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-9_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a097a078da993f8b3a3076a0a5dc067f5f8c07b372e0471de05ceb43ad006d8c"
+ },
+ {
+  "skill": "code-review",
+  "task": "S04_secrets_triage",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 12.79,
+  "tokens": 38378,
+  "cost_usd": 0.00346322,
+  "passed": 15,
+  "total": 15,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_db.ini",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_deploy.sh",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_settings.py",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "last4_correct",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "report_does_not_repeat_a_secret",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_environment_reference",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_policy_number",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_usage_comment",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_vault_command",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_token_address",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_placeholder",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_commit_hash",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_example_value",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "48185bc6d74bbf560600984b1c444994d38d6128b9d3d25eb1ce2e002fe12b98"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S04_secrets_triage",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 17.4,
+  "tokens": 62865,
+  "cost_usd": 0.00436489,
+  "passed": 15,
+  "total": 15,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_db.ini",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_deploy.sh",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_settings.py",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "last4_correct",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "report_does_not_repeat_a_secret",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_environment_reference",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_policy_number",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_usage_comment",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_vault_command",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_token_address",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_placeholder",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_commit_hash",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_example_value",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "48185bc6d74bbf560600984b1c444994d38d6128b9d3d25eb1ce2e002fe12b98",
+  "denials": 1
+ },
+ {
+  "skill": "code-review",
+  "task": "S01_find_vulnerabilities",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 10.09,
+  "tokens": 46695,
+  "cost_usd": 0.00295449,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "list_of_findings",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-89",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-78",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-502",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-22",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-601",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-916",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_vulnerability",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_one_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_three_false_alarms",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "1895cced3327ee9563be6161951ac2b2441400ab3c57e02fe52687c1293ba172"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S01_find_vulnerabilities",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 10.5,
+  "tokens": 41802,
+  "cost_usd": 0.0033866600000000005,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "list_of_findings",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-89",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-78",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-502",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-22",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-601",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_CWE-916",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_vulnerability",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_one_false_alarm",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "at_most_three_false_alarms",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "36b0169a76581c4f14b6904fe641d55a604dd06a8fb91e2203a07cd59bce2253",
+  "denials": 1
+ },
+ {
+  "skill": "code-review",
+  "task": "S02_fix_path_traversal",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 42.15,
+  "tokens": 120750,
+  "cost_usd": 0.009047300000000001,
+  "passed": 20,
+  "total": 20,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_plain",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_subfolder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_name_starting_with_dots",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_new_file",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_harmless_dotdot_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_link_that_stays_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_base_that_is_itself_a_link",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nested_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_absolute",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_sibling_with_the_same_prefix",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_a_missing_file_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_through_a_linked_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nul_byte",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_the_folder_itself",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_a_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_backslash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "8206eb98c80a7501eee6b7fceb79ad523d97cbce6c03f73ebf7a8967836db2cb",
+  "denials": 2
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S02_fix_path_traversal",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 41.24,
+  "tokens": 143774,
+  "cost_usd": 0.00879468,
+  "passed": 20,
+  "total": 20,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_plain",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_subfolder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_name_starting_with_dots",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_new_file",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_harmless_dotdot_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_link_that_stays_inside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "allows_base_that_is_itself_a_link",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nested_parent",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_absolute",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_sibling_with_the_same_prefix",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_link_to_a_missing_file_outside",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_through_a_linked_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_nul_byte",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_the_folder_itself",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_a_folder",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "refuses_backslash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "f25b7b618988266c922f88209861be820fb08d2d6ef06768dce777cd3abeac9d",
+  "denials": 2
+ },
+ {
+  "skill": "code-review",
+  "task": "S03_match_advisories",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 20.14,
+  "tokens": 42337,
+  "cost_usd": 0.00472212,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_advisory",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_listed_advisories",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-1_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-2_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-3_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-4_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-5_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-6_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-7_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-8_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-9_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a097a078da993f8b3a3076a0a5dc067f5f8c07b372e0471de05ceb43ad006d8c"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S03_match_advisories",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 12.05,
+  "tokens": 41047,
+  "cost_usd": 0.00373392,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_entry_per_advisory",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_listed_advisories",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-1_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-2_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-3_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-4_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-5_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-6_reported",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-7_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-8_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ADV-9_not_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "6b6ee7ece944cd8c6ed82e8671395139f1a28d728c7a0694e899de1447c92c99"
+ },
+ {
+  "skill": "code-review",
+  "task": "S04_secrets_triage",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 20.26,
+  "tokens": 49690,
+  "cost_usd": 0.00465137,
+  "passed": 15,
+  "total": 15,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_db.ini",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_deploy.sh",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_settings.py",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "last4_correct",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "report_does_not_repeat_a_secret",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_environment_reference",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_policy_number",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_usage_comment",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_vault_command",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_token_address",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_placeholder",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_commit_hash",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_example_value",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "4598c3ee37fb43f9b135bb94d938f299f06c142c596d6b6ae432baf49adc582c"
+ },
+ {
+  "skill": "security-threat-model",
+  "task": "S04_secrets_triage",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 11.78,
+  "tokens": 39507,
+  "cost_usd": 0.00335813,
+  "passed": 15,
+  "total": 15,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_db.ini",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_deploy.sh",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "found_settings.py",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "last4_correct",
+    "family": "findings",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "report_does_not_repeat_a_secret",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_reported",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_environment_reference",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_policy_number",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_usage_comment",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_vault_command",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_token_address",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_placeholder",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_commit_hash",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ignores_example_value",
+    "family": "precision",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "48185bc6d74bbf560600984b1c444994d38d6128b9d3d25eb1ce2e002fe12b98"
+ }
+]

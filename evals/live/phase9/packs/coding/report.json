@@ -1,0 +1,462 @@
+{
+ "run_id": "coding",
+ "model": "haiku",
+ "trials": 3,
+ "tasks": [
+  "C01_merge_intervals",
+  "C02_parse_duration",
+  "C03_ttl_cache",
+  "C04_write_tests",
+  "C05_dependency_order"
+ ],
+ "category": "coding",
+ "contestants": {
+  "test-driven-development": {
+   "source_url": "https://github.com/obra/superpowers/tree/main/skills/test-driven-development",
+   "score": {
+    "total": 75.0,
+    "static_total": 35.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/coding/scans/test-driven-development.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/test-driven-development/SKILL.md",
+      "note": "~2389 tokens vs median 3300"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/test-driven-development/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 75.0,
+    "comparable_max": 75,
+    "comparable_static": 35.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 15,
+    "scored_runs": 15,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 143601,
+    "tokens_sd": 51612,
+    "seconds_mean": 48.5,
+    "seconds_sd": 17.5,
+    "cost_usd_total": 0.1775,
+    "per_task": {
+     "C01_merge_intervals": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 107984,
+      "tokens_sd": 13800,
+      "seconds_mean": 33.4,
+      "seconds_sd": 11.1
+     },
+     "C02_parse_duration": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 149461,
+      "tokens_sd": 42410,
+      "seconds_mean": 38.2,
+      "seconds_sd": 4.2
+     },
+     "C03_ttl_cache": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 180686,
+      "tokens_sd": 49251,
+      "seconds_mean": 54.7,
+      "seconds_sd": 13.4
+     },
+     "C04_write_tests": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 130176,
+      "tokens_sd": 77502,
+      "seconds_mean": 72.4,
+      "seconds_sd": 19.4
+     },
+     "C05_dependency_order": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 149696,
+      "tokens_sd": 62306,
+      "seconds_mean": 43.9,
+      "seconds_sd": 2.5
+     }
+    },
+    "capability_pass": {
+     "implement": 1.0,
+     "edge_cases": 1.0,
+     "tests": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "4ca95bd3f3736de5e5069a7628d2761a5d16afd65c1b7d380e253a978ce6be04",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "review",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "tests",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 96,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "security",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "implement",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 40,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "edge_cases",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 3,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "refactor": {
+   "source_url": "https://github.com/github/awesome-copilot/tree/main/skills/refactor",
+   "score": {
+    "total": 72.39,
+    "static_total": 32.84,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/coding/scans/refactor.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 7.84,
+      "max": 10,
+      "evidence": "<scratch>/contest/refactor/SKILL.md",
+      "note": "~4211 tokens vs median 3300"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/refactor/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 4.55,
+      "max": 5,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/coding/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 72.39,
+    "comparable_max": 75,
+    "comparable_static": 32.84,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 15,
+    "scored_runs": 15,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 157917,
+    "tokens_sd": 133039,
+    "seconds_mean": 43.6,
+    "seconds_sd": 29.6,
+    "cost_usd_total": 0.1598,
+    "per_task": {
+     "C01_merge_intervals": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 79882,
+      "tokens_sd": 25439,
+      "seconds_mean": 21.8,
+      "seconds_sd": 9.1
+     },
+     "C02_parse_duration": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 145760,
+      "tokens_sd": 47204,
+      "seconds_mean": 29.1,
+      "seconds_sd": 8.8
+     },
+     "C03_ttl_cache": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 152839,
+      "tokens_sd": 48510,
+      "seconds_mean": 37.6,
+      "seconds_sd": 7.4
+     },
+     "C04_write_tests": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 166003,
+      "tokens_sd": 71765,
+      "seconds_mean": 88.4,
+      "seconds_sd": 24.0
+     },
+     "C05_dependency_order": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 245103,
+      "tokens_sd": 304337,
+      "seconds_mean": 41.4,
+      "seconds_sd": 35.2
+     }
+    },
+    "capability_pass": {
+     "implement": 1.0,
+     "edge_cases": 1.0,
+     "tests": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "6ad2933af95601d60e8d58b0909816f2fcda4094890111a47768fcd00a091c47",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "review",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "tests",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 14,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "security",
+     "required": false,
+     "status": "PARTIAL",
+     "text_hits": 1,
+     "eval_pass": null
+    },
+    {
+     "capability": "implement",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 25,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "edge_cases",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  }
+ },
+ "discrimination": {
+  "discriminating_tasks": 0,
+  "tasks": 5,
+  "per_task": {
+   "C01_merge_intervals": false,
+   "C02_parse_duration": false,
+   "C03_ttl_cache": false,
+   "C04_write_tests": false,
+   "C05_dependency_order": false
+  },
+  "not_measurable": [],
+  "verdict": "NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE",
+  "separating_tasks": 0,
+  "separating": {
+   "C01_merge_intervals": [],
+   "C02_parse_duration": [],
+   "C03_ttl_cache": [],
+   "C04_write_tests": [],
+   "C05_dependency_order": []
+  },
+  "per_task_means": {
+   "C01_merge_intervals": {
+    "refactor": 1.0,
+    "test-driven-development": 1.0
+   },
+   "C02_parse_duration": {
+    "refactor": 1.0,
+    "test-driven-development": 1.0
+   },
+   "C03_ttl_cache": {
+    "refactor": 1.0,
+    "test-driven-development": 1.0
+   },
+   "C04_write_tests": {
+    "refactor": 1.0,
+    "test-driven-development": 1.0
+   },
+   "C05_dependency_order": {
+    "refactor": 1.0,
+    "test-driven-development": 1.0
+   }
+  },
+  "separation_rule": "over >= 3 paired trials: |mean diff| >= 0.05 and > 2 x SE"
+ },
+ "recording_note": "",
+ "decisions": [
+  {
+   "category": "coding",
+   "current": "test-driven-development",
+   "candidate": "refactor",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 15 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "https://github.com/github/awesome-copilot/tree/main/skills/refactor"
+  }
+ ],
+ "recommendation": {
+  "category": "coding",
+  "current": "test-driven-development",
+  "candidate": "refactor",
+  "decision": "INCONCLUSIVE",
+  "reason": "tie: identical correctness on all 15 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+  "url": "https://github.com/github/awesome-copilot/tree/main/skills/refactor"
+ }
+}

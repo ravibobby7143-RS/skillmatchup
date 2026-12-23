@@ -1,0 +1,86 @@
+{
+ "skill": "frontend-design",
+ "task": "F04_data_table",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 28.7,
+ "tokens": 64312,
+ "cost_usd": 0.006428650000000001,
+ "passed": 10,
+ "total": 10,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "one_table",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "caption",
+   "family": "structure",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "two_header_rows_in_thead",
+   "family": "structure",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "group_headers_span_their_columns",
+   "family": "structure",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "group_scope",
+   "family": "structure",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "region_header_spans_both_rows",
+   "family": "structure",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "column_headers_scoped",
+   "family": "structure",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row_headers_scoped",
+   "family": "structure",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "numbers_with_thousands_separator",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "zero_is_not_missing",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "8b5a512e3413cac31b5bd21da2e3302318834cf1396c7d247e61102aea8430b2",
+ "denials": 1
+}

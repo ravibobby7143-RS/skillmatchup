@@ -1,0 +1,28 @@
+{
+  "invoice": "INV-2041",
+  "date": "2026-03-09",
+  "due_date": "2026-04-08",
+  "total": 1410.5,
+  "lines": [
+    {
+      "description": "Monitor arm, dual",
+      "qty": 10,
+      "amount": 1050.0
+    },
+    {
+      "description": "Docking station (refurbished)",
+      "qty": 3,
+      "amount": 285.5
+    },
+    {
+      "description": "On-site setup",
+      "qty": 2,
+      "amount": 120.0
+    },
+    {
+      "description": "Credit: late delivery",
+      "qty": 1,
+      "amount": -45.0
+    }
+  ]
+}

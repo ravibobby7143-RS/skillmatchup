@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 10409,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-57f55e2ab0fa",
+ "total_cost_usd": 0.0626594,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 11143,
+  "cache_read_input_tokens": 41674,
+  "output_tokens": 1390,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11143,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1390,
+   "cacheReadInputTokens": 41674,
+   "cacheCreationInputTokens": 11143,
+   "webSearchRequests": 0,
+   "costUSD": 0.0626594,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11143,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added Kai, Lane and Morgan to the Staff sheet as rows 12\u201314 and saved the result as `out.xlsx`. I reopened `out.xlsx` and checked the three range changes and the row count. I did not run the skill's `recalc.py` step, and I did not check that the new rows keep the existing cell formatting.\n\n- **Defined name:** `StaffNames` now points to `Staff!$A$2:$A$14`.\n- **Dept dropdown:** the data validation now covers `B2:B14`.\n- **Salary highlight:** the conditional formatting (greater than 100000) now covers `C2:C14`.\n\nI changed nothing else, including the Stats sheet.",
+ "ttft_ms": 1271,
+ "type": "result",
+ "duration_ms": 11269,
+ "uuid": "redacted-8ce1cf3de4ca",
+ "ttft_stream_ms": 819,
+ "time_to_request_ms": 28,
+ "first_content_frame_ms": 819,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

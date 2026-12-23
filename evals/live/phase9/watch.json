@@ -1,0 +1,113 @@
+{
+ "what": "launchd watch + notifications, live",
+ "macos": "27.2.1",
+ "passed": true,
+ "steps": [
+  {
+   "step": "nothing installed before",
+   "ok": true,
+   "at": "2026-12-22T19:56:53+00:00",
+   "plist": false,
+   "loaded": false
+  },
+  {
+   "step": "install (daily)",
+   "ok": true,
+   "at": "2026-12-22T19:56:54+00:00",
+   "rc": 0,
+   "plist": true,
+   "loaded": true,
+   "calendar": "daily 15:01",
+   "digest_ran_at_install": false
+  },
+  {
+   "step": "forced run writes a change digest, one notification",
+   "ok": true,
+   "at": "2026-12-22T19:58:18+00:00",
+   "rc": 0,
+   "changes": 15,
+   "kinds": [
+    "deprecation",
+    "new_candidate",
+    "security_scan"
+   ],
+   "reported": "sent",
+   "macos_banners": 1
+  },
+  {
+   "step": "second forced run is silent",
+   "ok": true,
+   "at": "2026-12-22T19:59:29+00:00",
+   "rc": 0,
+   "changes": 0,
+   "macos_banners": 0,
+   "digest_file_unchanged": true
+  },
+  {
+   "step": "launchd starts the run at the calendar time by itself",
+   "ok": true,
+   "at": "2026-12-22T20:02:11+00:00",
+   "reason": "scheduled",
+   "seconds_after_the_time": 70.2,
+   "changes": 0
+  },
+  {
+   "step": "missed runs are made up once at load",
+   "ok": true,
+   "at": "2026-12-22T20:03:20+00:00",
+   "reason": "catch-up",
+   "missed_days": 3
+  },
+  {
+   "step": "loading again does not run twice",
+   "ok": true,
+   "at": "2026-12-22T20:03:30+00:00",
+   "job_started": true,
+   "digest_ran": false
+  },
+  {
+   "step": "quiet hours: the change is written, no notification",
+   "ok": true,
+   "at": "2026-12-22T20:04:40+00:00",
+   "changes": 1,
+   "macos_banners": 0,
+   "reported": "quiet hours",
+   "digest_written": true
+  },
+  {
+   "step": "notifications off: the change is written, no notification",
+   "ok": true,
+   "at": "2026-12-22T20:05:55+00:00",
+   "changes": 1,
+   "macos_banners": 0,
+   "reported": "off"
+  },
+  {
+   "step": "change to weekly in place",
+   "ok": true,
+   "at": "2026-12-22T20:05:56+00:00",
+   "rc": 0
+  },
+  {
+   "step": "status",
+   "ok": true,
+   "at": "2026-12-22T20:05:57+00:00",
+   "rc": 0
+  },
+  {
+   "step": "uninstall leaves nothing",
+   "ok": true,
+   "at": "2026-12-22T20:05:57+00:00",
+   "rc": 0,
+   "plist": false,
+   "loaded": false,
+   "in_launchctl_list": false
+  },
+  {
+   "step": "uninstall again is harmless",
+   "ok": true,
+   "at": "2026-12-22T20:05:57+00:00",
+   "rc": 0
+  }
+ ]
+}

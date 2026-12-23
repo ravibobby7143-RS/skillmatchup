@@ -1,0 +1,167 @@
+{
+ "duration_api_ms": 14193,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-dde1a36cabc0",
+ "total_cost_usd": 0.08123159999999999,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 10697,
+  "cache_read_input_tokens": 282596,
+  "output_tokens": 1016,
+  "output_tokens_details": {
+   "thinking_tokens": 23
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10697,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 1016,
+   "cacheReadInputTokens": 282596,
+   "cacheCreationInputTokens": 10697,
+   "webSearchRequests": 0,
+   "costUSD": 0.08123159999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 23,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10697,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "### \ud83d\udcca Spreadsheet \u2014 \u26d4 not deliverable\n\nI wrote the formulas to `out.xlsx`, but the required recalculation check didn't run. `recalc.py` exited with \"LibreOffice not found\" because there is no `soffice` on this machine. The file isn't verified, and it has no cached values until Excel or LibreOffice opens and recalculates it.\n\n**What changed in `out.xlsx`, sheet `Ratios`:**\n- C2:C6 now use `=IF(Bn=0,0,An/Bn)`. For example, C2 is `=IF(B2=0,0,A2/B2)`.\n- They are still formulas, not typed values.\n- Rows 4 and 6, where B is 0, should now return 0 instead of `#DIV/0!`. I haven't seen those results computed.\n- I changed nothing else, and the header and the A and B columns are untouched.\n\n**What I checked:** I reloaded `out.xlsx` and confirmed the five formula strings above. I did not evaluate them.\n\nTo finish verification, install LibreOffice and run `uv run ./skill/scripts/recalc.py out.xlsx`, or open `out.xlsx` in Excel and check C4 and C6.",
+ "ttft_ms": 2337,
+ "type": "result",
+ "duration_ms": 44932,
+ "uuid": "redacted-a0f0542d0ba3",
+ "ttft_stream_ms": 2091,
+ "time_to_request_ms": 245,
+ "time_to_request_phases_ms": {
+  "other": 2,
+  "system_prompt": 194,
+  "resume_other": 0,
+  "process_user_input": 0,
+  "input_attachments": 3,
+  "input_hooks": 2,
+  "conversation_append": 0,
+  "tool_pool_refresh": 2,
+  "init_message": 1,
+  "init_frame_send": 0,
+  "engine_pickup": 1,
+  "loop_entry": 3,
+  "message_prep": 7,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 7,
+  "query_setup": 1,
+  "model_gates": 0,
+  "tool_schema_build": 5,
+  "message_normalization": 1,
+  "client_creation": 1,
+  "request_build": 14
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 30,
+ "time_to_request_cpu_ms": 234,
+ "time_to_request_major_faults": 1316,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 40,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 0,
+  "ambient_wait_ms": 0,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 0,
+  "placement_ms": 1,
+  "render_ms": 4,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 1,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 10,
+  "headers_ms": 0,
+  "cache_break_record_ms": 2,
+  "plans_ms": 0,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 1,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 2091,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

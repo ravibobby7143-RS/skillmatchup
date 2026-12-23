@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 19937,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00474619,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 11583,
+  "cache_read_input_tokens": 19149,
+  "output_tokens": 4475,
+  "output_tokens_details": {
+   "thinking_tokens": 2716
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11583,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 4475,
+   "cacheReadInputTokens": 19149,
+   "cacheCreationInputTokens": 11583,
+   "webSearchRequests": 0,
+   "costUSD": 0.00474619,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2716,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11583,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote the accessible version to `out.html` in the current directory. The form action, field names, radio values, visible texts, and both images are unchanged.\n\nWhat changed:\n- **Page:** `lang=\"en\"`, a real `<title>` (\"Create your account\"), and the heading is now a real `<h1>` instead of a styled `div`.\n- **Labels:** each text, email, and password field has a `<label for>` tied to its id. The placeholders are kept, but they are not relied on as labels.\n- **Radio group:** the two plan options sit in a `<fieldset>` with a `<legend>` of \"Plan\", and each radio is wrapped in its own `<label>`.\n- **Email error:** the error div has an id, and the email field has `aria-describedby` pointing to it and `aria-invalid=\"true\"`.\n- **Input types and autocomplete:** email uses `type=\"email\"` with `autocomplete=\"email\"`, name uses `autocomplete=\"name\"`, and password uses `autocomplete=\"new-password\"`.\n- **Submit:** the `onclick` div is now a `<button type=\"submit\">`, so Enter and keyboard submission work.\n- **Images:** `divider.png` has `alt=\"\"` so it is treated as decorative. `team.jpg` has `alt=\"Team photo\"`.\n\nThings to check:\n- **Team photo alt text:** I could not view the image, so `alt=\"Team photo\"` is a placeholder. Replace it with a sentence describing who is pictured, if the photo carries information.\n- **Error message:** it is still always visible, and the email field is always marked invalid, as in the original markup. If the error should appear only after a failed submit, that needs server-side or script logic, which I did not add.\n- **Styling:** no CSS was added, so focus styling and contrast depend on the browser defaults or a stylesheet you add later.",
+ "ttft_ms": 832,
+ "type": "result",
+ "duration_ms": 20069,
+ "uuid": "redacted-0049720a7e81",
+ "ttft_stream_ms": 585,
+ "time_to_request_ms": 35,
+ "first_content_frame_ms": 586,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,71 @@
+{
+ "skill": "office_xlsx_manipulation",
+ "task": "T09_bar_chart",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 61.52,
+ "tokens": 641507,
+ "cost_usd": 0.01206424,
+ "passed": 8,
+ "total": 8,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "chart_exists",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "is_bar_chart",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "chart_series_revenue",
+   "family": "formatting",
+   "ok": true,
+   "detail": "expects Sales!C2:C11",
+   "unsupported": false
+  },
+  {
+   "name": "data_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "6a40e3617e3988091f6d548a04b2be505bad90eae7254e43fe311bd51187fe9a"
+}

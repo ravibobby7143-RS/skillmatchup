@@ -1,0 +1,113 @@
+{
+ "skill": "office_xlsx_manipulation",
+ "task": "H07_commission_tiers",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 12.04,
+ "tokens": 61726,
+ "cost_usd": 0.004071419999999999,
+ "passed": 14,
+ "total": 14,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "commission_header",
+   "family": "values",
+   "ok": true,
+   "detail": "C1='Commission'",
+   "unsupported": false
+  },
+  {
+   "name": "commission_values_at_tier_boundaries",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "commission_follows_rates_table",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "commission_follows_sales",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_label",
+   "family": "values",
+   "ok": true,
+   "detail": "A10='Total'",
+   "unsupported": false
+  },
+  {
+   "name": "total_commission",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "money_format",
+   "family": "formatting",
+   "ok": true,
+   "detail": "['#,##0.00', '#,##0.00', '#,##0.00']",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "9c613f49172cdb6de5fa2fd56de0fe503db1ffb65be4e79beddeeb7a73c79d77"
+}

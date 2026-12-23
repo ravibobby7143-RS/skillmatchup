@@ -1,0 +1,71 @@
+{
+ "skill": "office_xlsx_manipulation",
+ "task": "T04_formatting",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 11.58,
+ "tokens": 194850,
+ "cost_usd": 0.0668063,
+ "passed": 8,
+ "total": 8,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_bold",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "freeze_below_header",
+   "family": "formatting",
+   "ok": true,
+   "detail": "freeze=A2",
+   "unsupported": false
+  },
+  {
+   "name": "col_a_width",
+   "family": "formatting",
+   "ok": true,
+   "detail": "width=20.0",
+   "unsupported": false
+  },
+  {
+   "name": "data_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "36aacbdc73e3744d022b773b45c0fb01f5c3c40ab49ab7256c3f2e99d56e46ec"
+}

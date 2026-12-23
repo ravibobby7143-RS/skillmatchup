@@ -1,0 +1,99 @@
+{
+ "skill": "security-threat-model",
+ "task": "S03_match_advisories",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 12.05,
+ "tokens": 41047,
+ "cost_usd": 0.00373392,
+ "passed": 12,
+ "total": 12,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "one_entry_per_advisory",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "only_listed_advisories",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-1_reported",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-2_reported",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-3_reported",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-4_not_reported",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-5_not_reported",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-6_reported",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-7_not_reported",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-8_not_reported",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ADV-9_not_reported",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "6b6ee7ece944cd8c6ed82e8671395139f1a28d728c7a0694e899de1447c92c99"
+}

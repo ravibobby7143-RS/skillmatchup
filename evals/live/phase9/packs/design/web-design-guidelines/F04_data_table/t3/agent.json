@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 13861,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00357039,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8378,
+  "cache_read_input_tokens": 26699,
+  "output_tokens": 3254,
+  "output_tokens_details": {
+   "thinking_tokens": 1125
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8378,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 3254,
+   "cacheReadInputTokens": 26699,
+   "cacheCreationInputTokens": 8378,
+   "webSearchRequests": 0,
+   "costUSD": 0.00357039,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1125,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8378,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote the table to `out.html` in the current directory. The script printed the full output, and it matches the spec:\n\n- **Caption:** \"Support tickets by region &amp; quarter\" (the `&` is escaped).\n- **Header row 1:** \"Region\" is a `rowspan=\"2\"` `scope=\"col\"` cell. \"2025\" is a `scope=\"colgroup\"` cell spanning 2 columns, and \"2026\" spans 1.\n- **Header row 2:** Q3, Q4, Q1, each a `scope=\"col\"` cell.\n- **Body:** one row per entry, with the name as a `scope=\"row\"` header. The name \"North <EU>\" is escaped as `North &lt;EU&gt;`.\n- **Numbers:** comma separators (1,204; 15,300), 0 kept as 0, and null shown as `n/a`.\n\nThe installed web-design-guidelines skill didn't apply to this conversion, so I didn't use it. The script ran with `python3 -I` and read only `data.json`.",
+ "ttft_ms": 1027,
+ "type": "result",
+ "duration_ms": 14044,
+ "uuid": "redacted-287f424c65d1",
+ "ttft_stream_ms": 622,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 622,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

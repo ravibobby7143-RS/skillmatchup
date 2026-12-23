@@ -1,0 +1,31 @@
+{
+ "auditor": "product",
+ "loop": 7,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "P10-G-1",
+   "phase": 10,
+   "severity": "low",
+   "title": "The refusal added for P10-F-4 names two places that often do not have the new commands: after a change of only a script or note file, neither `check` nor the newest digest has them",
+   "evidence": "Commit 2d1b2bc. cli.py cmd_trust (the P10-F-4 check) prints: 'SkillRadar read this skill again since; the folder now holds commit bbbb..., not the one you name. `skillradar check` or the newest digest has the commands for it'. A change of a file other than SKILL.md is not news (watchlist.same() hashes SKILL.md only), so no new digest is written and digest.txt keeps the old commit. `check` prints install commands only for the ONE best candidate of a topic you have no skill for (check._new_topics).\nReproduction (pytest, World/online fixtures, `digest --out digest.txt`): a finding with SKILL.md + run.py is told; the author changes run.py only (new commit b*40); 3 more daily digests, all silent; then the printed `trust add` is run.\n(1) You have a skill for the topic, raw and api: exit code 2 with the message above; `check` has no command for that skill; digest.txt does not contain the new commit.\n(2) Nothing installed, the finding was a later 'new trading skill' that is not the best one, raw: the same.\n(3) Case 2 with github.content=api: the daily look reads only SKILL.md again, so the copy is now incomplete and the answer is 'not a complete copy: 1 file(s) ... run.py (not read yet)'.\nControls: with an unchanged skill the old commands still work after 3 days in every variation. With nothing installed and the best skill, `check` does have the new command. When SKILL.md changed too, the newest digest had it in the variations tried.\nLow because nothing wrong is pinned and there is a way out: in raw mode the same command with the commit shown in the message works (exit code 0); in api mode it works after `discover trading --yes`.",
+   "fix": "In the refusal, print the full `trust add` command with the current commit, after a note to review the files again, instead of pointing to `check` or the digest. In api mode, read a told skill in full again when its folder's commit changed."
+  },
+  {
+   "id": "P10-G-2",
+   "phase": 10,
+   "severity": "low",
+   "title": "P10-F-4 remains in one variation: when the quota ends between the file list and the commit lookup, an old digest's command still pins newer files under the old commit without a warning",
+   "evidence": "Commit 2d1b2bc. cli.py cmd_trust checks only `if a.commit and (now := discovery.stored_commit(conn, d)) and now != a.commit`. stored_commit() returns '' when the commit of the re-read copy is not known, and the check is then skipped.\nReproduction (pytest, github.content=raw, the default): a/one/trading-best is told with commit a*40; the author changes SKILL.md and run.py (commit b*40); the next digest runs with 1 GitHub request left. Raw file downloads do not count against the quota, so both new files are stored, but the commit lookup fails. The digest says only 'trading discovery: only partly read, GitHub's hourly quota is used up'. State: stored_commit '' and the folder holds the new SKILL.md and the new run.py. The old printed `trust add ... --commit a*40 --yes` then returns 0, so the new files are recorded as commit a*40. With 2, 3, 4 or 5 requests left it is refused correctly (exit code 2).\nLow: it needs the quota to end at exactly that request, and trust add still lists the files and scans them.",
+   "fix": "When the folder is one of SkillRadar's own copies and its commit is unknown, refuse a --commit, or say that the commit of these files is not known and that the next online digest will look it up. stored_commit() should return different values for 'not our copy' and 'our copy, commit unknown'."
+  },
+  {
+   "id": "P10-G-3",
+   "phase": 10,
+   "severity": "low",
+   "title": "After a run with little quota, `schedule --status` gives two different numbers of unread search hits, and the watchlist's number of hits read can go down",
+   "evidence": "Commit 2d1b2bc. The line 'not read yet, the next runs take them' (watch.status) uses DiscoveryStats.waiting from topics.json (discovery.py:774, `h not in tried`). The watchlist part uses the count that watchlist.note_look computes since P10-F-1, which also subtracts hits whose latest re-read failed.\nReproduction (pytest, World with topic trading, one digest per 'day' with a set number of GitHub requests left):\n(a) 14 hits, raw, day 1 with 0 requests, day 2 with 7: the same `schedule --status` says 'trading: 11 search hit(s)' not read yet and 'nothing good enough so far: 4 of 14 search hits read' (11 + 4 = 15). On day 3, with 3 requests, it says '3 of 14' read.\n(b) 9 hits, raw, requests 60, 60, 60, 4: on day 3 it says 'none good enough: all 9 search hits read'. On day 4 it says 'nothing good enough so far: 5 of 9 search hits read ... the next runs go on', and the 'not read yet' line is missing, although only a re-read failed. On day 5, with 60 requests, it is 'all 9' again.\nIn sweeps with 0 to 15 requests on successive days and 3, 9 or 14 hits, the two numbers did not add up to the total on many of the low-quota days, in raw and api mode. No negative numbers any more, and 'none good enough' was never said on a run that was only partly read.",
+   "fix": "Use one count for both lines, for example the watchlist's own 'waiting' for topics on the list. Say separately when hits that were read before could not be read again: 'all 9 read; 4 could not be read again today'."
+  }
+ ]
+}

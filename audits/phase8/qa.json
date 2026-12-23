@@ -1,0 +1,71 @@
+{
+ "auditor": "qa",
+ "loop": 8,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "Q8-E-1",
+   "phase": 8,
+   "severity": "medium",
+   "title": "Reversed ranges (B13:B2) evaluate as empty: SUM gives 0, VLOOKUP #N/A, INDEX #REF!. Excel reads them as B2:B13, so a correct output fails definitively",
+   "evidence": "src/skillradar/evals/fxeval.py:_resolve_ref (about lines 186-196) iterates range(min_row, max_row+1) straight from range_boundaries() with no min/max swap. Probe with B2..B5=2..5 and A2..A5=k2..k5: =SUM(B5:B2) gives 0.0 (Excel 14), =SUM(C5:B2) gives 0.0, =COUNT(B5:B2) gives 0.0, =VLOOKUP(\"k3\",A5:C2,2,FALSE) gives #N/A (Excel 3), =SUMIF(B5:B2,\">2\") gives 0.0, =INDEX(B5:B2,1) gives #REF!. Through the shipped tasks: the H01 reference solution with Ledger!B14 set to =SUM(B13:B2) scores 0.8125 with 3 definite failures (total_covers_all_rows, report_total_follows, report_share_correct). T01 with B12 =SUM(B11:B2) scores 0.857, failing units_total_value definitively.",
+   "fix": "In _resolve_ref (and the column-range branch), normalise to (min(c1,c2), min(r1,r2), max(c1,c2), max(r1,r2)) before iterating. Optionally let _sum_pat accept the reversed spelling. Add tests."
+  },
+  {
+   "id": "Q8-E-2",
+   "phase": 8,
+   "severity": "medium",
+   "title": "A number criterion is matched through its 15-digit text form, so COUNTIF/SUMIF/SUMIFS against an equal non-terminating value returns 0",
+   "evidence": "fxeval.py _criteria: s = _fmt(crit) for int/float, then rnum = float(rhs). With A2 =1/3, A3 =2/3, B2:B3 = 10,20 and C1 =1/3: =COUNTIF(A2:A3,C1) gives 0.0, =SUMIF(A2:A3,C1,B2:B3) gives 0.0, =SUMIFS(B2:B3,A2:A3,1/3) gives 0.0. The same evaluator gives =MATCH(C1,A2:A3,0) = 1 and A2=C1 TRUE. Excel counts that row (1 / 10).",
+   "fix": "When crit is an int or float (not bool), use float(crit) as rnum with op '=' directly rather than going through _fmt. Keep the text path for string criteria."
+  },
+  {
+   "id": "Q8-E-3",
+   "phase": 8,
+   "severity": "medium",
+   "title": "A range used as the criteria argument is turned into its Python repr, so the result is 0",
+   "evidence": "fxeval.py _criteria calls str(crit) on a RangeVal. With A2:A4 = a,b,a, B2:B4 = 1,2,3, D2='a', D3='b': =COUNTIF(A2:A4,D2:D2) gives 0.0 (Excel 2). In E2, =SUMIF(A2:A4,D2:D3,B2:B4) gives 0.0 and =SUMIFS(B2:B4,A2:A4,D2:D3) gives 0.0. Excel shows 4 in E2, by spill in 365 or by implicit intersection in older versions.",
+   "fix": "In _criteria, unwrap a 1-value RangeVal to its value and raise Unsupported for a multi-cell RangeVal (spill or implicit intersection is not modelled)."
+  },
+  {
+   "id": "Q8-E-4",
+   "phase": 8,
+   "severity": "medium",
+   "title": "Relative defined names are resolved as absolute. T10 scores 1.0 on a workbook where Excel computes every tax as 0",
+   "evidence": "fxeval.py _defined_name/_resolve_ref resolve attr_text 'Inputs!B1' as a fixed cell. tasks.py:647 (_t10_check named_range_kept) strips '$', so it accepts a relative name. Reproduction: run the T10 reference solution, delete TaxRate and re-add it as DefinedName('TaxRate', attr_text='Inputs!B1'). score() = (13, 13, 1.0) with no failed checks. An isolated probe gives C5 = 400*TaxRate = 33.0. In a workbook file a definedName without $ is relative, stored as an offset from A1, so Excel resolves TaxRate in Calc!C5 to Inputs!D5, which is empty, and every tax cell C2:C5 is 0.",
+   "fix": "In the evaluator, raise Unsupported for a defined name whose reference has any relative part (no $ on a row or column), or resolve it relative to the calling cell. In _t10_check, require the absolute form Inputs!$B$1."
+  },
+  {
+   "id": "Q8-E-5",
+   "phase": 8,
+   "severity": "medium",
+   "title": "Array formulas (t=\"array\", loaded by openpyxl as ArrayFormula objects) fail checks definitively instead of being evaluated or marked Unsupported",
+   "evidence": "checks.py is_formula/value_check and fxeval.cell_value treat the ArrayFormula object as a hardcoded value. Reproduction: run the T01 reference, then set Sales!B12 = ArrayFormula('B12','=SUM(B2:B11)') and C12 likewise. The saved XML is <f t=\"array\" ref=\"B12\">SUM(B2:B11)</f>. Score is 0.714, with definite failures units_total_is_formula ('is not a formula (hardcoded <...ArrayFormula...>)'), revenue_total_is_formula, units_total_value and revenue_total_value. Excel computes 1258 and 14067.5, so a correct output fails 4 checks.",
+   "fix": "In Ctx/formula_check and Evaluator.cell_value, recognise ArrayFormula. For a single-cell ref, treat .text as the formula and evaluate it; for anything else raise Unsupported, so the check is INCONCLUSIVE rather than failed."
+  },
+  {
+   "id": "Q8-E-6",
+   "phase": 8,
+   "severity": "medium",
+   "title": "G0.2 '`ruff check` exits 0' fails at HEAD, but the gate checks only src and tests and reports PASS",
+   "evidence": "In a clean clone at 6ae52a5, `uv run --no-sync ruff check` prints 'Found 15 errors.' and exits 1: E702 in evals/fuzz/rollback_chain_spellings.py, a file added in e9cfd64. src/skillradar/gate.py:102 runs `ruff check src tests`, which passes. docs/ACCEPTANCE.md:12 says plain `ruff check` exits 0. pytest passes and `mypy src` reports no issues.",
+   "fix": "Fix the 15 E702 lines (or exclude evals/fuzz in [tool.ruff]), and make gate G0.2 run plain `ruff check` so it tests the frozen criterion as written."
+  },
+  {
+   "id": "Q8-E-7",
+   "phase": 8,
+   "severity": "low",
+   "title": "The bare \"<>\" criterion also excludes =\"\" cells, so an empty-text cell matches neither \"=\" nor \"<>\"",
+   "evidence": "fxeval.py _criteria: the \"=\" case (Q8-D-6) matches only None, while \"<>\" compares str(v) != '' and so also excludes \"\". Probe with A2:A4 = k2..k4 and A5 = =\"\": =COUNTIF(A2:A5,\"<>\") gives 3.0 and =COUNTIF(A2:A5,\"=\") gives 0.0, total 3 for 4 cells. In Excel these two criteria are complements: \"<>\" counts every cell that is not truly empty, =\"\" cells included, which is 4.",
+   "fix": "Handle s == \"<>\" like s == \"=\": return lambda v: v is not None. Add a test asserting COUNTIF(r,\"=\") + COUNTIF(r,\"<>\") = number of cells."
+  },
+  {
+   "id": "Q8-E-8",
+   "phase": 8,
+   "severity": "low",
+   "title": "Surviving mutants in the new guards and the decision rule",
+   "evidence": "Ran the full pytest suite against each mutant in a scratch clone (script <scratch>/p/mut.py, results in <scratch>/p/mut.out). Surviving: (a) fxeval.py _defined_name, `if ws.title == cur:` changed to `if True:`, and the raise Unsupported changed to `continue`. With the first mutant, a name scoped to sheet A is used on sheet B: B!C1 =X*10 gives 10.0 where Excel uses the global X and gives 20. The current code correctly raises Unsupported, but no test covers it. (b) checks.py _norm_formula: dropping the \"''\" to \"'\" unescape, and dropping '.' from the lookbehind (no test with an apostrophe or dot in a sheet name). (c) SUBTOTAL range check: 101<= changed to 100<=, <=111 changed to <=112, >=100 changed to >100. These only turn into Unsupported (or are equivalent), but they show the #VALUE! boundary at 100/112 is untested. (d) harness.py: K_SE 2.0 changed to 2.1. (e) The `/ 2 ** 0.5` to `/ 2` and `(n == 0 and diff == 0)` mutants already listed as open in the CHANGELOG. Killed: all Q8-D-2/3/4/6/7/8 guards, n<3, the >/>= and <=/< comparisons, K_SE 1.9, both thr = forms, the ka != kb check and the SE formula. Separately, INDEX(B2:B5,-1) gives #REF! where Excel gives #VALUE! for a negative index.",
+   "fix": "Add tests: a name scoped to another sheet plus a global name (expect Unsupported); a pattern check on a sheet name containing '' and '.'; SUBTOTAL(100,...) and SUBTOTAL(112,...) give #VALUE!; a decision case with diff between 2.0 and 2.1 SE. Make negative INDEX arguments raise #VALUE!."
+  }
+ ]
+}

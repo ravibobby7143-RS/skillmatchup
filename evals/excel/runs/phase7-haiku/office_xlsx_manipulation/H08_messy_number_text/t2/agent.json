@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 14106,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-1d4180ca6dd7",
+ "total_cost_usd": 0.00455,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12777,
+  "cache_read_input_tokens": 33880,
+  "output_tokens": 3310,
+  "output_tokens_details": {
+   "thinking_tokens": 1637
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12777,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 3310,
+   "cacheReadInputTokens": 33880,
+   "cacheCreationInputTokens": 12777,
+   "webSearchRequests": 0,
+   "costUSD": 0.00455,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1637,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12777,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the result as `out.xlsx` in the current directory. Column B now holds real numbers, and row 12 has the total.\n\n| Cell | Original text | Converted value | Format |\n|---|---|---|---|\n| B2 | `1,234.50` | 1234.5 | #,##0.00 |\n| B3 | `(300.00)` | -300 | #,##0.00 |\n| B4 | `$2,000` | 2000 | #,##0.00 |\n| B5 | `  45 ` | 45 | #,##0.00 |\n| B6 | `12.5%` | 0.125 | 0.00% |\n| B7 | `-7.25` | -7.25 | #,##0.00 |\n| B8 | `n/a` | empty | #,##0.00 |\n| B9 | `$(1,050.75)` | -1050.75 | #,##0.00 |\n| B10 | `-` | empty | #,##0.00 |\n| B11 | `0.10` | 0.1 | #,##0.00 |\n\n- **Total:** A12 is `Total` and B12 is `=SUM(B2:B11)`, formatted #,##0.00. The sum works out to 1,921.725, which Excel will calculate when the file opens.\n- **Column A:** unchanged.\n- **Percent cell:** I used the percent format for B6 (0.00%), so it displays as 12.50%. The other amounts use #,##0.00.",
+ "ttft_ms": 927,
+ "type": "result",
+ "duration_ms": 14835,
+ "uuid": "redacted-5cf81fee76ad",
+ "ttft_stream_ms": 553,
+ "time_to_request_ms": 29,
+ "first_content_frame_ms": 553,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,8 @@
+{
+ "uvx_checkout": true,
+ "uvx_wheel": true,
+ "tool_install": true,
+ "pipx": "NOT TESTED: pipx is not installed on this machine",
+ "python": "3.13.17",
+ "commit": "613589f"
+}

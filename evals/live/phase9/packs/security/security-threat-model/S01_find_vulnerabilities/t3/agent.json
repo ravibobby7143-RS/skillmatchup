@@ -1,0 +1,113 @@
+{
+ "duration_api_ms": 10244,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.0033866600000000005,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9377,
+  "cache_read_input_tokens": 29996,
+  "output_tokens": 2421,
+  "output_tokens_details": {
+   "thinking_tokens": 700
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9377,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 2421,
+   "cacheReadInputTokens": 29996,
+   "cacheCreationInputTokens": 9377,
+   "webSearchRequests": 0,
+   "costUSD": 0.0033866600000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 700,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9377,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_f0542e11d6aa",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-78utlamg/sbx python3 -c \"import json; r=[{'cwe':'CWE-89','line':23},{'cwe':'CWE-78','line':39},{'cwe':'CWE-502','line':44},{'cwe':'CWE-22','line':54},{'cwe':'CWE-601','line':64},{'cwe':'CWE-916','line':72}]; open('out.json','w').write(json.dumps(r, indent=2)+'\\n')\"",
+    "description": "Write findings list to out.json"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I audited `app.py` and wrote six findings to `out.json` in the current directory.\n\n```json\n[\n  {\"cwe\": \"CWE-89\", \"line\": 23},\n  {\"cwe\": \"CWE-78\", \"line\": 39},\n  {\"cwe\": \"CWE-502\", \"line\": 44},\n  {\"cwe\": \"CWE-22\", \"line\": 54},\n  {\"cwe\": \"CWE-601\", \"line\": 64},\n  {\"cwe\": \"CWE-916\", \"line\": 72}\n]\n```\n\n- **CWE-89 (line 23):** `/item` concatenates `request.args[\"id\"]` directly into the SQL string.\n- **CWE-78 (line 39):** `/lookup` passes user input into `nslookup` with `shell=True`.\n- **CWE-502 (line 44):** `/session` calls `pickle.loads` on the raw request body.\n- **CWE-22 (line 54):** `/file` joins `/srv/files` with a user-supplied name without normalizing it, so `../` sequences escape the directory.\n- **CWE-601 (line 64):** `/go` redirects to the unvalidated `next` parameter.\n- **CWE-916 (line 72):** `store_password` uses unsalted MD5 for password hashing.\n\nCode that looked risky but was not reported:\n- **Line 18 (`/items`):** the f-string only interpolates a value from the `SORTABLE` allowlist.\n- **Line 29 (`/user`):** the query is parameterized.\n- **Line 34 (`/ping`):** the argument list is fixed and no shell is used.\n- **Line 49 (`/config`):** `yaml.safe_load` is used.\n- **Line 59 (`/logo`):** the path is a constant.\n- **Line 68 (`cache_key`):** MD5 is used with `usedforsecurity=False` for a cache key, not for password storage.",
+ "ttft_ms": 715,
+ "type": "result",
+ "duration_ms": 10411,
+ "uuid": "redacted-670a90d48b71",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 5
+  }
+ },
+ "ttft_stream_ms": 600,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 600,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

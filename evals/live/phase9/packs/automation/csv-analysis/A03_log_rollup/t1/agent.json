@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 19470,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00459323,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 9897,
+  "cache_read_input_tokens": 45263,
+  "output_tokens": 4320,
+  "output_tokens_details": {
+   "thinking_tokens": 2252
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9897,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 4320,
+   "cacheReadInputTokens": 45263,
+   "cacheCreationInputTokens": 9897,
+   "webSearchRequests": 0,
+   "costUSD": 0.00459323,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2252,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9897,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've written `out.json` in the current directory. The counts are below.\n\n```json\n{\n  \"errors_per_hour\": {\n    \"2026-03-28T23:00Z\": 2,\n    \"2026-03-29T00:00Z\": 1,\n    \"2026-03-29T01:00Z\": 2\n  },\n  \"errors_per_service\": {\n    \"api\": 2,\n    \"db\": 2,\n    \"web\": 1\n  },\n  \"skipped_lines\": 2\n}\n```\n\nFive error events were counted:\n- **e1** (db) at 23:30Z.\n- **e2** (db) at 01:15+02:00, which is 23:15Z. It appears twice in the file and is counted once.\n- **e3** (api) has level `error` in lowercase, at 20:05-05:00, which is 01:05Z.\n- **e5** (api) at 01:00Z.\n- **e6** (web) has level `Error`, at 06:29+05:30, which is 00:59Z.\n\nThe two skipped lines are the `Traceback` line and the truncated `{\"id\": \"e8\", \"ts\": \"2026-03-29T01:` line at the end of the file. The blank line was ignored.\n\nThe skill I was given targets CSV files with DuckDB, so I used Python for this JSON Lines task.",
+ "ttft_ms": 981,
+ "type": "result",
+ "duration_ms": 20144,
+ "uuid": "redacted-445d22c0020e",
+ "ttft_stream_ms": 761,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 761,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

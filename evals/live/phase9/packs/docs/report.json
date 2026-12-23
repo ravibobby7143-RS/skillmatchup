@@ -1,0 +1,439 @@
+{
+ "run_id": "docs",
+ "model": "haiku",
+ "trials": 3,
+ "tasks": [
+  "D01_fill_template",
+  "D02_pdf_invoice",
+  "D03_accept_changes",
+  "D04_table_to_csv"
+ ],
+ "category": "docs",
+ "contestants": {
+  "docx": {
+   "source_url": "https://github.com/anthropics/skills/tree/main/skills/docx",
+   "score": {
+    "total": 60.89,
+    "static_total": 20.89,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 5,
+      "max": 15,
+      "evidence": "<scratch>/runs/docs/scans/docx.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 1, 'low': 5} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 7.89,
+      "max": 10,
+      "evidence": "<scratch>/contest/docx/SKILL.md",
+      "note": "~2324 tokens vs median 1834"
+     },
+     "spec_quality": {
+      "points": 8.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/docx/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 60.89,
+    "comparable_max": 75,
+    "comparable_static": 20.89,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 96821,
+    "tokens_sd": 26245,
+    "seconds_mean": 24.5,
+    "seconds_sd": 6.8,
+    "cost_usd_total": 0.078,
+    "per_task": {
+     "D01_fill_template": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 103270,
+      "tokens_sd": 8156,
+      "seconds_mean": 31.0,
+      "seconds_sd": 2.5
+     },
+     "D02_pdf_invoice": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 92046,
+      "tokens_sd": 10991,
+      "seconds_mean": 17.5,
+      "seconds_sd": 5.3
+     },
+     "D03_accept_changes": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 126108,
+      "tokens_sd": 26246,
+      "seconds_mean": 29.6,
+      "seconds_sd": 3.1
+     },
+     "D04_table_to_csv": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 65860,
+      "tokens_sd": 9547,
+      "seconds_mean": 19.8,
+      "seconds_sd": 1.3
+     }
+    },
+    "capability_pass": {
+     "edit": 1.0,
+     "tables": 1.0,
+     "extract": 1.0,
+     "tracked_changes": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "3a6f2ae949f9940b3c8b1a8d7632d0137655c22eb0bac3d328948c135feb8960",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "extract",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 7,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "edit",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 19,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "create",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 5,
+     "eval_pass": null
+    },
+    {
+     "capability": "tables",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 5,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "tracked_changes",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 17,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "word-document": {
+   "source_url": "https://github.com/practicalswan/agentic-skills/tree/main/word-document",
+   "score": {
+    "total": 71.66,
+    "static_total": 32.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 14,
+      "max": 15,
+      "evidence": "<scratch>/runs/docs/scans/word-document.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 1} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/word-document/SKILL.md",
+      "note": "~1344 tokens vs median 1834"
+     },
+     "spec_quality": {
+      "points": 8.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/word-document/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 4.66,
+      "max": 5,
+      "evidence": "<scratch>/runs/docs/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 71.66,
+    "comparable_max": 75,
+    "comparable_static": 32.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 93475,
+    "tokens_sd": 30125,
+    "seconds_mean": 26.3,
+    "seconds_sd": 9.9,
+    "cost_usd_total": 0.0791,
+    "per_task": {
+     "D01_fill_template": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 88662,
+      "tokens_sd": 5565,
+      "seconds_mean": 32.3,
+      "seconds_sd": 5.8
+     },
+     "D02_pdf_invoice": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 76491,
+      "tokens_sd": 3894,
+      "seconds_mean": 14.5,
+      "seconds_sd": 1.8
+     },
+     "D03_accept_changes": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 133239,
+      "tokens_sd": 38588,
+      "seconds_mean": 35.7,
+      "seconds_sd": 8.7
+     },
+     "D04_table_to_csv": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 75507,
+      "tokens_sd": 11519,
+      "seconds_mean": 22.8,
+      "seconds_sd": 3.4
+     }
+    },
+    "capability_pass": {
+     "edit": 1.0,
+     "tables": 1.0,
+     "extract": 1.0,
+     "tracked_changes": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "55267e17c378ef4b0a26af6ac4fcc432f760a177373e2c0c668bf31ad4a18139",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "extract",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 3,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "edit",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 3,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "create",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 9,
+     "eval_pass": null
+    },
+    {
+     "capability": "tables",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 5,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "tracked_changes",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  }
+ },
+ "discrimination": {
+  "discriminating_tasks": 0,
+  "tasks": 4,
+  "per_task": {
+   "D01_fill_template": false,
+   "D02_pdf_invoice": false,
+   "D03_accept_changes": false,
+   "D04_table_to_csv": false
+  },
+  "not_measurable": [],
+  "verdict": "NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE",
+  "separating_tasks": 0,
+  "separating": {
+   "D01_fill_template": [],
+   "D02_pdf_invoice": [],
+   "D03_accept_changes": [],
+   "D04_table_to_csv": []
+  },
+  "per_task_means": {
+   "D01_fill_template": {
+    "docx": 1.0,
+    "word-document": 1.0
+   },
+   "D02_pdf_invoice": {
+    "docx": 1.0,
+    "word-document": 1.0
+   },
+   "D03_accept_changes": {
+    "docx": 1.0,
+    "word-document": 1.0
+   },
+   "D04_table_to_csv": {
+    "docx": 1.0,
+    "word-document": 1.0
+   }
+  },
+  "separation_rule": "over >= 3 paired trials: |mean diff| >= 0.05 and > 2 x SE"
+ },
+ "recording_note": "",
+ "decisions": [
+  {
+   "category": "docs",
+   "current": "docx",
+   "candidate": "word-document",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 12 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "https://github.com/practicalswan/agentic-skills/tree/main/word-document"
+  }
+ ],
+ "recommendation": {
+  "category": "docs",
+  "current": "docx",
+  "candidate": "word-document",
+  "decision": "INCONCLUSIVE",
+  "reason": "tie: identical correctness on all 12 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+  "url": "https://github.com/practicalswan/agentic-skills/tree/main/word-document"
+ }
+}

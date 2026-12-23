@@ -1,0 +1,26 @@
+{
+ "started": "2026-12-22T14:05:30.363226+00:00",
+ "runner": "claude-cli",
+ "trials": 3,
+ "contestants": [
+  {
+   "label": "frontend-design",
+   "source_url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+   "skill_dir": "<scratch>/contest/frontend-design",
+   "tree_hash": "d43ace63d22e3502ab5c53b63138dafd0431ed5fd2fa63320285c8167ab27de6"
+  },
+  {
+   "label": "web-design-guidelines",
+   "source_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+   "skill_dir": "<scratch>/contest/web-design-guidelines",
+   "tree_hash": "31367f892daf8ff0601d34f5aa31c01b01a16a364591775e33d4c3342d30b999"
+  }
+ ],
+ "tasks": [
+  "F01_accessible_form",
+  "F02_css_tokens",
+  "F03_contrast_palette",
+  "F04_data_table"
+ ],
+ "model": "haiku"
+}

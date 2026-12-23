@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 11296,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-0ef974cec5f6",
+ "total_cost_usd": 0.0589839,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 9464,
+  "cache_read_input_tokens": 40079,
+  "output_tokens": 1710,
+  "output_tokens_details": {
+   "thinking_tokens": 77
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9464,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1710,
+   "cacheReadInputTokens": 40079,
+   "cacheCreationInputTokens": 9464,
+   "webSearchRequests": 0,
+   "costUSD": 0.0589839,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 77,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9464,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` with the new 'H1 Summary' sheet, but I couldn't recalculate it. LibreOffice isn't installed here, so the formulas have no cached values until you open the file in Excel. I haven't seen the computed numbers or checked for formula errors.\n\n- **Layout:** row 1 is Region / H1 Revenue. A2:A6 hold North, South, East, West, Central, the same order as 'Q1 Sales'. A7 is \"Total\".\n- **Revenue formulas:** each B2:B6 cell adds the Q1 figure to the matching Q2 figure, for example `='Q1 Sales'!B2+SUMIF('Q2 Sales'!$A$2:$A$6,A2,'Q2 Sales'!$B$2:$B$6)`. I matched Q2 by region name because 'Q2 Sales' lists the regions in a different order (West, Central, North, East, South).\n- **Total:** B7 is `=SUM(B2:B6)`.\n- **Quarter sheets:** I didn't change them.\n\nI used Calibri on the new sheet to match the rest of the workbook. The header and total rows are bold.",
+ "ttft_ms": 1076,
+ "type": "result",
+ "duration_ms": 12192,
+ "uuid": "redacted-5a81486066e9",
+ "ttft_stream_ms": 568,
+ "time_to_request_ms": 29,
+ "first_content_frame_ms": 569,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

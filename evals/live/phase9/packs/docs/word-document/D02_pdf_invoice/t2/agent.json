@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 12870,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00417964,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 10765,
+  "cache_read_input_tokens": 59374,
+  "output_tokens": 2863,
+  "output_tokens_details": {
+   "thinking_tokens": 741
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10765,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2863,
+   "cacheReadInputTokens": 59374,
+   "cacheCreationInputTokens": 10765,
+   "webSearchRequests": 0,
+   "costUSD": 0.00417964,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 741,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10765,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` in the current directory. The four line amounts sum to 1,410.50, matching the invoice total.\n\n- **invoice:** `INV-2041`\n- **date:** `2026-03-09` (printed as 09/03/2026; the page states dates are DD/MM/YYYY)\n- **due_date:** `2026-04-08` (printed as 08/04/2026)\n- **total:** `1410.5`\n- **lines**, in page order:\n  1. Monitor arm, dual: qty 10, amount 1050.0\n  2. Docking station (refurbished): qty 3, amount 285.5\n  3. On-site setup: qty 2, amount 120.0\n  4. Credit: late delivery: qty 1, amount -45.0 (printed as \"(45.00)\")\n\nThe \"Carried forward\" row at the bottom of page 1 and the \"Brought forward\" row at the top of page 2 (both 1,335.50) are excluded, as you asked.\n\nThe PDF is small and uses uncompressed text, so I read it by decompressing the content streams with Python's standard library. I didn't render the pages, so the reading order comes from the text positions in the PDF. The skill in `./skill` covers .docx files and didn't apply to this task.",
+ "ttft_ms": 1066,
+ "type": "result",
+ "duration_ms": 13268,
+ "uuid": "redacted-36f21bfe30fc",
+ "ttft_stream_ms": 658,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 658,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

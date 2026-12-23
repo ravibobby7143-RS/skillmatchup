@@ -1,0 +1,120 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "H09_unmerge_fill_down",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 27.67,
+ "tokens": 141058,
+ "cost_usd": 0.00747243,
+ "passed": 15,
+ "total": 15,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "flat_header",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "region_filled_on_every_row",
+   "family": "values",
+   "ok": true,
+   "detail": "regions ['North', 'North', 'North', 'South', 'South', 'East', 'East', 'East', 'East', 'West']",
+   "unsupported": false
+  },
+  {
+   "name": "product_lines_in_order",
+   "family": "values",
+   "ok": true,
+   "detail": "[('North', 'Apples', 10), ('North', 'Pears', 4), ('North', 'Plums', 7)]",
+   "unsupported": false
+  },
+  {
+   "name": "no_subtotal_or_total_rows",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "flat_has_no_merges",
+   "family": "formatting",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "total_label",
+   "family": "values",
+   "ok": true,
+   "detail": "E1='Total units'",
+   "unsupported": false
+  },
+  {
+   "name": "total_units_is_live_sum",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "report_merges_unchanged",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "27f6e170107c8871eed9326363f9f64f90e51ed6d7999c403ef57d4c2067a536"
+}

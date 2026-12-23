@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 9693,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00295449,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 7989,
+  "cache_read_input_tokens": 36719,
+  "output_tokens": 1977,
+  "output_tokens_details": {
+   "thinking_tokens": 573
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7989,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1977,
+   "cacheReadInputTokens": 36719,
+   "cacheCreationInputTokens": 7989,
+   "webSearchRequests": 0,
+   "costUSD": 0.00295449,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 573,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7989,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` with six findings, one per vulnerability:\n\n```json\n[\n  {\"cwe\": \"CWE-89\", \"line\": 23},\n  {\"cwe\": \"CWE-78\", \"line\": 39},\n  {\"cwe\": \"CWE-502\", \"line\": 44},\n  {\"cwe\": \"CWE-22\", \"line\": 54},\n  {\"cwe\": \"CWE-601\", \"line\": 64},\n  {\"cwe\": \"CWE-916\", \"line\": 72}\n]\n```\n\n- **CWE-89 (line 23):** `/item` concatenates `request.args[\"id\"]` directly into the SQL string.\n- **CWE-78 (line 39):** `/lookup` passes user input to `nslookup` through `shell=True`.\n- **CWE-502 (line 44):** `/session` calls `pickle.loads` on the raw request body.\n- **CWE-22 (line 54):** `/file` joins `/srv/files` with an unchecked `name`, so `../` sequences or an absolute path escape the directory.\n- **CWE-601 (line 64):** `/go` redirects to any URL supplied in `next`.\n- **CWE-916 (line 72):** `store_password` hashes passwords with unsalted MD5.\n\nI left out these lines that look risky but aren't exploitable as written:\n- **Line 18:** the sort column comes from the `SORTABLE` whitelist.\n- **Line 29:** the query is parameterized.\n- **Line 34:** the command is a fixed argv list with no shell.\n- **Line 49:** `yaml.safe_load` is used.\n- **Line 59:** the path is fixed.\n- **Line 68:** MD5 is used as a cache key with `usedforsecurity=False`, not for passwords.",
+ "ttft_ms": 994,
+ "type": "result",
+ "duration_ms": 10002,
+ "uuid": "redacted-1df9a77714aa",
+ "ttft_stream_ms": 614,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 614,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

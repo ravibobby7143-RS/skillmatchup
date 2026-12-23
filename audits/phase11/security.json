@@ -1,0 +1,15 @@
+{
+ "auditor": "security",
+ "loop": 5,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "S11-E-1",
+   "phase": 11,
+   "severity": "low",
+   "title": "The export's home-folder check does not see a Windows home path inside JSON, where every backslash is written twice",
+   "evidence": "scripts/export_public.sh:143 and :146 (commit a2c4663): the pattern '[A-Za-z]:\\\\Users\\\\[A-Za-z]' matches exactly one backslash on each side of 'Users', but recorded evidence is JSON, which writes two. Reproduced in my clone: added evals/live/phase11/zz.json, written with json.dump and holding a made-up Windows home path (drive C, folder Users, <user>, proj), committed it with a noreply author, and ran scripts/export_public.sh into a new folder. Output: 'files=1557 commits=1 remotes=0 identifier/secret hits=0', and `git show HEAD:evals/live/phase11/zz.json` in the export shows the path. Controls: the same path with forward slashes, and a macOS home path, in the same file both gave 'HIT: a home-folder path outside docs/tests: evals/live/phase11/zz.json' and no commit. The same Windows path in a .txt file with single backslashes is matched by the pattern (grep check only). docs/PUBLISH_PLAN.md says the export has 'No home-folder path of any user outside docs and tests'. Low because the real commit holds no such path: its export had 0 hits, and my own wider search of the export found only placeholders. The owner's own identifiers are also searched for separately.",
+   "fix": "Allow one or more backslashes in both copies of the pattern, as the scratch-folder pattern in the same script already does: '[A-Za-z]:\\\\+Users\\\\+[A-Za-z]'. Add a JSON-escaped Windows path to test_the_export_tells_a_home_folder_from_a_repository_called_home."
+  }
+ ]
+}

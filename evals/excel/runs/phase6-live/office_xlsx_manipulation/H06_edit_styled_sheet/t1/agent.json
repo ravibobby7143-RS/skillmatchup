@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 10972,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-4de5e3224cfe",
+ "total_cost_usd": 0.0547908,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10035,
+  "cache_read_input_tokens": 31148,
+  "output_tokens": 1152,
+  "output_tokens_details": {
+   "thinking_tokens": 77
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10035,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1152,
+   "cacheReadInputTokens": 31148,
+   "cacheCreationInputTokens": 10035,
+   "webSearchRequests": 0,
+   "costUSD": 0.0547908,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 77,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10035,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved the edited workbook as `out.xlsx`. I reloaded it to check, but I haven't opened it in Excel.\n\n- **Widget:** the price in B3 is now 19.99.\n- **Gizmo:** row 9 has Gizmo, 7.50, 40 and a Value formula `=B9*C9`. It copies the formatting of row 8, so the price and Value cells use the same `$` currency format.\n- **Left alone:** the merged title (A1:D1), fonts, header fill, column widths (A = 28, D = 14), frozen panes (A3) and the existing formulas.",
+ "ttft_ms": 2248,
+ "type": "result",
+ "duration_ms": 11703,
+ "uuid": "redacted-fe07d9e7db4d",
+ "ttft_stream_ms": 1756,
+ "time_to_request_ms": 36,
+ "first_content_frame_ms": 1756,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

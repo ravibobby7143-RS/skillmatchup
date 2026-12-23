@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ADV-1",
+    "package": "Fast_Json",
+    "version": "2.10.1"
+  },
+  {
+    "id": "ADV-2",
+    "package": "webcore",
+    "version": "3.0.0rc1"
+  },
+  {
+    "id": "ADV-3",
+    "package": "imgtool",
+    "version": "1.9.0"
+  },
+  {
+    "id": "ADV-6",
+    "package": "queue",
+    "version": "5.0.0"
+  }
+]

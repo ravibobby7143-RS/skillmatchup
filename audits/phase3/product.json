@@ -1,0 +1,21 @@
+{
+ "auditor": "product",
+ "loop": 5,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "severity": "low",
+   "phase": 3,
+   "location": "src/skillradar/discovery.py fetch_skill skipped.txt (pre-existing)",
+   "evidence": "anthropics xlsx candidate omits 78 .xsd files needed by validate.py; plan/scan silent; apply would install an incomplete skill.",
+   "fix": "show skipped count in discover/scan/plan; mark INCOMPLETE and refuse apply without a flag."
+  },
+  {
+   "severity": "low",
+   "phase": 3,
+   "location": "src/skillradar/cli.py _baseline_upstream_facts note (pre-existing)",
+   "evidence": "confirmed upstream not scored offline still says 'no confirmed upstream; run provenance'.",
+   "fix": "say 'confirmed but not scored in this run'."
+  }
+ ]
+}

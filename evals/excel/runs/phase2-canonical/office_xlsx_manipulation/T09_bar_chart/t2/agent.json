@@ -1,0 +1,187 @@
+{
+ "duration_api_ms": 9041,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-1d0d565a39f5",
+ "total_cost_usd": 0.07049280000000001,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10185,
+  "cache_read_input_tokens": 184068,
+  "output_tokens": 1133,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10185,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1133,
+   "cacheReadInputTokens": 184068,
+   "cacheCreationInputTokens": 10185,
+   "webSearchRequests": 0,
+   "costUSD": 0.07049280000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10185,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_8b315cc6398d",
+   "tool_input": {
+    "command": "@'\nfrom openpyxl import load_workbook\nfrom openpyxl.chart import BarChart, Reference\nwb=load_workbook('in.xlsx'); ws=wb['Sales']\nprint([[c.value for c in r] for r in ws['A1:D3']], ws.max_column, ws.max_row)\nc=BarChart(); c.type='col'; c.title='Revenue by Region'\nc.add_data(Reference(ws,min_col=3,min_row=1,max_row=11),titles_from_data=True)\nc.set_categories(Reference(ws,min_col=1,min_row=2,max_row=11))\nc.x_axis.title='Region'; c.y_axis.title='Revenue'\nc.x_axis.delete=False; c.y_axis.delete=False\nws.add_chart(c,'F2')\nwb.save('out.xlsx')\n'@ | python -I -\n"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` in the current directory. It has a native Excel column chart on the Sales sheet, titled \"Revenue by Region\", placed at F2. It plots Revenue (C2:C11) against Region (A2:A11), with the C1 header used as the series name. I didn't open the file in Excel to check how the chart renders.\n\nI didn't change any cells. The script only added the chart. One thing to know: the file was re-saved through openpyxl, which can drop features it doesn't support, such as some existing charts, images or other advanced formatting.",
+ "ttft_ms": 1332,
+ "type": "result",
+ "duration_ms": 12877,
+ "uuid": "redacted-b13e1a6efedb",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 1,
+   "sent": 0,
+   "may_change": 2
+  }
+ },
+ "ttft_stream_ms": 1109,
+ "time_to_request_ms": 514,
+ "time_to_request_phases_ms": {
+  "other": 2,
+  "system_prompt": 453,
+  "resume_other": 0,
+  "process_user_input": 2,
+  "input_attachments": 3,
+  "input_hooks": 2,
+  "conversation_append": 0,
+  "tool_pool_refresh": 9,
+  "init_message": 0,
+  "init_frame_send": 1,
+  "engine_pickup": 0,
+  "loop_entry": 4,
+  "message_prep": 5,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 5,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 10,
+  "message_normalization": 1,
+  "client_creation": 1,
+  "request_build": 15
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 118,
+ "time_to_request_cpu_ms": 578,
+ "time_to_request_major_faults": 1682,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 15,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 1,
+  "ambient_wait_ms": 1,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 0,
+  "placement_ms": 1,
+  "render_ms": 9,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 1,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 11,
+  "headers_ms": 0,
+  "cache_break_record_ms": 2,
+  "plans_ms": 0,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 1,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 1109,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

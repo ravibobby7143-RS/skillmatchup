@@ -1,0 +1,196 @@
+{
+ "duration_api_ms": 17190,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-f2f975ce9ebe",
+ "total_cost_usd": 0.00898502,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 12996,
+  "cache_read_input_tokens": 444052,
+  "output_tokens": 3887,
+  "output_tokens_details": {
+   "thinking_tokens": 621
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12996,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 3887,
+   "cacheReadInputTokens": 444052,
+   "cacheCreationInputTokens": 12996,
+   "webSearchRequests": 0,
+   "costUSD": 0.00898502,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 621,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12996,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_4d46c75672d6",
+   "tool_input": {
+    "command": "$script = @'\nimport openpyxl\nfrom openpyxl.chart import BarChart, Reference\n\nwb = openpyxl.load_workbook(\"in.xlsx\")\nws = wb[\"Sales\"]\n\nchart = BarChart()\nchart.type = \"col\"\nchart.title = \"Revenue by Region\"\nchart.y_axis.title = \"Revenue\"\nchart.x_axis.title = \"Region\"\nchart.legend = None\nchart.roundedCorners = False\nchart.x_axis.delete = False\nchart.y_axis.delete = False\nchart.y_axis.numFmt = \"#,##0\"\n\ndata = Reference(ws, min_col=3, min_row=2, max_row=11)   # C2:C11 (Revenue, no header)\ncats = Reference(ws, min_col=1, min_row=2, max_row=11)   # A2:A11 (Region)\nchart.add_data(data, titles_from_data=False)\nchart.set_categories(cats)\nchart.width = 18\nchart.height = 10\n\nws.add_chart(chart, \"E2\")\nwb.save(\"out.xlsx\")\nprint(\"saved\")\n'@\nSet-Content -Path \"$env:TEMP\\add_chart.py\" -Value $script -Encoding utf8\npython \"$env:TEMP\\add_chart.py\"\npython -c \"import openpyxl; wb=openpyxl.load_workbook('out.xlsx'); ws=wb['Sales']; print(len(ws._charts)); [print([c.value for c in r]) for r in ws.iter_rows()]\"\npython -c \"import zipfile;print([n for n in zipfile.ZipFile('out.xlsx').namelist() if 'chart' in n or 'drawing' in n])\"",
+    "description": "Add native bar chart with openpyxl and verify output"
+   }
+  },
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_6c4f0d6675f2",
+   "tool_input": {
+    "command": "$z = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path out.xlsx)); Add-Type -AssemblyName System.IO.Compression.FileSystem; $e = $z.Entries | Where-Object { $_.FullName -eq 'xl/charts/chart1.xml' }; $sr = New-Object System.IO.StreamReader($e.Open()); $x = $sr.ReadToEnd(); $sr.Close(); $z.Dispose(); [regex]::Matches($x, '<c:f>[^<]*</c:f>') | ForEach-Object { $_.Value }; [regex]::Matches($x, 'barDir val=\"\\w+\"') | ForEach-Object { $_.Value }",
+    "description": "Check chart series refs and bar direction in chart XML"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added a native Excel column chart of Revenue by Region to the Sales sheet and saved it as `out.xlsx` in the current directory.\n\n- **Data:** Categories come from `'Sales'!$A$2:$A$11` (Region) and values from `'Sales'!$C$2:$C$11` (Revenue). I checked the chart XML to confirm both references.\n- **Placement:** The chart sits at E2, to the right of the table, so no cells are covered.\n- **Data unchanged:** I reloaded the output and compared every row of the Sales sheet against the input. Values are the same.\n- **Chart details:** Title \"Revenue by Region\", axis titles \"Region\" and \"Revenue\", the legend is hidden (single series), and the Revenue axis uses `#,##0` formatting.\n\nI didn't open the file in Excel to view the chart visually. The output has no formulas, so recalculation didn't apply.",
+ "ttft_ms": 1335,
+ "type": "result",
+ "duration_ms": 64791,
+ "uuid": "redacted-2788060a1a7f",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 2
+  },
+  "not_refused": {
+   "read_only": 1,
+   "sent": 0,
+   "may_change": 7
+  }
+ },
+ "ttft_stream_ms": 1155,
+ "time_to_request_ms": 582,
+ "time_to_request_phases_ms": {
+  "other": 3,
+  "system_prompt": 495,
+  "resume_other": 0,
+  "process_user_input": 1,
+  "input_attachments": 4,
+  "input_hooks": 2,
+  "conversation_append": 0,
+  "tool_pool_refresh": 15,
+  "init_message": 1,
+  "init_frame_send": 1,
+  "engine_pickup": 0,
+  "loop_entry": 5,
+  "message_prep": 11,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 10,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 9,
+  "message_normalization": 1,
+  "client_creation": 1,
+  "request_build": 22
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 95,
+ "time_to_request_cpu_ms": 563,
+ "time_to_request_major_faults": 2001,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 18,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 1,
+  "ambient_wait_ms": 1,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 1,
+  "placement_ms": 0,
+  "render_ms": 7,
+  "after_ms": 0,
+  "other_ms": 1,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 1,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 9,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 17,
+  "headers_ms": 0,
+  "cache_break_record_ms": 3,
+  "plans_ms": 0,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 1,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 1
+ },
+ "first_content_frame_ms": 1156,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

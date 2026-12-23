@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 15792,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-96a276f9e8fd",
+ "total_cost_usd": 0.005317120000000001,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 14295,
+  "cache_read_input_tokens": 64042,
+  "output_tokens": 3633,
+  "output_tokens_details": {
+   "thinking_tokens": 960
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14295,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 3633,
+   "cacheReadInputTokens": 64042,
+   "cacheCreationInputTokens": 14295,
+   "webSearchRequests": 0,
+   "costUSD": 0.005317120000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 960,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14295,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "### \ud83d\udcca Spreadsheet \u2014 \u26a0\ufe0f updated, recalculation not verified\n\n`out.xlsx` is saved in the current directory with the Sales data rows sorted by Revenue, largest first. `in.xlsx` is unchanged.\n\n| Row | Rep | Units | Price | Revenue (`=Bn*Cn`) | Expected value |\n|---|---|---|---|---|---|\n| 2 | Cal | 7 | 120 | `=B2*C2` | 840 |\n| 3 | Eve | 18 | 31 | `=B3*C3` | 558 |\n| 4 | Hugo | 25 | 20.5 | `=B4*C4` | 512.5 |\n| 5 | Ana | 12 | 40 | `=B5*C5` | 480 |\n| 6 | Gia | 41 | 11 | `=B6*C6` | 451 |\n| 7 | Finn | 3 | 99 | `=B7*C7` | 297 |\n| 8 | Bo | 30 | 9.5 | `=B8*C8` | 285 |\n| 9 | Dia | 55 | 4 | `=B9*C9` | 220 |\n| 10 | Total | `=SUM(B2:B9)` | | `=SUM(D2:D9)` | unchanged |\n\n- Each rep's Units and Price moved together with the rep's name.\n- Every Revenue cell is a formula referencing its own row. The Total row is untouched and still covers rows 2-9.\n- The sheet structure, the header row, and the Total row are as before. The sheet had no tables, defined names, or data validation to preserve.\n\n**Not verified:** The skill's recalculation check could not run. `uv` is not installed in this sandbox, and LibreOffice is not installed, so `recalc.py` reports `error`. The formulas are simple and I checked them by reading the output, but the cached values in the file are empty until the workbook is opened in Excel or LibreOffice, which will calculate them on open.",
+ "ttft_ms": 901,
+ "type": "result",
+ "duration_ms": 16964,
+ "uuid": "redacted-fb0d71edfdfd",
+ "ttft_stream_ms": 516,
+ "time_to_request_ms": 32,
+ "first_content_frame_ms": 518,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

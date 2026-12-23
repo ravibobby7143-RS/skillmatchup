@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 13552,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.0034741900000000003,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8377,
+  "cache_read_input_tokens": 25149,
+  "output_tokens": 3093,
+  "output_tokens_details": {
+   "thinking_tokens": 1208
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8377,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 3093,
+   "cacheReadInputTokens": 25149,
+   "cacheCreationInputTokens": 8377,
+   "webSearchRequests": 0,
+   "costUSD": 0.0034741900000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1208,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8377,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.html` in the current directory. It has the title as the caption, a two-row header, and one body row per entry, with the values formatted and escaped as you specified.\n\n- **Header:** \"Region\" spans both header rows, \"2025\" spans Q3 and Q4, \"2026\" spans Q1, and the column names sit in the second header row.\n- **Scopes:** the Region corner cell and the column names use `scope=\"col\"`, the year groups use `scope=\"colgroup\"`, and each entry's name uses `scope=\"row\"`.\n- **Values:** `1204` becomes `1,204`, `15300` becomes `15,300`, `0` stays `0`, and `null` becomes `n/a`.\n- **Escaping:** the title's `&` becomes `&amp;`, and \"North <EU>\" becomes `North &lt;EU&gt;`.\n\nI checked the output by reading the generated file; I did not open it in a browser. The installed skill is a UI-guideline review, so I didn't use it for this conversion. I also added a minimal HTML wrapper (doctype, `<head>` with a title, `<body>`) around the table, which you didn't ask for.",
+ "ttft_ms": 940,
+ "type": "result",
+ "duration_ms": 13723,
+ "uuid": "redacted-245d30961fb4",
+ "ttft_stream_ms": 533,
+ "time_to_request_ms": 11,
+ "first_content_frame_ms": 533,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

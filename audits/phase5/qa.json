@@ -1,0 +1,14 @@
+{
+ "auditor": "qa",
+ "loop": 5,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "severity": "medium",
+   "phase": 5,
+   "location": "docs/ACCEPTANCE.md:60 P5.4; audits/gate-final.json",
+   "evidence": "gate --phase all FAIL (G0.8); phase-2 FAIL here.",
+   "fix": "fix phase-2 medium and re-audit (no loop 6 per owner)."
+  }
+ ]
+}

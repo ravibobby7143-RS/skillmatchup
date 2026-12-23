@@ -1,0 +1,127 @@
+{
+ "skill": "current_xlsx",
+ "task": "H01_insert_rows_refs",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 17.37,
+ "tokens": 87141,
+ "cost_usd": 0.004838530000000001,
+ "passed": 16,
+ "total": 16,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "new_rows_at_6_7",
+   "family": "values",
+   "ok": true,
+   "detail": "rows 6-7 are [('Freight', 125.5), ('Insurance', 80.25)]",
+   "unsupported": false
+  },
+  {
+   "name": "other_rows_shifted_intact",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_label_row14",
+   "family": "values",
+   "ok": true,
+   "detail": "A14='Total'",
+   "unsupported": false
+  },
+  {
+   "name": "total_is_formula",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_covers_all_rows",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "report_total_follows",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "report_utilities_follows",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "report_share_is_formula",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "report_share_correct",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "7537aad6c7f01474fe0b7719bde18260ff86b60cd48339123372bea4eba90273"
+}

@@ -1,0 +1,19 @@
+{
+ "auditor": "security",
+ "loop": 3,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "S3-1",
+   "severity": "low",
+   "title": "sandboxed descendants outlive the run (no process-group kill)",
+   "status": "open (residual)"
+  },
+  {
+   "id": "S3-2",
+   "severity": "low",
+   "title": "global file-read-metadata existence oracle",
+   "status": "open (documented residual T7)"
+  }
+ ]
+}

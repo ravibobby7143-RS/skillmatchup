@@ -1,0 +1,23 @@
+{
+ "current_xlsx": {
+  "correctness_mean": 1.0,
+  "correctness_sd_across_runs": 0.0,
+  "reliability": 1.0,
+  "tokens_mean": 314250,
+  "seconds_mean": 33.3
+ },
+ "office_xlsx_manipulation": {
+  "correctness_mean": 1.0,
+  "correctness_sd_across_runs": 0.0,
+  "reliability": 1.0,
+  "tokens_mean": 298528,
+  "seconds_mean": 26.7
+ },
+ "paulrberg_spreadsheets": {
+  "correctness_mean": 1.0,
+  "correctness_sd_across_runs": 0.0,
+  "reliability": 1.0,
+  "tokens_mean": 488194,
+  "seconds_mean": 55.8
+ }
+}

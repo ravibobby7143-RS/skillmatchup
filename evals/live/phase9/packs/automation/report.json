@@ -1,0 +1,425 @@
+{
+ "run_id": "automation",
+ "model": "haiku",
+ "trials": 3,
+ "tasks": [
+  "A01_sql_report",
+  "A02_cron_next_runs",
+  "A03_log_rollup",
+  "A04_messy_join"
+ ],
+ "category": "automation",
+ "contestants": {
+  "sql-queries": {
+   "source_url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/data/skills/sql-queries",
+   "score": {
+    "total": 71.0,
+    "static_total": 31.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/automation/scans/sql-queries.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 6.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/sql-queries/SKILL.md",
+      "note": "~2782 tokens vs median 1670"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/sql-queries/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 71.0,
+    "comparable_max": 75,
+    "comparable_static": 31.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 99585,
+    "tokens_sd": 58884,
+    "seconds_mean": 35.2,
+    "seconds_sd": 23.9,
+    "cost_usd_total": 0.1013,
+    "per_task": {
+     "A01_sql_report": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 63484,
+      "tokens_sd": 18124,
+      "seconds_mean": 22.8,
+      "seconds_sd": 2.2
+     },
+     "A02_cron_next_runs": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 132642,
+      "tokens_sd": 35463,
+      "seconds_mean": 71.6,
+      "seconds_sd": 10.7
+     },
+     "A03_log_rollup": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 71172,
+      "tokens_sd": 8019,
+      "seconds_mean": 16.8,
+      "seconds_sd": 0.6
+     },
+     "A04_messy_join": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 131042,
+      "tokens_sd": 105503,
+      "seconds_mean": 29.7,
+      "seconds_sd": 15.6
+     }
+    },
+    "capability_pass": {
+     "sql": 1.0,
+     "schedule": 1.0,
+     "steps": 1.0,
+     "cleaning": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "8d816b5ede4e32a32b00abfbfb079eb23eb99fb913cd4fecd28adca57514fcde",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "browser",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "schedule",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "steps",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 17,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "sql",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 25,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "csv-analysis": {
+   "source_url": "https://github.com/totto2727-dotfiles/agents/tree/main/plugins/totto2727/skills/csv-analysis",
+   "score": {
+    "total": 75.0,
+    "static_total": 35.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/automation/scans/csv-analysis.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/csv-analysis/SKILL.md",
+      "note": "~559 tokens vs median 1670"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/csv-analysis/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/automation/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 75.0,
+    "comparable_max": 75,
+    "comparable_static": 35.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 67251,
+    "tokens_sd": 35366,
+    "seconds_mean": 32.8,
+    "seconds_sd": 26.6,
+    "cost_usd_total": 0.0846,
+    "per_task": {
+     "A01_sql_report": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 61305,
+      "tokens_sd": 11569,
+      "seconds_mean": 22.6,
+      "seconds_sd": 5.0
+     },
+     "A02_cron_next_runs": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 116600,
+      "tokens_sd": 37904,
+      "seconds_mean": 75.2,
+      "seconds_sd": 14.8
+     },
+     "A03_log_rollup": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 49549,
+      "tokens_sd": 9595,
+      "seconds_mean": 19.4,
+      "seconds_sd": 0.7
+     },
+     "A04_messy_join": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 41551,
+      "tokens_sd": 7049,
+      "seconds_mean": 14.1,
+      "seconds_sd": 1.6
+     }
+    },
+    "capability_pass": {
+     "sql": 1.0,
+     "schedule": 1.0,
+     "steps": 1.0,
+     "cleaning": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "7107b7df8c41f56c65b5497781f94cc2a5f2088571f795a1735209a8fce27e51",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "browser",
+     "required": false,
+     "status": "MISSING",
+     "text_hits": 0,
+     "eval_pass": null
+    },
+    {
+     "capability": "schedule",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "steps",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "sql",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 17,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  }
+ },
+ "discrimination": {
+  "discriminating_tasks": 0,
+  "tasks": 4,
+  "per_task": {
+   "A01_sql_report": false,
+   "A02_cron_next_runs": false,
+   "A03_log_rollup": false,
+   "A04_messy_join": false
+  },
+  "not_measurable": [],
+  "verdict": "NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE",
+  "separating_tasks": 0,
+  "separating": {
+   "A01_sql_report": [],
+   "A02_cron_next_runs": [],
+   "A03_log_rollup": [],
+   "A04_messy_join": []
+  },
+  "per_task_means": {
+   "A01_sql_report": {
+    "csv-analysis": 1.0,
+    "sql-queries": 1.0
+   },
+   "A02_cron_next_runs": {
+    "csv-analysis": 1.0,
+    "sql-queries": 1.0
+   },
+   "A03_log_rollup": {
+    "csv-analysis": 1.0,
+    "sql-queries": 1.0
+   },
+   "A04_messy_join": {
+    "csv-analysis": 1.0,
+    "sql-queries": 1.0
+   }
+  },
+  "separation_rule": "over >= 3 paired trials: |mean diff| >= 0.05 and > 2 x SE"
+ },
+ "recording_note": "",
+ "decisions": [
+  {
+   "category": "automation",
+   "current": "sql-queries",
+   "candidate": "csv-analysis",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 12 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "https://github.com/totto2727-dotfiles/agents/tree/main/plugins/totto2727/skills/csv-analysis"
+  }
+ ],
+ "recommendation": {
+  "category": "automation",
+  "current": "sql-queries",
+  "candidate": "csv-analysis",
+  "decision": "INCONCLUSIVE",
+  "reason": "tie: identical correctness on all 12 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+  "url": "https://github.com/totto2727-dotfiles/agents/tree/main/plugins/totto2727/skills/csv-analysis"
+ }
+}

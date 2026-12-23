@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 18639,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-7b5eaa7681e3",
+ "total_cost_usd": 0.005908869999999999,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 14787,
+  "cache_read_input_tokens": 93687,
+  "output_tokens": 4026,
+  "output_tokens_details": {
+   "thinking_tokens": 1129
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14787,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 4026,
+   "cacheReadInputTokens": 93687,
+   "cacheCreationInputTokens": 14787,
+   "webSearchRequests": 0,
+   "costUSD": 0.005908869999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1129,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14787,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The file is saved, but I could not run the LibreOffice recalculation here. I checked the result by reading it instead.\n\nDone. I saved the result as `out.xlsx` in the current directory. `in.xlsx` is untouched.\n\n**What changed**\n\n- **Ledger:** Freight (125.50) is now row 6 and Insurance (80.25) is row 7. Former rows 6\u201311 (Office through Bank fees) moved down to rows 8\u201313.\n- **Ledger Total (row 14):** `=SUM(B2:B13)`. This was `=SUM(B2:B11)`, so the range now covers the new rows.\n- **Report!B1 (Total spend):** `=Ledger!B14`. It previously pointed to `Ledger!B12`, which is now Legal.\n- **Report!B2 (Utilities):** `=Ledger!B11`. Utilities moved from row 9 to row 11, so the reference follows it.\n- **Report!B3 (share):** `=B2/B1`, unchanged.\n\n**Checks**\n\n- Ledger values and labels were read back from the saved file. Row order and amounts are correct.\n- By hand, the new Total is 28,877.85 (the old total was 28,672.10 plus 205.75). The Utilities share is about 1.69%.\n- I could not run `recalc.py` to confirm the formulas compute in a spreadsheet engine. It needs LibreOffice, which is not installed here, and `uv` is not on the sandbox PATH. The file was written by openpyxl, so it has no cached formula results. Excel or LibreOffice will calculate them on open. Running `recalc.py` with LibreOffice installed would confirm it.",
+ "ttft_ms": 858,
+ "type": "result",
+ "duration_ms": 20302,
+ "uuid": "redacted-8191cad4c641",
+ "ttft_stream_ms": 464,
+ "time_to_request_ms": 29,
+ "first_content_frame_ms": 465,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

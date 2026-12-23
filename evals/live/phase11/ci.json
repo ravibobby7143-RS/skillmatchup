@@ -1,0 +1,32 @@
+{
+ "at": "2026-12-22T18:55:32Z",
+ "commit": "22340634952ec4baafccffa0d13bd22c9ffb4311",
+ "conclusion": "success",
+ "jobs": [
+  {
+   "conclusion": "success",
+   "name": "test (ubuntu-latest, 3.12)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (ubuntu-latest, 3.14)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (ubuntu-latest, 3.13)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (macos-latest, 3.13)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (windows-latest, 3.13)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (ubuntu-latest, 3.11)"
+  }
+ ],
+ "what": "last CI run, on an earlier version (phase 9)"
+}

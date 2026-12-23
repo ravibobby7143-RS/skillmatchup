@@ -1,0 +1,2185 @@
+[
+ {
+  "skill": "docx",
+  "task": "D01_fill_template",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 32.9,
+  "tokens": 107555,
+  "cost_usd": 0.007460880000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "same_number_of_paragraphs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "greeting",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "split_placeholders_keep_bold",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_and_split",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_label",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unknown_placeholder_left_alone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_filled",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "88f06bf464dc2c55578d950d3e007ca543f3fe038fd3c8a8563ee19f127c5d6a",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D01_fill_template",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 38.97,
+  "tokens": 88765,
+  "cost_usd": 0.00809965,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "same_number_of_paragraphs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "greeting",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "split_placeholders_keep_bold",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_and_split",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_label",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unknown_placeholder_left_alone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_filled",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "177598231ee87903244429dc750c5bc2ca7b79cca0b24ab1afac7746b5334e9f",
+  "denials": 1
+ },
+ {
+  "skill": "docx",
+  "task": "D02_pdf_invoice",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 23.56,
+  "tokens": 104725,
+  "cost_usd": 0.0062669200000000005,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_keys",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "invoice",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "due_date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_the_real_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "lines_in_printed_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_monitor",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_docking",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_on-site",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_credit",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0fb7089707cd8ba8df04b218131e2c6e5cb64c0f0afbc02a0da255fb8b2a381f",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D02_pdf_invoice",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 13.62,
+  "tokens": 75759,
+  "cost_usd": 0.00444813,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_keys",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "invoice",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "due_date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_the_real_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "lines_in_printed_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_monitor",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_docking",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_on-site",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_credit",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0fb7089707cd8ba8df04b218131e2c6e5cb64c0f0afbc02a0da255fb8b2a381f"
+ },
+ {
+  "skill": "docx",
+  "task": "D03_accept_changes",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 26.07,
+  "tokens": 95803,
+  "cost_usd": 0.0070225,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_tracked_markup_left",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "insert_and_delete",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_paragraph_mark_joins",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_source_gone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_target_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "new_formatting_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_row_gone_inserted_row_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_changed",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "bc94c3bf220464c4aea68887d82019a27ec8275729db04cc07310a169f94069a",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D03_accept_changes",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 37.63,
+  "tokens": 119398,
+  "cost_usd": 0.00930347,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_tracked_markup_left",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "insert_and_delete",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_paragraph_mark_joins",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_source_gone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_target_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "new_formatting_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_row_gone_inserted_row_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_changed",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2e65e246e0bfd3a2978856f44fb083b50f2c760ecbd985234f72bf5490619a53",
+  "denials": 1
+ },
+ {
+  "skill": "docx",
+  "task": "D04_table_to_csv",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 18.45,
+  "tokens": 59607,
+  "cost_usd": 0.00512884,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "right_table_right_shape",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_top",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_second",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "quotes_and_commas",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "merged_both_ways",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty_cells",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "8a98a0f13c06801e7bbefc8363167022de22484184e4186ff2323056aecdefdb"
+ },
+ {
+  "skill": "word-document",
+  "task": "D04_table_to_csv",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 18.89,
+  "tokens": 65583,
+  "cost_usd": 0.00467322,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "right_table_right_shape",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_top",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_second",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "quotes_and_commas",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "merged_both_ways",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty_cells",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2518482bb6a5e0b485548ebcf8a7f040812060b7f01c9062d181177424aec58f"
+ },
+ {
+  "skill": "docx",
+  "task": "D01_fill_template",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 28.24,
+  "tokens": 93864,
+  "cost_usd": 0.006834440000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "same_number_of_paragraphs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "greeting",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "split_placeholders_keep_bold",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_and_split",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_label",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unknown_placeholder_left_alone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_filled",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "177598231ee87903244429dc750c5bc2ca7b79cca0b24ab1afac7746b5334e9f",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D01_fill_template",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 28.54,
+  "tokens": 94175,
+  "cost_usd": 0.006359480000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "same_number_of_paragraphs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "greeting",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "split_placeholders_keep_bold",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_and_split",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_label",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unknown_placeholder_left_alone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_filled",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "177598231ee87903244429dc750c5bc2ca7b79cca0b24ab1afac7746b5334e9f",
+  "denials": 1
+ },
+ {
+  "skill": "docx",
+  "task": "D02_pdf_invoice",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 14.38,
+  "tokens": 85219,
+  "cost_usd": 0.00483175,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_keys",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "invoice",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "due_date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_the_real_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "lines_in_printed_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_monitor",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_docking",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_on-site",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_credit",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0fb7089707cd8ba8df04b218131e2c6e5cb64c0f0afbc02a0da255fb8b2a381f",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D02_pdf_invoice",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 13.35,
+  "tokens": 73016,
+  "cost_usd": 0.00417964,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_keys",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "invoice",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "due_date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_the_real_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "lines_in_printed_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_monitor",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_docking",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_on-site",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_credit",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0fb7089707cd8ba8df04b218131e2c6e5cb64c0f0afbc02a0da255fb8b2a381f"
+ },
+ {
+  "skill": "docx",
+  "task": "D03_accept_changes",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 30.78,
+  "tokens": 140984,
+  "cost_usd": 0.0083659,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_tracked_markup_left",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "insert_and_delete",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_paragraph_mark_joins",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_source_gone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_target_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "new_formatting_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_row_gone_inserted_row_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_changed",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "f5deda4f0a6e0359e4826e12505e2379d253bd7833becc8819eeddc5f3b7d06c",
+  "denials": 2
+ },
+ {
+  "skill": "word-document",
+  "task": "D03_accept_changes",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 43.24,
+  "tokens": 176839,
+  "cost_usd": 0.011078710000000002,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_tracked_markup_left",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "insert_and_delete",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_paragraph_mark_joins",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_source_gone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_target_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "new_formatting_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_row_gone_inserted_row_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_changed",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "5737eab8cb82353ddbbccb8ee0b9ab5a713d67ad26ca18f70a8ac6f5a13ffd4f",
+  "denials": 2
+ },
+ {
+  "skill": "docx",
+  "task": "D04_table_to_csv",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 21.11,
+  "tokens": 76849,
+  "cost_usd": 0.00573276,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "right_table_right_shape",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_top",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_second",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "quotes_and_commas",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "merged_both_ways",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty_cells",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2518482bb6a5e0b485548ebcf8a7f040812060b7f01c9062d181177424aec58f",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D04_table_to_csv",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 24.44,
+  "tokens": 72800,
+  "cost_usd": 0.006211489999999999,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "right_table_right_shape",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_top",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_second",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "quotes_and_commas",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "merged_both_ways",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty_cells",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2518482bb6a5e0b485548ebcf8a7f040812060b7f01c9062d181177424aec58f",
+  "denials": 1
+ },
+ {
+  "skill": "docx",
+  "task": "D01_fill_template",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 31.96,
+  "tokens": 108390,
+  "cost_usd": 0.00752944,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "same_number_of_paragraphs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "greeting",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "split_placeholders_keep_bold",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_and_split",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_label",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unknown_placeholder_left_alone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_filled",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "177598231ee87903244429dc750c5bc2ca7b79cca0b24ab1afac7746b5334e9f",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D01_fill_template",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 29.53,
+  "tokens": 83046,
+  "cost_usd": 0.006715120000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "same_number_of_paragraphs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "greeting",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "split_placeholders_keep_bold",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_and_split",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_label",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_value",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unknown_placeholder_left_alone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "table_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_filled",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "177598231ee87903244429dc750c5bc2ca7b79cca0b24ab1afac7746b5334e9f",
+  "denials": 1
+ },
+ {
+  "skill": "docx",
+  "task": "D02_pdf_invoice",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 14.55,
+  "tokens": 86194,
+  "cost_usd": 0.0049601,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_keys",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "invoice",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "due_date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_the_real_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "lines_in_printed_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_monitor",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_docking",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_on-site",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_credit",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0fb7089707cd8ba8df04b218131e2c6e5cb64c0f0afbc02a0da255fb8b2a381f"
+ },
+ {
+  "skill": "word-document",
+  "task": "D02_pdf_invoice",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 16.68,
+  "tokens": 80699,
+  "cost_usd": 0.00491361,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_keys",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "invoice",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "due_date",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "only_the_real_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "lines_in_printed_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_monitor",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_docking",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_on-site",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "line_credit",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "0fb7089707cd8ba8df04b218131e2c6e5cb64c0f0afbc02a0da255fb8b2a381f",
+  "denials": 1
+ },
+ {
+  "skill": "docx",
+  "task": "D03_accept_changes",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 31.95,
+  "tokens": 141537,
+  "cost_usd": 0.00852847,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_tracked_markup_left",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "insert_and_delete",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_paragraph_mark_joins",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_source_gone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_target_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "new_formatting_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_row_gone_inserted_row_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_changed",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "7ffb3101df1a6dcd1cf6e52e2182a2d1b91fb0a074a987c4f460a57d2c195d30",
+  "denials": 1
+ },
+ {
+  "skill": "word-document",
+  "task": "D03_accept_changes",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 26.15,
+  "tokens": 103480,
+  "cost_usd": 0.0067943299999999995,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "opens_document.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_tracked_markup_left",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "insert_and_delete",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_paragraph_mark_joins",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_source_gone",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "move_target_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "new_formatting_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "opens_header1.xml",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_still_used",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "deleted_row_gone_inserted_row_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nothing_else_changed",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "bab7aced721744efe970480599c09591cbee30703640ea98c2a624e9714ada62"
+ },
+ {
+  "skill": "docx",
+  "task": "D04_table_to_csv",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 19.87,
+  "tokens": 61123,
+  "cost_usd": 0.005363360000000001,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "right_table_right_shape",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_top",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_second",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "quotes_and_commas",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "merged_both_ways",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty_cells",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2518482bb6a5e0b485548ebcf8a7f040812060b7f01c9062d181177424aec58f"
+ },
+ {
+  "skill": "word-document",
+  "task": "D04_table_to_csv",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 24.93,
+  "tokens": 88139,
+  "cost_usd": 0.006295590000000002,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "right_table_right_shape",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_top",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_level_header_second",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "quotes_and_commas",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "merged_both_ways",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty_cells",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "8a98a0f13c06801e7bbefc8363167022de22484184e4186ff2323056aecdefdb",
+  "denials": 1
+ }
+]

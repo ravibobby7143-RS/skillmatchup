@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 8845,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-41629915d9d9",
+ "total_cost_usd": 0.0549683,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9860,
+  "cache_read_input_tokens": 30623,
+  "output_tokens": 1245,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9860,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1245,
+   "cacheReadInputTokens": 30623,
+   "cacheCreationInputTokens": 9860,
+   "webSearchRequests": 0,
+   "costUSD": 0.0549683,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9860,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` in the current directory. Every date in B2:C6 is now a real Excel date formatted yyyy-mm-dd, and I read the slash dates as month/day/year. I re-opened the saved file to check the dates and formulas. I haven't opened it in Excel, so the formulas haven't been calculated.\n\nD1 has the header \"Days in transit\", and D2:D6 hold `=C2-B2` down to `=C6-B6`, formatted as whole numbers.\n\nI also widened columns B to D slightly so the dates and header fit.\n\nThe converted dates:\n\n| Order | Shipped | Delivered |\n|---|---|---|\n| SO-101 | 2026-03-04 | 2026-03-09 |\n| SO-102 | 2026-03-09 | 2026-03-12 |\n| SO-103 | 2026-04-11 | 2026-04-20 |\n| SO-104 | 2026-03-20 | 2026-04-02 |\n| SO-105 | 2026-05-06 | 2026-06-05 |",
+ "ttft_ms": 1044,
+ "type": "result",
+ "duration_ms": 9808,
+ "uuid": "redacted-fc9da0b0dc7b",
+ "ttft_stream_ms": 544,
+ "time_to_request_ms": 75,
+ "first_content_frame_ms": 544,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

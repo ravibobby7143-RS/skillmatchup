@@ -1,0 +1,141 @@
+{
+ "skill": "current_xlsx",
+ "task": "H06_edit_styled_sheet",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 17.62,
+ "tokens": 89412,
+ "cost_usd": 0.00500419,
+ "passed": 18,
+ "total": 18,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "widget_price_updated",
+   "family": "values",
+   "ok": true,
+   "detail": "B3=19.99",
+   "unsupported": false
+  },
+  {
+   "name": "other_prices_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "new_item_row9",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "value_formulas",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "title_merge_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "title_font_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_fill_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "fills=['FF1F4E78', 'FF1F4E78', 'FF1F4E78', 'FF1F4E78']",
+   "unsupported": false
+  },
+  {
+   "name": "header_font_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "money_formats_incl_new_row",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "freeze_panes_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "freeze=A3",
+   "unsupported": false
+  },
+  {
+   "name": "column_widths_kept",
+   "family": "formatting",
+   "ok": true,
+   "detail": "widths(out, original)={'A': (28.0, 28.0), 'B': (13.0, 13.0), 'C': (13.0, 13.0), 'D': (14.0, 14.0), 'E': (13.0, 13.0)}",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "1668f9168a7b1c3eb2f519eecffa79071fc68bd8bfbdf7516adb88cb88b29d62"
+}

@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 15761,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-ae69477f8544",
+ "total_cost_usd": 0.0638271,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 9874,
+  "cache_read_input_tokens": 40411,
+  "output_tokens": 2027,
+  "output_tokens_details": {
+   "thinking_tokens": 144
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9874,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 2027,
+   "cacheReadInputTokens": 40411,
+   "cacheCreationInputTokens": 9874,
+   "webSearchRequests": 0,
+   "costUSD": 0.0638271,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 144,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9874,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` with the new 'H1 Summary' sheet. The formulas haven't been recalculated. `recalc.py` needs LibreOffice, which isn't installed here. Excel will calculate them when you open the file, but they have no cached values until then.\n\n- **Layout:** Row 1 has the headers Region and H1 Revenue. A2:A6 lists North, South, East, West and Central, in the same order as 'Q1 Sales'. A7 is \"Total\".\n- **Regional formulas:** Each cell in B2:B6 adds a SUMIF on 'Q1 Sales' to a SUMIF on 'Q2 Sales', matching on the region name. For North that is `=SUMIF('Q1 Sales'!$A$2:$A$6,A2,'Q1 Sales'!$B$2:$B$6)+SUMIF('Q2 Sales'!$A$2:$A$6,A2,'Q2 Sales'!$B$2:$B$6)`. I matched by name because 'Q2 Sales' lists the regions in a different order (West, Central, North, East, South). A plain row-by-row `Q1!B2+Q2!B2` would have added the wrong regions together.\n- **Total:** B7 is `=SUM(B2:B6)`.\n- **Formatting:** I used Calibri to match the existing sheets. The header and total rows are bold, and the revenue cells use `#,##0`.\n- **Quarter sheets:** I didn't change 'Q1 Sales' or 'Q2 Sales'.\n\nWorking from the source data, I'd expect these results: North 2510, South 1670, East 2935, West 1600, Central 1695, and a total of 10410.",
+ "ttft_ms": 1376,
+ "type": "result",
+ "duration_ms": 16684,
+ "uuid": "redacted-6f6641d31f1d",
+ "ttft_stream_ms": 852,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 852,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

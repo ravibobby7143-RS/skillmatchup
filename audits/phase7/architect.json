@@ -1,0 +1,47 @@
+{
+ "auditor": "architect",
+ "loop": 4,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "A7-V-1",
+   "phase": 7,
+   "severity": "medium",
+   "title": "Loop-3 KEEP-representative sort makes check and digest disagree on identical copies, and check advises retiring the copy that carries the confirmed source",
+   "evidence": "src/skillradar/check.py:172-176 now picks the shortest user-managed path as the representative and calls digest.installed_source on that copy only. digest.update_events (digest.py:140-152) still uses the first copy in scan order. Before 3be82ec, check used copies[0], the same copy the digest uses. Reproduction (temp homes): two identical copies, ~/.claude/skills/xlsx and xlsx-mine (scan order: xlsx-mine, xlsx). Confirm provenance only for xlsx-mine (by path) and add a differing upstream candidate row. The digest prints '[update_available] xlsx: the upstream SKILL.md differs ... see `... check`'. check prints no UPDATE, says '1 skill(s) have no known source', and lists the confirmed upstream as an unevaluated REVIEW candidate. It also gives REMOVE-OLD for xlsx-mine, the copy that holds the per-path provenance. Following that advice loses the confirmed source, so the update is never announced again by either command.",
+   "fix": "Choose the representative's source from the whole identical group: the first copy for which installed_source returns a value. Alternatively make REMOVE-OLD keep the copy that has provenance or a pin. Use the same rule in digest.update_events and add a test with provenance on the longer path."
+  },
+  {
+   "id": "A7-V-2",
+   "phase": 7,
+   "severity": "medium",
+   "title": "The exact-match source fallback disappears as soon as upstream changes, so a real upstream update is labelled 'new candidate' instead of update_available or UPDATE",
+   "evidence": "digest.py:122-127 resolves the source only while some candidate's norm_hash equals the installed copy. discovery.store upserts by source_url (discovery.py:279-285), so once the upstream changes the match is gone. Reproduction (temp homes, no provenance or metadata.source): with an identical candidate at https://github.com/o/r/tree/main/xlsx, check says 'KEEP ... note: up to date with https://github.com/o/r/tree/main/xlsx'. After the candidate's norm_hash changes (simulating a re-fetch of a newer upstream), the digest prints '[new_candidate] new excel candidate xlsx ... not yet evaluated' and no update_available. check now shows 'REVIEW ... 1 excel candidate(s) not yet evaluated against it', suggests evaluating the skill's own upstream against itself, and reports 'no known source'. The change is announced but with the wrong label and the wrong next steps. Pre-existing design, not a loop-3 regression; P7.5 only requires confirmed upstreams.",
+   "fix": "When the exact-match fallback identifies a source, persist it (for example as an unconfirmed provenance row with method 'exact'), so the source survives a later upstream change. Or show 'up to date with' only for confirmed or pinned sources."
+  },
+  {
+   "id": "A7-V-3",
+   "phase": 7,
+   "severity": "low",
+   "title": "eval report stdout still hard-codes `skillradar plan` now that output rewriting is gone",
+   "evidence": "src/skillradar/report.py:171 writes the 'Next: `skillradar plan --report <this run>/report.json --candidate-label X ...`' line. cli.py:246 prints reportmod.markdown(r) to stdout. Since 3be82ec removed the Rewriting proxy, a user in a source checkout with no shim sees a command that does not run there, and the next step omits `trust add`, which apply requires. The line is abbreviated with '...', so the impact is low.",
+   "fix": "Build the stdout line with invoke.prog() (keep REPORT.md invocation-neutral if wanted) and mention `trust add` before plan, as check's REPLACE sequence does."
+  },
+  {
+   "id": "A7-V-4",
+   "phase": 7,
+   "severity": "low",
+   "title": "check's REVIEW candidate list does not apply the loop-3 'byte-identical to an installed copy' exclusion that the digest applies",
+   "evidence": "digest.new_candidate_events skips candidates whose nh:<norm_hash> matches an installed copy (digest.py:250). check.py:241-244 filters only (cat,url) evaluated, missing_required and canonical(url) != canonical(src). In the ambiguous-fork case (two identical repos, so installed_source returns None, as tested by test_exact_match_source_respects_declines_and_ambiguity), the digest stays silent while check lists both forks as unevaluated candidates to eval against the user's own identical copy.",
+   "fix": "Also exclude candidates whose norm_hash equals any installed copy's norm_hash in check.analyse step 3."
+  },
+  {
+   "id": "A7-V-5",
+   "phase": 7,
+   "severity": "low",
+   "title": "README's UPDATE source rule lists fewer steps than the code and ARCHITECTURE",
+   "evidence": "README.md:39 says the source is 'confirmed provenance, else its `metadata.source`'. digest.installed_source (digest.py:111-128) and docs/ARCHITECTURE.md item 8 also use the trust-pin source and the single non-declined exact match.",
+   "fix": "Make README.md:39 state the same four-step order."
+  }
+ ]
+}

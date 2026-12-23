@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 16957,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-a7c3155ebd56",
+ "total_cost_usd": 0.0743461,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 11767,
+  "cache_read_input_tokens": 67901,
+  "output_tokens": 2046,
+  "output_tokens_details": {
+   "thinking_tokens": 78
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11767,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2046,
+   "cacheReadInputTokens": 67901,
+   "cacheCreationInputTokens": 11767,
+   "webSearchRequests": 0,
+   "costUSD": 0.0743461,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 78,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11767,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "### \ud83d\udcca Spreadsheet \u2014 \u26a0\ufe0f written, recalculation not run\n\nI saved `out.xlsx` with a new 'H1 Summary' sheet after the two quarter sheets. I couldn't recalculate it, so the formulas have never been evaluated. The skill's `recalc.py` needs LibreOffice, which isn't installed in this sandbox, and `uv` isn't available either. I only reloaded the file and checked the sheet names and formulas.\n\n- **Layout:** Row 1 is `Region` / `H1 Revenue`. A2:A6 hold North, South, East, West, Central, in the same order as 'Q1 Sales'. A7 is `Total`.\n- **Formulas:** Each B2:B6 cell adds a `SUMIF` on 'Q1 Sales' to a `SUMIF` on 'Q2 Sales', for example `=SUMIF('Q1 Sales'!$A$2:$A$6,A2,'Q1 Sales'!$B$2:$B$6)+SUMIF('Q2 Sales'!$A$2:$A$6,A2,'Q2 Sales'!$B$2:$B$6)`. B7 is `=SUM(B2:B6)`.\n- **Why `SUMIF`:** 'Q2 Sales' lists the regions in a different order (West, Central, North, East, South). A plain `='Q1 Sales'!B2+'Q2 Sales'!B2` would have added the wrong regions together.\n- **Quarter sheets:** I didn't change them. I only set the new sheet's column widths to 13, matching the existing sheets.\n\nExcel computes the cached values when you open the file. If you need them stored in the file first, run it through LibreOffice once.",
+ "ttft_ms": 1366,
+ "type": "result",
+ "duration_ms": 18007,
+ "uuid": "redacted-8b474d66f463",
+ "ttft_stream_ms": 855,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 855,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,19 @@
+{
+ "auditor": "architect",
+ "loop": 3,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "A3-1",
+   "severity": "medium",
+   "title": "P6.8 cannot prove provenance offline; fabricated-with-solvers run passes",
+   "status": "documented (ARCHITECTURE/CHANGELOG trust-on-commit)"
+  },
+  {
+   "id": "A3-2",
+   "severity": "low",
+   "title": "decisions recomputed from report's own totals",
+   "status": "open"
+  }
+ ]
+}

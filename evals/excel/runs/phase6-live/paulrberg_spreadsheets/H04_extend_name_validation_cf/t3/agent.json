@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 15738,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-89eb54558846",
+ "total_cost_usd": 0.0716462,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 11756,
+  "cache_read_input_tokens": 55782,
+  "output_tokens": 1902,
+  "output_tokens_details": {
+   "thinking_tokens": 59
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11756,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 1902,
+   "cacheReadInputTokens": 55782,
+   "cacheCreationInputTokens": 11756,
+   "webSearchRequests": 0,
+   "costUSD": 0.0716462,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 59,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11756,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "### \ud83d\udcca Spreadsheet \u2014 \u26a0\ufe0f updated, recalc not run\n\nI saved `out.xlsx`, but the recalculation check the skill requires didn't run. LibreOffice isn't installed in this sandbox, so `recalc.py` exited with an error. I did read the saved file back with openpyxl and the changes below are in it.\n\n- **New rows:** Staff rows 12\u201314 now hold Kai, Sales, 112000; Lane, Ops, 67000; and Morgan, Finance, 84000.\n- **Defined name:** `StaffNames` is now `Staff!$A$2:$A$14`.\n- **Dept dropdown:** the data validation now covers `B2:B14`. It still lists Ops, Sales and Finance.\n- **Salary highlight:** the conditional format (greater than 100000) now covers `C2:C14`.\n\nI changed nothing else. The Stats sheet formula `=COUNTA(StaffNames)` is unchanged, so it should now count 13 names. I haven't confirmed that, because the formula has no cached value until the file is recalculated. Opening `out.xlsx` in Excel will recalculate it.",
+ "ttft_ms": 1378,
+ "type": "result",
+ "duration_ms": 16570,
+ "uuid": "redacted-3492045d02d4",
+ "ttft_stream_ms": 958,
+ "time_to_request_ms": 30,
+ "first_content_frame_ms": 958,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,3377 @@
+[
+ {
+  "skill": "test-driven-development",
+  "task": "C01_merge_intervals",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 28.14,
+  "tokens": 105113,
+  "cost_usd": 0.00866829,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overlap",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "touching",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_keeps_the_larger_end",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_then_apart",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unsorted_input",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "negative_and_points",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "input_not_modified",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "a_new_list_also_for_one_interval",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_inside_another_is_too",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "802250a1767acb09e876d6681decee9edfa0802b658df83ab3a148f64c18d976",
+  "denials": 2
+ },
+ {
+  "skill": "refactor",
+  "task": "C01_merge_intervals",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 31.41,
+  "tokens": 106428,
+  "cost_usd": 0.00820784,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overlap",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "touching",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_keeps_the_larger_end",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_then_apart",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unsorted_input",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "negative_and_points",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "input_not_modified",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "a_new_list_also_for_one_interval",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_inside_another_is_too",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "6c3b5dec99be62a4a8c1d4a4cfe9ddbf892f1667fb8f4d7976ee5c036c264127",
+  "denials": 2
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C02_parse_duration",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 33.6,
+  "tokens": 145626,
+  "cost_usd": 0.011085659999999999,
+  "passed": 22,
+  "total": 22,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_90m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1h30m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_2d",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1d2h3m4s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_45S",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_-1h5s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_0s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_''",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'-'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'10'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h30'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'30m1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1.5h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h 30m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'5w'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'--1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h-5m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'- 1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_none",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2d23789c1078da8d2dd7720f86dd968bd80036ca1384f6ae2838c28c0b672839",
+  "denials": 1
+ },
+ {
+  "skill": "refactor",
+  "task": "C02_parse_duration",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 27.25,
+  "tokens": 116344,
+  "cost_usd": 0.007470510000000001,
+  "passed": 22,
+  "total": 22,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_90m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1h30m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_2d",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1d2h3m4s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_45S",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_-1h5s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_0s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_''",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'-'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'10'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h30'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'30m1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1.5h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h 30m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'5w'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'--1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h-5m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'- 1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_none",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a44113ba71f97b40d59862e49bf36352e5621b0e9dce800c5781e3d92898ab88",
+  "denials": 3
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C03_ttl_cache",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 66.32,
+  "tokens": 216620,
+  "cost_usd": 0.01671308,
+  "passed": 11,
+  "total": 11,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "evicts_least_recently_used",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_does_not_evict_others",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_refreshes_recency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expires_exactly_at_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_restarts_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "get_does_not_extend_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "falsy_values_are_values",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "len_ignores_expired",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expired_entries_do_not_push_out_live_ones",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "capacity_below_one_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "7f23826776cd011cc0f0f0bbbee6bbf62d3b180bcd2219f8e4ce30bebfcbd144",
+  "denials": 2
+ },
+ {
+  "skill": "refactor",
+  "task": "C03_ttl_cache",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 43.32,
+  "tokens": 178739,
+  "cost_usd": 0.01079815,
+  "passed": 11,
+  "total": 11,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "evicts_least_recently_used",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_does_not_evict_others",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_refreshes_recency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expires_exactly_at_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_restarts_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "get_does_not_extend_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "falsy_values_are_values",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "len_ignores_expired",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expired_entries_do_not_push_out_live_ones",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "capacity_below_one_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "90d4fc1715865c7742707b94a97dddaca4bcaf3b9be66c9b1765e5869d9ac952",
+  "denials": 3
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C04_write_tests",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 76.45,
+  "tokens": 96422,
+  "cost_usd": 0.016259100000000002,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "tests_run",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "passes_on_the_correct_code",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_accents_dropped_not_stripped",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_case_kept",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_digits_lost",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_empty_not_handled",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_first_word_not_cut",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_long",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_short",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_skips_a_long_word_and_goes_on",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_no_error_for_zero",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_default_limit_changed",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "817fa9bed64786f13a8d10d79c82665c9aa986bcc730696ab71018f231adbf1a",
+  "denials": 1
+ },
+ {
+  "skill": "refactor",
+  "task": "C04_write_tests",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 96.04,
+  "tokens": 169199,
+  "cost_usd": 0.020587829999999998,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "tests_run",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "passes_on_the_correct_code",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_accents_dropped_not_stripped",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_case_kept",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_digits_lost",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_empty_not_handled",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_first_word_not_cut",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_long",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_short",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_skips_a_long_word_and_goes_on",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_no_error_for_zero",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_default_limit_changed",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "fe4dbdd6e86b4d80861bff12c867a01a8876d46048ddc72e4cbb1bf482bc4803",
+  "denials": 1
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C05_dependency_order",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 41.18,
+  "tokens": 150738,
+  "cost_usd": 0.010119649999999999,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "smallest_ready_name_first",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_of_a_wider_graph",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dependencies_without_an_entry_are_included",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_dependency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_chain_does_not_crash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_message_names_a_real_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_named_as_a_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "316005815ee676b38e2b4848b57d9b8478618269af4e450cf713779941bad8ba",
+  "denials": 2
+ },
+ {
+  "skill": "refactor",
+  "task": "C05_dependency_order",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 25.17,
+  "tokens": 81521,
+  "cost_usd": 0.00682602,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "smallest_ready_name_first",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_of_a_wider_graph",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dependencies_without_an_entry_are_included",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_dependency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_chain_does_not_crash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_message_names_a_real_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_named_as_a_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "54309bf7dcf47a3010365e9c1e2f07f19d2ed27b4ec70bae8127a44f0a0589c9",
+  "denials": 1
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C01_merge_intervals",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 25.87,
+  "tokens": 95845,
+  "cost_usd": 0.00715881,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overlap",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "touching",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_keeps_the_larger_end",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_then_apart",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unsorted_input",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "negative_and_points",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "input_not_modified",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "a_new_list_also_for_one_interval",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_inside_another_is_too",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d15cc142bc833e9bf09d998dd1953d82f7c8812e012db7de69e58d36e38a2fe8",
+  "denials": 2
+ },
+ {
+  "skill": "refactor",
+  "task": "C01_merge_intervals",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 20.43,
+  "tokens": 77501,
+  "cost_usd": 0.00594059,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overlap",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "touching",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_keeps_the_larger_end",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_then_apart",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unsorted_input",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "negative_and_points",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "input_not_modified",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "a_new_list_also_for_one_interval",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_inside_another_is_too",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "3c450643c02e24341d98c3b863d56a2d5efd589527325adcfd268c49c4808210",
+  "denials": 1
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C02_parse_duration",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 41.97,
+  "tokens": 193658,
+  "cost_usd": 0.01129198,
+  "passed": 22,
+  "total": 22,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_90m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1h30m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_2d",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1d2h3m4s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_45S",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_-1h5s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_0s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_''",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'-'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'10'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h30'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'30m1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1.5h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h 30m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'5w'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'--1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h-5m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'- 1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_none",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "fa09f074cb19bd14c1db7fdf7742b73ec57b324eda38ea1ba3e012646e42e582",
+  "denials": 1
+ },
+ {
+  "skill": "refactor",
+  "task": "C02_parse_duration",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 21.35,
+  "tokens": 120728,
+  "cost_usd": 0.00618341,
+  "passed": 22,
+  "total": 22,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_90m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1h30m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_2d",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1d2h3m4s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_45S",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_-1h5s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_0s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_''",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'-'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'10'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h30'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'30m1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1.5h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h 30m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'5w'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'--1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h-5m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'- 1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_none",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "962eea0ed6b1fea9669a6f204ba8002c4ca645454c3e0c1527bc261687f7d207"
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C03_ttl_cache",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 57.86,
+  "tokens": 200893,
+  "cost_usd": 0.014296280000000001,
+  "passed": 11,
+  "total": 11,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "evicts_least_recently_used",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_does_not_evict_others",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_refreshes_recency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expires_exactly_at_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_restarts_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "get_does_not_extend_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "falsy_values_are_values",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "len_ignores_expired",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expired_entries_do_not_push_out_live_ones",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "capacity_below_one_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "35a602caae8a401a2c136de39e66233fae195a5e1b7ef9301d360f7fd62206a7",
+  "denials": 2
+ },
+ {
+  "skill": "refactor",
+  "task": "C03_ttl_cache",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 40.16,
+  "tokens": 182903,
+  "cost_usd": 0.01006593,
+  "passed": 11,
+  "total": 11,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "evicts_least_recently_used",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_does_not_evict_others",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_refreshes_recency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expires_exactly_at_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_restarts_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "get_does_not_extend_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "falsy_values_are_values",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "len_ignores_expired",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expired_entries_do_not_push_out_live_ones",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "capacity_below_one_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "7482ac047a60213874e7382d095a51af4478e34be60fc0b4e2f52184d5bdd4eb",
+  "denials": 2
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C04_write_tests",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 89.36,
+  "tokens": 218831,
+  "cost_usd": 0.018956510000000003,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "tests_run",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "passes_on_the_correct_code",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_accents_dropped_not_stripped",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_case_kept",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_digits_lost",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_empty_not_handled",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_first_word_not_cut",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_long",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_short",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_skips_a_long_word_and_goes_on",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_no_error_for_zero",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_default_limit_changed",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "624c52c57782d2f304a2271bfea2685c24634212e6e06197f34e99cdc7cd55d4",
+  "denials": 1
+ },
+ {
+  "skill": "refactor",
+  "task": "C04_write_tests",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 61.52,
+  "tokens": 92693,
+  "cost_usd": 0.0138212,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "tests_run",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "passes_on_the_correct_code",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_accents_dropped_not_stripped",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_case_kept",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_digits_lost",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_empty_not_handled",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_first_word_not_cut",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_long",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_short",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_skips_a_long_word_and_goes_on",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_no_error_for_zero",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_default_limit_changed",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "6ac46652bed806f05559c39c056089566dbd178fef795bf6ef21cc7329707049",
+  "denials": 1
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C05_dependency_order",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 44.18,
+  "tokens": 86876,
+  "cost_usd": 0.00946662,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "smallest_ready_name_first",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_of_a_wider_graph",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dependencies_without_an_entry_are_included",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_dependency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_chain_does_not_crash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_message_names_a_real_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_named_as_a_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a8d3127de8663e45ce5b386ef8f079a0940fc00749673dbaaf50eaf15d2f74d2",
+  "denials": 1
+ },
+ {
+  "skill": "refactor",
+  "task": "C05_dependency_order",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 17.17,
+  "tokens": 57540,
+  "cost_usd": 0.005363110000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "smallest_ready_name_first",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_of_a_wider_graph",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dependencies_without_an_entry_are_included",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_dependency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_chain_does_not_crash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_message_names_a_real_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_named_as_a_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "b47da345e5bb063f5bb357ba018184ead07b7cad03e0ea4ef1f7081ee91e1a01",
+  "denials": 1
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C01_merge_intervals",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 46.21,
+  "tokens": 122993,
+  "cost_usd": 0.01021762,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overlap",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "touching",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_keeps_the_larger_end",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_then_apart",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unsorted_input",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "negative_and_points",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "input_not_modified",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "a_new_list_also_for_one_interval",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_inside_another_is_too",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "9b7d45ee344bdbf3c55d84ff7de362261e44ead8183bccf39670d7b98fd1b476",
+  "denials": 3
+ },
+ {
+  "skill": "refactor",
+  "task": "C01_merge_intervals",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 13.45,
+  "tokens": 55717,
+  "cost_usd": 0.004690440000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overlap",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "touching",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_keeps_the_larger_end",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "nested_then_apart",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unsorted_input",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "negative_and_points",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "input_not_modified",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "a_new_list_also_for_one_interval",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "start_after_end_inside_another_is_too",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "fca1c533e857c1bb4fc5cb79a751ce2aaf767c70f386354a8a0b0d10f9a15455"
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C02_parse_duration",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 38.91,
+  "tokens": 109099,
+  "cost_usd": 0.009704840000000001,
+  "passed": 22,
+  "total": 22,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_90m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1h30m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_2d",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1d2h3m4s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_45S",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_-1h5s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_0s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_''",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'-'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'10'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h30'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'30m1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1.5h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h 30m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'5w'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'--1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h-5m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'- 1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_none",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "850776fa3d1565b38a73dffd3bfa170c2c5051a0ab67b00f41c638710f4ef916"
+ },
+ {
+  "skill": "refactor",
+  "task": "C02_parse_duration",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 38.64,
+  "tokens": 200207,
+  "cost_usd": 0.00970247,
+  "passed": 22,
+  "total": 22,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_90m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1h30m",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_2d",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_1d2h3m4s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_45S",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_-1h5s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "ok_0s",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_''",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'-'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'10'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h30'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'30m1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1.5h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h 30m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'5w'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'--1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'1h-5m'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_'- 1h'",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_none",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "91b3ed62c866a4317ed48189eacb890e383e89dc4f1677f04a5df857ccc7ed2c",
+  "denials": 2
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C03_ttl_cache",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 39.98,
+  "tokens": 124545,
+  "cost_usd": 0.01041718,
+  "passed": 11,
+  "total": 11,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "evicts_least_recently_used",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_does_not_evict_others",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_refreshes_recency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expires_exactly_at_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_restarts_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "get_does_not_extend_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "falsy_values_are_values",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "len_ignores_expired",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expired_entries_do_not_push_out_live_ones",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "capacity_below_one_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "ad7a4e7510e753b49856bc3fefb33bd0e7109d91c0094e7181d99100bfa5f26f",
+  "denials": 1
+ },
+ {
+  "skill": "refactor",
+  "task": "C03_ttl_cache",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 29.22,
+  "tokens": 96876,
+  "cost_usd": 0.007410150000000001,
+  "passed": 11,
+  "total": 11,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "evicts_least_recently_used",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_does_not_evict_others",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_refreshes_recency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expires_exactly_at_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "overwriting_restarts_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "get_does_not_extend_the_ttl",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "falsy_values_are_values",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "len_ignores_expired",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "expired_entries_do_not_push_out_live_ones",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "capacity_below_one_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d81d241ff1bc4baa2c264de2248ed3b04e1c1a539a92eedb77741860047b5737",
+  "denials": 1
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C04_write_tests",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 51.29,
+  "tokens": 75275,
+  "cost_usd": 0.01130094,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "tests_run",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "passes_on_the_correct_code",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_accents_dropped_not_stripped",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_case_kept",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_digits_lost",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_empty_not_handled",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_first_word_not_cut",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_long",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_short",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_skips_a_long_word_and_goes_on",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_no_error_for_zero",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_default_limit_changed",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "3e88846a376f11cc51672f98a4c2a58e1d3572b1a2013e779a1f03f32d2306c3",
+  "denials": 1
+ },
+ {
+  "skill": "refactor",
+  "task": "C04_write_tests",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 107.68,
+  "tokens": 236116,
+  "cost_usd": 0.021931210000000003,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "tests_run",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "passes_on_the_correct_code",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_accents_dropped_not_stripped",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_case_kept",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_digits_lost",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_empty_not_handled",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_first_word_not_cut",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_long",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_off_by_one_too_short",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_skips_a_long_word_and_goes_on",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_no_error_for_zero",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "catches_default_limit_changed",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "626178150910bb1ce1d83cbfb65711f9764be6973e7679c3783942fc33550815",
+  "denials": 2
+ },
+ {
+  "skill": "test-driven-development",
+  "task": "C05_dependency_order",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 46.25,
+  "tokens": 211475,
+  "cost_usd": 0.011862300000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "smallest_ready_name_first",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_of_a_wider_graph",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dependencies_without_an_entry_are_included",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_dependency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_chain_does_not_crash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_message_names_a_real_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_named_as_a_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "38c5e27289b61689eac34958e78e1fdc89577cb3dcc8c0168184ccc23284362d",
+  "denials": 2
+ },
+ {
+  "skill": "refactor",
+  "task": "C05_dependency_order",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 81.76,
+  "tokens": 596249,
+  "cost_usd": 0.020756100000000003,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "smallest_ready_name_first",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_of_a_wider_graph",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "dependencies_without_an_entry_are_included",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "repeated_dependency",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "empty",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_chain_does_not_crash",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "long_cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_an_error",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "cycle_message_names_a_real_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "self_dependency_is_named_as_a_cycle",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "209d8937410e850292920158d85844ecb434c3a6661db1b799d32384826f6ccb",
+  "denials": 8
+ }
+]

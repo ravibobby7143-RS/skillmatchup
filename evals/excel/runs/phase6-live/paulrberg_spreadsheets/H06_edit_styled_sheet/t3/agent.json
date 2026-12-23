@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 15251,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-58aa7136432f",
+ "total_cost_usd": 0.0686136,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 11681,
+  "cache_read_input_tokens": 55556,
+  "output_tokens": 1631,
+  "output_tokens_details": {
+   "thinking_tokens": 61
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11681,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 1631,
+   "cacheReadInputTokens": 55556,
+   "cacheCreationInputTokens": 11681,
+   "webSearchRequests": 0,
+   "costUSD": 0.0686136,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 61,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11681,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` with both changes, but I couldn't recalculate it. The skill's recalc check needs LibreOffice, which isn't installed here (`uv` is missing too). So the new formula has no cached value until Excel opens the file and calculates it.\n\n- **Widget price:** `B3` is now 19.99.\n- **New row 9:** `Gizmo`, 7.5, 40, with `D9` as `=B9*C9`. The row copies row 8's cell styles, so the price and Value cells use the same `\"$\"#,##0.00` format.\n- **Unchanged:** I reloaded the output and checked that the merged title (`A1:D1`), the frozen panes (`A3`), the column widths and the existing formulas are intact. I didn't compare fonts or the header fill cell by cell.",
+ "ttft_ms": 1420,
+ "type": "result",
+ "duration_ms": 16089,
+ "uuid": "redacted-1b27eec552df",
+ "ttft_stream_ms": 734,
+ "time_to_request_ms": 34,
+ "first_content_frame_ms": 734,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

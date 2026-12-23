@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 10398,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-d40eaa8284c7",
+ "total_cost_usd": 0.0560595,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9959,
+  "cache_read_input_tokens": 30575,
+  "output_tokens": 1315,
+  "output_tokens_details": {
+   "thinking_tokens": 31
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9959,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1315,
+   "cacheReadInputTokens": 30575,
+   "cacheCreationInputTokens": 9959,
+   "webSearchRequests": 0,
+   "costUSD": 0.0560595,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 31,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9959,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` with the new 'H1 Summary' sheet. I haven't opened it in Excel, so the formulas haven't been calculated. I only reloaded the file to confirm they were written, and I didn't change the quarter sheets.\n\n- **Layout:** Row 1 has the headers Region and H1 Revenue. A2:A6 lists the regions in 'Q1 Sales' order: North, South, East, West, Central. A7 says Total.\n- **Region formulas:** The 'Q2 Sales' sheet lists the regions in a different order from 'Q1 Sales'. So B2:B6 use `SUMIF` to look up each region by name on both sheets, instead of adding the same row from each. For example, B2 is `=SUMIF('Q1 Sales'!$A$2:$A$6,A2,'Q1 Sales'!$B$2:$B$6)+SUMIF('Q2 Sales'!$A$2:$A$6,A2,'Q2 Sales'!$B$2:$B$6)`.\n- **Total:** B7 is `=SUM(B2:B6)`.\n\nI also made the header row and the Total row bold and widened columns A and B.",
+ "ttft_ms": 1290,
+ "type": "result",
+ "duration_ms": 11096,
+ "uuid": "redacted-b2b3f3f1798e",
+ "ttft_stream_ms": 797,
+ "time_to_request_ms": 31,
+ "first_content_frame_ms": 798,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

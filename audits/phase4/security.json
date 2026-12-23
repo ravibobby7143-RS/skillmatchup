@@ -1,0 +1,14 @@
+{
+ "auditor": "security",
+ "loop": 5,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "severity": "high",
+   "phase": 4,
+   "location": "src/skillradar/apply.py:101, :46-55",
+   "evidence": "plan for the bypass skill: 'files that can carry code: 0', 'security: all 0', 'to apply'.",
+   "fix": "Root fix above; list binaries named by the instructions as code-carrying; test."
+  }
+ ]
+}

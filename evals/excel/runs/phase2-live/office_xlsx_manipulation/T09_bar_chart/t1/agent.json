@@ -1,0 +1,167 @@
+{
+ "duration_api_ms": 5497,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-047c3f18ebc6",
+ "total_cost_usd": 0.0566915,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 9391,
+  "cache_read_input_tokens": 133955,
+  "output_tokens": 572,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9391,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 572,
+   "cacheReadInputTokens": 133955,
+   "cacheCreationInputTokens": 9391,
+   "webSearchRequests": 0,
+   "costUSD": 0.0566915,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9391,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added a native Excel bar chart of Revenue (C2:C11) by Region (A2:A11) to the 'Sales' sheet and saved the result as `out.xlsx` in the current directory. I haven't opened `out.xlsx` in Excel, so I haven't seen how the chart looks.\n\nThe chart is a column chart titled \"Revenue by Region\", with axis titles for Region and Revenue. It sits at F2, to the right of the data. The Revenue header in C1 supplies the series name.\n\nI only added the chart, and the data cells aren't changed. The sheet had no charts before.",
+ "ttft_ms": 1516,
+ "type": "result",
+ "duration_ms": 8149,
+ "uuid": "redacted-ce2ebc792289",
+ "ttft_stream_ms": 1358,
+ "time_to_request_ms": 282,
+ "time_to_request_phases_ms": {
+  "other": 3,
+  "system_prompt": 223,
+  "resume_other": 0,
+  "process_user_input": 1,
+  "input_attachments": 4,
+  "input_hooks": 2,
+  "conversation_append": 1,
+  "tool_pool_refresh": 1,
+  "init_message": 1,
+  "init_frame_send": 1,
+  "engine_pickup": 0,
+  "loop_entry": 5,
+  "message_prep": 9,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 9,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 7,
+  "message_normalization": 0,
+  "client_creation": 2,
+  "request_build": 12
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 12,
+ "time_to_request_cpu_ms": 266,
+ "time_to_request_major_faults": 1222,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 42,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 1,
+  "ambient_wait_ms": 1,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 1,
+  "placement_ms": 0,
+  "render_ms": 6,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 9,
+  "headers_ms": 1,
+  "cache_break_record_ms": 2,
+  "plans_ms": 0,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 0,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 1358,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

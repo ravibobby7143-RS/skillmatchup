@@ -1,0 +1,78 @@
+{
+ "skill": "office_xlsx_manipulation",
+ "task": "T10_named_range",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 12.34,
+ "tokens": 194637,
+ "cost_usd": 0.0637892,
+ "passed": 9,
+ "total": 9,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "named_range_kept",
+   "family": "formula",
+   "ok": true,
+   "detail": "TaxRate=Inputs!$B$1",
+   "unsupported": false
+  },
+  {
+   "name": "b5_amount",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "c5_formula",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "c5_value",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "existing_formulas",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "46ce3cf95d7b59ccb283d4ef03829d28471f0748032c885681247726d87d4d36"
+}

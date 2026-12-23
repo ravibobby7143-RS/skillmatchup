@@ -1,0 +1,113 @@
+{
+ "duration_api_ms": 29094,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.006715120000000001,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 13480,
+  "cache_read_input_tokens": 62772,
+  "output_tokens": 6780,
+  "output_tokens_details": {
+   "thinking_tokens": 4102
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13480,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 6780,
+   "cacheReadInputTokens": 62772,
+   "cacheCreationInputTokens": 13480,
+   "webSearchRequests": 0,
+   "costUSD": 0.006715120000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4102,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13480,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_9efd57a14392",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-90mon_2z/sbx python3 -c \"import zipfile,re; z=zipfile.ZipFile('in.docx'); print(z.namelist()); [print(n, re.findall(r'<w:t(?: [^>]*)?>([^<]*)</w:t>', z.read(n).decode('utf8'))) for n in z.namelist() if n.endswith('.xml') and ('word/' in n)]\"",
+    "description": "Inspect docx parts and text runs"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.docx` in the working directory. All 8 placeholder occurrences that have values are replaced, including the ones split across runs, and `{{SIGNATURE}}` is left as it was because `values.json` has no value for it.\n\n- **CLIENT** \u2192 `Baker & Sons <EU>`: 3 times (greeting, \"pays\" sentence, header)\n- **DATE** \u2192 `14 March 2026`: 1 time\n- **AMOUNT** \u2192 `$1,250.00`: 4 times (order line, \"pays\" sentence, \"is net\", totals line)\n\nI reopened the file and checked that both `word/document.xml` and `word/header1.xml` parse as valid XML. The `&` and `<>` are stored as XML escapes, so they display correctly in Word. The run formatting is unchanged. The leftover `w:t` elements that are now empty are the emptied fragments of the split placeholders; they carry no text, so the visible formatting is the same. I haven't opened the file in Word itself, so the rendering check is XML-level only.",
+ "ttft_ms": 745,
+ "type": "result",
+ "duration_ms": 29448,
+ "uuid": "redacted-e3f5baef4106",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 6
+  }
+ },
+ "ttft_stream_ms": 399,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 400,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

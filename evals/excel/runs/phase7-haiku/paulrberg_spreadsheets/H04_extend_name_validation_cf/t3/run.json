@@ -1,0 +1,113 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "H04_extend_name_validation_cf",
+ "trial": 3,
+ "status": "ok",
+ "seconds": 26.33,
+ "tokens": 147297,
+ "cost_usd": 0.00770108,
+ "passed": 14,
+ "total": 14,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "new_staff_rows",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "defined_name_extended",
+   "family": "formula",
+   "ok": true,
+   "detail": "StaffNames=Staff!$A$2:$A$14",
+   "unsupported": false
+  },
+  {
+   "name": "validation_extended",
+   "family": "formatting",
+   "ok": true,
+   "detail": "list validations: ['B2:B14']",
+   "unsupported": false
+  },
+  {
+   "name": "highlight_rule_extended",
+   "family": "formatting",
+   "ok": true,
+   "detail": "cf ranges: ['C2:C14']",
+   "unsupported": false
+  },
+  {
+   "name": "highlight_colour_unchanged",
+   "family": "formatting",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_other_rules_added",
+   "family": "formatting",
+   "ok": true,
+   "detail": "extra validations [], extra formatting rules []",
+   "unsupported": false
+  },
+  {
+   "name": "headcount_formula_kept",
+   "family": "formula",
+   "ok": true,
+   "detail": "=COUNTA(StaffNames)",
+   "unsupported": false
+  },
+  {
+   "name": "fixture_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "e0a339cfc556b92ac092839f9a89c32ee4fb42e9f18261c2311915e6abb308b1"
+}

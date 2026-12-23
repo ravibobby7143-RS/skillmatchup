@@ -1,0 +1,10 @@
+Loop 5 builder timing fuzz (security.scan_text), capped at 25 minutes by the product owner.
+Inputs: every ordered pair of 36 tokens (1,296 inputs), each repeated to ~60 KB; it was meant to record the
+slowest pair, then time that pair at 1 MB.
+Started 18:24:51, stopped at the cap 18:50:02 (local time). Result: TIMEOUT, no output. The script printed only at
+the end, so no partial per-pair timings exist (a design flaw in the fuzz script, not just a slow scan).
+Interpretation: inconclusive. 1,296 inputs in > 25 min means an average of > 1.16 s per 60 KB input, OR a small
+number of pathological pairs; this run cannot tell which. Not restarted (owner instruction).
+Other timing evidence (committed): tests/test_security.py::test_scanner_is_linear_on_adversarial_input,
+8 adversarial units at 200 KB each, < 5 s each (passes). Before the loop-5 changes, the worst known input took 217 s
+at 200 KB, 59.8 s at 160 KB (download-then-run-file) and 81.8 s at 60 KB (line-based detector, quadratic - fixed).

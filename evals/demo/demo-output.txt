@@ -1,0 +1,60 @@
+== commit 8abfeade74960caef0db449d311f603a752ccc28
+== clean clone + fresh venv (uv 0.13.5 (46776a95d 2026-10-21 aarch64-apple-darwin))
+fresh-venv: yes
+== install (the README install block, run verbatim, its address served by this clone; uv's tool dirs are inside the temp dir)
+$ uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup
+$ skillmatchup check
+Installed 3 packages in 66ms
+Installed 1 executable: skillmatchup
+installed command: <temp>/bin/skillmatchup
+== check (start here: one plain report, read-only - the output of the install block's last line)
+SkillMatchup check - 3 installed skill copies: 2 names, 2 distinct versions. Nothing was changed; no network was used.
+
+SUGGESTED ACTIONS (1) - each starts with a dry-run; nothing is ever deleted:
+ 1. REMOVE-OLD notes
+      where: ~/.claude/skills/notes-old
+      why:   identical copy of <tmp>/sample-home/.claude/skills/notes in the same place (claude-user)
+      link:  ~/.claude/skills/notes
+      how:   retire only writes a dry-run plan; apply moves the copy to quarantine (nothing is deleted); rollback puts it back byte-identical
+        skillmatchup retire <tmp>/sample-home/.claude/skills/notes-old
+        skillmatchup apply <plan-id>
+        skillmatchup rollback <plan-id>
+
+KEEP (2) - no change needed (name - what it is - where - who manages it - source):
+  - notes - Take meeting notes - ~/.claude/skills/notes (+1 identical copy) - you - source unknown
+  - xlsx - Edit Excel workbooks and keep formulas - ~/.claude/skills/xlsx - you - source unknown
+
+NOT CHECKED (so silence here is not an all-clear):
+  - excel: no candidate data yet - run `skillmatchup discover excel` (asks before using the network) to look for better or newer skills
+  - memory: no candidate data yet - run `skillmatchup discover memory` (asks before using the network) to look for better or newer skills
+  - unused > 90 days: not determinable with confidence from local transcripts (see `skillmatchup hygiene`)
+  - 2 skill(s) have no known source, so newer versions cannot be checked - run `skillmatchup provenance`
+
+Legend: UPDATE = upstream differs from your copy (usually newer); REPLACE = an eval proved a better skill; REMOVE-OLD = redundant copy (quarantine, undoable); REVIEW = look at it yourself; KEEP = no change.
+== sync (development environment for the rest of the demo)
+== inventory
+notes                                    claude-user     ~    18 tok  -
+3 skills
+Roots: claude-user=scanned (<tmp>/sample-home/.claude/skills); claude-plugins=not found (<tmp>/sample-home/.claude/plugins/cache); agents-global=not found (<tmp>/sample-home/.agents/skills); claude-project=not found (/private<tmp>/skillmatchup/.claude/skills); agents-project=not found (/private<tmp>/skillmatchup/.agents/skills); desktop-plugins=not found (<tmp>/sample-home/Library/Application Support/Claude/local-agent-mode-sessions/<org>/<user>/rpm); desktop-skills=not found (<tmp>/sample-home/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin)
+== hygiene
+3 skills (2 unique). Always-loaded description tokens per app/root (estimate, identical copies counted once): claude-user ~15. Bodies total (unique skills): ~40 tokens.
+Duplicates: 1
+  [exact] <tmp>/sample-home/.claude/skills/notes-old | <tmp>/sample-home/.claude/skills/notes
+Unused > 90 days: cannot determine - transcripts cover only 0 days (0 local transcript files in 0 locations, 0 skill invocations, earliest n/a).
+== scan (self)
+ADVISORY static scan (heuristic - 0 findings does NOT mean safe): {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} blocked=False
+== replay recorded head-to-head (deterministic re-score, no LLM)
+{
+ "current_xlsx": 1.0,
+ "office_xlsx_manipulation": 1.0,
+ "paulrberg_spreadsheets": 1.0
+}
+== decisions
+- paulrberg_spreadsheets vs current_xlsx: **INCONCLUSIVE** — tie: identical correctness on all 20 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)
+- office_xlsx_manipulation vs current_xlsx: **INCONCLUSIVE** — tie: identical correctness on all 20 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)
+Discriminating tasks: **0 / 10** — NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE (decisions are INCONCLUSIVE).
+== tests
+1820 passed, 21 skipped of 1841 in 83s (8 processes)
+== gate --phase 2 (README quickstart step; the verdict is printed whatever it is)
+gate phase 2: FAIL | failing: ['[common] G0.5 pip-audit', '[p2] G0.8 four auditors PASS']
+DEMO OK in 183s

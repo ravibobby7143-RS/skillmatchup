@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 13650,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-38f15ac8878d",
+ "total_cost_usd": 0.00471531,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 12550,
+  "cache_read_input_tokens": 75041,
+  "output_tokens": 2907,
+  "output_tokens_details": {
+   "thinking_tokens": 531
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12550,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2907,
+   "cacheReadInputTokens": 75041,
+   "cacheCreationInputTokens": 12550,
+   "webSearchRequests": 0,
+   "costUSD": 0.00471531,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 531,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12550,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added the three orders to the OrdersTbl table, extended the table and the Summary total to cover them, and saved the result as `out.xlsx` in the current directory.\n\n**What changed:**\n- **Orders, rows 9\u201311:** SO-108 (6, 14.75), SO-109 (2, 199.99) and SO-110 (10, 3.20). Each Amount cell uses `=Bn*Cn`, the same pattern as the rows above, and copies the formatting of row 8.\n- **OrdersTbl:** the table range and its autofilter now cover A1:D11.\n- **Summary!B1:** changed from `=SUM(Orders!D2:D8)` to `=SUM(Orders!D2:D11)`.\n\nNothing else was touched.\n\n**Verification:** I could not recalculate the workbook here because LibreOffice isn't installed in this environment, so the formulas have no cached values yet. The workbook is set to recalculate fully when opened in Excel. By hand, the total goes from 758.47 to 1278.95, which is the original total plus 88.50 + 399.98 + 32.00.",
+ "ttft_ms": 960,
+ "type": "result",
+ "duration_ms": 14957,
+ "uuid": "redacted-362cd2d8f143",
+ "ttft_stream_ms": 564,
+ "time_to_request_ms": 35,
+ "first_content_frame_ms": 565,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

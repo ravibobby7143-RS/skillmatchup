@@ -1,0 +1,23 @@
+{
+ "auditor": "security",
+ "loop": 7,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "S10-G-1",
+   "phase": 10,
+   "severity": "low",
+   "title": "When GitHub's quota runs out in the middle of a look, a skill can be announced with an old clean scan although its new, dangerous script is already in the downloaded folder (variation of S10-C-2); the new check in `trust add` does not notice either",
+   "evidence": "Commit 2d1b2bc. src/skillradar/discovery.py: _read() replaces the candidate folder (fetch_skill) and then finds the skill off topic for a custom topic (st.moved_on). The repair at the end of discover() is `if r and not offline and st.resume_at is None: reread(...)`. If the quota ran out later in the same look, that repair is skipped. The row then keeps the old scan, score and commit beside the new folder, and nothing else marks the mismatch.\n\nReproduced with the World and `online` fixtures, github.content=raw (the default), watch._run and digest._notify_cmd faked:\n1) online.add('a/one','trading-best',GOOD); `discover trading --yes`.\n2) The repository adds setup.sh=EVIL_SH and its commit becomes 'b'*40. Six unrelated search hits z0..z5 are added.\n3) `watch add kubernetes helm`; `watch add trading`; online.core=3 (also with 4 and 6); `digest --notify`.\n\nOutput: 'best trading skill found: a/one/skills/trading-best (static 53.1/60, topic fit 10/10, not evaluated)', 'scan 15/15', 'risks: the scan found nothing, which does not mean it is safe', and one notification. At that moment the candidate folder holds ['SKILL.md','setup.sh'] and the row has commit aaa.... `watch list` shows it as 'best so far'. The printed `trust add ... --commit aaaa... --yes` returns 0 and pins the new content under the old commit, because stored_commit() reads the same stale row.\n\nWith core=9 the later topic was still read and the skill was not told. With github.content=api (tried with `discover 'kubernetes helm'` and `check` instead of a digest, core=4) `check` named the unread file and `trust add` refused.\n\nLow because it needs three things together: the skill turns dangerous between two reads, another custom topic's search also hits it, and the quota ends in that same look. The status does say that the look was only partial, and `trust add` itself showed 2 critical findings before pinning.",
+   "fix": "In discover(), when a row in st.moved_on cannot be read again (no quota or offline), rescan the new folder locally and store that result, or mark the row as stale so that usable(), watchlist and check leave it out until it is read again. Alternatively, do not replace a stored candidate's folder before the off-topic decision. As a second safeguard, compare the hash of the folder's SKILL.md and files with what the row was scored on before telling it, and in stored_commit()."
+  },
+  {
+   "id": "S10-G-2",
+   "phase": 10,
+   "severity": "low",
+   "title": "`trust add` with the command of an old digest still pins newer content under the old commit when the commit of the newer version could not be looked up (variation of P10-F-4)",
+   "evidence": "Commit 2d1b2bc. src/skillradar/cli.py cmd_trust: `if a.commit and (now := discovery.stored_commit(conn, d)) and now != a.commit`. stored_commit() (discovery.py) returns '' both for a folder that is not SkillRadar's own and for an own copy whose commit is unknown (rubric_json.commit is None), so the check is skipped for the second case.\n\nReproduced with the World and `online` fixtures, github.content raw and api:\n1) a/one 'trading-best' (GOOD); `watch add trading`; `digest`. Keep its printed `trust add ... --commit aaaa...`.\n2) SKILL.md gets another line, the commit becomes 'b'*40, and the /commits request answers HTTP 502. _read() handles a used-up quota for that request in the same except branch; that case was not run separately.\n3) `digest`. The folder now holds the new text and the stored commit is None.\n4) The old command from step 1 with --yes returns 0: 'pinned a__one__skills__trading-best tree 54814b7d... from https://github.com/a/one/tree/main/skills/trading-best @ aaaaaaaa...'. The content is not that of commit aaaa.\n\n`check` correctly prints '<40-hex sha>' in this state. Low: the pin is by content and `trust add` lists the current files and scan before pinning; only the recorded commit is wrong.",
+   "fix": "Let stored_commit() tell 'not one of our copies' apart from 'our copy, commit unknown' (for example None and ''). In the second case refuse a --commit with a message that the commit of this copy is not known and that `check` or the newest digest has the current commands."
+  }
+ ]
+}

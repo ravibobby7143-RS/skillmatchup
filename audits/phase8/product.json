@@ -1,0 +1,39 @@
+{
+ "auditor": "product",
+ "loop": 7,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "P8-D-1",
+   "phase": 8,
+   "severity": "medium",
+   "title": "The recorded demo is older than HEAD's code, so `gate --phase 8` fails P8.6 and P8.7 offline (not only the G0.5 skip CONTRIBUTING describes), and P8.3 ('recorded demo ... at HEAD's code') does not hold at 6fc9ddb",
+   "evidence": "Fresh clone of HEAD 6fc9ddb, `uv sync`, `skillradar hygiene --out evals/machine/hygiene.json`, then `HOME=<empty> uv run skillradar gate --phase 8` gives exit 1, `GATE phase 8: FAIL`, with `[FAIL] P8.6 clean export ... [\"export's own P5.1=False\"]` and `[FAIL] P8.7 ... p5 P5.1 ... evals/demo/demo-output.txt: DEMO OK in 82s; fresh venv=True; recorded commit=f7a35f36a2 code==HEAD=False`. `git log --oneline -1 -- evals/demo/demo-output.txt` gives cd5c3b0 (demo at f7a35f3). `git log f7a35f3..HEAD -- src` lists 11 commits that change code, the latest 6fc9ddb. CONTRIBUTING.md step 1 says that offline 'the gate shows FAIL with only G0.5 pip-audit SKIPPED', but two more checks fail. The demo itself passes at HEAD: `bash scripts/demo.sh` gave `== commit 6fc9ddbb...`, `788 passed`, `DEMO OK in 120s`, exit 0. So this is a missing re-record, not a broken flow. The same state existed at the last product PASS (342a210).",
+   "fix": "Re-record `bash scripts/demo.sh > evals/demo/demo-output.txt` at the final code, commit it as an evidence-only commit, then re-run `gate --phase 8` and the export (whose commit message then carries the 'Demo code identical to' line)."
+  },
+  {
+   "id": "P8-D-2",
+   "phase": 8,
+   "severity": "low",
+   "title": "`apply` on a plan that was already applied (or applied and then rolled back) shows the plan and asks 'Move this skill to quarantine? [y/N]', then refuses after the yes; without a terminal it says 're-run with --yes'",
+   "evidence": "`retire <S>/xlsx-copy` then `apply <P>` answered y: moved. A second `apply <P>` (pty, answered y) prints `Move this skill to quarantine? [y/N] y` and then `error: plan pc528aa47 already applied at 2026-12-22T06:08:08+00:00` (exit 2). After `rollback <P>`, `apply <P>` asks again and gives the same error, with no hint to make a new plan. Without a terminal, a second `apply p44b4870d` prints the whole plan as 'about to apply' and `aborted; nothing changed: no terminal to ask you - after reviewing the plan, re-run with --yes` (exit 1). Following that hint only leads to the 'already applied' error. Nothing is changed in any of these cases.",
+   "fix": "Check whether the plan is already applied before printing it or asking. Refuse first with one line, e.g. 'plan P was applied at T (rolled back at T2); make a new plan with `retire`/`plan`'."
+  },
+  {
+   "id": "P8-D-3",
+   "phase": 8,
+   "severity": "low",
+   "title": "A restore that sets aside a place holding only a Finder .DS_Store (or empty folders) does it silently, while the tidy step announces its own set-asides",
+   "evidence": "Chain: retire pack (A), install x into pack/deep (B, creates pack/ and pack/deep/), `touch pack/.DS_Store`. `rollback B` prints `moved installed copy .../pack/deep/x -> ...p15500eb3.work/rolled-back-install-6` and `set aside the empty folder .../pack/deep that this plan had created`. `rollback A` prints only `restored .../pack (hash verified before the move)`, yet `srhome/quarantine/p9a09e30e.work/empty-folder-5-d56aa5/.DS_Store` now exists. src/skillradar/apply.py:660-667 moves the folder without adding a message; line 701 does add one for the tidy step. Nothing is lost.",
+   "fix": "Add a msgs line in the 'restore' branch when `_empty_dir(b)` sets the folder aside, e.g. 'set aside the empty folder <b> (it held only empty folders/.DS_Store) to <spare>'."
+  },
+  {
+   "id": "P8-D-4",
+   "phase": 8,
+   "severity": "low",
+   "title": "CHANGELOG has no Phase 8 entry under 'Criteria changes', and the Phase 8 summary leaves out the user-visible rollback and apply changes",
+   "evidence": "docs/CHANGELOG.md:3-11 'Criteria changes' lists only Phase 7 and Phase 6, but ACCEPTANCE.md:124 adds a frozen 'Phase 8 \u2014 release prep (frozen 2026-12-22 ...)' section (commit b37476f). The '## Phase 8 \u2014 release prep' summary (CHANGELOG.md:89-109) does not mention behaviour users will meet. That includes: refusals of out-of-order or nested rollbacks ('roll back <plan> first'); folders set aside under quarantine/<plan>.work; apply moving folders with one atomic rename, so SkillRadar's home must be on the same volume as the skills folder; and the single apply/rollback/digest lock. These appear only inside the 13 audit-loop subsections, so release readers must dig for them. Spot-checked claims are true: 788 tests pass; `ruff check` passes on the whole repository; `evals/fuzz/rollback_any_order.py 2 600` gives 1 STUCK, the documented correct refusal.",
+   "fix": "Add a 'Phase 8 (2026-12-22)' line to 'Criteria changes'. Add 3-4 user-facing bullets to the Phase 8 summary: rollback ordering refusals, set-aside folders in quarantine/<plan>.work, the same-volume/atomic-move requirement, the lock."
+  }
+ ]
+}

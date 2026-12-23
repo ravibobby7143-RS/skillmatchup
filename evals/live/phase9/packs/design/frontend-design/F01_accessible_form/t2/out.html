@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; background: #ffffff; }
+  label { display: block; font-weight: 600; margin-top: 1rem; }
+  input[type=text], input[type=email], input[type=password] { display: block; width: 100%; box-sizing: border-box; padding: 0.5rem; font: inherit; border: 1px solid #6b6b6b; border-radius: 4px; }
+  input[aria-invalid=true] { border-color: #b00020; }
+  fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
+  legend { font-weight: 600; padding: 0; }
+  fieldset label { display: inline-block; font-weight: 400; margin: 0.25rem 1rem 0 0; }
+  .error { color: #b00020; font-size: 0.95rem; margin-top: 0.25rem; }
+  button { margin-top: 1.5rem; padding: 0.6rem 1.2rem; font: inherit; font-weight: 600; border: 0; border-radius: 4px; background: #1a4fd6; color: #ffffff; cursor: pointer; }
+  :focus-visible { outline: 3px solid #1a4fd6; outline-offset: 2px; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<h1>Create your account</h1>
+<form action="/signup" method="post">
+  <div>
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="name" autocomplete="name">
+  </div>
+  <div>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" autocomplete="email" aria-invalid="true" aria-describedby="email-error">
+    <div id="email-error" class="error">Enter an email address like name@example.com</div>
+  </div>
+  <fieldset>
+    <legend>Plan</legend>
+    <label><input type="radio" name="plan" value="free"> Free</label>
+    <label><input type="radio" name="plan" value="pro"> Pro</label>
+  </fieldset>
+  <div>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" autocomplete="new-password">
+  </div>
+  <button type="submit">Sign up</button>
+</form>
+<img src="team.jpg" alt="Team photo">
+<img src="divider.png" alt="" role="presentation">
+</body>
+</html>
+

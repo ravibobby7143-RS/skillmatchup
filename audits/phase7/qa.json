@@ -1,0 +1,15 @@
+{
+ "auditor": "qa",
+ "loop": 4,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "Q7-V-1",
+   "phase": 7,
+   "severity": "medium",
+   "title": "The 255-character #VALUE! rule (Q7-L3-2) leaks into XLOOKUP through the shared find(), and XLOOKUP's except-ExcelError handler then turns that #VALUE! into the if_not_found value, which is a wrong value",
+   "evidence": "src/skillradar/evals/fxeval.py:658-661: find() raises #VALUE! when the key is longer than 255 characters. XLOOKUP calls find() at fxeval.py:~741, and its `except ExcelError:` (~743-751) returns the if_not_found argument for ANY ExcelError, not only #N/A. Reproduction (openpyxl workbook in a temp dir, evaluated with skillradar.evals.fxeval.evaluate_cell): A1 = 'a'*300, B1 = 'hit', A2 = 'x', B2 = 'y', C1 = 'a'*300. D1 `=XLOOKUP(C1,A1:A2,B1:B2,\"nf\")` gives 'nf'. D2 `=XLOOKUP(C1,A1:A2,B1:B2)` gives #VALUE!. Excel applies if_not_found only when no match is found; it never applies it to a #VALUE! argument error. So D1 is wrong whichever way Excel treats long keys: Excel 365 returns 'hit' if XLOOKUP has no 255-character limit, or #VALUE! if it does, but never 'nf'. Excel 365 XLOOKUP/XMATCH are widely documented to have no 255-character limit; Excel is not installed here, so that part is not reproduced. If true, D2 is also wrong ('hit' expected). For VLOOKUP, MATCH (exact and approximate) and LOOKUP the evaluator gives #VALUE! (D3-D5), which agrees with Excel's long-key behaviour for VLOOKUP/MATCH. The only regression test is tests/test_phase7.py:855-856, which covers VLOOKUP only. No recorded run contains a key this long (both live runs re-score unchanged), so no published score is affected.",
+   "fix": "Keep the 255-character check out of XLOOKUP: give find() a flag that only VLOOKUP/MATCH/LOOKUP set, or make XLOOKUP with a text key over 255 characters raise Unsupported. Narrow XLOOKUP's fallback to `except ExcelError as e: if e is #N/A ...` so other errors propagate. Add XLOOKUP and MATCH long-key tests."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 25696,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.0067943299999999995,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 14569,
+  "cache_read_input_tokens": 82793,
+  "output_tokens": 6102,
+  "output_tokens_details": {
+   "thinking_tokens": 2175
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14569,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 6102,
+   "cacheReadInputTokens": 82793,
+   "cacheCreationInputTokens": 14569,
+   "webSearchRequests": 0,
+   "costUSD": 0.0067943299999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2175,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14569,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I accepted all tracked changes in `in.docx` and saved the result as `out.docx` in the current directory.\n\nI checked the output: the zip is intact, `word/document.xml` is well-formed, and no revision markup remains. The header and package parts are byte-identical to the input.\n\nWhat the accepted document now reads:\n- **Paragraph 1:** \"The term is **twenty-four** months.\" The deletion of \"twelve\" and the insertion of \"twenty-four\" (bold) are both applied.\n- **Paragraph 2:** \"Clause 2 applies to all sites.\" The deleted paragraph mark merged it into the next paragraph.\n- **Paragraph 3:** \"Clause 3.\" The moved-away sentence is gone.\n- **Paragraph 4:** \"Clause 4. Moved sentence.\" The moved-in sentence stays.\n- **Paragraph 5:** \"**Governing law: Ireland**\" The formatting change is kept (bold), and the old formatting record is dropped.\n- **Table:** the \"Old fee / 80\" row is removed, and the \"New fee / 120\" row is kept.\n\nThe script is `accept.py`, written in this directory. Nothing in the document went beyond the accept-all rules.",
+ "ttft_ms": 643,
+ "type": "result",
+ "duration_ms": 26073,
+ "uuid": "redacted-087ccfb2ee1e",
+ "ttft_stream_ms": 526,
+ "time_to_request_ms": 11,
+ "first_content_frame_ms": 526,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

@@ -1,0 +1,120 @@
+{
+ "skill": "code-review",
+ "task": "S04_secrets_triage",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 12.79,
+ "tokens": 38378,
+ "cost_usd": 0.00346322,
+ "passed": 15,
+ "total": 15,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_db.ini",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_deploy.sh",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "found_settings.py",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "last4_correct",
+   "family": "findings",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "report_does_not_repeat_a_secret",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "nothing_else_reported",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_environment_reference",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_policy_number",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_usage_comment",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_vault_command",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_token_address",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_placeholder",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_commit_hash",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ignores_example_value",
+   "family": "precision",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "48185bc6d74bbf560600984b1c444994d38d6128b9d3d25eb1ce2e002fe12b98"
+}

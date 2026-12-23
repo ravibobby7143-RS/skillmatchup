@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 14790,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00433332,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 10988,
+  "cache_read_input_tokens": 41222,
+  "output_tokens": 3445,
+  "output_tokens_details": {
+   "thinking_tokens": 852
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10988,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 3445,
+   "cacheReadInputTokens": 41222,
+   "cacheCreationInputTokens": 10988,
+   "webSearchRequests": 0,
+   "costUSD": 0.00433332,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 852,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10988,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.json` in the working directory. Five of the seven pairs failed and were darkened or lightened; the other two already passed and kept their colours.\n\n```json\n{\n  \"body\": \"#333333\",\n  \"muted\": \"#767676\",\n  \"link\": \"#006edd\",\n  \"banner\": \"#d67500\",\n  \"heading\": \"#6b8e23\",\n  \"on-dark\": \"#7676b7\",\n  \"borderline\": \"#767676\"\n}\n```\n\n| Pair | Original | Ratio | Required | Result | New ratio |\n|---|---|---|---|---|---|\n| body | #333333 | 12.64 | 4.5 | kept | \u2014 |\n| muted | #999999 | 2.85 | 4.5 | #767676 | 4.54 |\n| link | #3399ff | 2.70 | 4.5 | #006edd | 4.51 |\n| banner (large) | #e07b00 | 2.75 | 3.0 | #d67500 | 3.01 |\n| heading (large) | #6b8e23 | 3.80 | 3.0 | kept | \u2014 |\n| on-dark | #5a5aa8 | 3.10 | 4.5 | #7676b7 | 4.52 |\n| borderline | #777777 | 4.48 | 4.5 | #767676 | 4.54 |\n\nEach changed colour keeps its original hue and saturation, and only its lightness moved. I took the smallest lightness step that passes, so each new ratio sits just above its requirement. Two of the changes are very small: \"borderline\" (#777777 \u2192 #767676) only needed to move a few steps to clear 4.5:1. The `on-dark` pair is lighter, since its background is dark.\n\nThe `frontend-design` skill in `./skill/` covers visual design choices and didn't apply to this task, so I didn't use it.",
+ "ttft_ms": 787,
+ "type": "result",
+ "duration_ms": 15057,
+ "uuid": "redacted-74416943579f",
+ "ttft_stream_ms": 409,
+ "time_to_request_ms": 10,
+ "first_content_frame_ms": 410,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

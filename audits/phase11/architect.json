@@ -1,0 +1,23 @@
+{
+ "auditor": "architect",
+ "loop": 5,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "A11-E-1",
+   "phase": 11,
+   "severity": "low",
+   "title": "The v0.1.0 release notes draft still says that notifications need macOS; README and LIMITS were corrected in round 4, this page was not",
+   "evidence": "Commit a2c4663, docs/releases/v0.1.0.md:19: '- Notifications and sandboxed evals need macOS.' README.md (Limits) and docs/LIMITS.md now say that desktop notifications were tested on macOS only, that Linux uses notify-send if it is installed, and that the report file, email and webhook work without them. Reproduced by running digest._notify_cmd('SkillRadar','x') with sys.platform='linux' and a faked shutil.which: it returned ['notify-send', 'SkillRadar', 'x'] (the command was built, not run). Low: the text promises less than the program does. It is the leftover of A11-D-2.",
+   "fix": "'- Sandboxed evals need macOS; without it coding, security, automation and data evals cannot reach a decision. Desktop notifications were tested on macOS only.'"
+  },
+  {
+   "id": "A11-E-2",
+   "phase": 11,
+   "severity": "low",
+   "title": "Leftover of A11-D-1: when two lock files disagree and only the older source was ever read, the older source is taken as proven and the newer one is never looked at",
+   "evidence": "Commit a2c4663, src/skillradar/digest.py:247-254 (_proven). `same` holds only entries whose upstream is already in table `candidates`; an entry that was never fetched is dropped silently instead of counting as undecided. Reproduced in pytest with the Signed fixture of tests/test_phase11.py. old/one and new/two hold the identical skills/helm-deploy/SKILL.md, and no `discover` is run before. Day 1: one lock file names old/one, then `digest --allow-upstream-check`. Day 2: the same skill is installed from new/two, so the other lock file names new/two, then digest again. The HTTP cache was emptied before each digest. Result for either order of the two lock files: installed_source stays https://github.com/old/one/... on days 2, 3 and 4. If new/two changes, no update is reported and `check` says 'up to date with https://github.com/old/one/...'. If old/one changes, the digest prints [update_available] for old/one. With `discover \"kubernetes helm\"` run first, both upstreams are known and the fix works: the source is None on days 2 to 4, `provenance` lists both upstreams with --confirm commands, and after confirming new/two its next change is reported. docs/ARCHITECTURE.md item 8 says 'the one whose upstream holds this exact content ... else unknown', which does not mention that the other upstream may never have been read. Low: it needs the same skill in both lock files from two repositories with identical text, and the user did install from both.",
+   "fix": "In the update check, also fetch the upstreams of all disagreeing lock entries. Until each of them was read, let _proven return None when an entry has no upstream_row. Or state the limit in ARCHITECTURE.md item 8 and LIMITS.md."
+  }
+ ]
+}

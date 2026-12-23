@@ -1,0 +1,85 @@
+{
+ "skill": "current_xlsx",
+ "task": "T05_csv_import",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 36.08,
+ "tokens": 339268,
+ "cost_usd": 0.09709890000000002,
+ "passed": 10,
+ "total": 10,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "amount_numeric",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "id_numeric",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "dates_are_dates",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "amounts_exact",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "dates_exact",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "row_count",
+   "family": "values",
+   "ok": true,
+   "detail": "rows=12",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "24b7b63f10d2d0bccf30a8ceae3bc648182b0991bce1c31879581af6515fd525"
+}

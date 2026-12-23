@@ -1,0 +1,15 @@
+{
+ "auditor": "architect",
+ "loop": 7,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "A10-G-1",
+   "phase": 10,
+   "severity": "low",
+   "title": "A changed skill is never announced when skills.sh and GitHub write the repository name in different upper/lower case and the service that lists it switches on the day the change is first read",
+   "evidence": "Commit 2d1b2bc. src/skillradar/watchlist.py, _news(): `(s.get(\"known\") or {}).get(c.name, same(c)) != same(c)` looks the last known version up by the exact candidate name. Hits are lower-cased (_hit) and discovery.store() replaces the row case-insensitively (`DELETE ... lower(name)=?`), so the candidate can go from `acme/tools/...` to `Acme/Tools/...`. The lookup then finds nothing and falls back to 'unchanged'; news() then puts the new content in `seen` and `known`, so it stays silent for good. Reproduction (simulated days, github.content raw and api, GitHub answering case-insensitively as the real one does): a/one/trading-best is the best skill; repository Acme/Tools holds trading-x and is listed by GitHub search as `Acme/Tools` and by skills.sh as `acme/tools`. `watch add trading`, then one digest a day. On day 5 the SKILL.md of trading-x changes and skills.sh answers 503 that day only. 12 digests, output: `raw lower skills.sh down [(0, 'best trading skill found: a/one/skills/trading-best')]`, the same in api mode: the change is never told. `known` ends with both 'Acme/Tools/skills/trading-x' and 'acme/tools/skills/trading-x'. Controls: with the same case in both services, or with skills.sh up, day 5 says 'changed trading skill: .../trading-x' in both modes. Low, because three things must coincide: different spelling, listed by both services, and the switch on the very day the change is first read. I did not verify on live data that skills.sh spells names differently from GitHub; the test World was set up that way.",
+   "fix": "Use c.name.lower() as the key of `known`, both when it is written in news() (known_now, open_names, led) and when it is read in _news(); lower-case the existing keys in _checked(). The exact name comparisons in _hits_of(), known_best() and confirm() (`fresh`, `done`) would benefit from the same rule."
+  }
+ ]
+}

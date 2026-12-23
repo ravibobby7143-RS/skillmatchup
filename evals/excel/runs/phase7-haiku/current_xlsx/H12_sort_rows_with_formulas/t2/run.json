@@ -1,0 +1,106 @@
+{
+ "skill": "current_xlsx",
+ "task": "H12_sort_rows_with_formulas",
+ "trial": 2,
+ "status": "ok",
+ "seconds": 13.87,
+ "tokens": 74409,
+ "cost_usd": 0.004480520000000001,
+ "passed": 13,
+ "total": 13,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "zip_valid",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "ooxml_parts",
+   "family": "integrity",
+   "ok": true,
+   "detail": "[]",
+   "unsupported": false
+  },
+  {
+   "name": "openpyxl_loads",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sheets_present",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "sorted_by_revenue_desc",
+   "family": "values",
+   "ok": true,
+   "detail": "['Cal', 'Eve', 'Hugo', 'Ana', 'Gia', 'Finn', 'Bo', 'Dia']",
+   "unsupported": false
+  },
+  {
+   "name": "rows_kept_together",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "revenue_formula_uses_own_row",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_row_last",
+   "family": "values",
+   "ok": true,
+   "detail": "A10='Total'",
+   "unsupported": false
+  },
+  {
+   "name": "total_revenue",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "total_units",
+   "family": "formula",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "header_unchanged",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_cells",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_extra_sheets",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "1bd91b65db08050b50062d320aa951094dca45f95db49b4ee2c36a498dcc6656"
+}

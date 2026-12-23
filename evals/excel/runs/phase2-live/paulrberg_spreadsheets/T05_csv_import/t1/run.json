@@ -1,0 +1,14 @@
+{
+ "skill": "paulrberg_spreadsheets",
+ "task": "T05_csv_import",
+ "trial": 1,
+ "status": "no_output",
+ "seconds": 45.59,
+ "tokens": 619830,
+ "cost_usd": 0.15192930000000002,
+ "passed": 0,
+ "total": 1,
+ "ratio": 0.0,
+ "checks": [],
+ "output_sha256": null
+}

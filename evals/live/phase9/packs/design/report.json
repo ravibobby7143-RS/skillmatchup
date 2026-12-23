@@ -1,0 +1,425 @@
+{
+ "run_id": "design",
+ "model": "haiku",
+ "trials": 3,
+ "tasks": [
+  "F01_accessible_form",
+  "F02_css_tokens",
+  "F03_contrast_palette",
+  "F04_data_table"
+ ],
+ "category": "design",
+ "contestants": {
+  "frontend-design": {
+   "source_url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+   "score": {
+    "total": 71.11,
+    "static_total": 31.11,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/design/scans/frontend-design.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 6.11,
+      "max": 10,
+      "evidence": "<scratch>/contest/frontend-design/SKILL.md",
+      "note": "~2341 tokens vs median 1430"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/frontend-design/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 71.11,
+    "comparable_max": 75,
+    "comparable_static": 31.11,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 60324,
+    "tokens_sd": 29737,
+    "seconds_mean": 21.7,
+    "seconds_sd": 9.1,
+    "cost_usd_total": 0.065,
+    "per_task": {
+     "F01_accessible_form": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 42941,
+      "tokens_sd": 6775,
+      "seconds_mean": 20.2,
+      "seconds_sd": 2.8
+     },
+     "F02_css_tokens": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 60691,
+      "tokens_sd": 10355,
+      "seconds_mean": 22.2,
+      "seconds_sd": 5.7
+     },
+     "F03_contrast_palette": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 77318,
+      "tokens_sd": 59207,
+      "seconds_mean": 24.0,
+      "seconds_sd": 17.7
+     },
+     "F04_data_table": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 60347,
+      "tokens_sd": 17845,
+      "seconds_mean": 20.5,
+      "seconds_sd": 9.6
+     }
+    },
+    "capability_pass": {
+     "accessibility": 1.0,
+     "html_css": 1.0,
+     "ui": 1.0,
+     "tokens": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "d43ace63d22e3502ab5c53b63138dafd0431ed5fd2fa63320285c8167ab27de6",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "ui",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 3,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "accessibility",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "tokens",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "html_css",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "web-design-guidelines": {
+   "source_url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+   "score": {
+    "total": 75.0,
+    "static_total": 35.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/design/scans/web-design-guidelines.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/web-design-guidelines/SKILL.md",
+      "note": "~520 tokens vs median 1430"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/web-design-guidelines/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 25.0,
+      "max": 25,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/design/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 75.0,
+    "comparable_max": 75,
+    "comparable_static": 35.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 1.0,
+    "correctness_sd_across_trials": 0.0,
+    "correctness_sd_across_runs": 0.0,
+    "full_pass_rate": 1.0,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 47633,
+    "tokens_sd": 16969,
+    "seconds_mean": 19.6,
+    "seconds_sd": 7.2,
+    "cost_usd_total": 0.0562,
+    "per_task": {
+     "F01_accessible_form": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 69699,
+      "tokens_sd": 8063,
+      "seconds_mean": 26.8,
+      "seconds_sd": 3.3
+     },
+     "F02_css_tokens": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 51721,
+      "tokens_sd": 5569,
+      "seconds_mean": 25.0,
+      "seconds_sd": 3.6
+     },
+     "F03_contrast_palette": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 35255,
+      "tokens_sd": 13324,
+      "seconds_mean": 14.0,
+      "seconds_sd": 4.0
+     },
+     "F04_data_table": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 33857,
+      "tokens_sd": 6339,
+      "seconds_mean": 12.6,
+      "seconds_sd": 2.4
+     }
+    },
+    "capability_pass": {
+     "accessibility": 1.0,
+     "html_css": 1.0,
+     "ui": 1.0,
+     "tokens": 1.0
+    },
+    "family_fail_counts": {},
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "31367f892daf8ff0601d34f5aa31c01b01a16a364591775e33d4c3342d30b999",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "ui",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 8,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "accessibility",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 1,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "tokens",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "html_css",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  }
+ },
+ "discrimination": {
+  "discriminating_tasks": 0,
+  "tasks": 4,
+  "per_task": {
+   "F01_accessible_form": false,
+   "F02_css_tokens": false,
+   "F03_contrast_palette": false,
+   "F04_data_table": false
+  },
+  "not_measurable": [],
+  "verdict": "NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE",
+  "separating_tasks": 0,
+  "separating": {
+   "F01_accessible_form": [],
+   "F02_css_tokens": [],
+   "F03_contrast_palette": [],
+   "F04_data_table": []
+  },
+  "per_task_means": {
+   "F01_accessible_form": {
+    "frontend-design": 1.0,
+    "web-design-guidelines": 1.0
+   },
+   "F02_css_tokens": {
+    "frontend-design": 1.0,
+    "web-design-guidelines": 1.0
+   },
+   "F03_contrast_palette": {
+    "frontend-design": 1.0,
+    "web-design-guidelines": 1.0
+   },
+   "F04_data_table": {
+    "frontend-design": 1.0,
+    "web-design-guidelines": 1.0
+   }
+  },
+  "separation_rule": "over >= 3 paired trials: |mean diff| >= 0.05 and > 2 x SE"
+ },
+ "recording_note": "",
+ "decisions": [
+  {
+   "category": "design",
+   "current": "frontend-design",
+   "candidate": "web-design-guidelines",
+   "decision": "INCONCLUSIVE",
+   "reason": "tie: identical correctness on all 12 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+   "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+  }
+ ],
+ "recommendation": {
+  "category": "design",
+  "current": "frontend-design",
+  "candidate": "web-design-guidelines",
+  "decision": "INCONCLUSIVE",
+  "reason": "tie: identical correctness on all 12 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)",
+  "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+ }
+}

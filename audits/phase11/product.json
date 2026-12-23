@@ -1,0 +1,31 @@
+{
+ "auditor": "product",
+ "loop": 5,
+ "verdict": "PASS",
+ "findings": [
+  {
+   "id": "P11-E-1",
+   "phase": 11,
+   "severity": "low",
+   "title": "The example 'From a finding to a tested replacement' names the wrong commands as the source of the next step",
+   "evidence": "Commit a2c4663. examples/compare-two-skills.md:15-16 says: 'The eval report prints the exact `plan` command; `plan` prints the `apply` and `rollback` commands.' Neither half is true. Reproduced in pytest in my clone: docs pack, the repository's fake agent (tests/test_phase9.py::_Agent), result REPLACE, then `eval report`, `check`, `plan`, `apply`, `rollback`.\n(1) `eval report` prints 'Next: run `... check` - it prints the exact commands: ... `plan --report <this run>/report.json --candidate-label cand ...` (dry-run)', with a literal '...' and a placeholder (src/skillradar/report.py, REPLACE recommendation). The complete `plan` line, with --candidate, --current, --target-root and --name, came from `check`.\n(2) `plan` ends with 'to apply:  uv run skillradar apply p7c24518a' and has no rollback line, for an evidence plan and also for a manual INSTALL plan. The rollback command is printed by `apply` ('rollback: ... rollback p7c24518a'), and `check` lists it with a placeholder.\nThe loop itself works: apply replaced the skill, and rollback reported the old copy restored with its hash verified. Low because the report's own text sends the user to `check`, and no recorded eval has ended in REPLACE yet.",
+   "fix": "Step 5: 'Only after REPLACE: run `skillradar check`. It prints the exact `trust add`, `plan`, `apply` and `rollback` commands. `plan` is a dry-run; `apply` prints the `rollback` command with its id.'"
+  },
+  {
+   "id": "P11-E-2",
+   "phase": 11,
+   "severity": "low",
+   "title": "The example's `~/.skillradar/...` paths do not work in a Windows shell that leaves `~` alone, although the example addresses Windows users",
+   "evidence": "Commit a2c4663. examples/compare-two-skills.md:6, 8, 13 and 15 use `~/.skillradar/...`, and line 12 speaks to Linux and Windows users. SkillRadar does not expand a literal `~` for these arguments. cmd.exe, and to my knowledge Windows PowerShell 5.1, pass `~` on unchanged. I imitated that on macOS by passing the literal text, with a home folder in which the skill folder exists; I did not run it on Windows. Output:\n- `scan '~/candidates/x'` -> exit 2, 'error: path not found: ~/candidates/x'\n- `trust add '~/candidates/x' --source https://github.com/a/b --yes` -> exit 2, 'About to TRUST ~/candidates/x (0 files, every one can carry code)' and then 'refused: not a skill directory (no SKILL.md)'. The first check expands `~` (cli.py:872), the rest does not (`d = Path(a.path)`).\n- `eval report --run-dir '~/runs/first'` -> 'no eval run in ~/runs/first'; cli.py:629 is `Path(a.run_dir)`, also not expanded.\nBy contrast, `eval run --skill label=~/x` is expanded on purpose (cli.py, comment P9-U-1). Low: nothing is changed, the errors are visible, and the commands that the digest and `check` print hold absolute paths. Related, by reading only: the two multi-line commands in docs/COMMANDS.md continue lines with a backslash, which PowerShell and cmd do not understand.",
+   "fix": "Expand `~` once for every path argument (scan, trust add, plan, eval --run-dir) with a test. Or add one line to the example and COMMANDS.md: 'On Windows write the full path, or \"$HOME/...\" in PowerShell, and put each command on one line.'"
+  },
+  {
+   "id": "P11-E-3",
+   "phase": 11,
+   "severity": "low",
+   "title": "The release notes draft says notifications need macOS; README, LIMITS and the code say Linux uses notify-send",
+   "evidence": "Commit a2c4663. docs/releases/v0.1.0.md:19: 'Notifications and sandboxed evals need macOS.' README.md (Limits) and docs/LIMITS.md: 'Linux uses `notify-send` if it is there / installed'. Reproduced with sys.platform set to 'linux' and a stand-in for shutil.which: digest._notify_cmd('t','x') returns ['notify-send','t','x']. The same short list also leaves out what README treats as important for Linux and Windows: evals there run pinned skills without a sandbox, and coding, security, automation and data evals always end INCONCLUSIVE. The page is an unreleased draft and links to the full limits.",
+   "fix": "'Desktop notifications were tested on macOS only (Linux: `notify-send`, not tested; Windows: none). On Linux and Windows evals run without a sandbox, and only Excel, document and design evals can reach a decision.'"
+  }
+ ]
+}

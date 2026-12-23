@@ -1,0 +1,167 @@
+{
+ "duration_api_ms": 9746,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-66e19d54a2c3",
+ "total_cost_usd": 0.0787672,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 10527,
+  "cache_read_input_tokens": 234692,
+  "output_tokens": 1317,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10527,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1317,
+   "cacheReadInputTokens": 234692,
+   "cacheCreationInputTokens": 10527,
+   "webSearchRequests": 0,
+   "costUSD": 0.0787672,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10527,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` in the current directory. Column D on the PL sheet now has the header \"Margin %\" in D1 and a margin formula in each of the eight data rows (D2:D9).\n\nEach formula is `=IF(Bn=0,\"\",(Bn-Cn)/Bn)`, so D2 is `=IF(B2=0,\"\",(B2-C2)/B2)`. I wrapped it in the `IF` so a row with zero revenue shows blank instead of a divide-by-zero error. Every cell is formatted `0.0%`.\n\nI also gave D1 the same style as C1 and set the column width to 13. I checked the saved file by reloading it: the D9 formula and the `0.0%` format were there. I didn't open it in Excel, so the calculated values haven't been displayed. Excel will calculate them when you open the file.",
+ "ttft_ms": 1525,
+ "type": "result",
+ "duration_ms": 18980,
+ "uuid": "redacted-42f2f8085fa8",
+ "ttft_stream_ms": 1049,
+ "time_to_request_ms": 366,
+ "time_to_request_phases_ms": {
+  "other": 6,
+  "system_prompt": 268,
+  "resume_other": 0,
+  "process_user_input": 3,
+  "input_attachments": 8,
+  "input_hooks": 4,
+  "conversation_append": 0,
+  "tool_pool_refresh": 4,
+  "init_message": 3,
+  "init_frame_send": 1,
+  "engine_pickup": 2,
+  "loop_entry": 8,
+  "message_prep": 13,
+  "model_config_wait": 1,
+  "autocompact": 1,
+  "request_announcements": 9,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 15,
+  "message_normalization": 1,
+  "client_creation": 2,
+  "request_build": 17
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 66,
+ "time_to_request_cpu_ms": 422,
+ "time_to_request_major_faults": 1256,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 2,
+  "cpu_ms": 16,
+  "major_faults": 21,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 3,
+  "ambient_wait_ms": 2,
+  "render_ms": 1,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 1,
+  "waits_ms": 0,
+  "placement_ms": 1,
+  "render_ms": 12,
+  "after_ms": 0,
+  "other_ms": 1,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 1,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 14,
+  "headers_ms": 0,
+  "cache_break_record_ms": 1,
+  "plans_ms": 1,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 1
+ },
+ "first_content_frame_ms": 1049,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

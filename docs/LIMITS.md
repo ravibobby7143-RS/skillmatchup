@@ -1,0 +1,48 @@
+# Limits
+
+Read this before you rely on SkillMatchup.
+
+- **Sandboxed live evals are macOS only** (`sandbox-exec`). Elsewhere a live eval of a skill you have not pinned is
+  refused, and pinned skills run unsandboxed (labelled `trusted-unsandboxed`). Coding, security, automation and data
+  evals can never reach a decision there: they are graded by running the code Claude writes, which needs the sandbox.
+  `eval run` warns before it asks, and `check` suggests none for new
+  candidates. A report made there may still advise another run: it would not decide either.
+- **What was observed live, and what was not:** [evals/live/phase9](../evals/live/phase9/README.md) lists it per feature.
+- **The evals have not yet proven any skill better.** See `evals/live/phase9/packs`: a pack without a recorded run there is not proven live.
+- **Older Excel runs:** Both recorded live runs (Sonnet on 6 hard tasks,
+  Haiku on 12) hit a ceiling: every skill scored 1.0 on every task, so every decision is INCONCLUSIVE and nothing
+  is replaced. Trading, crypto, memory, finance and your own topics have no eval suite: static scores and "compare it yourself".
+- **Design evals measure what has a right answer** (accessibility, tokens, contrast, table structure), not visual taste.
+- **A copy that links to a flagged script folder** is warned about, except when the link itself is named like a picture
+  or a document (`assets.png`). Review the files before you pin a skill, as always.
+- **Without a login GitHub allows 60 requests an hour** ([with one](GITHUB_LOGIN.md) 5,000). A search over many topics can need several hours; SkillMatchup
+  stops at the limit, says when to continue, and resumes from its cache.
+- **Desktop notifications were tested on macOS only**, where they appear under the name "Script Editor". Linux uses
+  `notify-send` if it is installed (not tested); Windows has none. The report file, email and webhook work without them.
+- **Nothing is ever deleted automatically.** Removing or replacing a skill is always dry-run plan -> `apply`
+  (moves the old copy to quarantine) -> `rollback`; SkillMatchup never empties the quarantine.
+- `apply` only moves folders with one atomic rename: SkillMatchup's home (`~/.skillmatchup` or `SKILLMATCHUP_HOME`) must
+  be on the same volume as your skills folder, and that folder must be writable; otherwise `apply` refuses before
+  changing anything. One apply/rollback/digest runs at a time (a lock file).
+- `hygiene` compares every pair of skills: about 5 s at 300 skills, 2 minutes at 3000.
+- **The static scan is advisory.** A clean scan is not proof of safety; nothing is installed unless you reviewed
+  and pinned it (`trust add`).
+- **Update detection needs a known source** (confirmed provenance, `metadata.source`, your pin, or an identical
+  upstream copy) and data from `discover`; `check` lists what it could not check. A source learned from an
+  identical copy is never switched to another repository: if a different repository (say a stale fork) is
+  identical to your copy, the source becomes unknown, and stays unknown for that content (an exact match can no
+  longer pick between them, even after one changes) until you confirm one with `provenance --confirm`;
+  `skillmatchup provenance` lists every identical upstream with the exact command for each.
+- A skill you pin or install must use plain ASCII file names: names with invisible, blank-padded or non-ASCII
+  (lookalike) characters are refused, because they can make one file look like another in the review list.
+- The formula evaluator is a safe subset: unsupported formulas make a result INCONCLUSIVE, never wrong
+  (structured table references and OFFSET are not supported).
+- The development history is not published: it contains local home-folder paths. The public repository starts from
+  a fresh, scanned export of a verified commit ([docs/PUBLISH_PLAN.md](PUBLISH_PLAN.md)).
+- **The pictures are drawn, not photographed.** The demo, the report and the notification were made from recorded text of
+  real runs (`scripts/record_demo.py`, `scripts/render_demo.py`). No screenshot of a real notification exists, so its look
+  is approximate. That macOS shows the notification was checked in the system's own log.
+- **The same skill installed from two repositories with identical text** (one in your home folder's lock file, one in the
+  global one): unless `discover` read both, SkillMatchup keeps the older source, so a change in the newer one is not
+  reported. `skillmatchup provenance --confirm` settles it.
+- **On Windows** write full paths instead of `~`, and put a command that is shown on several lines on one line.

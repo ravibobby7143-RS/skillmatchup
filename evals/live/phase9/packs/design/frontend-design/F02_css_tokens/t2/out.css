@@ -1,0 +1,17 @@
+:root {
+  --color-surface: #ffffff;
+  --color-text: #1a1a2e;
+  --color-brand: #0055cc;
+  --color-danger: #cc0000;
+  --color-overlay: #00000080;
+}
+
+/* brand is #0055cc; do not edit this comment */
+#fade { color: var(--color-text); background: var(--color-surface); }
+.btn { background: var(--color-brand); border: 1px solid var(--color-brand); color: var(--color-surface); }
+.btn:hover { background: #0055cd; }
+.alert { color: var(--color-danger); box-shadow: 0 1px 2px var(--color-overlay); }
+.modal { background: var(--color-overlay); }
+.icon { background: url("sprite.svg#fff") no-repeat; content: "#ffffff"; }
+.white { fill: var(--color-surface); stroke: var(--color-danger); }
+.grad { background: linear-gradient(var(--color-surface), var(--color-brand) 50%, #123456); }

@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 10124,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-b22a47b74b25",
+ "total_cost_usd": 0.046582,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8358,
+  "cache_read_input_tokens": 28340,
+  "output_tokens": 1030,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8358,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1030,
+   "cacheReadInputTokens": 28340,
+   "cacheCreationInputTokens": 8358,
+   "webSearchRequests": 0,
+   "costUSD": 0.046582,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8358,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I converted `parts.csv` into `out.xlsx`, which has a single sheet named `Parts`. I read the file back to check it, but I didn't open it in Excel.\n\n- **Header:** row 1 has `part_no`, `zip`, `description`, `qty`, `unit_price`, as in the CSV and in the same order.\n- **Identifiers:** `part_no` and `zip` are stored as text, so values like `00417`, `07030` and `00501` keep their leading zeros. `1E05` stays as text and isn't turned into a number.\n- **Numbers:** `qty` is stored as whole numbers. `unit_price` is stored as numbers with the `0.00` format.\n- **Data:** all 6 data rows came across.\n\nI didn't set a font. The skill's Arial/Times New Roman guideline didn't seem to matter for a plain conversion, so the workbook uses Excel's default font.",
+ "ttft_ms": 1934,
+ "type": "result",
+ "duration_ms": 10700,
+ "uuid": "redacted-64d829802483",
+ "ttft_stream_ms": 1423,
+ "time_to_request_ms": 31,
+ "first_content_frame_ms": 1423,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

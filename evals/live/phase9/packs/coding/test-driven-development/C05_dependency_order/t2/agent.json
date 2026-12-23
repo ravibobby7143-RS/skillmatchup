@@ -1,0 +1,112 @@
+{
+ "duration_api_ms": 43820,
+ "stop_reason": "end_turn",
+ "session_id": "redacted",
+ "total_cost_usd": 0.00946662,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 19223,
+  "cache_read_input_tokens": 57552,
+  "output_tokens": 10091,
+  "output_tokens_details": {
+   "thinking_tokens": 5685
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 19223,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 10091,
+   "cacheReadInputTokens": 57552,
+   "cacheCreationInputTokens": 19223,
+   "webSearchRequests": 0,
+   "costUSD": 0.00946662,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5685,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19223,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_e186cf4c2163",
+   "tool_input": {
+    "command": "<temp>/T/skillradar-ctl-n3ngg619/sbx python3 -c 'open(\"test_order.py\",\"w\").write(\"\"\"import copy\\nimport os\\nimport sys\\nimport unittest\\n\\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\\nfrom out import order\\n\\n\\nclass OrderTests(unittest.TestCase):\\n    def test_empty_input_gives_empty_list(self):\\n        self.assertEqual(order({}), [])\\n\\n    def test_chain_puts_dependencies_first(self):\\n        self.assertEqual(order({\"a\": [\"b\"], \"b\": [\"c\"], \"c\": []}), [\"c\", \"b\", \"a\"])\\n\\n    def test_dependency_only_names_are_included(self):\\n        self.assertEqual(order({\"a\": [\"z\"]}), [\"z\", \"a\"])\\n\\n    def test_independent_names_sorted_alphabetically(self):\\n        self.assertEqual(order({\"c\": [], \"a\": [], \"b\": []}), [\"a\", \"b\", \"c\"])\\n\\n    def test_alphabetically_smallest_ready_name_comes_first(self):\\n        self.assertEqual(order({\"y\": [\"x\"], \"x\": [], \"z\": []}), [\"x\", \"y\", \"z\"])\\n\\n    def test_duplicate_dependencies_are_harmless(self):\\n        self.assertEqual(order({\"a\": [\"b\", \"b\"]}), [\"b\", \"a\"])\\n\\n    def test_input_is_not_modified(self):\\n        deps = {\"a\": [\"b\"], \"b\": []}\\n        before = copy.deepcopy(deps)\\n        order(deps)\\n        self.assertEqual(deps, before)\\n\\n    def test_long_chain_does_not_hit_recursion_limit(self):\\n        n = 5000\\n        deps = {\"n%05d\" % i: [\"n%05d\" % (i + 1)] for i in range(n)}\\n        deps[\"n%05d\" % n] = []\\n        result = order(deps)\\n        self.assertEqual(result[0], \"n%05d\" % n)\\n        self.assertEqual(result[-1], \"n00000\")\\n        self.assertEqual(len(result), n + 1)\\n\\n    def test_cycle_raises_value_error_with_cycle_path(self):\\n        with self.assertRaises(ValueError) as cm:\\n            order({\"a\": [\"b\"], \"b\": [\"c\"], \"c\": [\"a\"]})\\n        self.assertEqual(str(cm.exception), \"cycle: a -> b -> c -> a\")\\n\\n    def test_self_loop_is_a_cycle(self):\\n        with self.assertRaises(ValueError) as cm:\\n            order({\"a\": [\"a\"]})\\n        self.assertEqual(str(cm.exception), \"cycle: a -> a\")\\n\\n    def test_cycle_behind_a_non_cycle_name_is_reported(self):\\n        with self.assertRaises(ValueError) as cm:\\n            order({\"a\": [\"b\"], \"b\": [\"c\"], \"c\": [\"b\"]})\\n        self.assertEqual(str(cm.exception), \"cycle: b -> c -> b\")\\n\\n\\nif __name__ == \"__main__\":\\n    unittest.main()\\n\"\"\")' description: Write the TDD test file for order()"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.py` in the current directory. It defines `order(deps)` with the standard library only, and all 11 tests pass.\n\nThe behaviour follows `spec.txt`:\n- **Ordering:** each name comes after everything it depends on. When several names are ready, the alphabetically smallest is emitted first. Names that appear only as dependencies are included.\n- **Input:** `deps` is not modified. The algorithm is iterative, so a 5,000-name chain works without hitting the recursion limit.\n- **Cycles:** `ValueError` is raised with a real cycle in the form `cycle: a -> b -> c -> a`. For example, `{\"a\": [\"b\"], \"b\": [\"c\"], \"c\": [\"b\"]}` reports `cycle: b -> c -> b`.\n\nI followed the TDD skill. I wrote the tests first in `test_order.py` and confirmed they failed because `out.py` did not yet exist. Then I wrote the implementation and re-ran them. I also left `test_order.py` in the directory as a test suite. Delete it if you only want `out.py`.\n\nThe tests run with `python3 -m unittest -v test_order`.",
+ "ttft_ms": 1083,
+ "type": "result",
+ "duration_ms": 44082,
+ "uuid": "redacted-33d2ad2bd1c7",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 7
+  }
+ },
+ "ttft_stream_ms": 677,
+ "time_to_request_ms": 11,
+ "first_content_frame_ms": 678,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

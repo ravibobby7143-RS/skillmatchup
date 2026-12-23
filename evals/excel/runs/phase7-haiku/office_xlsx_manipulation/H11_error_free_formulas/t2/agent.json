@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 13292,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-cd6a382bad82",
+ "total_cost_usd": 0.00464,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13222,
+  "cache_read_input_tokens": 49360,
+  "output_tokens": 3002,
+  "output_tokens_details": {
+   "thinking_tokens": 1499
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13222,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 3002,
+   "cacheReadInputTokens": 49360,
+   "cacheCreationInputTokens": 13222,
+   "webSearchRequests": 0,
+   "costUSD": 0.00464,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1499,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13222,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `out.xlsx` in the current directory with formulas in D2:D8 and E2:E8 on 'Sales'. Nothing else in the workbook was changed.\n\n- **D2:D8 (Margin %):** `=IF(N(B2)=0,0,(N(B2)-N(C2))/N(B2))`, formatted `0.0%`. It returns 0 when Revenue is 0 and uses `N()` so text or blank cells can't produce a division error.\n- **E2:E8 (Unit price):** `=IFERROR(INDEX(Products!$C:$C,MATCH(A2,Products!$A:$A,0)),\"Not found\")`. It uses whole-column references, so new rows added to Products are picked up.\n\nI did not recalculate the file, since the sandbox has no spreadsheet engine. By hand, the results should be:\n\n| Row | Code | Margin % | Unit price |\n|---|---|---|---|\n| 2 | P01 | 35.0% | 0.35 |\n| 3 | P03 | 0.0% | 0.05 |\n| 4 | P99 | 33.3% | Not found |\n| 5 | P02 | 47.9% | 0.12 |\n| 6 | P05 | 0.0% | 3.75 |\n| 7 | P77 | -30.0% | Not found |\n| 8 | P04 | 37.5% | 2.4 |",
+ "ttft_ms": 570,
+ "type": "result",
+ "duration_ms": 14197,
+ "uuid": "redacted-64e0954b4137",
+ "ttft_stream_ms": 416,
+ "time_to_request_ms": 28,
+ "first_content_frame_ms": 416,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

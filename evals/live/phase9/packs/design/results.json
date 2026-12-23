@@ -1,0 +1,2937 @@
+[
+ {
+  "skill": "frontend-design",
+  "task": "F01_accessible_form",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 20.37,
+  "tokens": 35213,
+  "cost_usd": 0.00474619,
+  "passed": 18,
+  "total": 18,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "form_and_fields_kept",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "texts_kept",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unique_ids",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_language",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_title",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_h1",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "name_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radios_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radio_group_named",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "error_linked_to_field",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_type",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_hidden",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "autocomplete_set",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "real_submit_button",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "photo_has_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "decorative_image_empty_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "5085b73103d41d12d4431e60f8f5d5651d4bc06e9247814c7ae962bede226d7d"
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F01_accessible_form",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 24.48,
+  "tokens": 63077,
+  "cost_usd": 0.006011280000000001,
+  "passed": 18,
+  "total": 18,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "form_and_fields_kept",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "texts_kept",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unique_ids",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_language",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_title",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_h1",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "name_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radios_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radio_group_named",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "error_linked_to_field",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_type",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_hidden",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "autocomplete_set",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "real_submit_button",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "photo_has_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "decorative_image_empty_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "9d0dde0d4315a0d465aad8fcbec56a1ab00149c6d84358c6619b34e00cbfe911",
+  "denials": 1
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F02_css_tokens",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 18.18,
+  "tokens": 71225,
+  "cost_usd": 0.0048853099999999995,
+  "passed": 19,
+  "total": 19,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_css",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "tokens_defined_in_root",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_root_rule_no_duplicates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "comment_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_rule_lost_or_added",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_border",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn:hover_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_box-shadow",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".modal_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_content",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_fill",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_stroke",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".grad_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "aaaa83021402842533f1d9494c4b0cc2c0acdad84f5291b9b72f290efe303c9b",
+  "denials": 1
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F02_css_tokens",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 24.01,
+  "tokens": 45756,
+  "cost_usd": 0.00526585,
+  "passed": 19,
+  "total": 19,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_css",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "tokens_defined_in_root",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_root_rule_no_duplicates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "comment_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_rule_lost_or_added",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_border",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn:hover_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_box-shadow",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".modal_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_content",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_fill",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_stroke",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".grad_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "9020c8ab3ecb11863ac41af003227cf1b8dcbd66cc9391d47d55ea975e62f37e",
+  "denials": 1
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F03_contrast_palette",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 44.32,
+  "tokens": 144303,
+  "cost_usd": 0.010177660000000002,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_names",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "body_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "heading_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2fa4318cb141efc71d98b0f1aba1732badab4058a4df0db4b44a23abda179164",
+  "denials": 1
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F03_contrast_palette",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 14.7,
+  "tokens": 28790,
+  "cost_usd": 0.00350587,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_names",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "body_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "heading_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2fa4318cb141efc71d98b0f1aba1732badab4058a4df0db4b44a23abda179164"
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F04_data_table",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 28.7,
+  "tokens": 64312,
+  "cost_usd": 0.006428650000000001,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "one_table",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "caption",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_header_rows_in_thead",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_headers_span_their_columns",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_scope",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "region_header_spans_both_rows",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "column_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "numbers_with_thousands_separator",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "zero_is_not_missing",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "8b5a512e3413cac31b5bd21da2e3302318834cf1396c7d247e61102aea8430b2",
+  "denials": 1
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F04_data_table",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 9.89,
+  "tokens": 26604,
+  "cost_usd": 0.00280418,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "one_table",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "caption",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_header_rows_in_thead",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_headers_span_their_columns",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_scope",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "region_header_spans_both_rows",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "column_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "numbers_with_thousands_separator",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "zero_is_not_missing",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "16f4b2f939ec071b2221da15d16e55a89add28fbe3524131341631eefef0e985"
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F01_accessible_form",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 22.84,
+  "tokens": 47859,
+  "cost_usd": 0.00538234,
+  "passed": 18,
+  "total": 18,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "form_and_fields_kept",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "texts_kept",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unique_ids",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_language",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_title",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_h1",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "name_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radios_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radio_group_named",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "error_linked_to_field",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_type",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_hidden",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "autocomplete_set",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "real_submit_button",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "photo_has_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "decorative_image_empty_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "71c7ef37ef27fec6f9131edd2f90741af3a0bc6e2b1b7ad85efe59cb2c0a9544"
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F01_accessible_form",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 25.47,
+  "tokens": 78678,
+  "cost_usd": 0.0064689100000000005,
+  "passed": 18,
+  "total": 18,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "form_and_fields_kept",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "texts_kept",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unique_ids",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_language",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_title",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_h1",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "name_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radios_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radio_group_named",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "error_linked_to_field",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_type",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_hidden",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "autocomplete_set",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "real_submit_button",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "photo_has_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "decorative_image_empty_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "67ae313fab7b4fe07a2723fd3476b280f8d21ce7377399a6d6634be936aeb5ec",
+  "denials": 1
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F02_css_tokens",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 28.74,
+  "tokens": 50525,
+  "cost_usd": 0.00657363,
+  "passed": 19,
+  "total": 19,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_css",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "tokens_defined_in_root",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_root_rule_no_duplicates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "comment_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_rule_lost_or_added",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_border",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn:hover_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_box-shadow",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".modal_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_content",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_fill",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_stroke",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".grad_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "efd7a15bbdcedf1326ad0415c35cdfaa9e788f498c52f543f70624f5bfe0d0dc"
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F02_css_tokens",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 22.03,
+  "tokens": 52623,
+  "cost_usd": 0.00495425,
+  "passed": 19,
+  "total": 19,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_css",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "tokens_defined_in_root",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_root_rule_no_duplicates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "comment_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_rule_lost_or_added",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_border",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn:hover_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_box-shadow",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".modal_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_content",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_fill",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_stroke",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".grad_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "aaaa83021402842533f1d9494c4b0cc2c0acdad84f5291b9b72f290efe303c9b",
+  "denials": 1
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F03_contrast_palette",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 12.45,
+  "tokens": 31985,
+  "cost_usd": 0.00360676,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_names",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "body_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "heading_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2fa4318cb141efc71d98b0f1aba1732badab4058a4df0db4b44a23abda179164"
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F03_contrast_palette",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 9.75,
+  "tokens": 26396,
+  "cost_usd": 0.00266516,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_names",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "body_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "heading_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2fa4318cb141efc71d98b0f1aba1732badab4058a4df0db4b44a23abda179164"
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F04_data_table",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 9.98,
+  "tokens": 40853,
+  "cost_usd": 0.00333386,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "one_table",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "caption",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_header_rows_in_thead",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_headers_span_their_columns",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_scope",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "region_header_spans_both_rows",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "column_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "numbers_with_thousands_separator",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "zero_is_not_missing",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "25c53d1c4e1d6fd4bd61c592886ee6e77bf8b80212240cbd445d42e0f10def64"
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F04_data_table",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 13.83,
+  "tokens": 36627,
+  "cost_usd": 0.0034741900000000003,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "one_table",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "caption",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_header_rows_in_thead",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_headers_span_their_columns",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_scope",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "region_header_spans_both_rows",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "column_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "numbers_with_thousands_separator",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "zero_is_not_missing",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "b2d096d1c0f91d196538da879472f40b59f668e4084aef37659e4584fb962695"
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F01_accessible_form",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 17.32,
+  "tokens": 45752,
+  "cost_usd": 0.004357680000000001,
+  "passed": 18,
+  "total": 18,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "form_and_fields_kept",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "texts_kept",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unique_ids",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_language",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_title",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_h1",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "name_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radios_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radio_group_named",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "error_linked_to_field",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_type",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_hidden",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "autocomplete_set",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "real_submit_button",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "photo_has_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "decorative_image_empty_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "51b97a60e476f9c73632308e33f8ac60118fab1621fa4d9aea41a305e285d2ef",
+  "denials": 1
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F01_accessible_form",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 30.56,
+  "tokens": 67343,
+  "cost_usd": 0.007013930000000001,
+  "passed": 18,
+  "total": 18,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "form_and_fields_kept",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "texts_kept",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "unique_ids",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_language",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "page_title",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_h1",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "name_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radios_labelled",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "radio_group_named",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "error_linked_to_field",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "email_type",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "password_hidden",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "autocomplete_set",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "real_submit_button",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "photo_has_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "decorative_image_empty_alt",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "968a33db7a04a1410c930f704e15ce6f1d04fcd6f74b56efa445c4a230cb059d",
+  "denials": 1
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F02_css_tokens",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 19.64,
+  "tokens": 60324,
+  "cost_usd": 0.00538357,
+  "passed": 19,
+  "total": 19,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_css",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "tokens_defined_in_root",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_root_rule_no_duplicates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "comment_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_rule_lost_or_added",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_border",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn:hover_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_box-shadow",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".modal_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_content",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_fill",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_stroke",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".grad_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "aaaa83021402842533f1d9494c4b0cc2c0acdad84f5291b9b72f290efe303c9b",
+  "denials": 1
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F02_css_tokens",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 29.1,
+  "tokens": 56783,
+  "cost_usd": 0.0062134700000000005,
+  "passed": 19,
+  "total": 19,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_css",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "tokens_defined_in_root",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_root_rule_no_duplicates",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "comment_kept",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_rule_lost_or_added",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "#fade_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_border",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".btn:hover_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_color",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".alert_box-shadow",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".modal_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".icon_content",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_fill",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".white_stroke",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": ".grad_background",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "efd7a15bbdcedf1326ad0415c35cdfaa9e788f498c52f543f70624f5bfe0d0dc",
+  "denials": 1
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F03_contrast_palette",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 15.16,
+  "tokens": 55665,
+  "cost_usd": 0.00433332,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_names",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "body_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "heading_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2fa4318cb141efc71d98b0f1aba1732badab4058a4df0db4b44a23abda179164"
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F03_contrast_palette",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 17.7,
+  "tokens": 50578,
+  "cost_usd": 0.004288610000000001,
+  "passed": 14,
+  "total": 14,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "exactly_the_given_names",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "body_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "muted_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "link_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "banner_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "heading_already_passes_unchanged",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "on-dark_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_passes_AA",
+    "family": "accessibility",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "borderline_same_hue_smallest_change",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "2fa4318cb141efc71d98b0f1aba1732badab4058a4df0db4b44a23abda179164",
+  "denials": 1
+ },
+ {
+  "skill": "frontend-design",
+  "task": "F04_data_table",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 22.85,
+  "tokens": 75875,
+  "cost_usd": 0.00583927,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "one_table",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "caption",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_header_rows_in_thead",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_headers_span_their_columns",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_scope",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "region_header_spans_both_rows",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "column_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "numbers_with_thousands_separator",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "zero_is_not_missing",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "5339593319911539a364b3491bc189d5164feb592a3453c6857848686f3870ec",
+  "denials": 1
+ },
+ {
+  "skill": "web-design-guidelines",
+  "task": "F04_data_table",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 14.13,
+  "tokens": 38339,
+  "cost_usd": 0.00357039,
+  "passed": 10,
+  "total": 10,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "one_table",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "caption",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "two_header_rows_in_thead",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_headers_span_their_columns",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "group_scope",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "region_header_spans_both_rows",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "column_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_headers_scoped",
+    "family": "structure",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "numbers_with_thousands_separator",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "zero_is_not_missing",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "1cf84841cddfb84334f943d2ae354df03a0a18cf57cec740adf57911f778cb21"
+ }
+]

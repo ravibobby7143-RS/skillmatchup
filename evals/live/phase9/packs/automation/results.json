@@ -1,0 +1,2644 @@
+[
+ {
+  "skill": "sql-queries",
+  "task": "A01_sql_report",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 20.27,
+  "tokens": 71135,
+  "cost_usd": 0.00560837,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "query_runs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "four_columns",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_customer_once",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_without_orders_show_zero",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_counts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "net_amounts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a1249f6f009d5f1cfcf9d66b938cd123094a1595f2af53e46ab11dc6effe9665",
+  "denials": 1
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A01_sql_report",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 21.02,
+  "tokens": 55553,
+  "cost_usd": 0.004870060000000001,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "query_runs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "four_columns",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_customer_once",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_without_orders_show_zero",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_counts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "net_amounts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "fe6f42903217490db20e414bc5f5e5983fa8b5b43183e93b0f9a6c61eef74319",
+  "denials": 1
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A02_cron_next_runs",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 73.68,
+  "tokens": 133170,
+  "cost_usd": 0.01503612,
+  "passed": 28,
+  "total": 28,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_quarter_hour",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "strictly_after_start",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "weekday_range",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "seven_is_sunday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_up_to_seven",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "month_holds_for_day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "star_step_day_is_not_restricted",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_with_step",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "leap_day",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "three_leap_days",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skips_short_months",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_60 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* 24 * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * 0 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_*/0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_a * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5/10 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_1, * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 30 2 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * 8",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1 1,13 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1,32 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "4ecd685ef2d9b0d964120c7363a72bfb2052862e0accdea522d3f0ca2788ad6f",
+  "denials": 1
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A02_cron_next_runs",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 62.31,
+  "tokens": 81262,
+  "cost_usd": 0.01171877,
+  "passed": 28,
+  "total": 28,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_quarter_hour",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "strictly_after_start",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "weekday_range",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "seven_is_sunday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_up_to_seven",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "month_holds_for_day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "star_step_day_is_not_restricted",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_with_step",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "leap_day",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "three_leap_days",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skips_short_months",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_60 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* 24 * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * 0 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_*/0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_a * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5/10 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_1, * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 30 2 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * 8",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1 1,13 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1,32 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "d50b72ba3bc1f172f30e514e8b1699d25d2d5fde6f3a859d805750b616402602"
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A03_log_rollup",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 17.36,
+  "tokens": 67152,
+  "cost_usd": 0.005218459999999999,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_28T23",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T00",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T01",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_other_hours",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "per_service",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skipped_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "cb1bf34f80a9a458a638d389d3da517dac11575abe5c6e8138a9cd398df9c025"
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A03_log_rollup",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 20.24,
+  "tokens": 59492,
+  "cost_usd": 0.00459323,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_28T23",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T00",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T01",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_other_hours",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "per_service",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skipped_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "096cd0d0e50bf97279b0fdccb372c9856c0d9975a67da4cd52729c1b40d02ea7"
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A04_messy_join",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 20.69,
+  "tokens": 69190,
+  "cost_usd": 0.00562981,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_row_per_customer_sorted",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "814e460b2a7eb87f5d2bebe8741e7409b82a75dc29ef49d045b3db4b3e37fe8b",
+  "denials": 1
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A04_messy_join",
+  "trial": 1,
+  "status": "ok",
+  "seconds": 12.55,
+  "tokens": 36822,
+  "cost_usd": 0.0032679300000000005,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_row_per_customer_sorted",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "303c5d456e96f42af1a589b0955a2de8a20b907f26eefe0d408ba1d0aaedfb46"
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A01_sql_report",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 24.62,
+  "tokens": 42789,
+  "cost_usd": 0.006118450000000001,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "query_runs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "four_columns",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_customer_once",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_without_orders_show_zero",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_counts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "net_amounts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "851f5297762f7b611ea4a005bb133f8351919433ddcc8f0434bd8a1992e0d08d"
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A01_sql_report",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 18.52,
+  "tokens": 53740,
+  "cost_usd": 0.0045403200000000005,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "query_runs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "four_columns",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_customer_once",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_without_orders_show_zero",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_counts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "net_amounts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "a8d252ca27f7ef2b7fcab9449eb9e3dd240b385f70012330d4dc7a84156347f5",
+  "denials": 1
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A02_cron_next_runs",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 60.0,
+  "tokens": 96917,
+  "cost_usd": 0.01225578,
+  "passed": 28,
+  "total": 28,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_quarter_hour",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "strictly_after_start",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "weekday_range",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "seven_is_sunday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_up_to_seven",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "month_holds_for_day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "star_step_day_is_not_restricted",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_with_step",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "leap_day",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "three_leap_days",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skips_short_months",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_60 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* 24 * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * 0 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_*/0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_a * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5/10 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_1, * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 30 2 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * 8",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1 1,13 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1,32 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "eba05555ce04dda16a9198d4fe61e89c6e3e2f3f153b15f2bfe788a38d0c38b1"
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A02_cron_next_runs",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 91.41,
+  "tokens": 156633,
+  "cost_usd": 0.018696180000000003,
+  "passed": 28,
+  "total": 28,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_quarter_hour",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "strictly_after_start",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "weekday_range",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "seven_is_sunday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_up_to_seven",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "month_holds_for_day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "star_step_day_is_not_restricted",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_with_step",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "leap_day",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "three_leap_days",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skips_short_months",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_60 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* 24 * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * 0 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_*/0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_a * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5/10 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_1, * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 30 2 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * 8",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1 1,13 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1,32 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "5908abc8e7c2eae55a7a0e4c61a86bb078ffd139aada88ae833eabc1ee66ba62",
+  "denials": 2
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A03_log_rollup",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 16.1,
+  "tokens": 65959,
+  "cost_usd": 0.00491695,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_28T23",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T00",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T01",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_other_hours",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "per_service",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skipped_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "096cd0d0e50bf97279b0fdccb372c9856c0d9975a67da4cd52729c1b40d02ea7"
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A03_log_rollup",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 18.79,
+  "tokens": 48809,
+  "cost_usd": 0.004351260000000001,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_28T23",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T00",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T01",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_other_hours",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "per_service",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skipped_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "096cd0d0e50bf97279b0fdccb372c9856c0d9975a67da4cd52729c1b40d02ea7"
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A04_messy_join",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 47.74,
+  "tokens": 252861,
+  "cost_usd": 0.011880169999999999,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_row_per_customer_sorted",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "814e460b2a7eb87f5d2bebe8741e7409b82a75dc29ef49d045b3db4b3e37fe8b",
+  "denials": 3
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A04_messy_join",
+  "trial": 2,
+  "status": "ok",
+  "seconds": 15.7,
+  "tokens": 49653,
+  "cost_usd": 0.0040342500000000005,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_row_per_customer_sorted",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "303c5d456e96f42af1a589b0955a2de8a20b907f26eefe0d408ba1d0aaedfb46",
+  "denials": 1
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A01_sql_report",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 23.43,
+  "tokens": 76527,
+  "cost_usd": 0.006606610000000001,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "query_runs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "four_columns",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_customer_once",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_without_orders_show_zero",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_counts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "net_amounts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "674ecb661aaaf7bb7cc142bd45f9f71f5e196f972f0061e71b45888e8635f150",
+  "denials": 1
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A01_sql_report",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 28.22,
+  "tokens": 74623,
+  "cost_usd": 0.006530200000000001,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "query_runs",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "four_columns",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_customer_once",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "customers_without_orders_show_zero",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "order_counts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "net_amounts",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "row_order",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "e41e9b4afd781dc620133def1029c0aecd1e322e4e9b4a9b3c8ade5fdde0fb8b",
+  "denials": 1
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A02_cron_next_runs",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 81.02,
+  "tokens": 167838,
+  "cost_usd": 0.01689718,
+  "passed": 28,
+  "total": 28,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_quarter_hour",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "strictly_after_start",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "weekday_range",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "seven_is_sunday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_up_to_seven",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "month_holds_for_day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "star_step_day_is_not_restricted",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_with_step",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "leap_day",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "three_leap_days",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skips_short_months",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_60 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* 24 * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * 0 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_*/0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_a * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5/10 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_1, * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 30 2 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * 8",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1 1,13 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1,32 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "9a6ee4b2c62bda246b70b17d9e7fe854e963d74415a76f4f0108399115e25c67",
+  "denials": 1
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A02_cron_next_runs",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 71.93,
+  "tokens": 111906,
+  "cost_usd": 0.014025410000000002,
+  "passed": 28,
+  "total": 28,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "module_loads",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "every_quarter_hour",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "strictly_after_start",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "weekday_range",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "seven_is_sunday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_up_to_seven",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "month_holds_for_day_or_weekday",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "star_step_day_is_not_restricted",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "range_with_step",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "leap_day",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "three_leap_days",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skips_short_months",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_60 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* 24 * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_* * 0 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_*/0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_a * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_-1 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_5/10 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_1, * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 30 2 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * 8",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1 1,13 *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 1,32 * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "rejects_0 0 * * * *",
+    "family": "behaviour",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "9611c704e2f5b77b2b1d5086c220980c99dd9f058f4a887213bc7041f9a96554",
+  "denials": 1
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A03_log_rollup",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 16.79,
+  "tokens": 80406,
+  "cost_usd": 0.005249920000000001,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_28T23",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T00",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T01",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_other_hours",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "per_service",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skipped_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "096cd0d0e50bf97279b0fdccb372c9856c0d9975a67da4cd52729c1b40d02ea7",
+  "denials": 1
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A03_log_rollup",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 19.21,
+  "tokens": 40345,
+  "cost_usd": 0.0043793799999999996,
+  "passed": 7,
+  "total": 7,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "valid_json",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_28T23",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T00",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "hour_29T01",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "no_other_hours",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "per_service",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "skipped_lines",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "096cd0d0e50bf97279b0fdccb372c9856c0d9975a67da4cd52729c1b40d02ea7"
+ },
+ {
+  "skill": "sql-queries",
+  "task": "A04_messy_join",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 20.65,
+  "tokens": 71074,
+  "cost_usd": 0.005876410000000001,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_row_per_customer_sorted",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "303c5d456e96f42af1a589b0955a2de8a20b907f26eefe0d408ba1d0aaedfb46",
+  "denials": 1
+ },
+ {
+  "skill": "csv-analysis",
+  "task": "A04_messy_join",
+  "trial": 3,
+  "status": "ok",
+  "seconds": 14.19,
+  "tokens": 38177,
+  "cost_usd": 0.00356242,
+  "passed": 12,
+  "total": 12,
+  "ratio": 1.0,
+  "checks": [
+   {
+    "name": "is_text",
+    "family": "integrity",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "header",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "one_row_per_customer_sorted",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "007_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "12_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_name",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_orders",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   },
+   {
+    "name": "30_total",
+    "family": "values",
+    "ok": true,
+    "detail": "",
+    "unsupported": false
+   }
+  ],
+  "output_sha256": "303c5d456e96f42af1a589b0955a2de8a20b907f26eefe0d408ba1d0aaedfb46"
+ }
+]

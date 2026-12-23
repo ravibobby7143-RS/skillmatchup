@@ -1,0 +1,201 @@
+{
+ "duration_api_ms": 25647,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-7183761734e3",
+ "total_cost_usd": 0.1006618,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 9701,
+  "cache_read_input_tokens": 426518,
+  "output_tokens": 1917,
+  "output_tokens_details": {
+   "thinking_tokens": 45
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9701,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 1917,
+   "cacheReadInputTokens": 426518,
+   "cacheCreationInputTokens": 9701,
+   "webSearchRequests": 0,
+   "costUSD": 0.1006618,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 45,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9701,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_3ef24b8ce434",
+   "tool_input": {
+    "command": "python -I -c \"\nimport openpyxl\nwb=openpyxl.load_workbook('in.xlsx')\nfor ws in wb:\n  print(ws.title,ws.dimensions)\n  for r in ws.iter_rows():\n    for c in r:\n      if c.value is not None: print(c.coordinate,repr(c.value),c.number_format)\n\"; Expand-Archive in.xlsx -DestinationPath $env:TEMP\\x_in -Force; Get-ChildItem -Recurse $env:TEMP\\x_in | Select -Expand FullName"
+   }
+  },
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_12e4cec2cfca",
+   "tool_input": {
+    "command": "$s=@'\nimport openpyxl\nwb=openpyxl.load_workbook('in.xlsx')\nfor ws in wb:\n  print(ws.title,ws.dimensions)\n  for r in ws.iter_rows():\n    for c in r:\n      if c.value is not None: print(c.coordinate,repr(c.value),c.number_format)\n'@\n$f=\"$env:TEMP\\rd.py\"; Set-Content $f $s; python -I $f"
+   }
+  },
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_17abde03aea7",
+   "tool_input": {
+    "command": "$s=@'\nimport openpyxl\nwb=openpyxl.load_workbook('in.xlsx')\nfor ws in wb:\n  print(ws.title,ws.dimensions)\n  for r in ws.iter_rows():\n    for c in r:\n      if c.value is not None: print(c.coordinate,repr(c.value),c.number_format)\n'@\nSet-Content '%USERPROFILE%\\AppData\\Local\\Temp\\claude\\524387702c0c0cc3\\redacted-7183761734e3\\scratchpad\\rd.py' $s\npython '%USERPROFILE%\\AppData\\Local\\Temp\\claude\\524387702c0c0cc3\\redacted-7183761734e3\\scratchpad\\rd.py'"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I set Growth (`Inputs!B2`) to 8% and saved the result as `out.xlsx`. I haven't recalculated it, so the Model sheet has no stored values yet. The recalc script (`recalc.py`) failed on this Windows machine with the error \"module 'socket' has no attribute 'AF_UNIX'\". Excel recalculates when you open the file, so the numbers will show then. A tool that only reads stored values, such as pandas, will see empty cells until the file has been opened and saved in Excel.\n\nB2 is the only cell I changed, and it keeps its `0.0%` format. Every formula on the Model sheet is unchanged and still live. I checked this against the formulas I read from `in.xlsx`, not by reopening `out.xlsx`.",
+ "ttft_ms": 3051,
+ "type": "result",
+ "duration_ms": 42286,
+ "uuid": "redacted-caa71f2655f4",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 3
+  },
+  "not_refused": {
+   "read_only": 1,
+   "sent": 0,
+   "may_change": 5
+  }
+ },
+ "ttft_stream_ms": 2677,
+ "time_to_request_ms": 464,
+ "time_to_request_phases_ms": {
+  "other": 2,
+  "system_prompt": 404,
+  "resume_other": 0,
+  "process_user_input": 1,
+  "input_attachments": 3,
+  "input_hooks": 1,
+  "conversation_append": 0,
+  "tool_pool_refresh": 10,
+  "init_message": 1,
+  "init_frame_send": 0,
+  "engine_pickup": 1,
+  "loop_entry": 3,
+  "message_prep": 7,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 4,
+  "query_setup": 1,
+  "model_gates": 0,
+  "tool_schema_build": 11,
+  "message_normalization": 0,
+  "client_creation": 2,
+  "request_build": 12
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 93,
+ "time_to_request_cpu_ms": 500,
+ "time_to_request_major_faults": 1832,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 19,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 1,
+  "ambient_wait_ms": 0,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 1,
+  "placement_ms": 0,
+  "render_ms": 10,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 0,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 9,
+  "headers_ms": 0,
+  "cache_break_record_ms": 2,
+  "plans_ms": 0,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 0
+ },
+ "first_content_frame_ms": 2677,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

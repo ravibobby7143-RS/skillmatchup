@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 9153,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-4739afc88653",
+ "total_cost_usd": 0.0550224,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9917,
+  "cache_read_input_tokens": 31184,
+  "output_tokens": 1222,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9917,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1222,
+   "cacheReadInputTokens": 31184,
+   "cacheCreationInputTokens": 9917,
+   "webSearchRequests": 0,
+   "costUSD": 0.0550224,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9917,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added the three people to `Staff` as rows 12\u201314 and saved the result as `out.xlsx`:\n\n- **Kai:** Sales, 112000\n- **Lane:** Ops, 67000\n- **Morgan:** Finance, 84000\n\n`StaffNames` now points to `Staff!$A$2:$A$14`. The Dept dropdown covers `B2:B14`, and the salary highlight covers `C2:C14`.\n\nI reopened `out.xlsx` and confirmed the dropdown and highlight ranges. I didn't check the new rows' values or the `StaffNames` range after saving. I didn't touch the `Stats` sheet or anything else.",
+ "ttft_ms": 1272,
+ "type": "result",
+ "duration_ms": 9864,
+ "uuid": "redacted-d9e9f0d55370",
+ "ttft_stream_ms": 714,
+ "time_to_request_ms": 31,
+ "first_content_frame_ms": 714,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

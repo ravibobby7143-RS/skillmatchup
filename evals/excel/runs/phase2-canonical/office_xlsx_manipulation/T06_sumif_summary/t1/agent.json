@@ -1,0 +1,187 @@
+{
+ "duration_api_ms": 10525,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-eca4f8c571c6",
+ "total_cost_usd": 0.0781302,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 10412,
+  "cache_read_input_tokens": 234422,
+  "output_tokens": 1302,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10412,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1302,
+   "cacheReadInputTokens": 234422,
+   "cacheCreationInputTokens": 10412,
+   "webSearchRequests": 0,
+   "costUSD": 0.0781302,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10412,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "PowerShell",
+   "tool_use_id": "toolu_8d5705bdac55",
+   "tool_input": {
+    "command": "python -c \"\nfrom openpyxl import load_workbook\nwb=load_workbook('in.xlsx')\nt=wb['Transactions']\ncats=[]\nfor r in t.iter_rows(min_row=2,max_col=1,values_only=True):\n    c=r[0]\n    if c is not None and c not in cats: cats.append(c)\ns=wb.create_sheet('Summary')\ns.append(['Category','Total Amount'])\nfor i,c in enumerate(cats,2):\n    s.cell(i,1,c)\n    s.cell(i,2,f'=SUMIF(Transactions!\\$A\\$2:\\$A\\$21,A{i},Transactions!\\$B\\$2:\\$B\\$21)')\nwb.save('out.xlsx')\nprint(cats)\n\""
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I saved `out.xlsx` in the current directory with a new 'Summary' sheet. I haven't opened it in Excel or checked the calculated totals.\n\n- **Header row:** A1 is \"Category\" and B1 is \"Total Amount\".\n- **Categories:** A2:A5 hold the four unique categories from Transactions, in order of first appearance: Travel, Meals, Software, Office.\n- **Totals:** Each cell in B2:B5 is a SUMIF over `Transactions!$A$2:$A$21` and `$B$2:$B$21`. For example, B2 is `=SUMIF(Transactions!$A$2:$A$21,A2,Transactions!$B$2:$B$21)`.\n\nI didn't apply any formatting to the new sheet.",
+ "ttft_ms": 1399,
+ "type": "result",
+ "duration_ms": 16806,
+ "uuid": "redacted-0520b502df8d",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 1,
+   "sent": 0,
+   "may_change": 3
+  }
+ },
+ "ttft_stream_ms": 1277,
+ "time_to_request_ms": 265,
+ "time_to_request_phases_ms": {
+  "other": 3,
+  "system_prompt": 207,
+  "resume_other": 0,
+  "process_user_input": 1,
+  "input_attachments": 2,
+  "input_hooks": 2,
+  "conversation_append": 0,
+  "tool_pool_refresh": 2,
+  "init_message": 1,
+  "init_frame_send": 0,
+  "engine_pickup": 0,
+  "loop_entry": 5,
+  "message_prep": 8,
+  "model_config_wait": 1,
+  "autocompact": 0,
+  "request_announcements": 9,
+  "query_setup": 0,
+  "model_gates": 0,
+  "tool_schema_build": 5,
+  "message_normalization": 1,
+  "client_creation": 2,
+  "request_build": 16
+ },
+ "turn_start_resume_kind": "none",
+ "process_turn_index": 0,
+ "time_to_request_loop_lag_ms": 49,
+ "time_to_request_cpu_ms": 344,
+ "time_to_request_major_faults": 1360,
+ "input_attachments_detail": {
+  "slowest_producer": "deferred_tools_delta",
+  "slowest_producer_ms": 1,
+  "cpu_ms": 0,
+  "major_faults": 40,
+  "setup_ms": 0,
+  "prompt_producers_ms": 0,
+  "ambient_start_ms": 0,
+  "ambient_wait_ms": 0,
+  "render_ms": 0,
+  "producers": 44,
+  "token_counts": 0
+ },
+ "tool_schema_build_detail": {
+  "betas_ms": 0,
+  "waits_ms": 0,
+  "placement_ms": 1,
+  "render_ms": 4,
+  "after_ms": 0,
+  "other_ms": 0,
+  "tools": 12,
+  "new_schemas": 12
+ },
+ "message_normalization_detail": {
+  "before_ms": 0,
+  "normalize_ms": 0,
+  "images_ms": 0,
+  "post_process_ms": 0,
+  "after_ms": 1,
+  "other_ms": 0,
+  "messages": 8,
+  "wire_messages": 2
+ },
+ "request_build_detail": {
+  "records_ms": 0,
+  "system_ms": 12,
+  "headers_ms": 1,
+  "cache_break_record_ms": 2,
+  "plans_ms": 0,
+  "retry_setup_ms": 0,
+  "sent_build_ms": 1,
+  "record_attempt_ms": 0,
+  "other_ms": 0,
+  "sent_build_safety_context_ms": 0,
+  "sent_build_cache_breakpoints_ms": 0,
+  "sent_build_surrogate_scan_ms": 1
+ },
+ "first_content_frame_ms": 1277,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "stderr_tail": ""
+}

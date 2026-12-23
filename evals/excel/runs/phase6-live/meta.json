@@ -1,0 +1,34 @@
+{
+ "started": "2026-12-21T03:01:42.266962+00:00",
+ "runner": "claude-cli",
+ "trials": 3,
+ "contestants": [
+  {
+   "label": "current_xlsx",
+   "source_url": "~/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/<org>/<user>/skills/xlsx",
+   "skill_dir": "~/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/<org>/<user>/skills/xlsx",
+   "tree_hash": "5370015d0c4d69bf00a46dabead5e419af899b623707561567ed4865688c2f0d"
+  },
+  {
+   "label": "paulrberg_spreadsheets",
+   "source_url": "~/.skillradar/candidates/paulrberg_spreadsheets",
+   "skill_dir": "~/.skillradar/candidates/paulrberg_spreadsheets",
+   "tree_hash": "64377f71d82ce2b80fa887d0cfdf35b85414ae0ff3e0e5074b077848a2fb75ef"
+  },
+  {
+   "label": "office_xlsx_manipulation",
+   "source_url": "~/.skillradar/candidates/office_xlsx_manipulation",
+   "skill_dir": "~/.skillradar/candidates/office_xlsx_manipulation",
+   "tree_hash": "cdc80c30bce23cea48c028e2b6631ff7a598eea174f6148374d8dcc8b8dcc24c"
+  }
+ ],
+ "tasks": [
+  "H01_insert_rows_refs",
+  "H02_csv_ids_as_text",
+  "H03_cross_sheet_unordered",
+  "H04_extend_name_validation_cf",
+  "H05_text_dates_us",
+  "H06_edit_styled_sheet"
+ ],
+ "model": "sonnet"
+}

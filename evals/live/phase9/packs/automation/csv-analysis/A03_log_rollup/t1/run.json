@@ -1,0 +1,64 @@
+{
+ "skill": "csv-analysis",
+ "task": "A03_log_rollup",
+ "trial": 1,
+ "status": "ok",
+ "seconds": 20.24,
+ "tokens": 59492,
+ "cost_usd": 0.00459323,
+ "passed": 7,
+ "total": 7,
+ "ratio": 1.0,
+ "checks": [
+  {
+   "name": "valid_json",
+   "family": "integrity",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "hour_28T23",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "hour_29T00",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "hour_29T01",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "no_other_hours",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "per_service",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  },
+  {
+   "name": "skipped_lines",
+   "family": "values",
+   "ok": true,
+   "detail": "",
+   "unsupported": false
+  }
+ ],
+ "output_sha256": "096cd0d0e50bf97279b0fdccb372c9856c0d9975a67da4cd52729c1b40d02ea7"
+}

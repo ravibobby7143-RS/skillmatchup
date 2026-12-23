@@ -1,0 +1,92 @@
+{
+ "duration_api_ms": 12255,
+ "stop_reason": "end_turn",
+ "session_id": "redacted-c3d9c94b7198",
+ "total_cost_usd": 0.0657529,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 11283,
+  "cache_read_input_tokens": 41609,
+  "output_tokens": 1644,
+  "output_tokens_details": {
+   "thinking_tokens": 27
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11283,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1644,
+   "cacheReadInputTokens": 41609,
+   "cacheCreationInputTokens": 11283,
+   "webSearchRequests": 0,
+   "costUSD": 0.0657529,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 27,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11283,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "### \ud83d\udcca Spreadsheet \u2014 \u2705 updated\n\nI saved the result as `out.xlsx`, with the three rows added to the Staff sheet. I did not run the skill's required `recalc.py` check because `uv` isn't installed in the sandbox. I instead reloaded `out.xlsx` and checked the changes directly.\n\n- **Rows added:** Kai, Sales, 112000 is in row 12. Lane, Ops, 67000 is in row 13. Morgan, Finance, 84000 is in row 14.\n- **StaffNames:** it now points to `Staff!$A$2:$A$14`.\n- **Dept dropdown:** the list is unchanged (`Ops,Sales,Finance`) and now covers `B2:B14`.\n- **Salary highlight:** the rule is unchanged (greater than 100000) and now covers `C2:C14`.\n- **Not touched:** the Stats sheet is as it was. Its formula `=COUNTA(StaffNames)` should now count 13 names, but I haven't recalculated it.",
+ "ttft_ms": 1286,
+ "type": "result",
+ "duration_ms": 12944,
+ "uuid": "redacted-97d2d10d7210",
+ "ttft_stream_ms": 757,
+ "time_to_request_ms": 30,
+ "first_content_frame_ms": 758,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "returncode": 0,
+ "mode": "sandbox",
+ "stderr_tail": ""
+}

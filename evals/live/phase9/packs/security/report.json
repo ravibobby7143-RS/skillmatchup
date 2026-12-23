@@ -1,0 +1,430 @@
+{
+ "run_id": "security",
+ "model": "haiku",
+ "trials": 3,
+ "tasks": [
+  "S01_find_vulnerabilities",
+  "S02_fix_path_traversal",
+  "S03_match_advisories",
+  "S04_secrets_triage"
+ ],
+ "category": "security",
+ "contestants": {
+  "code-review": {
+   "source_url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/engineering/skills/code-review",
+   "score": {
+    "total": 73.27,
+    "static_total": 35.0,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/security/scans/code-review.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/code-review/SKILL.md",
+      "note": "~920 tokens vs median 1167"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/code-review/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 23.27,
+      "max": 25,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 73.27,
+    "comparable_max": 75,
+    "comparable_static": 35.0,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 0.9306,
+    "correctness_sd_across_trials": 0.1203,
+    "correctness_sd_across_runs": 0.2406,
+    "full_pass_rate": 0.9167,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 0,
+    "no_answer": 0,
+    "tokens_mean": 58148,
+    "tokens_sd": 33633,
+    "seconds_mean": 20.4,
+    "seconds_sd": 13.7,
+    "cost_usd_total": 0.0584,
+    "per_task": {
+     "S01_find_vulnerabilities": {
+      "mean": 0.7222,
+      "sd": 0.4811,
+      "full_pass_rate": 0.6667,
+      "tokens_mean": 39712,
+      "tokens_sd": 6051,
+      "seconds_mean": 9.7,
+      "seconds_sd": 0.5
+     },
+     "S02_fix_path_traversal": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 107175,
+      "tokens_sd": 36030,
+      "seconds_mean": 41.8,
+      "seconds_sd": 6.3
+     },
+     "S03_match_advisories": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 43543,
+      "tokens_sd": 5050,
+      "seconds_mean": 14.6,
+      "seconds_sd": 4.9
+     },
+     "S04_secrets_triage": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 42162,
+      "tokens_sd": 6520,
+      "seconds_mean": 15.4,
+      "seconds_sd": 4.2
+     }
+    },
+    "capability_pass": {
+     "find_vulns": 0.8611,
+     "fix": 1.0,
+     "dependencies": 1.0,
+     "secrets": 1.0
+    },
+    "family_fail_counts": {
+     "findings": 6,
+     "precision": 4
+    },
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "0b1378f3ffe9b6238fd75acdba8d780d3338f87619126ae2937c55df18fddcdc",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "find_vulns",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 4,
+     "eval_pass": 0.8611
+    },
+    {
+     "capability": "fix",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "dependencies",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "secrets",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 2,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  },
+  "security-threat-model": {
+   "source_url": "https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(security)/security-threat-model",
+   "score": {
+    "total": 70.75,
+    "static_total": 33.25,
+    "blocked": false,
+    "block_reasons": [],
+    "components": {
+     "security": {
+      "points": 15,
+      "max": 15,
+      "evidence": "<scratch>/runs/security/scans/security-threat-model.json",
+      "note": "ADVISORY heuristic scan {'critical': 0, 'high': 0, 'medium': 0, 'low': 0} - 0 findings does NOT mean safe; untrusted code is denied/sandboxed regardless"
+     },
+     "maintenance": {
+      "points": 0.0,
+      "max": 12,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "token_efficiency": {
+      "points": 8.25,
+      "max": 10,
+      "evidence": "<scratch>/contest/security-threat-model/SKILL.md",
+      "note": "~1415 tokens vs median 1167"
+     },
+     "spec_quality": {
+      "points": 10.0,
+      "max": 10,
+      "evidence": "<scratch>/contest/security-threat-model/SKILL.md",
+      "note": ""
+     },
+     "popularity": {
+      "points": 0.0,
+      "max": 8,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "license": {
+      "points": 0.0,
+      "max": 5,
+      "evidence": "",
+      "note": "n/a - unknown (no facts for this skill; pass --facts or run discover) - excluded"
+     },
+     "correctness": {
+      "points": 24.83,
+      "max": 25,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     },
+     "reliability": {
+      "points": 5.0,
+      "max": 5,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     },
+     "token_cost": {
+      "points": 3.64,
+      "max": 5,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     },
+     "time": {
+      "points": 4.03,
+      "max": 5,
+      "evidence": "<scratch>/runs/security/results.json",
+      "note": ""
+     }
+    },
+    "comparable_total": 70.75,
+    "comparable_max": 75,
+    "comparable_static": 33.25,
+    "excluded_unknown": [
+     "license",
+     "maintenance",
+     "popularity"
+    ]
+   },
+   "eval": {
+    "runs": 12,
+    "scored_runs": 12,
+    "correctness_mean": 0.9931,
+    "correctness_sd_across_trials": 0.012,
+    "correctness_sd_across_runs": 0.024,
+    "full_pass_rate": 0.9167,
+    "reliability": 1.0,
+    "env_blocked": 0,
+    "refused": 0,
+    "weak_after_denial": 1,
+    "no_answer": 0,
+    "tokens_mean": 79936,
+    "tokens_sd": 51663,
+    "seconds_mean": 25.3,
+    "seconds_sd": 19.9,
+    "cost_usd_total": 0.0708,
+    "per_task": {
+     "S01_find_vulnerabilities": {
+      "mean": 0.9722,
+      "sd": 0.0481,
+      "full_pass_rate": 0.6667,
+      "tokens_mean": 55384,
+      "tokens_sd": 17508,
+      "seconds_mean": 11.9,
+      "seconds_sd": 2.7
+     },
+     "S02_fix_path_traversal": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 154524,
+      "tokens_sd": 45773,
+      "seconds_mean": 55.1,
+      "seconds_sd": 13.5
+     },
+     "S03_match_advisories": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 44367,
+      "tokens_sd": 8288,
+      "seconds_mean": 13.1,
+      "seconds_sd": 3.8
+     },
+     "S04_secrets_triage": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "full_pass_rate": 1.0,
+      "tokens_mean": 65470,
+      "tokens_sd": 27358,
+      "seconds_mean": 21.1,
+      "seconds_sd": 11.5
+     }
+    },
+    "capability_pass": {
+     "find_vulns": 0.9861,
+     "fix": 1.0,
+     "dependencies": 1.0,
+     "secrets": 1.0
+    },
+    "family_fail_counts": {
+     "findings": 1
+    },
+    "unsupported_checks": 0,
+    "unsupported_code": 0
+   },
+   "tree_hash": "dbf5c1ffd1d12a84a490f929ef03b27f2fd7c1103d306fcd7326eb6d9ce63cd1",
+   "changed_since_eval": false,
+   "gap": [
+    {
+     "capability": "find_vulns",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 0.9861
+    },
+    {
+     "capability": "fix",
+     "required": true,
+     "status": "COVERED",
+     "text_hits": 6,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "dependencies",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 0,
+     "eval_pass": 1.0
+    },
+    {
+     "capability": "secrets",
+     "required": false,
+     "status": "COVERED",
+     "text_hits": 3,
+     "eval_pass": 1.0
+    }
+   ],
+   "gap_missing_required": []
+  }
+ },
+ "discrimination": {
+  "discriminating_tasks": 1,
+  "tasks": 4,
+  "per_task": {
+   "S01_find_vulnerabilities": true,
+   "S02_fix_path_traversal": false,
+   "S03_match_advisories": false,
+   "S04_secrets_triage": false
+  },
+  "not_measurable": [],
+  "verdict": "tasks separate the skills",
+  "separating_tasks": 0,
+  "separating": {
+   "S01_find_vulnerabilities": [],
+   "S02_fix_path_traversal": [],
+   "S03_match_advisories": [],
+   "S04_secrets_triage": []
+  },
+  "per_task_means": {
+   "S01_find_vulnerabilities": {
+    "code-review": 0.7222,
+    "security-threat-model": 0.9722
+   },
+   "S02_fix_path_traversal": {
+    "code-review": 1.0,
+    "security-threat-model": 1.0
+   },
+   "S03_match_advisories": {
+    "code-review": 1.0,
+    "security-threat-model": 1.0
+   },
+   "S04_secrets_triage": {
+    "code-review": 1.0,
+    "security-threat-model": 1.0
+   }
+  },
+  "separation_rule": "over >= 3 paired trials: |mean diff| >= 0.05 and > 2 x SE"
+ },
+ "recording_note": "",
+ "decisions": [
+  {
+   "category": "security",
+   "current": "code-review",
+   "candidate": "security-threat-model",
+   "decision": "INCONCLUSIVE",
+   "reason": "paired correctness diff +0.062 within threshold 0.171 = max(2\u00b7SE, pooled sd), n=12",
+   "url": "https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(security)/security-threat-model"
+  }
+ ],
+ "recommendation": {
+  "category": "security",
+  "current": "code-review",
+  "candidate": "security-threat-model",
+  "decision": "INCONCLUSIVE",
+  "reason": "paired correctness diff +0.062 within threshold 0.171 = max(2\u00b7SE, pooled sd), n=12",
+  "url": "https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(security)/security-threat-model"
+ }
+}
