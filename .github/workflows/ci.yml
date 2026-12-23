@@ -21,7 +21,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 50  # Windows needs up to 23
     env:
       UV_PYTHON: ${{ matrix.python }}
       GIT_AUTHOR_NAME: ci
