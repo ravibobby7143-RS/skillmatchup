@@ -41,6 +41,10 @@ prompt now states — see loop 2.)
 - **First public CI run**: Linux and Windows passed with Python 3.11 to 3.14. On macOS with Homebrew's Python the sandbox
   kept Python from loading Homebrew's sqlite, so a right SQL answer scored 0. The library files (`.dylib`) of Homebrew are
   readable now when Python itself comes from there, nothing else.
+- **PyPI** (2026-12-24): `.github/workflows/release.yml` builds, checks and publishes with Trusted Publishing, without a
+  token. The packages hold the code only; before, the source package would have carried tests, recorded runs and audits.
+  `hatch_build.py` gives the README full links there, `scripts/check_dist.py` looks into the packages. `src/` is unchanged
+  since the tag `v0.1.0`. The README installs from PyPI first; the demo and the README check run both ways.
 
 ## Phase 11 — GitHub login and presentation
 

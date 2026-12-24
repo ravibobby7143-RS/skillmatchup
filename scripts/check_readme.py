@@ -5,7 +5,7 @@
 Own home folder, own uv tool folders; uv works from its cache only (UV_OFFLINE). `--schedule` also installs the real
 launchd job of the README, looks at it and removes it again. It refuses to start while a schedule is installed.
 GITHUB_TOKEN is passed on when set.
-The public address in the install commands is answered by the clone.
+PyPI and GitHub are answered by the clone in the install commands (a local package index; git's insteadOf).
 Recorded: command, exit code, seconds, or why it was not run."""
 
 import datetime as dt
@@ -53,9 +53,14 @@ def main() -> int:
         cache, python = (subprocess.run(["uv", *a, "dir"], capture_output=True, text=True).stdout.strip()
                          for a in (["cache"], ["python"]))
         home.mkdir()
+        index = work / "index" / "skillmatchup"
+        subprocess.run(["uv", "build", "-q", "--wheel", "--out-dir", str(index), str(clone)], check=True)
+        (index / "index.html").write_text("".join(f'<a href="{w.name}">{w.name}</a>\n' for w in index.glob("*.whl")),
+                                          encoding="utf-8")
         env = {"HOME": str(home), "LANG": "en_US.UTF-8", "UV_OFFLINE": "1", "UV_CACHE_DIR": cache,
                "UV_PYTHON_INSTALL_DIR": python, "UV_TOOL_DIR": str(work / "tools"),
                "UV_TOOL_BIN_DIR": str(work / "bin"),
+               "UV_INDEX": f"file://{index.parent}",
                # the public address is answered by the clone: the very command, on the commit under test
                "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": f"url.file://{clone}.insteadOf",
                "GIT_CONFIG_VALUE_0": "https://github.com/ravibobby7143-RS/skillmatchup",
@@ -89,7 +94,7 @@ def main() -> int:
         if left:  # ours: none was there at the start
             subprocess.run(["launchctl", "bootout", JOB], capture_output=True)
     bad = [r["cmd"] for r in rows if r["ran"] and r["exit"]]
-    out = {"what": "every README command from a clean clone, which also answers for the public address",
+    out = {"what": "every README command from a clean clone, which also answers for PyPI and GitHub",
            "commit": head, "readme": readme, "src": src,
            "passed": not bad and not left,
            "at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),

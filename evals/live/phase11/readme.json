@@ -1,24 +1,24 @@
 {
- "what": "every README command from a clean clone, which also answers for the public address",
- "commit": "c880d809282264f70ab7f4317a7b98a38c17f706",
- "readme": "6488491e88af80b66a0c6ce07a67653c4f3d78a1",
+ "what": "every README command from a clean clone, which also answers for PyPI and GitHub",
+ "commit": "c4125aa5d37b3af48d6b64687204921e460c1aec",
+ "readme": "3e7cdf98a3dc01cc60ddc2ca6ecff9edf5e64edc",
  "src": "36a72478dda089222b0403b6bafd7c530139dbc2",
  "passed": true,
- "at": "2026-12-24T00:39:57+00:00",
- "ran": 16,
+ "at": "2026-12-24T17:10:43+00:00",
+ "ran": 17,
  "not_run": 1,
  "commands": [
   {
-   "cmd": "uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup",
+   "cmd": "uv tool install skillmatchup",
    "ran": true,
    "exit": 0,
-   "seconds": 0.3
+   "seconds": 0.1
   },
   {
    "cmd": "skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 0.8
+   "seconds": 0.9
   },
   {
    "cmd": "skillmatchup watch add trading --allow-network",
@@ -30,18 +30,24 @@
    "cmd": "skillmatchup digest",
    "ran": true,
    "exit": 0,
-   "seconds": 49.8
+   "seconds": 47.1
   },
   {
-   "cmd": "uvx --from git+https://github.com/ravibobby7143-RS/skillmatchup skillmatchup check",
+   "cmd": "uvx skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 1.2
+   "seconds": 0.4
   },
   {
-   "cmd": "pipx install git+https://github.com/ravibobby7143-RS/skillmatchup",
+   "cmd": "pipx install skillmatchup",
    "ran": false,
    "why": "pipx is not installed here; the CI workflow runs it"
+  },
+  {
+   "cmd": "uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup",
+   "ran": true,
+   "exit": 0,
+   "seconds": 0.3
   },
   {
    "cmd": "uv sync",
@@ -59,7 +65,7 @@
    "cmd": "skillmatchup watch add crypto",
    "ran": true,
    "exit": 0,
-   "seconds": 0.3
+   "seconds": 0.6
   },
   {
    "cmd": "skillmatchup watch add \"kubernetes helm\"",
@@ -95,7 +101,7 @@
    "cmd": "skillmatchup digest --allow-upstream-check",
    "ran": true,
    "exit": 0,
-   "seconds": 67.4
+   "seconds": 66.8
   },
   {
    "cmd": "skillmatchup schedule --uninstall",

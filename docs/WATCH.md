@@ -40,7 +40,7 @@ skills.sh and GitHub's search; never names of your skills). `watch list`, `remov
   [GitHub login](GITHUB_LOGIN.md) raises that to 5,000.
 - `mute` also silences a topic that is only watched because you have a skill for it.
 
-**Install the tool first** (`uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup`). The job runs the Python that `skillmatchup` itself runs on, so a
+**Install the tool first** (`uv tool install skillmatchup`). The job runs the Python that `skillmatchup` itself runs on, so a
 temporary `uvx` copy is refused, and on macOS so is a checkout in Desktop, Documents or Downloads (macOS does not let
 background jobs read those folders).
 

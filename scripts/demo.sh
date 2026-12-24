@@ -27,20 +27,26 @@ if [ -z "${SKILLMATCHUP_DEMO_REAL:-}" ]; then
   cp -R "$s/notes" "$s/notes-old"   # an identical copy: check suggests REMOVE-OLD
 fi
 export UV_LINK_MODE="${UV_LINK_MODE:-copy}"   # hardlinks fail on some synced folders (e.g. OneDrive)
-# The README installs from the public address. Here that address is answered by this fresh clone (git's own insteadOf),
-# so the commit under test is installed and nothing is downloaded.
+# The README installs from PyPI and, as the other way, from GitHub. Here both are answered by this fresh clone (a package
+# index in a local folder; git's own insteadOf), so the commit under test is installed.
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.file://$PWD.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/ravibobby7143-RS/skillmatchup"
 echo "== commit $(git rev-parse HEAD)"
 echo "== clean clone + fresh venv ($(uv --version))"
 [ ! -e "$UV_PROJECT_ENVIRONMENT" ] && echo "fresh-venv: yes"
-echo "== install (the README install block, run verbatim, its address served by this clone; uv's tool dirs are inside the temp dir)"
+echo "== install (the README install block, run verbatim, then the one from GitHub; PyPI and GitHub are answered by this clone; uv's tool dirs are inside the temp dir)"
 export UV_TOOL_DIR="$work/tools" UV_TOOL_BIN_DIR="$work/bin" PATH="$work/bin:$PATH"
 blk=$(sed -n '/<!-- install:begin/,/<!-- install:end/p' README.md | sed -n '/^```bash$/,/^```$/p' | sed '1d;$d')
 [ -n "$blk" ] || { echo "README install block not found"; exit 1; }
 printf '%s\n' "$blk" | sed 's/^/$ /'
-inst=$(bash -euo pipefail -c "$blk" 2>&1)
+uv build -q --wheel --out-dir "$work/index/skillmatchup" .
+(cd "$work/index/skillmatchup" && for w in *.whl; do echo "<a href=\"$w\">$w</a>"; done > index.html)
+inst=$(UV_INDEX="file://$work/index" bash -euo pipefail -c "$blk" 2>&1)
 printf '%s\n' "$inst" | grep -E '^Installed|^ - skillmatchup' || true
 echo "installed command: $(command -v skillmatchup | sed "s|$work|<temp>|")"
+github="uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup"
+grep -qF "\`$github\`" README.md || { echo "README install from GitHub not found"; exit 1; }
+echo "$ $github"
+bash -euo pipefail -c "$github" 2>&1 | grep -E '^Installed'
 echo "== check (start here: one plain report, read-only - the output of the install block's last line)"
 printf '%s\n' "$inst" | sed -n '/^SkillMatchup check - /,$p'   # the WHOLE report, NOT CHECKED included
 echo "== sync (development environment for the rest of the demo)";        uv sync -q

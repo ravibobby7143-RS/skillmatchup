@@ -55,11 +55,11 @@ flowchart LR
 
 ## 60-second quickstart
 
-You need [uv](https://docs.astral.sh/uv/) and git.
+You need [uv](https://docs.astral.sh/uv/).
 
 <!-- install:begin (scripts/demo.sh runs this block verbatim in a fresh clone) -->
 ```bash
-uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup
+uv tool install skillmatchup
 skillmatchup check
 ```
 <!-- install:end -->
@@ -78,13 +78,14 @@ The first digest reads a few skills per topic and tells you the best one so far.
 
 ## Install
 
-SkillMatchup is not on PyPI yet, so it installs from GitHub.
+SkillMatchup is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub also needs git.
 
 | Way | Command |
 |---|---|
-| uv (recommended) | `uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup` |
-| Try it once, install nothing | `uvx --from git+https://github.com/ravibobby7143-RS/skillmatchup skillmatchup check` |
-| pipx | `pipx install git+https://github.com/ravibobby7143-RS/skillmatchup` |
+| uv (recommended) | `uv tool install skillmatchup` |
+| Try it once, install nothing | `uvx skillmatchup check` |
+| pipx | `pipx install skillmatchup` |
+| From GitHub, the newest code | `uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup` |
 | From a clone, for development | `uv sync`, then `uv run skillmatchup check` |
 
 If `skillmatchup` is not found afterwards, run `uv tool update-shell` and open a new terminal.
@@ -272,7 +273,6 @@ find out by testing it.
 - An alert when a blocked skill was repaired without a change to its `SKILL.md`
 - A sandbox for evals on Linux
 - Notifications under SkillMatchup's own name
-- A release on PyPI
 
 No dates are promised. Ideas and bug reports are welcome as issues.
 

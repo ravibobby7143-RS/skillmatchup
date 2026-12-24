@@ -1,6 +1,6 @@
 # How the public repository was made
 
-The owner said yes on 2026-12-23 to the name, the license, the author and going public. PyPI is not part of it.
+The owner said yes on 2026-12-23 to the name, the license, the author and going public, and on 2026-12-24 to PyPI.
 
 **Why a fresh repository.** SkillMatchup was developed in a private repository. Its files are clean (gate P7.7 and P8.6
 find no home paths, owner name, host name or secrets), its history is not: old commits contain local home-folder paths,
@@ -19,7 +19,7 @@ checked files. The private one keeps the full history. **Never make the private 
 | 6 | Create the public repository and push the single commit:<br>`gh repo create ravibobby7143-RS/skillmatchup --public --source <folder> --remote origin --push` | Claude | given |
 | 7 | Turn on private vulnerability reporting (SECURITY.md relies on it):<br>`gh api -X PUT repos/ravibobby7143-RS/skillmatchup/private-vulnerability-reporting` | Claude | given |
 | 8 | Wait for CI, fix what it finds, then tag and release v0.1.0. | Claude | given |
-| 9 | PyPI, later: a trusted publisher (GitHub Actions) or `uv publish`. The owner makes the account and the login; Claude never handles credentials. | owner | **yes: still needed** |
+| 9 | PyPI with Trusted Publishing: `.github/workflows/release.yml` in the environment `pypi`, no token anywhere. The owner makes the PyPI account and adds the publisher; Claude never handles credentials. | owner, then Claude | given |
 | 10 | The private development repository stays private, as the backup with the full history. | | |
 
 ## What never happens without an explicit yes

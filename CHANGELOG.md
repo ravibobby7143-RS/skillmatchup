@@ -17,3 +17,4 @@ First public version ([release notes](docs/releases/v0.1.0.md)). Until then the 
 - `trust`, `plan`, `apply`, `rollback`: reviewed, reversible changes.
 - `auth`: an optional GitHub login for a higher request limit.
 - MIT license.
+- On PyPI: `uv tool install skillmatchup` or `pipx install skillmatchup`. The code is that of the tag `v0.1.0`.
