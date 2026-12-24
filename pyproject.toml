@@ -2,16 +2,33 @@
 name = "skillmatchup"
 version = "0.1.0"
 description = "Know when a better agent skill exists. See the reasons before you change anything."
-readme = "README.md"
+dynamic = ["readme"]  # README.md with full links: hatch_build.py
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "ravibobby7143-RS", email = "276118698+ravibobby7143-RS@users.noreply.github.com" }]
 keywords = ["agent-skills", "claude", "claude-code", "cli", "skill-md"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development",
+    "Topic :: Utilities",
+]
 dependencies = ["openpyxl>=3.1.5"]
 
 [project.urls]
 Repository = "https://github.com/ravibobby7143-RS/skillmatchup"
+Documentation = "https://github.com/ravibobby7143-RS/skillmatchup/blob/main/docs/README.md"
+Issues = "https://github.com/ravibobby7143-RS/skillmatchup/issues"
 Changelog = "https://github.com/ravibobby7143-RS/skillmatchup/blob/main/CHANGELOG.md"
 
 [project.scripts]
@@ -24,7 +41,14 @@ dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "pip-audit>=2.7"]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.metadata.hooks.custom]
+
+[tool.hatch.build.targets.sdist]  # the code only: no tests, recorded runs or audits
+core-metadata-version = "2.4"
+only-include = ["src/skillmatchup", "hatch_build.py", "README.md", "LICENSE", "CHANGELOG.md"]
+
 [tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"  # what every index and installer reads
 packages = ["src/skillmatchup"]
 
 [tool.ruff]
