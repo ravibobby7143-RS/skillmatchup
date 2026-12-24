@@ -3,7 +3,7 @@
 What changes for people who use SkillMatchup. The detailed development log, with every audit finding, is
 [docs/CHANGELOG.md](docs/CHANGELOG.md). Versions follow [Semantic Versioning](https://semver.org).
 
-## 0.1.0 (2026-12-23)
+## 0.1.0 (2026-12-24)
 
 First public version ([release notes](docs/releases/v0.1.0.md)). Until then the project was called SkillRadar.
 

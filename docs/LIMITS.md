@@ -45,4 +45,6 @@ Read this before you rely on SkillMatchup.
 - **The same skill installed from two repositories with identical text** (one in your home folder's lock file, one in the
   global one): unless `discover` read both, SkillMatchup keeps the older source, so a change in the newer one is not
   reported. `skillmatchup provenance --confirm` settles it.
+- **Homebrew in an unusual folder** (accents or `^` in its path): Python's own libraries stay blocked in the sandbox, so
+  SQL tasks cannot be graded there. `/opt/homebrew` and `/usr/local` work.
 - **On Windows** write full paths instead of `~`, and put a command that is shown on several lines on one line.

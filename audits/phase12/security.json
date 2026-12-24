@@ -1,23 +1,15 @@
 {
  "auditor": "security",
- "loop": 2,
+ "loop": 3,
  "verdict": "PASS",
  "findings": [
   {
-   "id": "S12-6",
+   "id": "S12-9",
    "phase": 12,
    "severity": "low",
-   "title": "Older live records still show the owner's time zone",
-   "evidence": "The export's commit is now UTC (+0000) and the recording scripts write UTC. The records made before that (evals/live: phase9 watch, phase10 watchlist, phase11 login, login_job, readme, export) still carry local times with offset <local offset>. This gives a region and working hours, not a person; it is no identifier by P12.4. Accepted by the maintainers as low.",
-   "fix": "Optional: convert these offsets to UTC in the export only; the records that are made again before the release become UTC by themselves."
-  },
-  {
-   "id": "S12-8",
-   "phase": 12,
-   "severity": "low",
-   "title": "Three of the export-scan fixes have no test",
-   "evidence": "The search inside .docx files (S12-3), in file names (S12-5) and the redaction of tool-call ids (S12-7) work: planted data makes the export fail, or is redacted. But no test and no gate check covers them: a search of tests/ and gate.py finds none, and P8.6 plants only a word that also occurs in plain text. A later edit of the script could remove them unnoticed. S12-1, S12-2 and S12-4 do have tests.",
-   "fix": "Add a test that plants an identifier in a .docx and in a file name and expects a failed export, and one that expects no original tool-call id in the export."
+   "title": "Homebrew library rule: a few unusual folder names still fail, in the safe direction",
+   "evidence": "sandbox.py, homebrew_libraries(), tried live with 25 made-up prefixes. A prefix with a decomposed accent (letter plus combining mark) or a non-ASCII punctuation character is written as a bracket class that matches a single byte, so the rule never matches and the libraries stay refused (the state before the change). A prefix with ^ raises SandboxUnavailable, so evals with such a Python are refused. No case opened a file it should not. Homebrew's default folders (/opt/homebrew, /usr/local) are not affected.",
+   "fix": "Optional: put only ASCII punctuation in brackets and leave non-ASCII characters as they are; skip the rule for a prefix with ^ instead of refusing the sandbox."
   }
  ]
 }
