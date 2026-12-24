@@ -33,8 +33,8 @@ jobs:
           git diff --exit-code --stat "v$version" HEAD -- src LICENSE
       - run: pipx install uv
       - run: uv sync --locked
-      - run: pipx run build==1.6.1 --outdir dist .
-      - run: pipx run twine==7.0.0 check --strict dist/*
+      - run: uvx --from build==1.6.1 pyproject-build --outdir dist .
+      - run: uvx twine==7.0.0 check --strict dist/*
       - run: uv run --no-sync python scripts/check_dist.py dist
       - name: both packages install and run
         run: |
