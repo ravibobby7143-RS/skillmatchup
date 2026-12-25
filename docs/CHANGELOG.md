@@ -43,6 +43,8 @@ prompt now states — see loop 2.)
   muted, whether or not a service was allowed before; a copy whose `SKILL.md` was changed is no longer named; clearer
   messages. Security and QA confirmed the changes and left one low point each, on a declined topic that was on the watchlist
   already and on very long lists; both are fixed.
+- `scripts/export_public.sh`: the public author's own address in git's settings is no private identifier any more; every
+  other address still stops the export.
 
 ## Phase 12: the name skillmatchup and the first public release (2026-12-23)
 

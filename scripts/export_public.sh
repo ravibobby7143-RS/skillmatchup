@@ -101,7 +101,9 @@ add "$HOME"
 add "$(id -un)"
 add "$(hostname -s 2>/dev/null || true)"
 add "$(scutil --get LocalHostName 2>/dev/null || true)"
-add "$(git -C "$src" config user.email || true)"
+mail=$(git -C "$src" config user.email || true)
+# the author this export is made under is public by choice: that very address is no hit, any other one is
+[ "$mail" = "$(sed 's/.*<//; s/>$//' <<<"$author")" ] || add "$mail"
 add "${SKILLMATCHUP_EXPORT_EXTRA:-}"   # one more identifier to forbid (also how the gate proves a hit fails)
 add "$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null | sed 's|/T/$||; s|^/private||' || true)"   # per-user temp folder
 # names of THIS machine's installed skills that appear in the export only as evidence (audits/, evals/), never in

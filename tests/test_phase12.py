@@ -64,7 +64,7 @@ def test_only_the_public_author_is_no_private_identifier(tmp_path: Path) -> None
 
 
 @pytest.mark.skipif(sys.platform.startswith("win"), reason="the export script is for macOS and Linux")
-@pytest.mark.parametrize("plant", ["", "document", "file name"])
+@pytest.mark.parametrize("plant", ["", "document", "file name", "git address", "public git address"])
 def test_the_export_hides_ids_and_finds_names_everywhere(plant: str, tmp_path: Path) -> None:
     """S12-3, S12-5, S12-6, S12-7, S12-8: the real script on a small repository; `uv run` is this Python."""
     repo, tools, out = tmp_path / "repo", tmp_path / "tools", tmp_path / "out"
@@ -80,6 +80,10 @@ def test_the_export_hides_ids_and_finds_names_everywhere(plant: str, tmp_path: P
             z.writestr("word/document.xml", "<w>zebraperson</w>" * 9)
     if plant == "file name":
         (repo / "zebraperson.md").write_text("x", encoding="utf-8")
+    # the address in git's settings is an identifier, unless it is the public author's own (2026-12-25)
+    mail = {"git address": "zebra@example.invalid", "public git address": gate.HOLDER_MAIL}.get(plant)
+    if mail:
+        (repo / "contact.md").write_text(mail, encoding="utf-8")
     tools.mkdir()
     (tools / "uv").write_text(f'#!/bin/sh\nshift 3\nexec "{sys.executable}" "$@"\n', encoding="utf-8")
     (tools / "uv").chmod(0o755)
@@ -88,10 +92,13 @@ def test_the_export_hides_ids_and_finds_names_everywhere(plant: str, tmp_path: P
            "PYTHONPATH": str(ROOT / "src"), "SKILLMATCHUP_EXPORT_EXTRA": "zebraperson"}
     for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
         subprocess.run(["git", *args], cwd=repo, env=env, check=True)
+    if mail:
+        subprocess.run(["git", "config", "user.email", mail], cwd=repo, env=env, check=True)
     cp = subprocess.run(["bash", "scripts/export_public.sh", str(out)], cwd=repo, env=env, capture_output=True,
                         text=True, check=False)
-    if plant:
-        assert cp.returncode == 1 and "HIT in a document or a file name" in cp.stderr, cp.stderr
+    if plant not in ("", "public git address"):
+        hit = "HIT (an owner/machine identifier)" if plant == "git address" else "HIT in a document or a file name"
+        assert cp.returncode == 1 and hit in cp.stderr, cp.stderr
         assert not (out / ".git").exists() and (out / "EXPORT_FAILED.txt").is_file()
         return
     assert cp.returncode == 0, cp.stderr

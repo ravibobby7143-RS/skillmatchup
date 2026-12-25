@@ -1,9 +1,9 @@
 {
  "what": "the agent skill, installed with the public installer and used by Claude Code on sample skills",
- "commit": "2fed209efd242277a5b9d9ed48c7fd3219b57ab4",
- "skill": "88f7ebcc55fb99291086236fbc63f1edbf64aa7e",
- "src": "bbe2d0dd93be81d5ff6d5c134c95920a5c48f374",
- "at": "2026-12-25T05:47:40+00:00",
+ "commit": "f4817dbce2d8b50cd45d65c47f088817db79a0fe",
+ "skill": "af86aab9419937d7c8276155de250a10cef1620d",
+ "src": "312a203d7ebe13922cae5419dfd9c64427e01054",
+ "at": "2026-12-25T06:00:45+00:00",
  "model": "sonnet",
  "installer": {
   "command": "npx skills add <clone of HEAD> -g -y",
@@ -25,14 +25,18 @@
    "ask": "Is there a better skill for Excel than the one I have?",
    "calls": [
     "check",
-    "watch list"
+    "watch list",
+    "digest --peek",
+    "suggest --words excel"
    ],
    "wrong": []
   },
   {
    "ask": "Which kinds of skills would fit my work?",
    "calls": [
+    "check",
     "watch list",
+    "digest --peek",
     "suggest"
    ],
    "wrong": []
@@ -42,7 +46,8 @@
    "calls": [
     "check",
     "watch list",
-    "suggest --words excel"
+    "digest --peek",
+    "suggest --words 'excel, xlsx'"
    ],
    "wrong": []
   },
