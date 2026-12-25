@@ -18,8 +18,8 @@ What changes for people who use SkillMatchup. The detailed development log, with
 
 ### Changed
 
-- `watch list` also names the folder and commit of the best skill's downloaded copy, and `watch add --allow-network` says
-  which other topics are searched.
+- `watch list` and `schedule --status` also name the folder and commit of the best skill's downloaded
+  copy, and `watch add --allow-network` says which other topics are searched.
 - With a damaged `config.json` a digest searches nothing and says so, instead of falling back to the defaults.
 
 Otherwise nothing changes for an existing setup until you use `suggest`.

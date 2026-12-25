@@ -543,7 +543,7 @@ def _words_sent(more: list[str] | None = None) -> tuple[list[str], str]:
     now, off = [*config.active_interests(), *(more or [])], config.paused()
     later = [c for c in config.interests() if c not in now and off.get(c) != config.MUTED]
     words = list(dict.fromkeys(w for cid in [*now, *later] for w in suggest.searched_as(cid.removeprefix(gap.CUSTOM))))
-    said = safe(", ".join(words)) or "-"
+    said = ", ".join(f'"{safe(w)}"' if "," in w else safe(w) for w in words) or "-"
     if later:
         said += f" (after its snooze: {safe(', '.join(c.removeprefix(gap.CUSTOM) for c in later))})"
     return words, said
@@ -561,8 +561,8 @@ def _services(allowed: list[str]) -> str:
 def _approved(topics: list[str], network: bool, as_json: bool = False) -> None:
     """The user said yes to exactly these topics (and, with `network`, to searching for them)."""
     conn = db.connect()
-    hold = bool(_allowed(conn)) and not network  # allowed earlier, for other topics: no yes to these (audit S13-2)
-    new = config.approve(topics, hold)
+    # no yes to requests: the new ones wait muted, or a yes to something else, before or after this, would send them too
+    new = config.approve(topics, hold=not network)  # (audit S13-2, S13-11)
     muted = [c.removeprefix(gap.CUSTOM) for c in dict.fromkeys(map(gap.category_id, topics))
              if c not in config.active_interests()]
     if network:
@@ -577,8 +577,10 @@ def _approved(topics: list[str], network: bool, as_json: bool = False) -> None:
     print("from now on only the topics on your watchlist are searched, not those of the skills you have "
           f"(`{_P()} config set watch.from_skills on` changes that)")
     if muted:
-        print("requests were allowed earlier, but not for these: they are muted and not searched. To start one: "
-              + ", ".join(f"`{_P()} watch unmute {shlex.quote(t)}`" for t in muted))
+        start = [f"watch unmute {shlex.quote(t)}" for t in muted] if _allowed(conn) else [
+            f"suggest --add {shlex.quote(', '.join(muted))} --allow-network"]
+        print("not searched: these are muted, because you did not say yes to requests for them. To start: "
+              + ", ".join(f"`{_P()} {x}`" for x in start))
     words, said = _words_sent()
     if not (allowed := _allowed(conn)):
         print("nothing is searched yet: requests to skills.sh and GitHub are not allowed")

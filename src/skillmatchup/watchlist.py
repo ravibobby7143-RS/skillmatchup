@@ -17,7 +17,7 @@ import urllib.parse
 from collections.abc import Callable
 from typing import Any
 
-from . import check, compare, config, db, digest, discovery, gap, netguard, provenance, security, trust
+from . import check, compare, config, db, digest, discovery, frontmatter, gap, netguard, provenance, security, trust
 from .digest import Event
 from .discovery import Stored
 from .inventory import Installed
@@ -552,6 +552,11 @@ def _copy(best: dict[str, Any] | None) -> dict[str, str] | None:
         return None
     c = next((c for c in discovery.usable(db.connect()) if c.url == best.get("url")), None)
     if c is None or not c.folder.is_dir() or trust.incomplete(c.folder):
+        return None
+    try:  # its SKILL.md was changed since: not what lies at that commit (audit Q13-15)
+        if frontmatter.sha256_bytes((c.folder / "SKILL.md").read_bytes()) != c.content_hash:
+            return None
+    except OSError:
         return None
     return {"folder": str(c.folder), "commit": c.commit or "", "url": link(c.url)}
 

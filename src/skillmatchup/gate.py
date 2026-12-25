@@ -1829,7 +1829,9 @@ def phase13() -> list[Check]:
         nodes_passed("P13.4 only approved words are searched", [P + n for n in (
             "test_only_approved_words_are_searched", "test_damaged_settings_never_widen_the_search",
             "test_the_network_yes_is_about_everything_that_is_sent",
-            "test_one_allowed_service_gets_no_declined_word", "test_a_snoozed_topic_is_named_before_the_yes",
+            "test_one_allowed_service_gets_no_declined_word",
+            "test_a_later_yes_to_something_else_sends_no_declined_word",
+            "test_a_muted_topic_stays_muted_without_a_network_yes", "test_a_snoozed_topic_is_named_before_the_yes",
             "test_an_approved_topic_is_active_again", "test_an_empty_watchlist_is_the_reason_given",
             "test_a_plain_watch_add_keeps_the_topics_of_your_skills")]),
         nodes_passed("P13.5 peek", [P + "test_peek_shows_and_nothing_counts_as_told", P + "test_peek_stands_alone",

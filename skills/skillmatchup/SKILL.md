@@ -85,9 +85,9 @@ skillmatchup suggest --add "docker, excel" --allow-network
 skillmatchup digest
 ```
 
-Yes to the first only: leave out `--allow-network` and do not run `digest`. Tell the user what the output says, no more:
-only if it says so are the topics muted (that happens when requests were allowed earlier). After this only topics on the watchlist are searched. The
-first search takes up to a few minutes.
+Yes to the first only: leave out `--allow-network` and do not run `digest`. The new topics then wait muted, and the output
+says how to start them. After this only topics on the watchlist are searched. The first search takes up to
+a few minutes.
 
 **Projects.** Never look at project folders on your own. If the user wants topics from their work, say what happens: it
 reads file names and package lists on this computer, and you see only topics and counts, no names. After a yes and with
@@ -112,7 +112,8 @@ the user named the skill and said yes. First agree on what should happen:
 - **Compare first** with `eval run`: it sends both skills in full to Anthropic and uses the user's plan or credits, by
   default 40 Claude runs. Say that and get a separate yes.
 
-Then one at a time, with the folder, link and commit from `digest` or `watch list`:
+Then one at a time, with the folder, link and commit from `digest` or `watch list`. If neither names a folder, the topic is
+not on the watchlist: offer step 3 for it first.
 
 1. `skillmatchup scan <folder>`: advisory. Show the findings; a clean scan is no proof.
 2. Show the user the list of files and what the skill does; read its scripts. Ask: "Do you approve exactly these files?"

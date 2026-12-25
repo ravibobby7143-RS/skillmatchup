@@ -269,12 +269,14 @@ def add_interest(text: str, muted: bool = False) -> str:
 
 def approve(texts: list[str], hold: bool = False) -> list[str]:
     """Add topics the user approved as one list, all or none, and from now on search for watchlist topics only. A topic
-    that was muted or snoozed is active again. `hold`: without a yes to requests the new ones wait muted."""
+    that was muted or snoozed is active again. `hold`: without a yes to requests the new and the snoozed ones wait
+    muted; one that is already searched stays as it is."""
     from . import gap
     cur, off = interests(), paused()
     chosen = list(dict.fromkeys(gap.category_id(t) for t in texts))
     new = [c for c in chosen if c not in cur]
-    off = {**off, **dict.fromkeys(new, MUTED)} if hold else {k: v for k, v in off.items() if k not in chosen}
+    wait = [c for c in chosen if c in new or c in off]
+    off = {**off, **dict.fromkeys(wait, MUTED)} if hold else {k: v for k, v in off.items() if k not in chosen}
     if sum(off.get(x) != MUTED for x in [*cur, *new]) > MAX_INTERESTS:
         raise ConfigError(f"at most {MAX_INTERESTS} interests that are not muted; pick fewer or remove one first")
     _write({**_raw(), "interests": [*cur, *new], "paused": off, "watch.from_skills": False})

@@ -136,8 +136,8 @@ skillmatchup suggest
   `Dockerfile (3x)`, never the name of a project or file of yours, so it is safe to show to an agent.
 - **You decide.** In a terminal pick numbers, `all`, or type your own words; you see the final list and the words that
   would be searched, and confirm. Requests to skills.sh and GitHub are a second question. Elsewhere it only proposes, and
-  `suggest --add "docker, excel"` adds the topics you approved, with `--allow-network` also the requests. If requests were
-  allowed earlier and you say no this time, the new topics wait muted.
+  `suggest --add "docker, excel"` adds the topics you approved, with `--allow-network` also the requests. Without a yes to
+  requests the new topics wait muted.
 - `suggest --words "docker, excel"` tells which words would be sent if you approved these too, and does nothing else.
 - Topics come from a fixed list in the program, so a private name can never become one by itself.
 

@@ -39,6 +39,9 @@ prompt now states — see loop 2.)
   declined words were still sent to it. After a finding was told, nothing named the folder and commit that adding or
   replacing needs; `watch list` does now. Low: snoozed topics missing from the word list, a crafted description that took
   long, the second name of the disk on macOS, and unclear messages. All fixed, with tests.
+- **Audit round 3**: four PASS, with low findings only. Fixed, with tests: without a yes to requests new topics always wait
+  muted, whether or not a service was allowed before; a copy whose `SKILL.md` was changed is no longer named; clearer
+  messages.
 
 ## Phase 12: the name skillmatchup and the first public release (2026-12-23)
 

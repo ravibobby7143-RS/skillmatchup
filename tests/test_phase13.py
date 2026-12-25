@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import socket
 import sys
 import time
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from skillmatchup import cli, config, db, digest, frontmatter, inventory, netguard, security, suggest
+from skillmatchup import cli, config, db, digest, frontmatter, inventory, netguard, security, suggest, watchlist
 from tests.conftest import make_skill
 from tests.test_phase7 import _user
 from tests.test_phase9 import World, _run, world  # noqa: F401 - `world` is a fixture
@@ -273,7 +274,7 @@ def test_the_user_picks_edits_and_confirms(answers: list[str], added: list[str],
 
 def test_add_is_all_or_nothing(capsys: pytest.CaptureFixture[str]) -> None:
     for bad in (["--add", "docker, the"], ["--add", ""], ["--add", " , "], ["--add", "all"], ["--add", "3"],
-                ["--add", ", ".join(f"topic{i}" for i in range(21))], ["--allow-network"],
+                ["--add", ", ".join(f"topic{i}" for i in range(21)), "--allow-network"], ["--allow-network"],
                 ["--add", "docker", "--projects", "."]):
         assert cli.main(["suggest", *bad]) == 2, bad
         assert config.interests() == [] and _consent() == [] and config.get("watch.from_skills") is True
@@ -311,7 +312,7 @@ def test_only_approved_words_are_searched(world: World, tmp_path: Path, projects
     assert cli.main(["suggest", "--projects", str(projects)]) == 0
     assert cli.main(["digest"]) == 0 and world.urls == []  # no yes yet
     assert cli.main(["suggest", "--add", "docker"]) == 0
-    assert "nothing is searched yet" in capsys.readouterr().out
+    assert "--allow-network`" in capsys.readouterr().out and config.active_interests() == []
     assert cli.main(["digest"]) == 0 and world.urls == []  # a yes to the topic is no yes to requests
     assert cli.main(["suggest", "--add", "docker, terraform", "--allow-network"]) == 0
     assert "GitHub's search: docker, terraform" in capsys.readouterr().out and world.urls == []
@@ -643,7 +644,7 @@ def test_it_asks_only_at_a_real_terminal(case: str, monkeypatch: pytest.MonkeyPa
 def test_add_answers_in_json_and_takes_quotes(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["suggest", "--add", "\"docker\", 'excel'", "--json"]) == 0
     r = json.loads(capsys.readouterr().out)
-    assert r["added"] == ["docker", "excel"] and r["requests_allowed"] == [] and "xlsx" in r["words"]
+    assert r["added"] == ["docker", "excel"] == r["muted"] and r["requests_allowed"] == [] == r["words"]
     assert config.interests() == ["custom:docker", "excel"]
 
 
@@ -708,13 +709,14 @@ def test_the_disk_under_its_second_name_is_refused(where: str, monkeypatch: pyte
         suggest.project_folder(where)
 
 
-def test_a_muted_topic_stays_muted_without_a_network_yes(capsys: pytest.CaptureFixture[str]) -> None:
+@pytest.mark.parametrize("how", ["mute", "snooze"])
+def test_a_muted_topic_stays_muted_without_a_network_yes(how: str, capsys: pytest.CaptureFixture[str]) -> None:
     for x in ("skills.sh", "github"):
         netguard.grant(db.connect(), x)
-    for a in ("add", "mute"):
+    for a in ("add", how):
         assert cli.main(["watch", a, "docker"]) == 0
     assert cli.main(["suggest", "--add", "docker"]) == 0
-    assert config.active_interests() == [] and "watch unmute docker" in capsys.readouterr().out
+    assert config.paused() == {"custom:docker": config.MUTED} and "watch unmute docker" in capsys.readouterr().out
 
 
 def test_damaged_settings_are_named(capsys: pytest.CaptureFixture[str]) -> None:
@@ -734,3 +736,42 @@ def test_a_topic_with_a_comma_is_one_phrase(capsys: pytest.CaptureFixture[str]) 
     config.add_interest("docker, helm")
     assert cli.main(["suggest", "--words", "rust", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["words"] == ["docker, helm", "rust"]
+    assert cli.main(["suggest", "--words", "rust"]) == 0
+    assert 'search: "docker, helm", rust' in capsys.readouterr().out
+
+
+def test_a_later_yes_to_something_else_sends_no_declined_word(world: World,  # noqa: F811
+                                                              capsys: pytest.CaptureFixture[str]) -> None:
+    """S13-11: declined before any service was allowed."""
+    assert cli.main(["suggest", "--add", "older words"]) == 0
+    for x in ("skills.sh", "github"):
+        netguard.grant(db.connect(), x)
+    cli.main(["digest"])
+    assert _searched(world) == set()
+    assert cli.main(["suggest", "--add", "older words", "--allow-network"]) == 0
+    cli.main(["digest"])
+    assert _searched(world) == {"older words"}
+
+
+def test_the_named_copy_is_the_one_that_was_read(world: World,  # noqa: F811
+                                                 capsys: pytest.CaptureFixture[str]) -> None:
+    """Of the best skill, whole and as downloaded, or none at all (audits Q13-15, Q13-16)."""
+    for repo, word in (("a/one", "docker"), ("a/two", "helm")):
+        world.add(repo, f"{word}-tools", f"{word} charts: templates, values, releases, upgrades; {word}.\n\n"
+                  "# Use\nExample\n\n## Steps\n1. lint\n2. test\n", stars=1000)
+    assert cli.main(["suggest", "--add", "docker, helm", "--allow-network"]) == 0
+    cli.main(["digest"])
+    capsys.readouterr()
+    rows = {r["topic"]: r for r in watchlist.rows()}
+    for topic, name in (("docker", "docker-tools"), ("helm", "helm-tools")):
+        assert rows[topic]["copy"]["url"].endswith(name) and name in rows[topic]["copy"]["folder"]
+    folder = Path(rows["docker"]["copy"]["folder"])
+    record = folder.parent / f"{folder.name}.skipped.txt"
+    record.write_text("scripts/x.sh (not read yet)\n")
+    assert watchlist.rows()[0]["copy"] is None
+    record.unlink()
+    assert watchlist.rows()[0]["copy"] is not None
+    (folder / "SKILL.md").write_text("other text")
+    assert watchlist.rows()[0]["copy"] is None
+    shutil.rmtree(folder)
+    assert watchlist.rows()[0]["copy"] is None and "downloaded copy" in _run(capsys, "watch", "list")
