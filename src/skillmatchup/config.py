@@ -96,6 +96,8 @@ KEYS: dict[str, tuple[Any, Callable[[str], Any], str]] = {
     "github.login": ("env", _choice("env", "gh", "off"),
                      "optional GitHub login for a higher limit: env = GITHUB_TOKEN or GH_TOKEN when set, gh = also the "
                      "login of the gh command, off = never"),
+    "watch.from_skills": (True, _bool, "also look for the topics of the skills you have; off = only the topics on your "
+                          "watchlist (an approval in `suggest` turns it off)"),
     "notify.enabled": (True, _bool, "desktop notification when a scheduled digest has changes"),
     "notify.quiet_hours": ("", _hours, "no notification in this local time window, e.g. 22:00-08:00"),
     "webhook.enabled": (False, _bool, "POST the digest summary as JSON to webhook.url (off by default)"),
@@ -242,6 +244,17 @@ def add_interest(text: str, muted: bool = False) -> str:
             raise ConfigError(f"at most {MAX_INTERESTS} interests; remove one first")
         _write({**_raw(), "interests": [*cur, cid], "paused": {**paused(), **({cid: MUTED} if muted else {})}})
     return cid
+
+
+def approve(texts: list[str]) -> list[str]:
+    """Add topics the user approved as one list, all or none, and from now on search for watchlist topics only."""
+    from . import gap
+    cur, off = interests(), paused()
+    new = [c for c in dict.fromkeys(gap.category_id(t) for t in texts) if c not in cur]
+    if sum(off.get(x) != MUTED for x in cur) + len(new) > MAX_INTERESTS:
+        raise ConfigError(f"at most {MAX_INTERESTS} interests that are not muted; pick fewer or remove one first")
+    _write({**_raw(), "interests": [*cur, *new], "paused": off, "watch.from_skills": False})
+    return new
 
 
 def remove_interest(text: str) -> bool:

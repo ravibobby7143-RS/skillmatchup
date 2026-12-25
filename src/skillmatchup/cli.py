@@ -32,6 +32,7 @@ from . import (
     netguard,
     provenance,
     security,
+    suggest,
     trust,
     watch,
     watchlist,
@@ -444,7 +445,8 @@ def cmd_watch(a: argparse.Namespace) -> int:
     if a.action == "list":
         rows = watchlist.rows()
         _print(rows, a.json, watchlist.text(rows) or
-               f"your watchlist is empty (add a topic: `{_P()} watch add \"your topic\"`)")
+               f"your watchlist is empty (add a topic: `{_P()} watch add \"your topic\"`, or let `{_P()} suggest` "
+               "propose some)")
         return 0
     if a.days is not None and a.action != "snooze":
         print("error: --days is for `watch snooze`", file=sys.stderr)
@@ -518,6 +520,103 @@ def _watch_next(cid: str, snoozed: bool = False) -> list[str]:
                    + ("" if watchlist.started(cid) else
                       "first its best skill (unless you were already told of it), later ")
                    + "only what is new or changed"]
+
+
+def _words_sent() -> str:
+    """Every word the searches of a digest send, now that only watchlist topics are searched."""
+    return ", ".join(safe(w) for w in dict.fromkeys(
+        w for cid in config.active_interests() for w in suggest.searched_as(cid.removeprefix(gap.CUSTOM))))
+
+
+def _approved(topics: list[str], network: bool) -> None:
+    """The user said yes to exactly these topics (and, with `network`, to searching for them)."""
+    new = config.approve(topics)
+    print("added to your watchlist: " + ", ".join(safe(t.removeprefix(gap.CUSTOM)) for t in new) if new else
+          "all of them were on your watchlist already")
+    print("from now on only the topics on your watchlist are searched, not those of the skills you have "
+          f"(`{_P()} config set watch.from_skills on` changes that)")
+    conn = db.connect()
+    if network:
+        for x in ("skills.sh", "github"):
+            netguard.grant(conn, x)
+    if all(netguard.has_consent(conn, x) for x in ("skills.sh", "github")):
+        print(f"allowed: a digest sends these words to skills.sh and GitHub's search: {_words_sent()}")
+        print(f"look now: `{_P()} digest`")
+    else:
+        print("nothing is searched yet: requests to skills.sh and GitHub are not allowed")
+
+
+def cmd_suggest(a: argparse.Namespace) -> int:
+    """Propose topics. Adds only what `--add` names or what the user picks and confirms at the terminal."""
+    try:
+        if a.add is not None:
+            if a.projects:
+                raise ValueError("--add takes the topics you approved; do not combine it with --projects")
+            topics = suggest.pick(a.add, []) if a.add.strip(" ,") else []
+            if not topics:
+                raise ValueError("--add needs at least one topic, e.g. --add \"docker, excel\"")
+            _approved(topics, a.allow_network)
+            return 0
+        if a.allow_network:
+            raise ValueError("--allow-network belongs to --add: first see and approve the topics")
+        talk = sys.stdin.isatty() and sys.stdout.isatty() and not a.json
+        named = list(a.projects)
+        if talk and not named:
+            print("Topics are proposed from the skills you have. A look at your projects can add more: it reads file "
+                  "names and lists of packages, stays on this computer and is not stored.")
+            named = [x for x in [_line("Folder with your projects (Enter = do not look): ")] if x]
+        folders = [suggest.project_folder(x) for x in named]
+        in_projects, notes = suggest.from_projects(folders) if folders else ({}, [])
+        have = config.interests()
+        every = suggest.merge(suggest.from_skills(inventory.scan()), in_projects)
+        offered = [p for p in every if gap.category_id(p.topic) not in have]
+        offered, weaker = offered[:suggest.MOST], offered[suggest.MOST:]
+        ready = shlex.quote(", ".join(p.topic for p in offered))
+        lines = [f"SkillMatchup suggest - {len(offered)} topic(s) proposed, nothing added"]
+        for i, p in enumerate(offered, 1):
+            lines += [f"{i:3d}. {p.topic}", *(f"       {e}" for e in p.evidence)]
+        if weaker:
+            lines.append("also seen, with less evidence: " + ", ".join(p.topic for p in weaker))
+        if have:
+            lines.append("already on your watchlist: " + ", ".join(safe(x.removeprefix(gap.CUSTOM)) for x in have))
+        lines += [f"note: {x}" for x in notes]
+        lines.append("your projects: looked at on this computer only; nothing about them was stored" if folders else
+                     f"your projects: not looked at (`{_P()} suggest --projects <folder>` does, on this computer only)")
+        if not talk:
+            lines.append(f"to approve, name the topics you want, also your own words: `{_P()} suggest --add {ready}`"
+                         if offered else f"add a topic of your own: `{_P()} watch add \"your topic\"`")
+            _print({"proposed": [p.as_dict() for p in offered + weaker], "added": [],
+                    "already": [x.removeprefix(gap.CUSTOM) for x in have], "projects_looked_at": bool(folders),
+                    "notes": notes}, a.json, "\n".join(lines))
+            return 0
+        print("\n".join(lines))
+        answer = _line("Which ones? Numbers, `all`, or your own words, with commas between them (Enter = none): ")
+        chosen = suggest.pick(answer, offered)
+        if not chosen:
+            print("nothing added")
+            return 0
+        print("your list: " + "; ".join(
+            f"{safe(t)} (searched as: {safe(', '.join(suggest.searched_as(t)))})"
+            for t in (c.removeprefix(gap.CUSTOM) for c in chosen)))
+        if not _ask("Add these to your watchlist? [y/N] "):
+            print("nothing added")
+            return 1
+        conn = db.connect()
+        network = all(netguard.has_consent(conn, x) for x in ("skills.sh", "github")) or _ask(
+            "Let a digest send these words to skills.sh and GitHub's search? [y/N] ")
+        _approved([c.removeprefix(gap.CUSTOM) for c in chosen], network)
+    except ValueError as e:
+        print(f"error: {_esc(e)}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _line(prompt: str) -> str:
+    try:
+        return input(prompt).strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return ""
 
 
 def cmd_config(a: argparse.Namespace) -> int:
@@ -1096,6 +1195,11 @@ LOCK_WAIT = 120.0  # a scheduled digest waits this long for an apply/rollback/di
 
 def cmd_digest(a: argparse.Namespace) -> int:
     reason = ""
+    if a.peek:
+        if a.out or a.notify or a.scheduled or a.allow_upstream_check:
+            print("error: --peek only shows; use it alone", file=sys.stderr)
+            return 2
+        a.offline = True
     if a.scheduled:  # started by the schedule: make up one missed run, never run twice for the same time
         reason = watch.begin()
         if not reason:
@@ -1143,7 +1247,7 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     if not a.offline and (wrong := login.problem()):
         skipped.append(wrong)
     skipped += digest.lost_reports(items) + digest.outdated_wins(conn, items)
-    for t in digest.watched(items):  # what you have may have changed since the last comparison (audit A9-D-3)
+    for t in digest.watched(items, from_skills=True):  # what you have may have changed since then (audit A9-D-3)
         if not unknown:
             compare.refresh(conn, t, items)
     whole, found = [s for s in items if s.path not in {x.path for x in old}], {}  # type: tuple[Any, dict[str, Any]]
@@ -1170,6 +1274,12 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     events += digest.update_events(conn, items)
     digest.note_sources(conn, items)  # also what was read just now
     known = digest.told_in_part(conn, whole, found)
+    if a.peek:  # nothing below: it is what makes something count as told (P13.5)
+        shown = digest.shown([e for e in digest.new_events(conn, events, record=False) if e.key not in known])
+        print(digest.render(shown) if shown else "nothing new in what is stored on this computer")
+        for x in skipped:
+            print(f"not checked: {safe(x)}", file=sys.stderr)
+        return 0
     digest.note_findings(conn, whole, found)
     digest.forget_baselines(conn, items)
     fresh = digest.new_events(conn, events, record=False)
@@ -1389,6 +1499,16 @@ def build_parser() -> argparse.ArgumentParser:
         s.add_argument("--allow-network", action="store_true",
                        help="with add: let the scheduled digest send topic words to skills.sh and GitHub")
         s.set_defaults(fn=cmd_watch)
+    s = sub.add_parser("suggest", help="propose topics to watch from the skills you have; adds none without your yes")
+    s.add_argument("--projects", action="append", metavar="FOLDER", default=[],
+                   help="also look at this folder of projects, on this computer only (repeat for more; without it no "
+                        "project is looked at)")
+    s.add_argument("--add", metavar="\"TOPIC, TOPIC\"",
+                   help="add exactly these topics, which you approved; afterwards only watchlist topics are searched")
+    s.add_argument("--allow-network", action="store_true",
+                   help="with --add: let a digest send the topic words to skills.sh and GitHub")
+    s.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="machine-readable output")
+    s.set_defaults(fn=cmd_suggest)
     s = sub.add_parser("config", help="settings: notifications, quiet hours, optional email/webhook (off by default)")
     s.add_argument("action", choices=["list", "set", "unset"], nargs="?", default="list")
     s.add_argument("key", nargs="?")
@@ -1466,6 +1586,8 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("digest", help="change-only digest; prints nothing when nothing changed")
     s.add_argument("--out", help="append the report as text to this file instead of printing it")
     s.add_argument("--offline", action="store_true", help="use cached upstream data only (no network)")
+    s.add_argument("--peek", action="store_true",
+                   help="only show what a digest would tell from what is stored: no network, nothing counts as told")
     s.add_argument("--notify", action="store_true",
                    help="also show ONE local desktop notification when (and only when) something changed")
     s.add_argument("--allow-upstream-check", action="store_true",
