@@ -39,6 +39,9 @@ skills.sh and GitHub's search; never names of your skills). `watch list`, `remov
   against GitHub's 60 requests an hour, so with many topics a finding can come a few days later. A
   [GitHub login](GITHUB_LOGIN.md) raises that to 5,000.
 - `mute` also silences a topic that is only watched because you have a skill for it.
+- `skillmatchup suggest` proposes topics. After you approved some there, only the topics on your watchlist are searched, no
+  longer those of the skills you have: the setting `watch.from_skills` is then off. `skillmatchup config set
+  watch.from_skills on` turns it on again.
 
 **Install the tool first** (`uv tool install skillmatchup`). The job runs the Python that `skillmatchup` itself runs on, so a
 temporary `uvx` copy is refused, and on macOS so is a checkout in Desktop, Documents or Downloads (macOS does not let

@@ -1790,9 +1790,12 @@ def live_skill() -> Check:
     d = _read_json(ROOT / "evals" / "live" / "phase13" / "skill.json")
     try:
         assert isinstance(d, dict)
-        now = _run(["git", "rev-parse", "HEAD:skills/skillmatchup/SKILL.md"])[1].strip()
-        bad = [] if d["skill"] == now else ["recorded for another SKILL.md: run scripts/prove_skill.py again"]
-        bad += [] if d["passed"] is True and d["installer"]["same_file"] is True else ["the run itself did not pass"]
+        now = _run(["git", "rev-parse", "HEAD:skills/skillmatchup/SKILL.md", "HEAD:src"])[1].split()
+        bad = [] if [d["skill"], d["src"]] == now else ["recorded for another SKILL.md or other code: run "
+                                                        "scripts/prove_skill.py again"]
+        ok = d["passed"] is True and d["installer"]["same_file"] is True and d["installer"][
+            "without_node_same_file"] is True
+        bad += [] if ok else ["the run itself did not pass"]
         bad += [f"{r['ask']}: {', '.join(r['wrong'])}" for r in d["agent"] if r["wrong"]]
         bad += [] if len(d["agent"]) >= 4 else ["fewer than four questions"]
     except (AssertionError, KeyError, TypeError):
@@ -1806,23 +1809,33 @@ def phase13() -> list[Check]:
     P = "tests/test_phase13.py::"
     return [
         nodes_passed("P13.1 topics with evidence, from a fixed list", [P + n for n in (
-            "test_topics_come_from_installed_skills_with_evidence", "test_a_word_inside_another_word_is_no_topic",
+            "test_topics_come_from_installed_skills_with_evidence", "test_everyday_words_and_denials_are_no_topics",
+            "test_a_word_inside_another_word_is_no_topic",
             "test_every_topic_is_from_the_fixed_list_and_can_be_watched", "test_a_crafted_skill_name_draws_nothing")]),
         nodes_passed("P13.2 no look at projects without the option; no name leaves", [P + n for n in (
             "test_no_project_is_looked_at_without_the_option",
             "test_without_the_option_no_file_of_a_project_is_opened",
             "test_projects_give_topics_and_counts_but_no_name", "test_nothing_about_projects_is_stored",
             "test_a_home_folder_or_a_disk_is_not_a_project_folder", "test_links_out_of_the_folder_are_not_followed",
-            "test_broken_manifests_and_overlapping_folders", "test_a_huge_folder_is_cut_off_and_said")]),
+            "test_broken_manifests_and_overlapping_folders", "test_a_huge_folder_is_cut_off_and_said",
+            "test_an_error_names_no_folder", "test_a_folder_that_turns_into_a_link_is_not_followed",
+            "test_many_folders_are_cut_off_too", "test_a_shut_folder_is_counted_not_named")]),
         nodes_passed("P13.3 nothing is added without a yes", [P + n for n in (
             "test_without_a_terminal_it_only_proposes", "test_the_user_picks_edits_and_confirms",
-            "test_add_is_all_or_nothing", "test_what_is_watched_is_not_proposed_again")]),
+            "test_add_is_all_or_nothing", "test_what_is_watched_is_not_proposed_again",
+            "test_it_asks_only_at_a_real_terminal", "test_a_yes_to_one_service_is_no_yes_to_both",
+            "test_the_words_are_told_without_adding_or_sending", "test_a_watch_add_says_what_else_is_searched")]),
         nodes_passed("P13.4 only approved words are searched", [P + n for n in (
-            "test_only_approved_words_are_searched", "test_a_plain_watch_add_keeps_the_topics_of_your_skills")]),
-        nodes_passed("P13.5 peek", [P + "test_peek_shows_and_nothing_counts_as_told", P + "test_peek_stands_alone"]),
+            "test_only_approved_words_are_searched", "test_damaged_settings_never_widen_the_search",
+            "test_the_network_yes_is_about_everything_that_is_sent",
+            "test_an_approved_topic_is_active_again", "test_an_empty_watchlist_is_the_reason_given",
+            "test_a_plain_watch_add_keeps_the_topics_of_your_skills")]),
+        nodes_passed("P13.5 peek", [P + "test_peek_shows_and_nothing_counts_as_told", P + "test_peek_stands_alone",
+                                       P + "test_peek_says_when_nothing_is_looked_for"]),
         nodes_passed("P13.6 the agent skill (tests)", [P + n for n in (
             "test_the_agent_skill_is_well_formed_and_clean", "test_every_command_of_the_agent_skill_is_a_real_one",
-            "test_the_agent_skill_looks_first_and_changes_last", "test_looking_changes_no_skill_and_no_setting")]),
+            "test_the_agent_skill_looks_first_and_changes_last", "test_looking_changes_no_skill_and_no_setting",
+            "test_the_change_steps_of_the_agent_skill_work")]),
         live_skill(),
         nodes_passed("P13.7 the README starts with the skill", [P + "test_the_readme_starts_with_the_skill"]),
         readme_run(), export_run(),

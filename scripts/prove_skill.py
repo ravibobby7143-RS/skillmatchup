@@ -83,8 +83,17 @@ def install(work: Path, npx: str) -> dict[str, Any]:
     cp = subprocess.run([npx, "-y", "skills", "add", str(clone), "-g", "-y"], env=env, cwd=work, capture_output=True,
                         text=True, timeout=300)
     got = home / ".claude" / "skills" / "skillmatchup" / "SKILL.md"
-    return {"command": "npx skills add <clone of HEAD> -g -y", "exit": cp.returncode, "same_file": got.is_file()
-            and got.read_bytes() == (clone / "skills" / "skillmatchup" / "SKILL.md").read_bytes()}
+    want = (clone / "skills" / "skillmatchup" / "SKILL.md").read_bytes()
+    same = got.is_file() and got.read_bytes() == want
+    # the README's way without Node, its very command; the public address is answered by the clone
+    readme = (clone / "README.md").read_text(encoding="utf-8")
+    line = next(x for x in readme.splitlines() if x.startswith("mkdir -p ~/"))
+    line = line.replace("https://raw.githubusercontent.com/ravibobby7143-RS/skillmatchup/main/", f"file://{clone}/")
+    (work / "home2").mkdir()
+    subprocess.run(["bash", "-c", line], env={**env, "HOME": str(work / "home2")}, check=False)
+    got = work / "home2" / ".claude" / "skills" / "skillmatchup" / "SKILL.md"
+    return {"command": "npx skills add <clone of HEAD> -g -y", "exit": cp.returncode, "same_file": same,
+            "without_node_same_file": "file://" in line and got.is_file() and got.read_bytes() == want}
 
 
 def main() -> int:
@@ -93,8 +102,8 @@ def main() -> int:
     p.add_argument("--npx", default=shutil.which("npx"))
     p.add_argument("--model", default="sonnet")
     a = p.parse_args()
-    git = subprocess.run(["git", "rev-parse", "HEAD", "HEAD:skills/skillmatchup/SKILL.md"], cwd=ROOT, check=True,
-                         capture_output=True, text=True).stdout.split()
+    git = subprocess.run(["git", "rev-parse", "HEAD", "HEAD:skills/skillmatchup/SKILL.md", "HEAD:src"], cwd=ROOT,
+                         check=True, capture_output=True, text=True).stdout.split()
     if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "skills", "src"], cwd=ROOT).returncode:
         sys.exit("commit first: the record is about HEAD")
     with tempfile.TemporaryDirectory(prefix="skillmatchup-skill-") as t:
@@ -104,8 +113,9 @@ def main() -> int:
             rows = list(pool.map(lambda i: ask(work, i, a.model), range(len(ASKS))))
         got = put.result()
     d = {"what": "the agent skill, installed with the public installer and used by Claude Code on sample skills",
-         "commit": git[0], "skill": git[1], "at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-         "model": a.model, "passed": got["same_file"] and not any(r["wrong"] for r in rows), "installer": got,
+         "commit": git[0], "skill": git[1], "src": git[2], "at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+         "model": a.model, "installer": got,
+         "passed": got["same_file"] and got["without_node_same_file"] and not any(r["wrong"] for r in rows),
          "agent": rows}
     Path(a.out).write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
     print("PASSED" if d["passed"] else "FAILED", got)

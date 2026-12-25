@@ -151,6 +151,25 @@ def get(key: str) -> Any:
         return default
 
 
+def damaged() -> bool:
+    """There is a settings file, and it cannot be read as one."""
+    try:
+        return not isinstance(json.loads(path().read_text(encoding="utf-8")), dict)
+    except FileNotFoundError:
+        return False
+    except (OSError, ValueError, RecursionError):
+        return True
+
+
+def from_skills() -> bool:
+    """`watch.from_skills`, and off whenever it cannot be known: a yes may have limited the searches (audit Q13-1)."""
+    v = _raw().get("watch.from_skills", True)
+    try:
+        return not damaged() and v is not None and bool(_bool(_as_text(v)))
+    except ConfigError:
+        return False
+
+
 def set_value(key: str, value: str) -> Any:
     if key not in KEYS:
         raise ConfigError(f"unknown setting {key!r}; known: {', '.join(KEYS)}")
@@ -246,12 +265,15 @@ def add_interest(text: str, muted: bool = False) -> str:
     return cid
 
 
-def approve(texts: list[str]) -> list[str]:
-    """Add topics the user approved as one list, all or none, and from now on search for watchlist topics only."""
+def approve(texts: list[str], hold: bool = False) -> list[str]:
+    """Add topics the user approved as one list, all or none, and from now on search for watchlist topics only. A topic
+    that was muted or snoozed is active again. `hold`: without a yes to requests the new ones wait muted."""
     from . import gap
     cur, off = interests(), paused()
-    new = [c for c in dict.fromkeys(gap.category_id(t) for t in texts) if c not in cur]
-    if sum(off.get(x) != MUTED for x in cur) + len(new) > MAX_INTERESTS:
+    chosen = list(dict.fromkeys(gap.category_id(t) for t in texts))
+    new = [c for c in chosen if c not in cur]
+    off = {**off, **dict.fromkeys(new, MUTED)} if hold else {k: v for k, v in off.items() if k not in chosen}
+    if sum(off.get(x) != MUTED for x in [*cur, *new]) > MAX_INTERESTS:
         raise ConfigError(f"at most {MAX_INTERESTS} interests that are not muted; pick fewer or remove one first")
     _write({**_raw(), "interests": [*cur, *new], "paused": off, "watch.from_skills": False})
     return new

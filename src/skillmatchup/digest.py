@@ -1053,7 +1053,7 @@ def _refreshed() -> dict[str, float]:
 def watched(items: list[Installed]) -> list[str]:
     """The topics the digest is about, and the only ones it searches for: the ones you saved and, unless
     `watch.from_skills` is off (ACCEPTANCE P13.4), those of your installed skills."""
-    return compared(items) if config.get("watch.from_skills") else config.active_interests()
+    return compared(items) if config.from_skills() else config.active_interests()
 
 
 def compared(items: list[Installed]) -> list[str]:

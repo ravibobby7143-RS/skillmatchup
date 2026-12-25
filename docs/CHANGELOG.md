@@ -24,6 +24,18 @@ pass (P6.9). Phases 1–5 criteria text is unchanged. ACCEPTANCE.md is otherwise
 QA showed it was not independent of `dates_are_dates`, so it was replaced by `amount_2dp_format`, which the T05
 prompt now states — see loop 2.)
 
+## Phase 13: `suggest` and the agent skill (2026-12-25)
+
+- `suggest`, `digest --peek`, the setting `watch.from_skills`, `skills/skillmatchup/SKILL.md`, `scripts/prove_skill.py`,
+  `gate --phase 13`. Version 0.1.1.
+- **Audit round 1** (four FAIL, no high). The network question named only the new words, while a search covers the whole
+  watchlist; an older yes to requests also covered new topics; a muted topic stayed muted after an approval, and the output
+  looked like success; damaged settings brought back the topics of installed skills; the README promised more than the code
+  does without `suggest`; the skill had no working way to replace, did not say how to get the search words and took "nothing
+  new" for "nothing better known". Low: another spelling of the home folder, folder names in errors, links that appear
+  during the look, no limit on folders, everyday words as topics, an empty folder name, slips that ended the questions, and
+  gaps in the tests. All fixed, with tests.
+
 ## Phase 12: the name skillmatchup and the first public release (2026-12-23)
 
 - Renamed from SkillRadar: package, command, environment variables, state folder and its database, scheduled job,

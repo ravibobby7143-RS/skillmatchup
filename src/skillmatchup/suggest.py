@@ -10,6 +10,7 @@ import fnmatch
 import json
 import os
 import re
+import stat
 import tomllib
 from collections import Counter
 from dataclasses import dataclass, field
@@ -96,24 +97,39 @@ def searched_as(topic: str) -> list[str]:
     return list(gap.category(gap.category_id(topic)).queries)
 
 
-def _word(topic: str) -> re.Pattern[str]:
-    return re.compile(r"(?<![\w-])" + re.escape(topic).replace(r"\ ", r"[\s-]+") + r"(?![\w])", re.I)
+# also everyday words: in a description only the proper name counts, "React" and not "react to a customer" (audit Q13-5)
+PROPER = {"react": "React(?! to)", "swift": "Swift", "rust": "Rust", "ruby": "Ruby", "flask": "Flask", "maven": "Maven",
+          "flutter": "Flutter", "latex": "LaTeX", "stripe": "Stripe", "angular": "Angular", "svelte": "Svelte"}
+_NOT = re.compile(r"\b(not|never|without|no|except|n't)\b[^.;!?\n]*$", re.I)
+
+
+def _named(topic: str, name: str, description: str) -> str:
+    """Where an installed skill names a technology: in its "name" or "description", or "" if it does not."""
+    word, end = re.escape(topic).replace(r"\ ", r"[\s-]+"), r"(?!\w|-free)"
+    if re.search(rf"(?<!\w){word}{end}", re.sub(r"[-_:/]+", " ", name), re.I):
+        return "name"
+    proper = PROPER.get(topic)
+    for m in re.finditer(rf"(?<![\w-]){proper or word}{end}", description, 0 if proper else re.I):
+        if not _NOT.search(description[:m.start()]):
+            return "description"
+    return ""
 
 
 def from_skills(items: list[Installed]) -> dict[str, Proposal]:
     out: dict[str, Proposal] = {}
-    names: dict[str, dict[str, None]] = {}
+    names: dict[str, dict[str, str]] = {}
     for s in items:
         for cid in discovery.categories_of([s.name]):
-            names.setdefault(cid, {})[s.name] = None
-        text = f"{re.sub(r'[-_:/]+', ' ', s.name)} {s.doc.description}"
+            names.setdefault(cid, {})[s.name] = "name"
         for t in WORDS:
-            if _word(t).search(text):
-                names.setdefault(t, {})[s.name] = None
+            if where := _named(t, s.name, s.doc.description):
+                names.setdefault(t, {})[s.name] = where
     for t, found in names.items():
         some = ", ".join(safe(n)[:60] for n in list(found)[:3])
         more = f" and {len(found) - 3} more" if len(found) > 3 else ""
-        out[t] = Proposal(t, [f"{len(found)} installed skill{'s' if len(found) > 1 else ''}: {some}{more}"], len(found))
+        where = "in the " + " or ".join(w for w in ("name", "description") if w in found.values())
+        out[t] = Proposal(t, [f"{len(found)} installed skill{'s' if len(found) > 1 else ''} ({where}): {some}{more}"],
+                          len(found))
     return out
 
 
@@ -136,15 +152,41 @@ def _packages(name: str, text: str) -> set[str]:
     return {m[0].lower().replace("_", "-") for x in lines if (m := re.match(r"[A-Za-z0-9][\w.-]*", x.strip()))}
 
 
+def _unquoted(text: str) -> str:
+    text = text.strip()
+    return text[1:-1].strip() if len(text) > 1 and text[0] == text[-1] and text[0] in "\"'" else text
+
+
 def project_folder(text: str) -> Path:
-    """The folder the user named. Not a whole home folder or disk: that is far more than their projects."""
-    p = Path(os.path.expanduser(text)).resolve()
-    if not p.is_dir():
-        raise ProjectsError("that is not a folder on this computer")
-    if p == Path(p.anchor) or any(h == p or p in h.parents
-                                  for h in (Path.home().resolve(), inventory._user_home().resolve())):
-        raise ProjectsError("that is your whole home folder or disk; name the folder that holds your projects")
+    """The folder the user named. Not a whole home folder or disk: that is far more than their projects. No message
+    names a folder: a link can lead to one the user did not type (audit S13-4)."""
+    text = _unquoted(text)
+    if not text:  # an unset variable is not the current folder (audit Q13-3)
+        raise ProjectsError("that is no folder: name the one that holds your projects")
+    try:
+        p = Path(os.path.expanduser(text)).resolve()
+        if not p.is_dir():
+            raise ProjectsError("that is not a folder on this computer")
+        homes = {Path.home().resolve(), inventory._user_home().resolve()}
+        big = {Path(p.anchor), *homes, *(x for h in homes for x in h.parents)}
+        # by identity: another spelling of the home folder is the home folder (audit S13-3)
+        if any(x.is_dir() and os.path.samefile(p, x) for x in big):
+            raise ProjectsError("that is your whole home folder or disk; name the folder that holds your projects")
+    except (OSError, RuntimeError) as e:
+        raise ProjectsError("that folder cannot be opened") from e
+    except ValueError as e:
+        raise e if isinstance(e, ProjectsError) else ProjectsError("that is not a folder on this computer") from e
     return p
+
+
+def _read(path: str) -> str:
+    """A manifest, unless it is a link, a device or too large; judged on the open file, not on its name before."""
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+    with os.fdopen(fd, "rb") as f:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_size > MAX_MANIFEST or os.path.islink(path):
+            raise OSError("not a manifest")
+        return f.read(MAX_MANIFEST + 1).decode("utf-8")
 
 
 def from_projects(folders: list[Path]) -> tuple[dict[str, Proposal], list[str]]:
@@ -161,9 +203,12 @@ def from_projects(folders: list[Path]) -> tuple[dict[str, Proposal], list[str]]:
         shut += 1
     seen: set[str] = set()
     for root in folders:
+        top = os.path.realpath(root)
         for at, dirs, files in os.walk(root, onerror=refused):
             real = os.path.realpath(at)
-            if real in seen:  # two folders, one inside the other
+            n += 1
+            # two folders, one inside the other; or it became a link out of the folder just now (audit S13-6)
+            if real in seen or os.path.commonpath([real, top]) != top:
                 dirs[:] = []
                 continue
             seen.add(real)
@@ -183,10 +228,7 @@ def from_projects(folders: list[Path]) -> tuple[dict[str, Proposal], list[str]]:
                             ending.setdefault(t, Counter())[pat] += 1
                 if f in MANIFESTS:
                     try:
-                        path = Path(at) / f
-                        if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_MANIFEST:
-                            continue
-                        wanted = _packages(f, path.read_text(encoding="utf-8"))
+                        wanted = _packages(f, _read(os.path.join(at, f)))
                     except (OSError, ValueError, AttributeError, TypeError, RecursionError):
                         continue
                     for t, pkgs in PACKAGES.items():
@@ -195,7 +237,7 @@ def from_projects(folders: list[Path]) -> tuple[dict[str, Proposal], list[str]]:
             if n >= MAX_FILES:
                 break
         if n >= MAX_FILES:
-            notes.append(f"stopped after {MAX_FILES:,} files; the rest was not looked at")
+            notes.append(f"stopped after {MAX_FILES:,} files and folders; the rest was not looked at")
             break
     if shut:
         notes.append(f"{shut} folder(s) could not be opened and were not looked at")
@@ -232,14 +274,16 @@ def merge(*found: dict[str, Proposal]) -> list[Proposal]:
 def pick(answer: str, offered: list[Proposal]) -> list[str]:
     """Topic ids for what the user typed: numbers of the list, `all`, or own words, separated by commas."""
     out: list[str] = []
-    for part in (x.strip() for x in answer.split(",")):
+    if re.fullmatch(r"[0-9]+(\s+[0-9]+)+", answer.strip()):  # "1 2"
+        answer = ",".join(answer.split())
+    for part in (_unquoted(x) for x in answer.split(",")):
         if not part:
             continue
         if part.lower() == "all":
             if not offered:
                 raise ValueError("`all` belongs to the list of proposals; name the topics")
             out += [gap.category_id(p.topic) for p in offered]
-        elif part.isdigit():
+        elif re.fullmatch(r"[0-9]{1,9}", part):
             if not 1 <= int(part) <= len(offered):
                 raise ValueError(f"there is no number {part} in the list")
             out.append(gap.category_id(offered[int(part) - 1].topic))

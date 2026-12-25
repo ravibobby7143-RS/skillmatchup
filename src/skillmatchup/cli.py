@@ -12,8 +12,9 @@ import shlex
 import sqlite3
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 from . import (
     __version__,
@@ -42,6 +43,10 @@ from . import report as reportmod
 from .evals import harness, runners, suites, tasks
 from .invoke import prog as _P
 from .invoke import safe, unsafe
+
+_T = TypeVar("_T")
+_EMPTY = ("nothing to look for: only topics on your watchlist are searched, and it is empty: "
+          "`{P} watch add \"your topic\"`, or `{P} config set watch.from_skills on` for the topics of your skills")
 
 
 def _why_aborted() -> str:
@@ -210,6 +215,9 @@ def cmd_discover(a: argparse.Namespace) -> int:
         cats = digest.watched(items)
         if not cats and config.interests():
             print(f"all your topics are muted or snoozed: `{_P()} watch list`", file=sys.stderr)
+            return 2
+        if not cats and not config.from_skills():
+            print(_EMPTY.format(P=_P()), file=sys.stderr)
             return 2
         if not cats:
             print("nothing to look for: no installed skill matches a built-in category and no interest is saved "
@@ -470,6 +478,9 @@ def cmd_watch(a: argparse.Namespace) -> int:
                 for x in ("skills.sh", "github"):
                     netguard.grant(conn, x)
                 print("allowed: the scheduled digest may send your topic words to skills.sh and GitHub's search")
+                if other := [t for t in digest.watched(inventory.scan()) if t not in config.interests()]:
+                    print(f"it also looks for the topics of skills you have: {', '.join(other)} "
+                          f"(`{_P()} config set watch.from_skills off` stops that)")
             print("\n".join(_watch_next(cid)))
         elif a.action == "remove":
             print(f"{name}: removed from your watchlist (what you were told is remembered)"
@@ -522,40 +533,64 @@ def _watch_next(cid: str, snoozed: bool = False) -> list[str]:
                    + "only what is new or changed"]
 
 
-def _words_sent() -> str:
-    """Every word the searches of a digest send, now that only watchlist topics are searched."""
+def _words_sent(more: list[str] | None = None) -> str:
+    """Every word the searches of a digest send once only watchlist topics, with `more`, are searched."""
     return ", ".join(safe(w) for w in dict.fromkeys(
-        w for cid in config.active_interests() for w in suggest.searched_as(cid.removeprefix(gap.CUSTOM))))
+        w for cid in dict.fromkeys([*config.active_interests(), *(more or [])])
+        for w in suggest.searched_as(cid.removeprefix(gap.CUSTOM))))
 
 
-def _approved(topics: list[str], network: bool) -> None:
+def _allowed(conn: sqlite3.Connection) -> bool:
+    return all(netguard.has_consent(conn, x) for x in ("skills.sh", "github"))
+
+
+def _approved(topics: list[str], network: bool, as_json: bool = False) -> None:
     """The user said yes to exactly these topics (and, with `network`, to searching for them)."""
-    new = config.approve(topics)
+    conn = db.connect()
+    hold = _allowed(conn) and not network  # allowed earlier, for other topics: no yes to these (audit S13-2)
+    new = config.approve(topics, hold)
+    if network:
+        for x in ("skills.sh", "github"):
+            netguard.grant(conn, x)
+    if as_json:
+        words = _words_sent()
+        print(json.dumps({"added": [t.removeprefix(gap.CUSTOM) for t in new], "muted": hold,
+                          "requests_allowed": _allowed(conn), "words": words.split(", ") if words else []}, indent=1))
+        return
     print("added to your watchlist: " + ", ".join(safe(t.removeprefix(gap.CUSTOM)) for t in new) if new else
           "all of them were on your watchlist already")
     print("from now on only the topics on your watchlist are searched, not those of the skills you have "
           f"(`{_P()} config set watch.from_skills on` changes that)")
-    conn = db.connect()
-    if network:
-        for x in ("skills.sh", "github"):
-            netguard.grant(conn, x)
-    if all(netguard.has_consent(conn, x) for x in ("skills.sh", "github")):
-        print(f"allowed: a digest sends these words to skills.sh and GitHub's search: {_words_sent()}")
-        print(f"look now: `{_P()} digest`")
-    else:
+    if hold and new:
+        print("requests were allowed earlier, but not for these: they are muted and not searched. To start one: "
+              + ", ".join(f"`{_P()} watch unmute {shlex.quote(t.removeprefix(gap.CUSTOM))}`" for t in new))
+    if not _allowed(conn):
         print("nothing is searched yet: requests to skills.sh and GitHub are not allowed")
+    elif words := _words_sent():
+        print(f"allowed: a digest sends these words to skills.sh and GitHub's search: {words}")
+        print(f"look now: `{_P()} digest`")
 
 
 def cmd_suggest(a: argparse.Namespace) -> int:
     """Propose topics. Adds only what `--add` names or what the user picks and confirms at the terminal."""
     try:
         if a.add is not None:
-            if a.projects:
-                raise ValueError("--add takes the topics you approved; do not combine it with --projects")
+            if a.projects or a.words is not None:
+                raise ValueError("--add takes the topics you approved; do not combine it with --projects or --words")
             topics = suggest.pick(a.add, []) if a.add.strip(" ,") else []
             if not topics:
                 raise ValueError("--add needs at least one topic, e.g. --add \"docker, excel\"")
-            _approved(topics, a.allow_network)
+            _approved(topics, a.allow_network, a.json)
+            return 0
+        if a.words is not None:
+            if a.projects or a.allow_network:
+                raise ValueError("--words only tells; use it alone")
+            topics = suggest.pick(a.words, []) if a.words.strip(" ,") else []
+            words, allowed = _words_sent(topics), _allowed(db.connect())
+            _print({"words": words.split(", ") if words else [], "requests_allowed": allowed}, a.json,
+                   "with these topics on your watchlist a digest would send these words to skills.sh and GitHub's "
+                   f"search: {words or '-'}\nnothing was added or sent; requests are "
+                   f"{'already' if allowed else 'not'} allowed")
             return 0
         if a.allow_network:
             raise ValueError("--allow-network belongs to --add: first see and approve the topics")
@@ -564,8 +599,10 @@ def cmd_suggest(a: argparse.Namespace) -> int:
         if talk and not named:
             print("Topics are proposed from the skills you have. A look at your projects can add more: it reads file "
                   "names and lists of packages, stays on this computer and is not stored.")
-            named = [x for x in [_line("Folder with your projects (Enter = do not look): ")] if x]
-        folders = [suggest.project_folder(x) for x in named]
+            folders = _again("Folder with your projects (Enter = do not look): ",
+                             lambda x: [suggest.project_folder(x)] if x else [])
+        else:
+            folders = [suggest.project_folder(x) for x in named]
         in_projects, notes = suggest.from_projects(folders) if folders else ({}, [])
         have = config.interests()
         every = suggest.merge(suggest.from_skills(inventory.scan()), in_projects)
@@ -590,25 +627,34 @@ def cmd_suggest(a: argparse.Namespace) -> int:
                     "notes": notes}, a.json, "\n".join(lines))
             return 0
         print("\n".join(lines))
-        answer = _line("Which ones? Numbers, `all`, or your own words, with commas between them (Enter = none): ")
-        chosen = suggest.pick(answer, offered)
+        chosen = _again("Which ones? Numbers, `all`, or your own words, with commas between them (Enter = none): ",
+                        lambda x: suggest.pick(x, offered))
         if not chosen:
             print("nothing added")
             return 0
-        print("your list: " + "; ".join(
-            f"{safe(t)} (searched as: {safe(', '.join(suggest.searched_as(t)))})"
-            for t in (c.removeprefix(gap.CUSTOM) for c in chosen)))
+        print("your list: " + ", ".join(safe(c.removeprefix(gap.CUSTOM)) for c in chosen))
         if not _ask("Add these to your watchlist? [y/N] "):
             print("nothing added")
             return 1
-        conn = db.connect()
-        network = all(netguard.has_consent(conn, x) for x in ("skills.sh", "github")) or _ask(
-            "Let a digest send these words to skills.sh and GitHub's search? [y/N] ")
+        print(f"a search for your whole watchlist sends these words: {_words_sent(chosen)}")  # all of them (S13-1)
+        network = _ask("Let a digest send these words to skills.sh and GitHub's search? [y/N] ")
         _approved([c.removeprefix(gap.CUSTOM) for c in chosen], network)
     except ValueError as e:
         print(f"error: {_esc(e)}", file=sys.stderr)
         return 2
     return 0
+
+
+def _again(prompt: str, read: Callable[[str], list[_T]]) -> list[_T]:
+    """Ask; after an answer that cannot be used say why and ask again, three times in all."""
+    for left in (2, 1, 0):
+        try:
+            return read(_line(prompt))
+        except ValueError as e:
+            if not left:
+                raise
+            print(f"{_esc(e)}; try again")
+    return []
 
 
 def _line(prompt: str) -> str:
@@ -1243,6 +1289,9 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     digest.renew_keys(conn)  # before anything is read again: they are about what is stored now
     digest.renew_decisions()
     skipped = inventory.said_unread(unread)
+    if config.damaged():
+        skipped.append(f"your topics: {config.path()} cannot be read as JSON, so no topic is "
+                       "searched; correct or rename it")
     archived = digest.refresh_upstream(conn, items, offline=a.offline, skipped=skipped)
     if not a.offline and (wrong := login.problem()):
         skipped.append(wrong)
@@ -1277,13 +1326,15 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     if a.peek:  # nothing below: it is what makes something count as told (P13.5)
         shown = digest.shown([e for e in digest.new_events(conn, events, record=False) if e.key not in known])
         print(digest.render(shown) if shown else "nothing new in what is stored on this computer")
-        never = [x for x in skipped if "offline and not cached" in x]
-        for x in [x for x in skipped if x not in never]:
-            print(f"not checked: {safe(x)}", file=sys.stderr)
-        if never:
-            topics = dict.fromkeys(x.split(" discovery:")[0] for x in never if " discovery:" in x)
-            print(f"never searched: {safe(', '.join(topics))}" if topics else
-                  "the sources of your skills were never asked for newer versions", file=sys.stderr)
+        for x in skipped:
+            if "offline and not cached" not in x:
+                print(f"not checked: {safe(x)}", file=sys.stderr)
+        topics, known = digest.watched(items), discovery.known_topics(conn)
+        if not topics:
+            print(f"no topic is looked for: `{_P()} suggest` proposes some, `{_P()} watch list` shows yours",
+                  file=sys.stderr)
+        if never := [t.removeprefix(gap.CUSTOM) for t in topics if t not in known]:
+            print(f"never searched: {safe(', '.join(never))}", file=sys.stderr)
         return 0
     digest.note_findings(conn, whole, found)
     digest.forget_baselines(conn, items)
@@ -1349,6 +1400,8 @@ def _watch_notes(spec: watch.Spec) -> list[str]:
     looks = digest.watched([s for s in items if not s.root.endswith("-project")])
     if spec.online and not looks and config.interests():  # audit P10-B-5
         out.append(f"note: there is nothing to look for: all your topics are muted or snoozed (`{_P()} watch list`)")
+    elif spec.online and not looks and not config.from_skills():  # audit A13-4
+        out.append("note: " + _EMPTY.format(P=_P()))
     elif spec.online and not looks:  # audit P9-F-8
         out.append("note: there is nothing to look for yet: none of your skills fits a built-in topic. Save one first: "
                    f"`{_P()} watch add \"your topic\"`")
@@ -1510,6 +1563,8 @@ def build_parser() -> argparse.ArgumentParser:
                         "project is looked at)")
     s.add_argument("--add", metavar="\"TOPIC, TOPIC\"",
                    help="add exactly these topics, which you approved; afterwards only watchlist topics are searched")
+    s.add_argument("--words", metavar="\"TOPIC, TOPIC\"",
+                   help="only tell which words a digest would send if you approved these topics too")
     s.add_argument("--allow-network", action="store_true",
                    help="with --add: let a digest send the topic words to skills.sh and GitHub")
     s.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="machine-readable output")

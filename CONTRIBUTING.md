@@ -27,9 +27,12 @@ scripts or the README changed since. After such a change, commit and run, in thi
    moment and removes it)
 3. `uv run python scripts/prove_export.py <new folder outside any repository> evals/live/phase11/export.json`
 
+4. `uv run python scripts/prove_skill.py evals/live/phase13/skill.json` (needs Node and the `claude` CLI; asks a real
+   agent six short questions)
+
 Once per checkout, also `uv run skillmatchup hygiene --out evals/machine/hygiene.json`: check P3.5 reads this report of
 your own computer, which git ignores, and needs one installed skill in it. `--online` runs pip-audit, which sends package
-names and versions to PyPI. A failing nested check (P6.9, P7.8 to P12.5) shows the deepest cause.
+names and versions to PyPI. A failing nested check (P6.9, P7.8 to P13.8) shows the deepest cause.
 
 Every command in a README code block must work. The pictures are recorded with `scripts/record_demo.py` and drawn with
 `scripts/render_demo.py`.

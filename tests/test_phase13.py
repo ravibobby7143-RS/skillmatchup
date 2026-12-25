@@ -78,10 +78,22 @@ def test_topics_come_from_installed_skills_with_evidence(tmp_path: Path, no_netw
     r = json.loads(capsys.readouterr().out)
     got = {p["topic"]: p for p in r["proposed"]}
     assert set(got) == {"excel", "docker", "github actions"} and r["added"] == [] and r["projects_looked_at"] is False
-    assert got["excel"]["evidence"] == ["1 installed skill: xlsx-tools"]
+    assert got["excel"]["evidence"] == ["1 installed skill (in the name): xlsx-tools"]
     assert got["excel"]["searched_as"] == ["excel", "xlsx", "spreadsheet"]
     assert got["docker"]["searched_as"] == ["docker"]
     assert config.interests() == [] and _consent() == []
+
+
+@pytest.mark.parametrize("about,topics", [
+    ("react to customer incidents. React to them fast. A swift answer to SWIFT messages; rust removal", set()),
+    ("Do NOT use for docker or kubernetes. Works without terraform; docker-free", set()),
+    ("Not for beginners. Writes React and SwiftUI apps, Swift too, with LaTeX papers", {"react", "swift", "latex"}),
+    ("Deploys to kubernetes, not docker", {"kubernetes"}),
+])
+def test_everyday_words_and_denials_are_no_topics(about: str, topics: set[str], tmp_path: Path) -> None:
+    d = make_skill(_user(tmp_path), "notes-x")
+    (d / "SKILL.md").write_text(f"---\nname: helper\ndescription: {about}\n---\n", encoding="utf-8")
+    assert set(suggest.from_skills(inventory.scan())) == topics
 
 
 def test_a_word_inside_another_word_is_no_topic(tmp_path: Path) -> None:
@@ -167,15 +179,18 @@ def test_nothing_about_projects_is_stored(projects: Path, no_network: None) -> N
         assert SECRET not in f.name and (not f.is_file() or SECRET.encode() not in f.read_bytes()), f
 
 
-@pytest.mark.parametrize("bad", ["home", "above", "root", "missing", "file"])
+@pytest.mark.parametrize("bad", ["home", "above", "root", "missing", "file", "empty"])
 def test_a_home_folder_or_a_disk_is_not_a_project_folder(bad: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                                          capsys: pytest.CaptureFixture[str]) -> None:
     (tmp_path / "f").write_text("x")
     where = {"home": tmp_path / "userhome", "above": tmp_path, "root": Path(tmp_path.anchor),
-             "missing": tmp_path / "nope", "file": tmp_path / "f"}[bad]
+             "missing": tmp_path / f"{SECRET}-nope", "file": tmp_path / "f", "empty": " "}[bad]
     monkeypatch.setattr(suggest, "from_projects", lambda *a: pytest.fail("it was looked at"))
     assert cli.main(["suggest", "--projects", str(where)]) == 2
-    assert "error: that is" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "error: that is" in err and SECRET not in err
+    if isinstance(where, Path) and where.is_dir() and os.path.isdir(str(where).swapcase()):  # one folder, two spellings
+        assert cli.main(["suggest", "--projects", str(where).swapcase()]) == 2
 
 
 @pytest.mark.skipif(sys.platform.startswith("win"), reason="links need a right on Windows")
@@ -209,7 +224,7 @@ def test_a_huge_folder_is_cut_off_and_said(tmp_path: Path, monkeypatch: pytest.M
         (tmp_path / str(i)).mkdir()
         for k in range(3):
             (tmp_path / str(i) / f"{k}.py").write_text("")
-    assert suggest.from_projects([tmp_path])[1] == ["stopped after 5 files; the rest was not looked at"]
+    assert suggest.from_projects([tmp_path])[1] == ["stopped after 5 files and folders; the rest was not looked at"]
 
 
 # ---- P13.3
@@ -236,7 +251,9 @@ def test_without_a_terminal_it_only_proposes(tmp_path: Path, no_network: None, m
     (["", "1", "y"], ["excel"], [], 0),  # Ctrl-D at the network question is a no
     (["", "Kubernetes Helm, 1", "y", "y"], ["custom:kubernetes helm", "excel"], ["github", "skills.sh"], 0),
     (["", "all", "y", "n"], ["excel"], [], 0),
-    (["", "7"], [], [], 2),
+    (["", "7", "8", "9"], [], [], 2),
+    (["", "7", "1", "y", "n"], ["excel"], [], 0),  # a slip does not end it
+    (["/no/such/folder", "", "1", "y", "n"], ["excel"], [], 0),
 ])
 def test_the_user_picks_edits_and_confirms(answers: list[str], added: list[str], consent: list[str], rc: int,
                                            tmp_path: Path, no_network: None, monkeypatch: pytest.MonkeyPatch,
@@ -246,7 +263,8 @@ def test_the_user_picks_edits_and_confirms(answers: list[str], added: list[str],
     assert cli.main(["suggest"]) == rc
     assert config.interests() == added and _consent() == consent
     if len(answers) > 2:  # what would be searched is said before the yes
-        assert "searched as: excel, xlsx, spreadsheet" in capsys.readouterr().out and "[y/N]" in asked[2]
+        assert ("sends these words:" in capsys.readouterr().out) == ("y" in answers)
+        assert rc == 2 or any("Add these" in q for q in asked)
 
 
 def test_add_is_all_or_nothing(capsys: pytest.CaptureFixture[str]) -> None:
@@ -370,11 +388,12 @@ def test_every_command_of_the_agent_skill_is_a_real_one(tmp_path: Path, no_netwo
             continue
         assert cli.main(argv) == 0, c
         ran.append(c)
-    assert len(ran) == 5
+    assert len(ran) == 7
     parser = cli.build_parser()
-    fill = {"<folder>": "f", "<url>": "https://x.example", "<sha>": "a" * 40, "<plan-id>": "p1a2b3c4d"}
+    fill = {"<folder>": "f", "<url>": "https://x.example", "<sha>": "a" * 40, "<plan-id>": "p1a2b3c4d",
+            "<why>": "w", "<topic>": "excel", "<old-folder>": "o", "<skills-folder>": "s", "<name>": "n"}
     inline = [x for x in re.findall(r"`skillmatchup ([^`]+)`", text) if "..." not in x]
-    assert len(inline) >= 5
+    assert len(inline) >= 6
     for x in inline:
         for k, v in fill.items():
             x = x.replace(k, v)
@@ -384,10 +403,12 @@ def test_every_command_of_the_agent_skill_is_a_real_one(tmp_path: Path, no_netwo
 def test_the_agent_skill_looks_first_and_changes_last() -> None:
     text = SKILL.read_text(encoding="utf-8")
     look = text[text.index("## 1. Look"):text.index("## 2.")]
-    assert _commands(look) == ["skillmatchup check", "skillmatchup digest --peek", "skillmatchup suggest"]
+    assert _commands(look) == ["skillmatchup check", "skillmatchup watch list", "skillmatchup digest --peek",
+                               "skillmatchup suggest"]
     before_change = text[:text.index("## 4.")]
     assert not re.search(r"skillmatchup (apply|plan|trust|retire|rollback|eval)", before_change)
     change = text[text.index("## 4."):]
+    change = change[change.index("Then one at a time"):]
     order = [change.index(f"skillmatchup {w}") for w in ("scan", "trust add", "plan", "apply", "rollback")]
     assert order == sorted(order) and change.count("Ask:") == 2
     assert text.index("## 3. Search, after a yes") < text.index("--allow-network")
@@ -413,3 +434,203 @@ def test_the_readme_starts_with_the_skill() -> None:
 
 
 
+
+
+def test_the_words_are_told_without_adding_or_sending(no_network: None, capsys: pytest.CaptureFixture[str]) -> None:
+    config.add_interest("crypto")
+    before = config.path().read_bytes()
+    assert cli.main(["suggest", "--words", "trading, Kubernetes Helm", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["words"] == [
+        "crypto", "cryptocurrency", "defi", "trading", "stock analysis", "backtesting", "kubernetes helm"]
+    for bad in (["--allow-network"], ["--projects", "."], ["--add", "docker"]):
+        assert cli.main(["suggest", "--words", "trading", *bad]) == 2
+    assert config.path().read_bytes() == before and _consent() == []
+
+
+def test_a_watch_add_says_what_else_is_searched(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    make_skill(_user(tmp_path), "xlsx-tools")
+    assert "also looks for the topics of skills you have: excel" in _run(capsys, "watch", "add", "trading",
+                                                                         "--allow-network")
+    config.set_value("watch.from_skills", "off")
+    assert "also looks" not in _run(capsys, "watch", "add", "crypto", "--allow-network")
+
+
+def test_the_change_steps_of_the_agent_skill_work(world: World, tmp_path: Path,  # noqa: F811
+                                                  capsys: pytest.CaptureFixture[str]) -> None:
+    """Step 4 as written, for a replacement without an eval, without a terminal, and undone."""
+    old = make_skill(_user(tmp_path), "xlsx", body="Mine.")
+    before = frontmatter.tree_hash(old)
+    world.add("a/one", "xlsx-pro",
+              "Use openpyxl; .xlsx workbook formulas; preserve templates; number_format.\n\n# Use\nx")
+    assert cli.main(["suggest", "--add", "excel", "--allow-network"]) == 0
+    o = _run(capsys, "digest")
+    folder = shlex.split(next(x for x in o.splitlines() if "skillmatchup" in x and " scan " in x))[-1]
+    url, sha = "https://github.com/a/one/tree/main/skills/xlsx-pro", "a" * 40
+    text = SKILL.read_text(encoding="utf-8")
+    change = text[text.index("## 4."):]
+    steps = [x for x in re.findall(r"`skillmatchup ([^`]+)`", change) if "..." not in x and "retire" not in x]
+    plan = steps.pop(0)
+    steps.insert(2, plan)
+    steps[3] += " --accept-manual-override"
+    fill = {"<folder>": folder, "<url>": url, "<sha>": sha, "<why>": "asked", "<topic>": "excel",
+            "<old-folder>": str(old), "<skills-folder>": str(old.parent), "<name>": "xlsx"}
+    after = {}
+    for x in steps:
+        argv = shlex.split(x)
+        argv = [fill.get(a, a) for a in argv]
+        out = _run(capsys, *argv)
+        if m := re.search(r"\bPLAN (p[0-9a-f]{8,})\b", out):
+            fill["<plan-id>"] = m[1]
+        after[argv[0]] = frontmatter.tree_hash(old)
+    assert after["plan"] == before != after["apply"] and after["rollback"] == before
+
+
+@pytest.mark.parametrize("before", [False, True])
+@pytest.mark.parametrize("way", ["terminal", "agent"])
+@pytest.mark.parametrize("yes", [False, True])
+def test_the_network_yes_is_about_everything_that_is_sent(before: bool, way: str, yes: bool, world: World,  # noqa: F811
+                                                          monkeypatch: pytest.MonkeyPatch,
+                                                          capsys: pytest.CaptureFixture[str]) -> None:
+    """S13-1, S13-2: an older topic is named too, and an older yes to requests is no yes for new topics."""
+    config.add_interest("older words")
+    if before:
+        for x in ("skills.sh", "github"):
+            netguard.grant(db.connect(), x)
+    if way == "agent":
+        assert cli.main(["suggest", "--words", "docker"]) == 0
+        assert "older words, docker" in capsys.readouterr().out
+        assert cli.main(["suggest", "--add", "docker", *(["--allow-network"] if yes else [])]) == 0
+    else:
+        said: list[str] = []
+        asked = _tty(monkeypatch, "", "docker", "y", "y" if yes else "n")
+        real = builtins.input
+        monkeypatch.setattr(builtins, "input", lambda q="": said.append(capsys.readouterr().out) or real(q))
+        assert cli.main(["suggest"]) == 0
+        assert len(asked) == 4 and "older words, docker" in said[3]  # before the answer, not after it
+    assert cli.main(["digest"]) == 0
+    assert _searched(world) == ({"older words", "docker"} if yes else {"older words"} if before else set())
+    if before and not yes:
+        assert cli.main(["watch", "unmute", "docker"]) == 0 and "custom:docker" in config.active_interests()
+
+
+@pytest.mark.parametrize("how", ["mute", "snooze"])
+def test_an_approved_topic_is_active_again(how: str, capsys: pytest.CaptureFixture[str]) -> None:
+    for x in ("add", how):
+        assert cli.main(["watch", x, "docker"]) == 0
+    assert config.active_interests() == []
+    assert cli.main(["suggest", "--add", "docker", "--allow-network"]) == 0
+    assert config.active_interests() == ["custom:docker"] and "search: docker" in capsys.readouterr().out
+
+
+def test_peek_says_when_nothing_is_looked_for(world: World, tmp_path: Path,  # noqa: F811
+                                              capsys: pytest.CaptureFixture[str]) -> None:
+    assert "no topic is looked for" in _run(capsys, "digest", "--peek")
+    assert cli.main(["suggest", "--add", "docker", "--allow-network"]) == 0
+    assert "never searched: docker" in _run(capsys, "digest", "--peek")
+    cli.main(["digest"])
+    assert "never searched" not in _run(capsys, "digest", "--peek")
+
+
+def test_an_empty_watchlist_is_the_reason_given(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    make_skill(_user(tmp_path), "xlsx-tools")
+    config.approve(["docker"])
+    config.remove_interest("docker")
+    assert cli.main(["discover", "--mine"]) == 2
+    assert "watchlist are searched, and it is empty" in capsys.readouterr().err
+
+
+@pytest.mark.skipif(sys.platform.startswith("win"), reason="links and modes")
+def test_an_error_names_no_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    (tmp_path / "work").symlink_to(tmp_path / f"{SECRET}-secret" / "x")
+    for bad in (str(tmp_path / "work"), "x" * 5000, "a\0b"):
+        assert cli.main(["suggest", "--projects", bad]) == 2
+        c = capsys.readouterr()
+        assert SECRET not in c.out + c.err and str(Path.cwd()) not in c.err and "Traceback" not in c.err
+
+
+@pytest.mark.skipif(sys.platform.startswith("win"), reason="links need a right on Windows")
+def test_a_folder_that_turns_into_a_link_is_not_followed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    out, p = tmp_path / "outside", tmp_path / "p"
+    for d in (out, p / "a", p / "b"):
+        d.mkdir(parents=True)
+    (out / "Cargo.toml").write_text("x")
+    real = os.path.realpath
+
+    def swap(x: str, **k: bool) -> str:
+        if str(x).endswith("/a") and not (p / "b").is_symlink():
+            (p / "b").rmdir()
+            (p / "b").symlink_to(out)
+        return real(x, **k)
+    monkeypatch.setattr(os.path, "realpath", swap)
+    assert suggest.from_projects([p])[0] == {} and (p / "b").is_symlink()
+
+
+def test_many_folders_are_cut_off_too(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(suggest, "MAX_FILES", 5)
+    for i in range(9):
+        (tmp_path / str(i)).mkdir()
+    assert len(suggest.from_projects([tmp_path])[1]) == 1
+
+
+@pytest.mark.parametrize("text", ["{bad", "[]", '{"interests": ["custom:docker"], "watch.from_skills": "of"}',
+                                  '{"interests": ["custom:docker"], "watch.from_skills": null}'])
+def test_damaged_settings_never_widen_the_search(text: str, world: World, tmp_path: Path,  # noqa: F811
+                                                 capsys: pytest.CaptureFixture[str]) -> None:
+    make_skill(_user(tmp_path), "xlsx-tools")
+    assert cli.main(["suggest", "--add", "docker", "--allow-network"]) == 0
+    config.path().write_text(text)
+    o = _run(capsys, "digest")
+    assert _searched(world) <= {"docker"}
+    assert ("cannot be read as JSON" in o) == (text in ("{bad", "[]"))
+
+
+@pytest.mark.skipif(sys.platform.startswith("win") or getattr(os, "geteuid", lambda: 1)() == 0, reason="needs modes")
+def test_a_shut_folder_is_counted_not_named(projects: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    shut = projects / f"{SECRET}-shut"
+    shut.mkdir()
+    shut.chmod(0)
+    try:
+        assert cli.main(["suggest", "--projects", str(projects)]) == 0
+        c = capsys.readouterr()
+    finally:
+        shut.chmod(0o700)
+    assert "1 folder(s) could not be opened" in c.out and SECRET not in c.out + c.err
+
+
+def test_a_yes_to_one_service_is_no_yes_to_both(monkeypatch: pytest.MonkeyPatch) -> None:
+    netguard.grant(db.connect(), "github")
+    asked = _tty(monkeypatch, "", "docker", "y", "n")
+    assert cli.main(["suggest"]) == 0 and len(asked) == 4 and _consent() == ["github"]
+
+
+def test_other_muted_topics_stay_muted_and_do_not_count() -> None:
+    for i in range(5):
+        config.add_interest(f"old{i}", muted=True)
+    config.approve([f"topic{i}" for i in range(20)])
+    assert len(config.active_interests()) == 20 and not any("old" in x for x in config.active_interests())
+
+
+@pytest.mark.parametrize("case", ["json", "output into a file"])
+def test_it_asks_only_at_a_real_terminal(case: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    asked = _tty(monkeypatch, "", "docker", "y", "y")
+    if case != "json":
+        monkeypatch.setattr(sys.stdout, "isatty", lambda: False)
+    assert cli.main(["suggest", *(["--json"] if case == "json" else [])]) == 0
+    assert asked == [] and config.interests() == []
+
+
+def test_add_answers_in_json_and_takes_quotes(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["suggest", "--add", "\"docker\", 'excel'", "--json"]) == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["added"] == ["docker", "excel"] and r["requests_allowed"] is False and "xlsx" in r["words"]
+    assert config.interests() == ["custom:docker", "excel"]
+
+
+def test_a_damaged_database_adds_nothing() -> None:
+    (db.home() / "skillmatchup.db").write_bytes(b"garbage" * 999)
+    assert cli.main(["suggest", "--add", "docker"]) == 2 and config.interests() == []
+
+
+def test_numbers_can_be_picked_with_spaces() -> None:
+    offered = [suggest.Proposal("docker"), suggest.Proposal("excel")]
+    assert suggest.pick("1 2", offered) == ["custom:docker", "excel"] == suggest.pick(" 1,2 ", offered)

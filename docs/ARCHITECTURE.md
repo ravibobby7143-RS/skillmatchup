@@ -54,7 +54,13 @@ SkillMatchup builds only the gap:
    `gh`; held in memory, added by `netguard` to requests to `api.github.com` only. Each login has its own limit in
    `github_quota.json`, under a short one-way mark. With a login a digest reads four times as many hits per topic; it
    asks first whether GitHub accepts the login ([GITHUB_LOGIN.md](GITHUB_LOGIN.md)).
-11. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
+11. **Topics and the agent skill** (`suggest.py`, `skills/skillmatchup/SKILL.md`, phase 13): `suggest` infers topics from
+   the installed skills and, only for a folder the user names, from file names and package lists; topics and markers
+   come from fixed lists, so no private name gets out. It has no way to write or to use the network; `cli.py` asks and
+   `config.approve` adds. After that `digest.watched` holds watchlist topics only (`watch.from_skills` off), while
+   `digest.compared` still covers what is installed, on this computer. `digest --peek` stops before anything counts as
+   told. The skill is a text file that tells an agent which of these commands to run and when to ask.
+12. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
    machine's and owner's identifiers (read at run time) and secrets; see docs/PUBLISH_PLAN.md.
 
 ## Language: Python 3.11 and newer

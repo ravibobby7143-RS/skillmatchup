@@ -109,9 +109,7 @@ Node, for Claude Code:
 mkdir -p ~/.claude/skills/skillmatchup && curl -fsSL -o ~/.claude/skills/skillmatchup/SKILL.md https://raw.githubusercontent.com/ravibobby7143-RS/skillmatchup/main/skills/skillmatchup/SKILL.md
 ```
 
-The command line, which the skill uses:
-
-SkillMatchup is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub also needs git. uv downloads a suitable Python by
+The command line, which the skill uses, is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub also needs git. uv downloads a suitable Python by
 itself; pipx must run on Python 3.11 or newer.
 
 | Way | Command |
@@ -236,8 +234,9 @@ From the recorded run (with a GitHub login), shortened ([full report](examples/d
 - **An eval does run it.** Claude works with both skills and may start their scripts: on macOS inside a sandbox; on Linux
   and Windows without one, so only skills you pinned are accepted there.
 - **Projects are looked at only if you ask.** `suggest --projects` reads file names and package lists on this computer. It
-  stores nothing about them and prints topics and counts, no names. Only topic words you approved are ever searched.
-- **You say yes to the network.** Searching asks only skills.sh and GitHub, never with the names of your skills. An eval
+  stores nothing about them, prints topics and counts, no names, and searches for none of them until you approve it.
+- **You say yes to the network.** Searching asks only skills.sh and GitHub, never with the names of your skills. After an
+  approval in `suggest` it is about the topics on your watchlist only; otherwise also about the kinds of skills you have. An eval
   sends skills to Anthropic, and asks you every time.
 - **A GitHub login is optional** and [never stored](docs/GITHUB_LOGIN.md).
 
@@ -286,8 +285,8 @@ update; SkillMatchup reads its lock file.
 
 **Does it install anything by itself?** No. It tells you and prints the commands.
 
-**What does my agent's provider see?** What the skill reads for you: the names and folders of your skills and the findings,
-as with any command your agent runs. Of your projects only topics and counts, and only if you asked for that.
+**What does my agent's provider see?** What the skill reads for you: the names, descriptions, folders and
+sources of your skills, the findings, and the files of a skill it reviews with you, as with any command your agent runs. Of your projects only topics and counts, and only if you asked for that.
 
 **Which agents does it work with?** It reads the skill folders of Claude Code and the Claude desktop app, and
 `~/.agents/skills`. It searches for skills in the common `SKILL.md` format.
