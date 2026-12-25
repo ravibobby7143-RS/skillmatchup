@@ -8,6 +8,7 @@ import re
 import shlex
 import socket
 import sys
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -89,6 +90,9 @@ def test_topics_come_from_installed_skills_with_evidence(tmp_path: Path, no_netw
     ("Do NOT use for docker or kubernetes. Works without terraform; docker-free", set()),
     ("Not for beginners. Writes React and SwiftUI apps, Swift too, with LaTeX papers", {"react", "swift", "latex"}),
     ("Deploys to kubernetes, not docker", {"kubernetes"}),
+    ("Don't use it for docker", set()),
+    ("No-code builds with React", {"react"}),
+    ("Not only docker but kubernetes", {"docker", "kubernetes"}),
 ])
 def test_everyday_words_and_denials_are_no_topics(about: str, topics: set[str], tmp_path: Path) -> None:
     d = make_skill(_user(tmp_path), "notes-x")
@@ -455,7 +459,8 @@ def test_a_watch_add_says_what_else_is_searched(tmp_path: Path, capsys: pytest.C
     assert "also looks" not in _run(capsys, "watch", "add", "crypto", "--allow-network")
 
 
-def test_the_change_steps_of_the_agent_skill_work(world: World, tmp_path: Path,  # noqa: F811
+@pytest.mark.parametrize("late", [False, True])
+def test_the_change_steps_of_the_agent_skill_work(late: bool, world: World, tmp_path: Path,  # noqa: F811
                                                   capsys: pytest.CaptureFixture[str]) -> None:
     """Step 4 as written, for a replacement without an eval, without a terminal, and undone."""
     old = make_skill(_user(tmp_path), "xlsx", body="Mine.")
@@ -463,14 +468,23 @@ def test_the_change_steps_of_the_agent_skill_work(world: World, tmp_path: Path, 
     world.add("a/one", "xlsx-pro",
               "Use openpyxl; .xlsx workbook formulas; preserve templates; number_format.\n\n# Use\nx")
     assert cli.main(["suggest", "--add", "excel", "--allow-network"]) == 0
-    o = _run(capsys, "digest")
-    folder = shlex.split(next(x for x in o.splitlines() if "skillmatchup" in x and " scan " in x))[-1]
-    url, sha = "https://github.com/a/one/tree/main/skills/xlsx-pro", "a" * 40
+    if len(told := _run(capsys, "digest")) and late:  # told days ago: nothing repeats the commands (audit P13-7)
+        assert "nothing new" in _run(capsys, "digest", "--peek")
+        assert cli.main(["--json", "watch", "list"]) == 0
+        copy = json.loads(capsys.readouterr().out)[0]["copy"]
+        folder, url, sha = copy["folder"], copy["url"], copy["commit"]
+        plain = _run(capsys, "watch", "list")
+        assert folder in plain and f"commit {sha}" in plain
+    else:
+        folder = shlex.split(next(x for x in told.splitlines() if "skillmatchup" in x and " scan " in x))[-1]
+        url, sha = "https://github.com/a/one/tree/main/skills/xlsx-pro", "a" * 40
     text = SKILL.read_text(encoding="utf-8")
     change = text[text.index("## 4."):]
     steps = [x for x in re.findall(r"`skillmatchup ([^`]+)`", change) if "..." not in x and "retire" not in x]
-    plan = steps.pop(0)
-    steps.insert(2, plan)
+    plans = [x for x in steps if x.startswith("plan ")]
+    assert ["INSTALL" in x for x in plans] == [True, False]
+    steps = [x for x in steps if x not in plans]
+    steps.insert(2, plans[1])
     steps[3] += " --accept-manual-override"
     fill = {"<folder>": folder, "<url>": url, "<sha>": sha, "<why>": "asked", "<topic>": "excel",
             "<old-folder>": str(old), "<skills-folder>": str(old.parent), "<name>": "xlsx"}
@@ -510,6 +524,10 @@ def test_the_network_yes_is_about_everything_that_is_sent(before: bool, way: str
     assert cli.main(["digest"]) == 0
     assert _searched(world) == ({"older words", "docker"} if yes else {"older words"} if before else set())
     if before and not yes:
+        capsys.readouterr()
+        assert cli.main(["suggest", "--add", "docker, older words"]) == 0  # said again, for the muted one only
+        o = capsys.readouterr().out
+        assert "watch unmute docker" in o and "unmute 'older" not in o
         assert cli.main(["watch", "unmute", "docker"]) == 0 and "custom:docker" in config.active_interests()
 
 
@@ -581,7 +599,10 @@ def test_damaged_settings_never_widen_the_search(text: str, world: World, tmp_pa
     config.path().write_text(text)
     o = _run(capsys, "digest")
     assert _searched(world) <= {"docker"}
-    assert ("cannot be read as JSON" in o) == (text in ("{bad", "[]"))
+    damaged = text in ("{bad", "[]")
+    assert ("cannot be read as JSON" in o) == damaged and config.get("watch.from_skills") is False
+    assert cli.main(["discover", "--mine", "--offline"]) == (2 if damaged else 0)
+    assert ("cannot be read as JSON" in capsys.readouterr().err) == damaged
 
 
 @pytest.mark.skipif(sys.platform.startswith("win") or getattr(os, "geteuid", lambda: 1)() == 0, reason="needs modes")
@@ -622,7 +643,7 @@ def test_it_asks_only_at_a_real_terminal(case: str, monkeypatch: pytest.MonkeyPa
 def test_add_answers_in_json_and_takes_quotes(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["suggest", "--add", "\"docker\", 'excel'", "--json"]) == 0
     r = json.loads(capsys.readouterr().out)
-    assert r["added"] == ["docker", "excel"] and r["requests_allowed"] is False and "xlsx" in r["words"]
+    assert r["added"] == ["docker", "excel"] and r["requests_allowed"] == [] and "xlsx" in r["words"]
     assert config.interests() == ["custom:docker", "excel"]
 
 
@@ -634,3 +655,82 @@ def test_a_damaged_database_adds_nothing() -> None:
 def test_numbers_can_be_picked_with_spaces() -> None:
     offered = [suggest.Proposal("docker"), suggest.Proposal("excel")]
     assert suggest.pick("1 2", offered) == ["custom:docker", "excel"] == suggest.pick(" 1,2 ", offered)
+
+
+def test_peek_says_that_a_source_was_never_asked(tmp_path: Path, no_network: None,
+                                                 capsys: pytest.CaptureFixture[str]) -> None:
+    d = make_skill(_user(tmp_path), "notes")
+    (d / "SKILL.md").write_text("---\nname: notes\ndescription: x\nmetadata:\n"
+                                "  source: https://github.com/a/one/tree/main/skills/notes\n---\nx\n")
+    assert "asked for newer versions" in _run(capsys, "digest", "--peek")
+
+
+@pytest.mark.parametrize("service", ["skills.sh", "github"])
+@pytest.mark.parametrize("way", ["terminal", "agent"])
+def test_one_allowed_service_gets_no_declined_word(service: str, way: str, world: World,  # noqa: F811
+                                                   monkeypatch: pytest.MonkeyPatch,
+                                                   capsys: pytest.CaptureFixture[str]) -> None:
+    netguard.grant(db.connect(), service)
+    assert cli.main(["suggest", "--words", "docker"]) == 0
+    assert "already allowed to " + ("GitHub's search" if service == "github" else service) in capsys.readouterr().out
+    if way == "agent":
+        assert cli.main(["suggest", "--add", "docker"]) == 0
+    else:
+        _tty(monkeypatch, "", "docker", "y", "n")
+        assert cli.main(["suggest"]) == 0
+    o = capsys.readouterr().out
+    assert "watch unmute docker" in o and "nothing is searched yet" not in o
+    cli.main(["digest"])
+    assert _searched(world) == set() and _consent() == [service]
+
+
+def test_a_snoozed_topic_is_named_before_the_yes(capsys: pytest.CaptureFixture[str]) -> None:
+    for a in (["add", "older words"], ["snooze", "older words", "--days", "1"], ["add", "quiet"], ["mute", "quiet"]):
+        assert cli.main(["watch", *a]) == 0
+    capsys.readouterr()
+    assert cli.main(["suggest", "--words", "docker"]) == 0
+    o = capsys.readouterr().out
+    assert "docker, older words (after its snooze: older words)" in o and "quiet" not in o
+
+
+def test_a_hostile_description_costs_no_time() -> None:
+    t = time.monotonic()
+    assert suggest._named("docker", "x", "not " * 20_000 + "." + " not docker" * 20_000) == ""
+    assert suggest._named("docker", "x", "." + " not docker" * 20_000) == ""
+    assert time.monotonic() - t < 2
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="macOS shows its disk twice")
+@pytest.mark.parametrize("where", ["/System", "/System/Volumes", "/System/Volumes/Data"])
+def test_the_disk_under_its_second_name_is_refused(where: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(Path, "home", lambda: Path("/Users/Shared"))  # on the data volume on every Mac
+    with pytest.raises(suggest.ProjectsError, match="whole home folder or disk"):
+        suggest.project_folder(where)
+
+
+def test_a_muted_topic_stays_muted_without_a_network_yes(capsys: pytest.CaptureFixture[str]) -> None:
+    for x in ("skills.sh", "github"):
+        netguard.grant(db.connect(), x)
+    for a in ("add", "mute"):
+        assert cli.main(["watch", a, "docker"]) == 0
+    assert cli.main(["suggest", "--add", "docker"]) == 0
+    assert config.active_interests() == [] and "watch unmute docker" in capsys.readouterr().out
+
+
+def test_damaged_settings_are_named(capsys: pytest.CaptureFixture[str]) -> None:
+    config.path().write_text("{bad")
+    assert "cannot be read as JSON" in _run(capsys, "digest", "--peek")
+    assert "cannot be read as JSON" in _run(capsys, "watch", "list")
+
+
+def test_a_huge_manifest_is_not_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "package.json").write_text('{"dependencies": {"react": "1"}}')
+    assert "react" in suggest.from_projects([tmp_path])[0]
+    monkeypatch.setattr(suggest, "MAX_MANIFEST", 9)
+    assert "react" not in suggest.from_projects([tmp_path])[0]
+
+
+def test_a_topic_with_a_comma_is_one_phrase(capsys: pytest.CaptureFixture[str]) -> None:
+    config.add_interest("docker, helm")
+    assert cli.main(["suggest", "--words", "rust", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["words"] == ["docker, helm", "rust"]

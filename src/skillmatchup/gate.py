@@ -1819,7 +1819,8 @@ def phase13() -> list[Check]:
             "test_a_home_folder_or_a_disk_is_not_a_project_folder", "test_links_out_of_the_folder_are_not_followed",
             "test_broken_manifests_and_overlapping_folders", "test_a_huge_folder_is_cut_off_and_said",
             "test_an_error_names_no_folder", "test_a_folder_that_turns_into_a_link_is_not_followed",
-            "test_many_folders_are_cut_off_too", "test_a_shut_folder_is_counted_not_named")]),
+            "test_many_folders_are_cut_off_too", "test_a_shut_folder_is_counted_not_named",
+            "test_a_hostile_description_costs_no_time")]),
         nodes_passed("P13.3 nothing is added without a yes", [P + n for n in (
             "test_without_a_terminal_it_only_proposes", "test_the_user_picks_edits_and_confirms",
             "test_add_is_all_or_nothing", "test_what_is_watched_is_not_proposed_again",
@@ -1828,6 +1829,7 @@ def phase13() -> list[Check]:
         nodes_passed("P13.4 only approved words are searched", [P + n for n in (
             "test_only_approved_words_are_searched", "test_damaged_settings_never_widen_the_search",
             "test_the_network_yes_is_about_everything_that_is_sent",
+            "test_one_allowed_service_gets_no_declined_word", "test_a_snoozed_topic_is_named_before_the_yes",
             "test_an_approved_topic_is_active_again", "test_an_empty_watchlist_is_the_reason_given",
             "test_a_plain_watch_add_keeps_the_topics_of_your_skills")]),
         nodes_passed("P13.5 peek", [P + "test_peek_shows_and_nothing_counts_as_told", P + "test_peek_stands_alone",

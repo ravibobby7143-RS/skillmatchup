@@ -35,6 +35,10 @@ prompt now states — see loop 2.)
   new" for "nothing better known". Low: another spelling of the home folder, folder names in errors, links that appear
   during the look, no limit on folders, everyday words as topics, an empty folder name, slips that ended the questions, and
   gaps in the tests. All fixed, with tests.
+- **Audit round 2** (architecture PASS; security, QA and product FAIL, one medium each). With only one service allowed earlier,
+  declined words were still sent to it. After a finding was told, nothing named the folder and commit that adding or
+  replacing needs; `watch list` does now. Low: snoozed topics missing from the word list, a crafted description that took
+  long, the second name of the disk on macOS, and unclear messages. All fixed, with tests.
 
 ## Phase 12: the name skillmatchup and the first public release (2026-12-23)
 

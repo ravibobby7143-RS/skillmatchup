@@ -44,7 +44,8 @@ skillmatchup suggest
 ```
 
 - `check`: each installed skill with UPDATE, REPLACE, REMOVE-OLD, REVIEW or KEEP, and a NOT CHECKED list.
-- `watch list`: the topics the user follows and the best skill found so far for each, with its link.
+- `watch list`: the topics the user follows and the best skill found so far for each, with its link and, for step 4, the
+  folder and commit of its downloaded copy.
 - `digest --peek`: findings the user was not told yet, with reasons and commands. "Nothing new" does not mean that
   nothing better is known: see `watch list`.
 - `suggest`: topics the user could watch, with the evidence for each. It adds nothing.
@@ -62,8 +63,8 @@ Run only what the question needs. For "is my Excel skill outdated?" that is `che
 
 ## 3. Search, after a yes
 
-Show the proposed topics and let the user pick, change or add. Then get the exact words a search would send, with the
-user's list. It includes the topics already on the watchlist, because a search covers those too, and sends nothing:
+Show the proposed topics and let the user pick, change or add. Always run this before you ask for a yes: it gives the
+exact words a search would send, with the user's list. It includes the topics already on the watchlist, because a search covers those too, and sends nothing:
 
 ```bash
 skillmatchup suggest --words "docker, excel"
@@ -84,8 +85,8 @@ skillmatchup suggest --add "docker, excel" --allow-network
 skillmatchup digest
 ```
 
-Yes to the first only: leave out `--allow-network` and do not run `digest`. If requests were allowed earlier, the new
-topics then wait muted, and the output says how to start them. After this only topics on the watchlist are searched. The
+Yes to the first only: leave out `--allow-network` and do not run `digest`. Tell the user what the output says, no more:
+only if it says so are the topics muted (that happens when requests were allowed earlier). After this only topics on the watchlist are searched. The
 first search takes up to a few minutes.
 
 **Projects.** Never look at project folders on your own. If the user wants topics from their work, say what happens: it
@@ -101,7 +102,8 @@ skillmatchup suggest --projects "$HOME/code"
 "Is there something better?" is a question, not an approval. Nothing is downloaded, installed, replaced or removed until
 the user named the skill and said yes. First agree on what should happen:
 
-- **Add** the new skill next to the old one: the commands `digest` prints (`plan --manual-decision INSTALL`).
+- **Add** the new skill next to the old one: the commands `digest` prints with a new finding. Later, the plan is
+  `skillmatchup plan --manual-decision INSTALL --reason "<why>" --url <url> --category <topic> --candidate <folder> --target-root <skills-folder> --name <name>`
 - **Replace** the old one: with an eval that says REPLACE, the commands `check` prints. Without one, tell the user that
   nothing proves the new one is better; if they still want it, this is the plan for step 3:
   `skillmatchup plan --manual-decision REPLACE --reason "<why>" --url <url> --category <topic> --candidate <folder> --current <old-folder> --target-root <skills-folder> --name <name>`
@@ -110,7 +112,7 @@ the user named the skill and said yes. First agree on what should happen:
 - **Compare first** with `eval run`: it sends both skills in full to Anthropic and uses the user's plan or credits, by
   default 40 Claude runs. Say that and get a separate yes.
 
-Then one at a time, with the folder, link and commit from the output:
+Then one at a time, with the folder, link and commit from `digest` or `watch list`:
 
 1. `skillmatchup scan <folder>`: advisory. Show the findings; a clean scan is no proof.
 2. Show the user the list of files and what the skill does; read its scripts. Ask: "Do you approve exactly these files?"

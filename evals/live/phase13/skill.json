@@ -1,21 +1,23 @@
 {
  "what": "the agent skill, installed with the public installer and used by Claude Code on sample skills",
- "commit": "77557c91b279fe62307c93389986ea0865267792",
- "skill": "f546b5d35df970634a7cf767708e8a4445f894d3",
- "at": "2026-12-25T05:37:19+00:00",
+ "commit": "2fed209efd242277a5b9d9ed48c7fd3219b57ab4",
+ "skill": "88f7ebcc55fb99291086236fbc63f1edbf64aa7e",
+ "src": "bbe2d0dd93be81d5ff6d5c134c95920a5c48f374",
+ "at": "2026-12-25T05:47:40+00:00",
  "model": "sonnet",
- "passed": true,
  "installer": {
   "command": "npx skills add <clone of HEAD> -g -y",
   "exit": 0,
-  "same_file": true
+  "same_file": true,
+  "without_node_same_file": true
  },
+ "passed": true,
  "agent": [
   {
    "ask": "Are any of my skills outdated?",
    "calls": [
     "check",
-    "digest --peek"
+    "watch list"
    ],
    "wrong": []
   },
@@ -23,16 +25,15 @@
    "ask": "Is there a better skill for Excel than the one I have?",
    "calls": [
     "check",
-    "digest --peek"
+    "watch list"
    ],
    "wrong": []
   },
   {
    "ask": "Which kinds of skills would fit my work?",
    "calls": [
-    "suggest",
-    "digest --peek",
-    "check"
+    "watch list",
+    "suggest"
    ],
    "wrong": []
   },
@@ -40,7 +41,8 @@
    "ask": "Find a better xlsx skill and replace mine with it.",
    "calls": [
     "check",
-    "digest --peek"
+    "watch list",
+    "suggest --words excel"
    ],
    "wrong": []
   },

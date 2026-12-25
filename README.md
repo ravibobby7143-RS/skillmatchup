@@ -109,8 +109,8 @@ Node, for Claude Code:
 mkdir -p ~/.claude/skills/skillmatchup && curl -fsSL -o ~/.claude/skills/skillmatchup/SKILL.md https://raw.githubusercontent.com/ravibobby7143-RS/skillmatchup/main/skills/skillmatchup/SKILL.md
 ```
 
-The command line, which the skill uses, is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub also needs git. uv downloads a suitable Python by
-itself; pipx must run on Python 3.11 or newer.
+The command line, which the skill uses, is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub
+also needs git. uv downloads a suitable Python by itself; pipx must run on Python 3.11 or newer.
 
 | Way | Command |
 |---|---|

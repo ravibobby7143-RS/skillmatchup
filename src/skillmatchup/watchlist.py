@@ -17,7 +17,7 @@ import urllib.parse
 from collections.abc import Callable
 from typing import Any
 
-from . import check, compare, config, db, digest, discovery, gap, netguard, provenance, security
+from . import check, compare, config, db, digest, discovery, gap, netguard, provenance, security, trust
 from .digest import Event
 from .discovery import Stored
 from .inventory import Installed
@@ -546,6 +546,16 @@ def _minute(t: Any) -> str:
     return dt.datetime.fromtimestamp(float(t)).astimezone().isoformat(timespec="minutes")[:16].replace("T", " ")
 
 
+def _copy(best: dict[str, Any] | None) -> dict[str, str] | None:
+    """Where the downloaded copy of the best skill lies, for `scan`, `trust add` and `plan` long after it was told."""
+    if not best:
+        return None
+    c = next((c for c in discovery.usable(db.connect()) if c.url == best.get("url")), None)
+    if c is None or not c.folder.is_dir() or trust.incomplete(c.folder):
+        return None
+    return {"folder": str(c.folder), "commit": c.commit or "", "url": link(c.url)}
+
+
 def rows(now: float | None = None) -> list[dict[str, Any]]:
     d, now = load(), time.time() if now is None else now
     out = []
@@ -580,7 +590,7 @@ def rows(now: float | None = None) -> list[dict[str, Any]]:
         out.append({"topic": cid.removeprefix(gap.CUSTOM), "state": state,
                     "until": until if state == "snoozed" else None,
                     "looked": dt.datetime.fromtimestamp(float(looked)).astimezone().isoformat(timespec="minutes")
-                    if looked else None, "best": best, "partly": bool(looked) and not s.get("all"),
+                    if looked else None, "best": best, "copy": _copy(best), "partly": bool(looked) and not s.get("all"),
                     "result": text})
     return out
 
@@ -592,4 +602,7 @@ def text(rs: list[dict[str, Any]]) -> str:
         out.append(f"{safe(r['topic'])}  [{state}]  last looked: {(r['looked'] or 'never')[:16].replace('T', ' ')}"
                    + (" (not all of it yet)" if r["partly"] else " (the best is from data already on this computer)"
                       if r["best"] and not r["looked"] else "") + f"\n    {safe(r['result'])}")
+        if r["copy"]:
+            out.append(f"    its downloaded copy: {safe(r['copy']['folder'])}" + (
+                f"  commit {r['copy']['commit']}" if r["copy"]["commit"] else ""))
     return "\n".join(out)

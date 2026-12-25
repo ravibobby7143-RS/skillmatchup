@@ -142,6 +142,8 @@ def _as_text(v: Any) -> str:
 
 def get(key: str) -> Any:
     default, parse, _ = KEYS[key]
+    if key == "watch.from_skills":
+        return from_skills()
     v = _raw().get(key)
     if v is None:
         return default

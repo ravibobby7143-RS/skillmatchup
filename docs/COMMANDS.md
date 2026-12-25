@@ -148,7 +148,7 @@ skills you have. A plain `watch add` does not change this.
 ## The agent skill
 
 [skills/skillmatchup/SKILL.md](../skills/skillmatchup/SKILL.md) lets your agent do all this when you ask about outdated or
-better skills. It looks with `check`, `digest --peek` and `suggest`, which send nothing, and asks before it searches, reads
+better skills. It looks with `check`, `watch list`, `digest --peek` and `suggest`, which send nothing, and asks before it searches, reads
 projects or changes a skill. What it reads goes to your agent's provider, like all output of commands your agent runs.
 
 ## Watchlist: `skillmatchup watch`

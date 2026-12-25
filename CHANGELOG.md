@@ -16,7 +16,13 @@ What changes for people who use SkillMatchup. The detailed development log, with
 - `digest --peek`: what a digest would tell, without network and without counting it as told.
 - The setting `watch.from_skills`. An approval through `suggest` turns it off: then only watchlist topics are searched.
 
-Nothing changes for an existing setup until you use `suggest`.
+### Changed
+
+- `watch list` also names the folder and commit of the best skill's downloaded copy, and `watch add --allow-network` says
+  which other topics are searched.
+- With a damaged `config.json` a digest searches nothing and says so, instead of falling back to the defaults.
+
+Otherwise nothing changes for an existing setup until you use `suggest`.
 
 ## 0.1.0 (2026-12-24)
 

@@ -100,7 +100,7 @@ def searched_as(topic: str) -> list[str]:
 # also everyday words: in a description only the proper name counts, "React" and not "react to a customer" (audit Q13-5)
 PROPER = {"react": "React(?! to)", "swift": "Swift", "rust": "Rust", "ruby": "Ruby", "flask": "Flask", "maven": "Maven",
           "flutter": "Flutter", "latex": "LaTeX", "stripe": "Stripe", "angular": "Angular", "svelte": "Svelte"}
-_NOT = re.compile(r"\b(not|never|without|no|except|n't)\b[^.;!?\n]*$", re.I)
+_NOT = re.compile(r"\b(?:not|never|without|no|except)\b(?!-| only)|n['\u2019]t\b", re.I)
 
 
 def _named(topic: str, name: str, description: str) -> str:
@@ -108,9 +108,10 @@ def _named(topic: str, name: str, description: str) -> str:
     word, end = re.escape(topic).replace(r"\ ", r"[\s-]+"), r"(?!\w|-free)"
     if re.search(rf"(?<!\w){word}{end}", re.sub(r"[-_:/]+", " ", name), re.I):
         return "name"
-    proper = PROPER.get(topic)
+    proper, description = PROPER.get(topic), description[:5000]
     for m in re.finditer(rf"(?<![\w-]){proper or word}{end}", description, 0 if proper else re.I):
-        if not _NOT.search(description[:m.start()]):
+        # the sentence before it, and not far back: other people write these texts (audit S13-9)
+        if not _NOT.search(re.split(r"[.;!?\n]", description[max(0, m.start() - 200):m.start()])[-1]):
             return "description"
     return ""
 
@@ -169,7 +170,10 @@ def project_folder(text: str) -> Path:
             raise ProjectsError("that is not a folder on this computer")
         homes = {Path.home().resolve(), inventory._user_home().resolve()}
         big = {Path(p.anchor), *homes, *(x for h in homes for x in h.parents)}
-        # by identity: another spelling of the home folder is the home folder (audit S13-3)
+        # by identity: another spelling of the home folder is the home folder (audit S13-3); on macOS the disk is also
+        # at /System/Volumes/Data (audit S13-10)
+        big |= {Path("/System"), Path("/System/Volumes")} | {p for h in homes if (p / h.relative_to(h.anchor)).is_dir()
+                                                             and os.path.samefile(p / h.relative_to(h.anchor), h)}
         if any(x.is_dir() and os.path.samefile(p, x) for x in big):
             raise ProjectsError("that is your whole home folder or disk; name the folder that holds your projects")
     except (OSError, RuntimeError) as e:
@@ -208,7 +212,7 @@ def from_projects(folders: list[Path]) -> tuple[dict[str, Proposal], list[str]]:
             real = os.path.realpath(at)
             n += 1
             # two folders, one inside the other; or it became a link out of the folder just now (audit S13-6)
-            if real in seen or os.path.commonpath([real, top]) != top:
+            if real in seen or not Path(real).is_relative_to(top):
                 dirs[:] = []
                 continue
             seen.add(real)
