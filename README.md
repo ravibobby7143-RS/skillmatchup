@@ -78,7 +78,8 @@ The first digest reads a few skills per topic and tells you the best one so far.
 
 ## Install
 
-SkillMatchup is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub also needs git.
+SkillMatchup is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub also needs git. uv downloads a suitable Python by
+itself; pipx must run on Python 3.11 or newer.
 
 | Way | Command |
 |---|---|
