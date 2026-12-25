@@ -76,6 +76,8 @@ def main() -> int:
             why = ""
             if c.startswith("pipx") and not shutil.which("pipx"):
                 why = "pipx is not installed here; the CI workflow runs it"
+            elif c.startswith(("npx", "mkdir -p ~/.claude/skills/skillmatchup")):
+                why = "installs the agent skill from the internet; scripts/prove_skill.py runs the installer"
             elif re.search("schedule --(un)?install", c) and not live:
                 why = "installs or removes a real job; run with --schedule"
             if why:

@@ -707,7 +707,7 @@ def test_the_data_model_page_names_every_table() -> None:
 
 ROOT = Path(__file__).parent.parent
 PAGES = [p for p in ROOT.rglob("*.md") if not {"audits", "evals", ".venv", "node_modules"} & set(
-    p.relative_to(ROOT).parts)] + [ROOT / "evals" / "live" / f"phase{n}" / "README.md" for n in (9, 10, 11)]
+    p.relative_to(ROOT).parts)] + [ROOT / "evals" / "live" / f"phase{n}" / "README.md" for n in (9, 10, 11, 13)]
 
 
 def _anchors(text: str) -> set[str]:

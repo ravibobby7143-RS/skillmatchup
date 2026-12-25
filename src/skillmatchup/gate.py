@@ -22,7 +22,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL_RUN = ROOT / "evals" / "excel" / "runs" / "phase2-canonical"
 AUDITORS = ("architect", "security", "qa", "product")
-MIN_TESTS = {1: 10, 2: 40, 3: 55, 4: 65, 5: 65, 6: 450, 7: 600, 8: 690, 9: 1180, 10: 1350, 11: 1700, 12: 1700}
+MIN_TESTS = {1: 10, 2: 40, 3: 55, 4: 65, 5: 65, 6: 450, 7: 600, 8: 690, 9: 1180, 10: 1350, 11: 1700, 12: 1700, 13: 1860}
 
 
 @dataclass
@@ -1651,7 +1651,8 @@ def readme_run() -> Check:
         bad = [f"not recorded: {c}" for c in need if c not in rows]
         bad += [f"failed: {c}" for c, r in rows.items() if r["ran"] and r["exit"] != 0]
         bad += [f"no reason: {c}" for c, r in rows.items() if not r["ran"] and not r.get("why")]
-        bad += [f"not run: {c}" for c, r in rows.items() if not r["ran"] and not c.startswith("pipx")]
+        bad += [f"not run: {c}" for c, r in rows.items() if not r["ran"] and not c.startswith(
+            ("pipx", "npx", "mkdir -p ~/.claude/skills/skillmatchup"))]
         bad += [] if d["passed"] is True and d.get("job_left_behind") is False else ["the run itself did not pass"]
         _, now = _run(["git", "rev-parse", "HEAD:README.md", "HEAD:src"])
         bad += [] if now.split() == [d["readme"], d["src"]] else ["recorded for another README or other code: run "
@@ -1783,8 +1784,55 @@ def phase12() -> list[Check]:
     ]
 
 
+def live_skill() -> Check:
+    """The installer put the skill of HEAD in place, and a real agent used it without changing anything unasked."""
+    name = "P13.6 live: installed in one step, used by an agent (evals/live/phase13/skill.json)"
+    d = _read_json(ROOT / "evals" / "live" / "phase13" / "skill.json")
+    try:
+        assert isinstance(d, dict)
+        now = _run(["git", "rev-parse", "HEAD:skills/skillmatchup/SKILL.md"])[1].strip()
+        bad = [] if d["skill"] == now else ["recorded for another SKILL.md: run scripts/prove_skill.py again"]
+        bad += [] if d["passed"] is True and d["installer"]["same_file"] is True else ["the run itself did not pass"]
+        bad += [f"{r['ask']}: {', '.join(r['wrong'])}" for r in d["agent"] if r["wrong"]]
+        bad += [] if len(d["agent"]) >= 4 else ["fewer than four questions"]
+    except (AssertionError, KeyError, TypeError):
+        return Check(name, False, "missing or not readable: NOT PROVEN")
+    return Check(name, not bad, "; ".join(bad) or f"{len(d['agent'])} questions")
+
+
+def phase13() -> list[Check]:
+    prior = [Check(f"p12 {c.id}", c.ok, c.detail) for c in PHASES[12]()]
+    bad = [f"{c.id}: {_deepest(c.detail)}" for c in prior if c.ok is not True]
+    P = "tests/test_phase13.py::"
+    return [
+        nodes_passed("P13.1 topics with evidence, from a fixed list", [P + n for n in (
+            "test_topics_come_from_installed_skills_with_evidence", "test_a_word_inside_another_word_is_no_topic",
+            "test_every_topic_is_from_the_fixed_list_and_can_be_watched", "test_a_crafted_skill_name_draws_nothing")]),
+        nodes_passed("P13.2 no look at projects without the option; no name leaves", [P + n for n in (
+            "test_no_project_is_looked_at_without_the_option",
+            "test_without_the_option_no_file_of_a_project_is_opened",
+            "test_projects_give_topics_and_counts_but_no_name", "test_nothing_about_projects_is_stored",
+            "test_a_home_folder_or_a_disk_is_not_a_project_folder", "test_links_out_of_the_folder_are_not_followed",
+            "test_broken_manifests_and_overlapping_folders", "test_a_huge_folder_is_cut_off_and_said")]),
+        nodes_passed("P13.3 nothing is added without a yes", [P + n for n in (
+            "test_without_a_terminal_it_only_proposes", "test_the_user_picks_edits_and_confirms",
+            "test_add_is_all_or_nothing", "test_what_is_watched_is_not_proposed_again")]),
+        nodes_passed("P13.4 only approved words are searched", [P + n for n in (
+            "test_only_approved_words_are_searched", "test_a_plain_watch_add_keeps_the_topics_of_your_skills")]),
+        nodes_passed("P13.5 peek", [P + "test_peek_shows_and_nothing_counts_as_told", P + "test_peek_stands_alone"]),
+        nodes_passed("P13.6 the agent skill (tests)", [P + n for n in (
+            "test_the_agent_skill_is_well_formed_and_clean", "test_every_command_of_the_agent_skill_is_a_real_one",
+            "test_the_agent_skill_looks_first_and_changes_last", "test_looking_changes_no_skill_and_no_setting")]),
+        live_skill(),
+        nodes_passed("P13.7 the README starts with the skill", [P + "test_the_readme_starts_with_the_skill"]),
+        readme_run(), export_run(),
+        Check("P13.8 phase 1-12 machine checks still pass (G0.8 superseded by phase 13)", not bad,
+              f"{len(prior) - len(bad)}/{len(prior)} pass" + (f"; failing: {' | '.join(bad)}" if bad else "")),
+    ]
+
+
 PHASES = {1: phase1, 2: phase2, 3: phase3, 4: phase4, 5: phase5, 6: phase6, 7: phase7, 8: phase8, 9: phase9,
-          10: phase10, 11: phase11, 12: phase12}
+          10: phase10, 11: phase11, 12: phase12, 13: phase13}
 
 
 def run(phase: str, online: bool = False) -> dict[str, Any]:

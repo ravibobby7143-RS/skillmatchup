@@ -3,6 +3,21 @@
 What changes for people who use SkillMatchup. The detailed development log, with every audit finding, is
 [docs/CHANGELOG.md](docs/CHANGELOG.md). Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.1 (2026-12-25)
+
+[Release notes](docs/releases/v0.1.1.md).
+
+### Added
+
+- An agent skill: ask your agent whether your skills are outdated or whether there is a better one. One step:
+  `npx skills add ravibobby7143-RS/skillmatchup -g`. It looks first and changes nothing without your approval.
+- `suggest`: proposes topics to watch from the skills you have, with the evidence, and adds only what you approve.
+  `--projects <folder>` also looks at your projects, on this computer only.
+- `digest --peek`: what a digest would tell, without network and without counting it as told.
+- The setting `watch.from_skills`. An approval through `suggest` turns it off: then only watchlist topics are searched.
+
+Nothing changes for an existing setup until you use `suggest`.
+
 ## 0.1.0 (2026-12-24)
 
 First public version ([release notes](docs/releases/v0.1.0.md)). Until then the project was called SkillRadar.

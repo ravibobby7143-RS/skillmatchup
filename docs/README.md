@@ -21,4 +21,5 @@
 | [Acceptance criteria](ACCEPTANCE.md) · [Development log](CHANGELOG.md) | what every phase had to prove |
 | [Other tools](PHASE0.md) | what existed before, and why this is different |
 | [Release checklist](RELEASE_CHECKLIST.md) · [Publish plan](PUBLISH_PLAN.md) · [Names](NAMES.md) · [License](LICENSE_DECISION.md) | how the first release was made |
+| [Release notes, v0.1.1](releases/v0.1.1.md) | the agent skill and `suggest` |
 | [Release notes, v0.1.0](releases/v0.1.0.md) | first public version |

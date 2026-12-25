@@ -55,7 +55,17 @@ flowchart LR
 
 ## 60-second quickstart
 
-You need [uv](https://docs.astral.sh/uv/).
+**In your agent**, one step ([needs Node](https://nodejs.org/); [without it](#install)):
+
+```bash
+npx skills add ravibobby7143-RS/skillmatchup -g
+```
+
+Then ask it: *"Are any of my skills outdated?"* or *"Is there a better skill for Excel?"* It looks, explains with links,
+and changes a skill only after you approved it, saw the files and saw a dry-run. It uses the command line below and asks
+before it downloads that.
+
+**Or in a terminal.** You need [uv](https://docs.astral.sh/uv/).
 
 <!-- install:begin (scripts/demo.sh runs this block verbatim in a fresh clone) -->
 ```bash
@@ -64,7 +74,14 @@ skillmatchup check
 ```
 <!-- install:end -->
 
-`check` reads only: it lists what you have and what to do about it. Then tell it what to look for:
+`check` reads only: it lists what you have and what to do about it. Not sure what to look for? This proposes topics from
+your skills and adds none without your yes:
+
+```bash
+skillmatchup suggest
+```
+
+Or name one yourself:
 
 ```bash
 skillmatchup watch add trading --allow-network
@@ -77,6 +94,22 @@ skillmatchup digest
 The first digest reads a few skills per topic and tells you the best one so far. That takes from one to a few minutes.
 
 ## Install
+
+The [agent skill](skills/skillmatchup/SKILL.md) first, for Claude Code and
+[other agents](https://github.com/vercel-labs/skills#supported-agents):
+
+```bash
+npx skills add ravibobby7143-RS/skillmatchup -g
+```
+
+The installer is Vercel's `skills` command; it sends anonymous usage data unless `DISABLE_TELEMETRY=1` is set. Without
+Node, for Claude Code:
+
+```bash
+mkdir -p ~/.claude/skills/skillmatchup && curl -fsSL -o ~/.claude/skills/skillmatchup/SKILL.md https://raw.githubusercontent.com/ravibobby7143-RS/skillmatchup/main/skills/skillmatchup/SKILL.md
+```
+
+The command line, which the skill uses:
 
 SkillMatchup is on [PyPI](https://pypi.org/project/skillmatchup/). Installing from GitHub also needs git. uv downloads a suitable Python by
 itself; pipx must run on Python 3.11 or newer.
@@ -106,9 +139,10 @@ uv tool uninstall skillmatchup
 | Command | What it does |
 |---|---|
 | `skillmatchup check` | one report: what to update, replace or remove, and how |
+| `skillmatchup suggest` | proposes topics from your skills; `--projects <folder>` also looks at your projects, on this computer only |
 | `skillmatchup watch add "<topic>"` | watches a topic; also `list`, `remove`, `mute`, `snooze` |
 | `skillmatchup discover <topic>` | searches now and shows the ranking |
-| `skillmatchup digest` | what changed since the last time, or nothing |
+| `skillmatchup digest` | what changed since the last time, or nothing; `--peek` only shows, without network |
 | `skillmatchup schedule` | runs the digest daily or weekly |
 | `skillmatchup trust add <folder>` | pins the exact files you reviewed |
 | `skillmatchup eval run` | your skill against a candidate, same tasks; sends both to Anthropic through your `claude` CLI, asks every time |
@@ -201,6 +235,8 @@ From the recorded run (with a GitHub login), shortened ([full report](examples/d
   not proof.
 - **An eval does run it.** Claude works with both skills and may start their scripts: on macOS inside a sandbox; on Linux
   and Windows without one, so only skills you pinned are accepted there.
+- **Projects are looked at only if you ask.** `suggest --projects` reads file names and package lists on this computer. It
+  stores nothing about them and prints topics and counts, no names. Only topic words you approved are ever searched.
 - **You say yes to the network.** Searching asks only skills.sh and GitHub, never with the names of your skills. An eval
   sends skills to Anthropic, and asks you every time.
 - **A GitHub login is optional** and [never stored](docs/GITHUB_LOGIN.md).
@@ -249,6 +285,9 @@ update; SkillMatchup reads its lock file.
 ## FAQ
 
 **Does it install anything by itself?** No. It tells you and prints the commands.
+
+**What does my agent's provider see?** What the skill reads for you: the names and folders of your skills and the findings,
+as with any command your agent runs. Of your projects only topics and counts, and only if you asked for that.
 
 **Which agents does it work with?** It reads the skill folders of Claude Code and the Claude desktop app, and
 `~/.agents/skills`. It searches for skills in the common `SKILL.md` format.

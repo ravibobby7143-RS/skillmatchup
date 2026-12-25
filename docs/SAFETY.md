@@ -32,6 +32,11 @@ against are in the [threat model](THREAT_MODEL.md); how to report a problem is i
   network, pandas, uv or LibreOffice, so a skill's own recalc tooling cannot run. Without a sandbox (non-macOS) an untrusted skill's live eval is
   refused, and skills you pinned run **unsandboxed** (`trusted-unsandboxed`, recorded per run) — see
   [THREAT_MODEL](THREAT_MODEL.md) T7.
+- `suggest` proposes and never adds by itself. It looks at projects only when you name a folder, prints topics and counts
+  but no names, stores nothing about them, and has no way to the network. After you approved topics there, a digest searches
+  those on your watchlist and no others.
+- The agent skill is a text file with instructions. Your agent follows it with your agent's permissions, so keep its
+  permission prompts on; the rails above hold whatever the agent does.
 - An optional GitHub login is read when it is needed, sent to `api.github.com` only and never stored
   ([GitHub login](GITHUB_LOGIN.md)).
 

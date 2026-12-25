@@ -1,6 +1,8 @@
 # Changelog
 
 ## Criteria changes
+Phase 13 (2026-12-25): a new frozen section "Phase 13 — `suggest` and the agent skill" (P13.1–P13.9) was appended to ACCEPTANCE.md before any phase-13 code. It supersedes the phase-12 auditor verdicts (G0.8 = four phase-13 auditors); every phase 1–12 machine check must still pass (P13.8). In P11.4 the commands that install the agent skill from the internet are recorded as not run there, with the reason; `scripts/prove_skill.py` runs the installer. Earlier sections are unchanged.
+
 Phase 12 (2026-12-23): a new frozen section "Phase 12 — new name and first public release" (P12.1–P12.6) was appended to ACCEPTANCE.md before any phase-12 code. The owner chose the name `skillmatchup` and asked for the first public release. It supersedes the phase-11 auditor verdicts (G0.8 = four phase-12 auditors) and replaces "not renamed" in P8.5 and "license status not decided" in P11.2. The former name, SkillRadar, was then replaced in the text of the earlier sections too; nothing else in them changed.
 
 License (2026-12-23): the owner chose MIT. The README now says so, which replaces the words "license status "not decided"" in P11.2; the frozen text itself is unchanged. The copyright holder was decided the same day: the owner's GitHub name.

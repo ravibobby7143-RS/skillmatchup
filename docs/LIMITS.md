@@ -25,6 +25,10 @@ Read this before you rely on SkillMatchup.
   be on the same volume as your skills folder, and that folder must be writable; otherwise `apply` refuses before
   changing anything. One apply/rollback/digest runs at a time (a lock file).
 - `hygiene` compares every pair of skills: about 5 s at 300 skills, 2 minutes at 3000.
+- **`suggest` knows a fixed list of topics** and reads three kinds of package lists. A field of work it does not know is not
+  proposed; add it in your own words. A skill counts for a technology when its name or description mentions it.
+- **The agent skill relies on your agent** to follow its instructions. It was tried with Claude Code only
+  ([evals/live/phase13](../evals/live/phase13/README.md)); other agents can behave differently.
 - **The static scan is advisory.** A clean scan is not proof of safety; nothing is installed unless you reviewed
   and pinned it (`trust add`).
 - **Update detection needs a known source** (confirmed provenance, `metadata.source`, your pin, or an identical

@@ -79,7 +79,8 @@ def test_topics_come_from_installed_skills_with_evidence(tmp_path: Path, no_netw
     got = {p["topic"]: p for p in r["proposed"]}
     assert set(got) == {"excel", "docker", "github actions"} and r["added"] == [] and r["projects_looked_at"] is False
     assert got["excel"]["evidence"] == ["1 installed skill: xlsx-tools"]
-    assert got["excel"]["searched_as"] == ["excel", "xlsx", "spreadsheet"] and got["docker"]["searched_as"] == ["docker"]
+    assert got["excel"]["searched_as"] == ["excel", "xlsx", "spreadsheet"]
+    assert got["docker"]["searched_as"] == ["docker"]
     assert config.interests() == [] and _consent() == []
 
 

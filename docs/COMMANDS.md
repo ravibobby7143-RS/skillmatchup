@@ -8,9 +8,11 @@ output where a command has it. In a source checkout put `uv run` in front.
 | `check` | one report: what to update, replace or remove, and how | no | nothing |
 | `inventory` | lists installed skills | no | nothing |
 | `hygiene` | duplicates, skills unused for 90 days, token budget | no | nothing |
+| `suggest` | proposes topics from your skills, and from a project folder you name (`--projects`) | no | your watchlist, only what you approve |
 | `watch add / list / remove / mute / unmute / snooze` (or `interests`) | your topics, also those you have no skill for | no | your watchlist |
 | `discover <topic>` | searches and ranks skills for a category or your own words | after consent | downloads to `~/.skillmatchup` |
 | `digest` | prints what changed since the last time, or nothing | after consent | its own state |
+| `digest --peek` | what a digest would tell from what is stored; nothing counts as told | no | nothing you see |
 | `schedule` | runs the digest daily or weekly (`--install`, `--status`, `--run-now`, `--uninstall`) | with `--online` | one job of yours |
 | `scan <folder>` | advisory static scan of a skill | no | nothing |
 | `provenance` | where each skill came from | no | what you confirm |
@@ -118,6 +120,34 @@ capability, and a comparison with what you have. The last line is the answer: NE
 "Higher static score" is never called better: only an eval can show that. Stars and installs are at most 8 of 60 points.
 Your installed skill names are never part of a search. `skillmatchup config set github.content api` reads files only from
 api.github.com (each checked against its git hash) instead of raw.githubusercontent.com.
+
+## Topics: `skillmatchup suggest`
+
+Proposes topics for your watchlist, each with its evidence, and adds nothing by itself:
+
+```bash
+skillmatchup suggest
+```
+
+- **Your skills** are always the first source: their names, and technologies their descriptions mention.
+- **Your projects** only if you type a folder at the question or name one with `--projects <folder>` (repeat it for more).
+  It reads file names and three kinds of package lists (`package.json`, `pyproject.toml`, `requirements.txt`), skips hidden
+  and generated folders, follows no links, and refuses a whole home folder or disk. It is not stored. The output says
+  `Dockerfile (3x)`, never the name of a project or file of yours, so it is safe to show to an agent.
+- **You decide.** In a terminal pick numbers, `all`, or type your own words; you see the final list and the words that
+  would be searched, and confirm. Requests to skills.sh and GitHub are a second question. Elsewhere it only proposes, and
+  `suggest --add "docker, excel"` adds the topics you approved, with `--allow-network` also the requests.
+- Topics come from a fixed list in the program, so a private name can never become one by itself.
+
+After an approval through `suggest`, only the topics on your watchlist are searched. Before, or after
+`skillmatchup config set watch.from_skills on`, a digest that may use the network also looks for the built-in topics of the
+skills you have. A plain `watch add` does not change this.
+
+## The agent skill
+
+[skills/skillmatchup/SKILL.md](../skills/skillmatchup/SKILL.md) lets your agent do all this when you ask about outdated or
+better skills. It looks with `check`, `digest --peek` and `suggest`, which send nothing, and asks before it searches, reads
+projects or changes a skill. What it reads goes to your agent's provider, like all output of commands your agent runs.
 
 ## Watchlist: `skillmatchup watch`
 
