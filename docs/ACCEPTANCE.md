@@ -279,3 +279,25 @@ renamed" becomes P12.1, and P11.2 "license status not decided" becomes P12.2. Ev
 - P12.6 After publishing (observed, reported to the owner): the public repository starts from the export's commit; private
   vulnerability reporting is on; CI passes on Linux, macOS and Windows with Python 3.11 to 3.14; tag and release v0.1.0
   are made from a commit whose CI passed; the README's install command works from the public address.
+
+## Phase 13 — `suggest` and the agent skill
+
+Frozen 2026-12-25 before any phase-13 code. The owner asked for both, for a patch release and for PyPI. G0.8 = four fresh
+phase-13 auditors. P11.4 is recorded again: the README now starts with the skill. Everything else is unchanged.
+
+- P13.1 `suggest` infers topics from the installed skills and shows the evidence for each. Every proposed topic comes from
+  a fixed list in the source; no name or text from the user's computer ever becomes a topic by itself.
+- P13.2 Project folders are read only after `--projects <folder>` or a folder typed at the prompt, only on this computer,
+  and nothing about them is stored. The output holds fixed markers and counts, never the name or content of a file or
+  folder of the user, because an agent's provider can read the output.
+- P13.3 Nothing is added without approval: the first run proposes; without a terminal it only proposes. The user picks,
+  edits or declines, sees the final list and the words that would be searched, and says yes. Requests need a separate yes.
+- P13.4 After an approval through `suggest` only topics on the watchlist are searched, not those of installed skills.
+- P13.5 `digest --peek` shows what a digest would tell from what is stored: no network, and nothing counts as told.
+- P13.6 `skills/skillmatchup/SKILL.md`: starts on questions about outdated or better skills; looks with `suggest`, `check`
+  and `digest --peek`; explains with links; reads projects or uses the network only after a yes; installs or replaces only
+  after an explicit approval, a review with a pin, and a dry-run; names the rollback. Every command in it works.
+- P13.7 The README starts with the one-step install of the skill, then the command line.
+- P13.8 Phase 1-12 machine checks still pass; G0.1-G0.7 pass with `gate --online`; four phase-13 auditors PASS.
+- P13.9 After publishing (observed, reported to the owner): CI green, release v0.1.1, PyPI 0.1.1 installs with uv and pipx,
+  and the skill installs from the public repository.
