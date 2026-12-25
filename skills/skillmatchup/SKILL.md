@@ -3,7 +3,7 @@ name: skillmatchup
 description: Checks installed agent skills and finds better or newer ones. Use when the user asks whether their skills are outdated, stale, duplicated or unused, whether a better skill exists for something, which skills fit their work, or wants to update, replace, compare or roll back a skill. Reports with links first; changes nothing without explicit approval.
 license: MIT
 metadata:
-  source: https://github.com/ravibobby7143-RS/skillmatchup
+  source: https://github.com/ravibobby7143-RS/skillmatchup/tree/main/skills/skillmatchup
 ---
 
 # SkillMatchup
@@ -58,7 +58,8 @@ Run only what the question needs. For "is my Excel skill outdated?" that is `che
 Show the proposed topics and let the user pick, change or add. Then ask for two things:
 
 1. Watch exactly these topics?
-2. May these words be sent to skills.sh and GitHub? (`suggest --json` lists them as `searched_as`.)
+2. May these words be sent to skills.sh and GitHub? Run `skillmatchup suggest --json` and quote `searched_as` for each
+   built-in topic; the user's own words are sent as they are. Do not guess the words.
 
 Yes to both, with the user's final list and nothing else:
 

@@ -1050,11 +1050,14 @@ def _refreshed() -> dict[str, float]:
         return {}
 
 
-def watched(items: list[Installed], from_skills: bool | None = None) -> list[str]:
-    """The topics the digest is about: the ones you saved and, unless `watch.from_skills` is off, those of your
-    installed skills. `from_skills=True` is for comparisons on this computer, never for what is searched."""
-    if not (config.get("watch.from_skills") if from_skills is None else from_skills):
-        return config.active_interests()  # only what was approved (P13.4)
+def watched(items: list[Installed]) -> list[str]:
+    """The topics the digest is about, and the only ones it searches for: the ones you saved and, unless
+    `watch.from_skills` is off (ACCEPTANCE P13.4), those of your installed skills."""
+    return compared(items) if config.get("watch.from_skills") else config.active_interests()
+
+
+def compared(items: list[Installed]) -> list[str]:
+    """The topics for which what is stored is compared with what you have. On this computer only."""
     active = config.active_interests()
     off = set(config.interests()) - set(active)  # muted and snoozed ones: also when you have a skill for them
     return [c for c in dict.fromkeys([*discovery.categories_of([s.name for s in items]), *active]) if c not in off]

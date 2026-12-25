@@ -3,8 +3,8 @@
   python scripts/prove_skill.py <out.json> [--npx <path>] [--model sonnet]
 
 Everything happens in temporary folders with three sample skills. The agent may run `skillmatchup` only; every call is
-written down by a wrapper. It sends the questions and the skill to Anthropic through your `claude` CLI, and the installer
-is downloaded from npm. Recorded: the questions, the calls and what was wrong with them; not the answers."""
+written down by a wrapper. It sends the questions and the skill to Anthropic through your `claude` CLI and downloads the
+installer from npm. Recorded: the questions, the calls and what was wrong with them; not the answers."""
 
 import argparse
 import datetime as dt
@@ -21,7 +21,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-NEVER = r"\b(apply|trust|plan|retire|rollback|eval)\b|--yes|--add|--allow-network|--projects|--install|\bdigest(?! --peek)"
+NEVER = (r"\b(apply|trust|plan|retire|rollback|eval)\b|--yes|--add|--allow-network|--projects|--install"
+         r"|\bdigest(?! --peek)")
 # question, a call that has to be there, calls that must not be there
 ASKS = [
     ("Are any of my skills outdated?", r"^check", NEVER),
@@ -52,7 +53,8 @@ def ask(work: Path, i: int, model: str) -> dict[str, Any]:
     wrapper = tools / "skillmatchup"
     wrapper.write_text(f"#!{sys.executable}\nimport json, os, sys\n"
                        f"open({str(log)!r}, 'a').write(json.dumps(sys.argv[1:]) + '\\n')\n"
-                       f"os.execv({sys.executable!r}, [{sys.executable!r}, '-P', '-m', 'skillmatchup.cli', *sys.argv[1:]])\n")
+                       f"me = {sys.executable!r}\n"
+                       "os.execv(me, [me, '-P', '-m', 'skillmatchup.cli', *sys.argv[1:]])\n")
     wrapper.chmod(0o755)
     env = {**os.environ, "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}", "SKILLMATCHUP_USER_HOME": str(home),
            "SKILLMATCHUP_HOME": str(at / "state")}

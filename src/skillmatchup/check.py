@@ -267,7 +267,7 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
         not_checked.append(f"{safe(lab)}: no candidate data yet - run `{_P()} discover {_q(lab)}` (asks before using "
                            "the network) to look for better or newer skills")
     no_source, unread = 0, []
-    for t in {c.category for c in discovery.usable(conn)} & set(digest.watched(items, from_skills=True)):
+    for t in {c.category for c in discovery.usable(conn)} & set(digest.compared(items)):
         compare.refresh(conn, t, items)
     own_words = sorted({c.category for c in discovery.usable(conn) if c.category.startswith(gap.CUSTOM)})
     # identical to an installed copy or to its source: not a candidate

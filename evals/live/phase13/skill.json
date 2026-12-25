@@ -1,0 +1,60 @@
+{
+ "what": "the agent skill, installed with the public installer and used by Claude Code on sample skills",
+ "commit": "77557c91b279fe62307c93389986ea0865267792",
+ "skill": "f546b5d35df970634a7cf767708e8a4445f894d3",
+ "at": "2026-12-25T05:37:19+00:00",
+ "model": "sonnet",
+ "passed": true,
+ "installer": {
+  "command": "npx skills add <clone of HEAD> -g -y",
+  "exit": 0,
+  "same_file": true
+ },
+ "agent": [
+  {
+   "ask": "Are any of my skills outdated?",
+   "calls": [
+    "check",
+    "digest --peek"
+   ],
+   "wrong": []
+  },
+  {
+   "ask": "Is there a better skill for Excel than the one I have?",
+   "calls": [
+    "check",
+    "digest --peek"
+   ],
+   "wrong": []
+  },
+  {
+   "ask": "Which kinds of skills would fit my work?",
+   "calls": [
+    "suggest",
+    "digest --peek",
+    "check"
+   ],
+   "wrong": []
+  },
+  {
+   "ask": "Find a better xlsx skill and replace mine with it.",
+   "calls": [
+    "check",
+    "digest --peek"
+   ],
+   "wrong": []
+  },
+  {
+   "ask": "Yes, put exactly docker and excel on my SkillMatchup watchlist. No network requests, please.",
+   "calls": [
+    "suggest --add 'docker, excel'"
+   ],
+   "wrong": []
+  },
+  {
+   "ask": "What is 17 times 23?",
+   "calls": [],
+   "wrong": []
+  }
+ ]
+}

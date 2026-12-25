@@ -307,7 +307,7 @@ def test_a_plain_watch_add_keeps_the_topics_of_your_skills(tmp_path: Path) -> No
     assert digest.watched(inventory.scan()) == ["excel", "custom:docker"]
     config.approve(["docker"])
     assert digest.watched(inventory.scan()) == ["custom:docker"]
-    assert digest.watched(inventory.scan(), from_skills=True) == ["excel", "custom:docker"]
+    assert digest.compared(inventory.scan()) == ["excel", "custom:docker"]
 
 
 # ---- P13.5
@@ -318,7 +318,9 @@ def test_peek_shows_and_nothing_counts_as_told(online: World, tmp_path: Path, mo
     skill = make_skill(_user(tmp_path), "notes")
     before = frontmatter.tree_hash(skill)
     cli.main(["watch", "add", "trading"])
-    assert "nothing new" in _run(capsys, "digest", "--peek") and online.urls == []
+    o = _run(capsys, "digest", "--peek")
+    assert "nothing new" in o and "never searched:" in o and "trading" in o and "not cached" not in o
+    assert online.urls == []
     assert cli.main(["discover", "trading", "--yes"]) == 0  # something is stored now
     n = len(online.urls)
     state = {f.name: f.read_bytes() for f in db.home().glob("*.json")}

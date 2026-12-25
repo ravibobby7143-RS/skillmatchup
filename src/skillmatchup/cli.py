@@ -1247,7 +1247,7 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     if not a.offline and (wrong := login.problem()):
         skipped.append(wrong)
     skipped += digest.lost_reports(items) + digest.outdated_wins(conn, items)
-    for t in digest.watched(items, from_skills=True):  # what you have may have changed since then (audit A9-D-3)
+    for t in digest.compared(items):  # what you have may have changed since the last comparison (audit A9-D-3)
         if not unknown:
             compare.refresh(conn, t, items)
     whole, found = [s for s in items if s.path not in {x.path for x in old}], {}  # type: tuple[Any, dict[str, Any]]
@@ -1277,8 +1277,13 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     if a.peek:  # nothing below: it is what makes something count as told (P13.5)
         shown = digest.shown([e for e in digest.new_events(conn, events, record=False) if e.key not in known])
         print(digest.render(shown) if shown else "nothing new in what is stored on this computer")
-        for x in skipped:
+        never = [x for x in skipped if "offline and not cached" in x]
+        for x in [x for x in skipped if x not in never]:
             print(f"not checked: {safe(x)}", file=sys.stderr)
+        if never:
+            topics = dict.fromkeys(x.split(" discovery:")[0] for x in never if " discovery:" in x)
+            print(f"never searched: {safe(', '.join(topics))}" if topics else
+                  "the sources of your skills were never asked for newer versions", file=sys.stderr)
         return 0
     digest.note_findings(conn, whole, found)
     digest.forget_baselines(conn, items)
