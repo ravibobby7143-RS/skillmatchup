@@ -275,6 +275,7 @@ def test_the_user_picks_edits_and_confirms(answers: list[str], added: list[str],
 def test_add_is_all_or_nothing(capsys: pytest.CaptureFixture[str]) -> None:
     for bad in (["--add", "docker, the"], ["--add", ""], ["--add", " , "], ["--add", "all"], ["--add", "3"],
                 ["--add", ", ".join(f"topic{i}" for i in range(21)), "--allow-network"], ["--allow-network"],
+                ["--add", ", ".join(f"topic{i}" for i in range(21))],
                 ["--add", "docker", "--projects", "."]):
         assert cli.main(["suggest", *bad]) == 2, bad
         assert config.interests() == [] and _consent() == [] and config.get("watch.from_skills") is True
@@ -740,9 +741,12 @@ def test_a_topic_with_a_comma_is_one_phrase(capsys: pytest.CaptureFixture[str]) 
     assert 'search: "docker, helm", rust' in capsys.readouterr().out
 
 
-def test_a_later_yes_to_something_else_sends_no_declined_word(world: World,  # noqa: F811
+@pytest.mark.parametrize("listed", [False, True])
+def test_a_later_yes_to_something_else_sends_no_declined_word(listed: bool, world: World,  # noqa: F811
                                                               capsys: pytest.CaptureFixture[str]) -> None:
-    """S13-11: declined before any service was allowed."""
+    """S13-11, S13-12: declined before any service was allowed, also when it was on the watchlist before."""
+    if listed:
+        config.add_interest("older words")
     assert cli.main(["suggest", "--add", "older words"]) == 0
     for x in ("skills.sh", "github"):
         netguard.grant(db.connect(), x)
@@ -775,3 +779,11 @@ def test_the_named_copy_is_the_one_that_was_read(world: World,  # noqa: F811
     assert watchlist.rows()[0]["copy"] is None
     shutil.rmtree(folder)
     assert watchlist.rows()[0]["copy"] is None and "downloaded copy" in _run(capsys, "watch", "list")
+
+
+def test_a_full_watchlist_loses_no_topic() -> None:
+    for i in range(0, 120, 20):
+        config.approve([f"topic{j}" for j in range(i, i + 20)], hold=True)
+    with pytest.raises(config.ConfigError, match="full"):
+        config.approve(["docker"], hold=True)
+    assert len(config.interests()) == 120

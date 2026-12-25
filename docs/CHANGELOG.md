@@ -41,7 +41,8 @@ prompt now states — see loop 2.)
   long, the second name of the disk on macOS, and unclear messages. All fixed, with tests.
 - **Audit round 3**: four PASS, with low findings only. Fixed, with tests: without a yes to requests new topics always wait
   muted, whether or not a service was allowed before; a copy whose `SKILL.md` was changed is no longer named; clearer
-  messages.
+  messages. Security and QA confirmed the changes and left one low point each, on a declined topic that was on the watchlist
+  already and on very long lists; both are fixed.
 
 ## Phase 12: the name skillmatchup and the first public release (2026-12-23)
 

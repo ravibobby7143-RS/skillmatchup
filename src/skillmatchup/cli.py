@@ -562,7 +562,7 @@ def _approved(topics: list[str], network: bool, as_json: bool = False) -> None:
     """The user said yes to exactly these topics (and, with `network`, to searching for them)."""
     conn = db.connect()
     # no yes to requests: the new ones wait muted, or a yes to something else, before or after this, would send them too
-    new = config.approve(topics, hold=not network)  # (audit S13-2, S13-11)
+    new = config.approve(topics, hold=not network, searched=bool(_allowed(conn)))  # (audit S13-2, S13-11)
     muted = [c.removeprefix(gap.CUSTOM) for c in dict.fromkeys(map(gap.category_id, topics))
              if c not in config.active_interests()]
     if network:

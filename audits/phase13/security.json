@@ -1,0 +1,6 @@
+{
+ "auditor": "security",
+ "loop": 4,
+ "verdict": "PASS",
+ "findings": []
+}
