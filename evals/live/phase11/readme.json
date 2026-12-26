@@ -1,10 +1,10 @@
 {
  "what": "every README command from a clean clone, which also answers for PyPI and GitHub",
- "commit": "508c7a8aa523562dadf69ccaad13f51082d99333",
- "readme": "b0755137b26a878513ec790106bb329a77b37dca",
+ "commit": "0b6476b86e64d46a4567f9fc5dc3c386749655ef",
+ "readme": "7d7ed239fb16124e1fcd15fc4bbe858a0d60cbc0",
  "src": "ea955a5f1922164fbe286afda1f2a95d94ba28c3",
  "passed": true,
- "at": "2026-12-26T06:35:54+00:00",
+ "at": "2026-12-26T07:00:11+00:00",
  "ran": 11,
  "not_run": 3,
  "commands": [
@@ -17,7 +17,7 @@
    "cmd": "uvx skillmatchup@latest find \"extract tables from pdf\" --allow-network",
    "ran": true,
    "exit": 0,
-   "seconds": 65.0
+   "seconds": 13.5
   },
   {
    "cmd": "uv tool install skillmatchup",
@@ -29,7 +29,7 @@
    "cmd": "skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
    "cmd": "mkdir -p ~/.claude/skills/skillmatchup && curl -fsSL -o ~/.claude/skills/skillmatchup/SKILL.md https://raw.githubusercontent.com/ravibobby7143-RS/skillmatchup/main/skills/skillmatchup/SKILL.md",
@@ -51,7 +51,7 @@
    "cmd": "uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup",
    "ran": true,
    "exit": 0,
-   "seconds": 0.6
+   "seconds": 0.5
   },
   {
    "cmd": "uv sync",
