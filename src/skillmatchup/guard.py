@@ -302,7 +302,8 @@ def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
     for name, url, cat, rj, nh in conn.execute("SELECT name, source_url, category, rubric_json, norm_hash FROM "
                                                "candidates WHERE blocked=1 ORDER BY source_url").fetchall():
         about = discovery._by_category(cat, rj)
-        if not set(about) & set(topics) or json.loads(rj or "{}").get("gone"):
+        fits = {t for t, v in about.items() if not v.get("missing_required")}  # one that is not about it is no news
+        if not fits & set(topics) or json.loads(rj or "{}").get("gone"):
             continue
         if f := foreign(discovery.folder_of(name)):
             out.append(Event(
@@ -324,7 +325,8 @@ def provenance_link(url: str) -> str:
 def foreign(folder: Path) -> security.Finding | None:
     """The first instruction in a downloaded skill to install from elsewhere (it is read, never run)."""
     rules = [r for r in security.RULES if r.id == "foreign-install"]
-    return next(iter(security.scan_dir(folder, rules)), None) if folder.is_dir() else None
+    found = security.scan_dir(folder, rules) if folder.is_dir() else []  # it also names programs and archives
+    return next((f for f in found if f.rule == rules[0].id), None)
 
 
 # ---- provenance
