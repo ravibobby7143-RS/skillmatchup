@@ -41,8 +41,8 @@ _PRIVATE = (
     ("web address", re.compile(r"\b(?!file:)[a-z][a-z0-9+.-]*://\S+(?:.*[/\\]\S*)?|\bwww\.\S+", re.I)),
     ("e-mail address", re.compile(r"\S+@\S+")),
     ("network address", re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b\S*|"
-                                   r"(?<!\S)\[?[0-9a-f]*:[0-9a-f]*:[0-9a-f:%.\]/]*\S*|"
-                                   r"(?<!\S)(?=[\d.-]*[a-z])[\w.-]+:\d{2,5}(?!\w)\S*", re.I)),
+                                   r"(?<![\w:])\[?[0-9a-f]*:[0-9a-f]*:[0-9a-f:%.\]/]*\S*|"
+                                   r"(?<![\w.-])(?=[\d._-]*[a-z])[\w.-]+:\d{2,5}(?![^\W_])\S*", re.I)),
     ("web address", re.compile(r"(?<!\S)[(\"']?(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?/\S*", re.I)),
     ("path and what follows it", re.compile(
         rf"(?<![^\s\"'(=:,<\[{{@*])(?:file:|~\w*|\.{{1,2}}|[a-z]:|[$%]{{?\w+[%}}]?)?[/\\]{_REST}", re.I)),
@@ -52,16 +52,20 @@ _PRIVATE = (
 _KIND = (r"(?:(?:an?|the|some|any|new|good|better|best|great|free|agent|claude(?: code)?|ai) )*"
          r"(?:skills?|tools?|agents?|something)")
 # "find me a skill for ..." asks; in "create a skill" the word is what the goal is about
-_FRAME = re.compile(
-    r"^(?:(?:please|can you|could you|i|i'm|we|need|want|would like|is there|are there|do you have|do i have|do "
-    r"you know of|do you know|find|search for|look for|looking for|get|show|give|recommend|suggest|me|us|for|to "
-    r"have) )*"
-    rf"{_KIND}(?: (?:for|with) (?:my agent|claude(?: code)?))?"
-    r"(?:,? (?:for|to|that|which|who|can|could|will|helps?|me|us|lets?|i can|with)\b)+", re.I)
+_ASKS = (r"(?:please|hi|hey|hello|can you|could you|i|i'm|im|i am|we|need|want|would like|i'd like|is there|are there|"
+         r"do you have|do i have|do you know of|do you know|got|find|search for|look for|looking for|get|show|give|"
+         r"recommend|suggest|me|us|for|to have|help|what is|what's|what are|which|where is)")
+_TO = r"(?:my (?:ai )?agent|me|us|claude(?: code)?|cursor|codex)"  # who it is for
+_FRAME = re.compile(rf"^(?:{_ASKS} )*{_KIND}(?: (?:for|with) {_TO})?"
+                    r"(?: (?:do|should|can) (?:i|we) (?:need|use|get|have|install)| (?:are )?related| are there)?"
+                    r"(?:,? (?:for|to|that|which|who|can|could|will|helps?|me|us|lets?|i can|with)\b)+", re.I)
+_OPENING = re.compile(rf"^(?:(?:{_ASKS}|an?|the|some|any|other|top|best|better|good|great|popular|recommended) )+",
+                      re.I)
+_CLOSING = re.compile(rf"\b(skills?|tools?),? (?:for|with|in) {_TO}[\s,;:.!?]*$", re.I)
 # "excel skill" is about excel; the word counts only where a skill is what you want to work on
 _ASKED = re.compile(
     r"(?<!\S)(?:(?:agent|claude(?: code)?|ai) )?(?:skills?|tools?)(?=[\s,;:.!?]*$|[,;:.!?]*\s+"
-    r"(?:for|about|to|that|which|who|with|in|on|using|can|and|or|is|are|please)\b)", re.I)
+    r"(?:for|about|to|that|which|who|with|in|on|using|can|and|or|is|are|please|you)\b)", re.I)
 _OF = r"(?:(?:an?|the|my|our|your|new|own|custom|better|good|agent|claude(?: code)?|ai|existing|installed) )"
 _SUBJECT = re.compile(
     r"(?:^|\b(?:to|and|me|please|i) )(?:"
@@ -69,7 +73,8 @@ _SUBJECT = re.compile(
     r"optimi[sz]|organi[sz]|debug|sync|shar|copy|mov|remov|delet|backup|back up)(?:e|ing|e?s)? "
     rf"{_OF}*(?:skills?|tools?)|"
     rf"(?:design|test|audit|review)(?:ing|s)? (?:{_OF}+(?:skills?|tools?)|skills|tools))\b|"  # not "code review skill"
-    r"\b(?:skills?|tools?) (?:creat|build|writ|mak|develop|evaluat|test|manage|audit|review)\w*", re.I)
+    r"\b(?:skills?|tools?) (?:creat|build|writ|mak|develop|evaluat|test|manage|audit|review)\w*|"
+    r"\b(?:duplicated?|unused|outdated|stale|installed) (?:agent )?skills\b|\bcall(?:s|ing)? tools\b", re.I)
 _CODE = re.compile(r"(?=.*\d)[\w+/=.-]{20,}|(?=\w*[a-z])\w*\d{5,}\w*|.{41,}", re.I)
 
 
@@ -81,15 +86,20 @@ def _ending(m: re.Match[str]) -> str:
 
 def _word(token: str) -> tuple[str, str]:
     """(what is left of a word with a dot or a code in it, what was left out)"""
-    w = token.strip("\"'(),;:!?").rstrip(".")
-    if re.fullmatch(r"\.\w{1,8}", w):  # ".mp4" is a kind of file, not a name
-        return w[1:], ""
-    if not _NAMES.fullmatch(w) and re.search(r"\.(?:[a-z]\w+|7z|3gp)$|^[\w-]{2,}\.[a-z]$", w, re.I):
-        end = w.rsplit(".", 1)[1].lower()
-        if end in _FILES:  # "budget-2026.xlsx" is about xlsx; its name is yours
-            return end, "file name"
-        return "", "file name or web address"
-    return ("", "key or code") if _CODE.fullmatch(w) else (token, "")
+    kind = re.fullmatch(r"\W*\.(\w{1,8})\W*", token)
+    if kind:  # ".mp4" is a kind of file, not a name
+        return kind[1], ""
+    # each part is looked at: neither brackets nor "'s" nor "#top" around an address may hide it
+    for part in re.split(r"[^\w.-]+", token):
+        w = part.rstrip("._-").lstrip("_-")
+        if not _NAMES.fullmatch(w) and re.search(r"\w.*\.(?:[a-z]\w+|7z|3gp)$|^[\w-]{2,}\.[a-z]$", w, re.I):
+            end = w.rsplit(".", 1)[1].lower()
+            if end in _FILES:  # "budget-2026.xlsx" is about xlsx; its name is yours
+                return end, "file name"
+            return "", "file name or web address"
+    if any(_CODE.fullmatch(x.strip(".")) for x in re.split(r"[^\w+/=.-]+", token)):
+        return "", "key or code"
+    return token, ""
 
 
 @dataclass(frozen=True)
@@ -134,8 +144,8 @@ def read_goal(text: str) -> Goal:
     # everything private is out: only now is the wording read, so that no change of a word can hide an address
     rest = _FRAME.sub("", " ".join(w for w, _ in kept if w)).strip()
     rest = re.sub(r"\bto do(?= (?:list|app|item|task)s?\b)", "to-do", rest, flags=re.I)
-    if not _SUBJECT.search(rest):
-        rest = _ASKED.sub(" ", rest)
+    if not _SUBJECT.search(rest) and _ASKED.search(rest):
+        rest = _ASKED.sub(" ", _OPENING.sub("", _CLOSING.sub(r"\1", rest)))
     unsaid = ("IT",) if re.search(r"\bIT\b", rest) and rest != rest.upper() else ()  # no text tells it from "it"
     said_words = tuple(gap.goal_terms(re.sub(r"(?!(?<=\ba)/b\b)[/\\]", " ", rest.lower())))
     terms = said_words[:gap.MOST_WORDS]

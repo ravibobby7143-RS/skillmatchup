@@ -1,0 +1,26 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "Q7-1",
+   "severity": "medium",
+   "criterion": "P15.1",
+   "title": "An address, file name or key in brackets at the end of a sentence is sent, with no 'left out' line",
+   "evidence": "Test world: `find 'scrape the prices of our site (smith-corp.com).' --allow-network` requests https://skills.sh/api/search?q=scrape%20prices%20site%20smith-corp.com and prints no 'left out' line. 'clean up the sheet (smith-budget.xlsx).' sends smith-budget.xlsx, and 'key (sk-proj-ab12cd34ef56gh78ij90).' sends the key. Cause: find._word strips brackets first and the full stop after that, so 'smith-corp.com)' is left and no pattern that needs the end of the word matches. Also sent whole: [smith-corp.com], <smith-corp.com>, {smith-corp.com}, **smith-corp.com**, smith-corp.com's, smith-corp.com#top, smith-corp.com?q=1, and with | or a dash behind it. Not new: 1636e27 does the same, and I missed it in the earlier rounds. LIMITS does not name it.",
+   "fix": "`w = re.sub(r'[^\\w+#]+$', '', token.lstrip('\"\\'(),;:!?[]{}<>*'))` in _word: tried, test_phase15.py stays green, and it fixes everything above except 's, #top, ?q=1, | and the dash. For those look for a host name inside the word, not only at its end (not tried). Add '(smith-corp.com).', '[smith-corp.com]' and 'smith-corp.com's' to test_blanks_and_bare_hosts_do_not_leak."
+  },
+  {
+   "phase": 15,
+   "id": "Q7-2",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "Two rules about the word 'skill' or 'tool' have no test",
+   "evidence": "(1) Take the look-ahead out of find._ASKED, so that the word is dropped anywhere: test_phase15.py stays green; 'tool use evaluation' then searches only for 'evaluation', without saying so, and the current code keeps 'tool'. (2) Take the new verbs sync, share, copy, move, remove, delete, backup out of _SUBJECT: tests stay green; 'copy my skills to a new laptop' then loses 'skills'.",
+   "fix": "Add both goals to test_what_only_asks_is_no_part_of_the_goal."
+  }
+ ]
+}

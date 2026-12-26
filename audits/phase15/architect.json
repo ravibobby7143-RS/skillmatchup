@@ -1,16 +1,16 @@
 {
  "auditor": "architect",
- "loop": 6,
+ "loop": 7,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "A6-1",
+   "id": "A7-1",
    "severity": "medium",
    "criterion": "P15.2/P15.4",
-   "title": "'find me a code review skill' still counts 'skill' as a part of the goal, and the wrong skill is the best match (rest of A5-1)",
-   "evidence": "find._SUBJECT takes a stem of review, design, audit, test, scan, build ... directly before 'skill' or 'tool' for an action ('review my skill'), but there it is the noun of the topic: 'code review skill', 'find me a code review skill', 'what is the best code review skill', 'a good security audit skill', 'best web design skill', 'database design skill', 'find me a design skill', 'API test skill', 'I need a code review tool'. All keep 'skill'/'tool' as a core word. Fake world: a/real/skills/code-review (code review of pull requests; 900 stars) and b/meh/skills/skill-notes ('This skill keeps notes. This skill is a tool; the tool stores notes on code and code review. Review them.'; 1 star). `find \"code review\"`: best match code-review 98.5, skill-notes 69.2. `find \"find me a code review skill\"`: 'Best match of 2 read (75.9/100): b/meh/skills/skill-notes', although code-review has the higher score 85.2; it is second with 'skill MISSING'. 'I need a code review tool': the same, 69.2 before 85.2. The bare word 'skill' or 'tool' is also a search of its own. COMMANDS says that 'skill' in 'an excel skill' does not count. Code review and design are built-in topics of this program and among the most common goals. The tests have only topics that are no verb (excel, pdf, kubernetes).",
-   "fix": "Let the action count only at the start of the goal (after the frame), or when a determiner or 'agent' stands between it and 'skill' ('review my skills', 'create a skill', 'evaluate agent skills'); a noun before it ('code review skill') means the topic. For a first word directly before 'skill' ('design skill', 'test skill') prefer the topic, and keep 'write/create/build skills'. Test the phrases above for the same terms as without 'skill' or 'tool'."
+   "title": "'looking for an excel skill' and 'excel skill for Claude Code' still count the asking words as parts of the goal, and the wrong skill comes first",
+   "evidence": "find._FRAME takes the opening words away only when 'for/that/to ...' follows 'skill' ('looking for a skill for excel' is fine). With the topic before 'skill' only the word 'skill' goes, and the opening or the ending stays as a core word: 'looking for an excel skill' -> looking excel; 'do you have an excel skill?' -> have excel; 'recommend an excel skill' -> recommend excel; 'show me the top excel skills' -> show top excel; 'excel skill for my agent' -> excel agent; 'excel skill for Claude Code' -> excel claude code. I compared 38 topics in 33 ways of asking with the bare topic (1254 pairs): 273 differ. 266 are seven phrasings that fail for every topic (the six above and 'I want a X skill that works offline', where the extra words are a real condition and not an error); the other 7 are single cases. Fake world: a/real/skills/excel-pro (workbooks, formulas, charts, pivot tables; 900 stars) and b/bi/skills/dashboards, written for this test with such everyday words ('Use when the user is looking for a dashboard. Recommend a chart; show the top rows if they have many. Claude Code or another agent can export it to excel.'; 1 star). `find excel` and `find \"find me an excel skill\"`: best match excel-pro 98.5, dashboards 57.9. Each of the six phrases: dashboards (57.9) is first, excel-pro (71.8 to 78.5) second with 'looking', 'have', 'recommend', 'claude, code' ... MISSING, and the headline is 'No good match: the first of 2 covers only part of the goal'. The offered topic is 'looking excel', 'have excel', 'recommend excel'. The same opening words were kept before this commit; I had not tested them.",
+   "fix": "When _ASKED finds 'skill' as a word that only asks, also drop the opening words of _FRAME at the start (with look, looking, have, recommend, show, top) and an ending 'for my agent', 'for Claude', 'for Claude Code'. One table test: topics x ways of asking must give the terms of the bare topic."
   }
  ]
 }

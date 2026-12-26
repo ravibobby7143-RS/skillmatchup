@@ -59,7 +59,10 @@ prompt now states — see loop 2.)
   "skill" too: the word now counts only after "create", "evaluate" and the like.
 - **Audit round 6** (QA PASS, the others FAIL, 2 medium). Dropping the word "tools" before the private parts were taken out split
   `acme-tools.com` and sent it: now everything private goes first and the wording is read after that. "a code review skill" took
-  "review" for what to do with a skill. All reports: `audits/raw/*-phase15-loop*.json`.
+  "review" for what to do with a skill.
+- **Audit round 7** (security and product PASS; architect and QA FAIL, 2 medium). An address in brackets at the end of a sentence,
+  "(acme.com).", was sent: now every part of a word is looked at, whatever stands around it. "looking for an excel skill" and "excel skill for my
+  agent" searched for "looking" and "agent" too: a table of 40 ways of asking and 24 topics is now a test. All reports: `audits/raw/*-phase15-loop*.json`.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 

@@ -212,6 +212,16 @@ def test_blanks_and_bare_hosts_do_not_leak(text: str) -> None:
     assert g.left_out and not [x for x in private if x in sent.split()], sent
 
 
+@pytest.mark.parametrize("secret", ["smith-corp.com", "smith-budget.xlsx", "sk-smith-ab12cd34ef56gh78ij90",
+                                    "smith.tools", "smith-host:8080"])
+@pytest.mark.parametrize("around", ["({}).", "[{}]", "<{}>", "{{{}}}", "**{}**", "_{}_", "{}'s", "{}|", "{}\u2014",
+                                    "{}-", "{}#top", "{}?q=1", "({}),", "see:{}", "site={}", "{}/", "[{}/x]", "{}...",
+                                    "\u00bf{}?", "x|{}|y", "[shop]({})", "'{}'.", "\"{}\")", "{}&a=1", "~{}~", "{};"])
+def test_nothing_around_it_hides_a_private_part(secret: str, around: str) -> None:
+    g = find.read_goal(f"scrape prices {around.format(secret)}")
+    assert g.left_out and "smith" not in " ".join(g.words).lower(), g.words
+
+
 def test_words_that_only_look_private_stay() -> None:
     for text, terms in (("convert .mp4 to .mp3", "convert mp4 mp3"), ("a/b testing", "a/b testing"),
                         ("16:9 video", "16 video"), ("clean up a CSV file", "clean csv file"),
@@ -513,7 +523,10 @@ def test_to_do_is_not_to_do() -> None:
     ("learn how to create skills", "learn create skills"), ("test a skill", "test skill"),
     ("sync skills between machines", "sync skills machines"), ("do you know a skill for SEO", "seo"),
     ("a creative writing skill", "creative writing"), ("excel skills, please", "excel"),
-    ("which tool is best for json", "json"), ("skill for writing skills", "writing skills"),
+    ("which tool is best for json", "json"), ("find duplicate skills", "duplicate skills"),
+    ("AI agents that call tools", "call tools"),
+    ("tool use evaluation", "tool evaluation"), ("copy my skills to a new laptop", "copy skills laptop"),
+    ("skill for writing skills", "writing skills"),
     ("skills about kubernetes", "kubernetes"), ("what is the best skill for excel", "excel"),
     ("skill creator", "skill creator"), ("search tool for Slack", "search slack"),
     ("something that helps me write cover letters", "write cover letters"), ("which skill can help me learn Spanish",
@@ -540,6 +553,29 @@ def test_every_goal_ends_in_a_result(goal: str, net: World, monkeypatch: pytest.
     assert bool(d["topic"]) == bool(d["next"]["watch"])
     _answers(monkeypatch, "y", *([""] if d["results"] else []), *(["n"] if d["topic"] else []))
     _find(capsys, goal)
+
+
+TOPICS = ("excel", "pdf", "code review", "security audit", "web design", "api testing", "kubernetes",
+          "project management", "sql queries", "seo", "meeting notes", "cover letters", "image editing",
+          "data analysis", "creative writing",
+          "time management", "react", "git", "machine learning", "customer support", "r", "c++", "a/b testing",
+          "invoices")
+ASKING = ("{} skill", "{} skills", "{} tool", "an {} skill", "a good {} skill", "the best {} skill", "best {} skills",
+          "find me a {} skill", "find me an {} skill, please", "I need a {} skill", "I'm looking for a {} skill",
+          "looking for an {} skill", "do you have an {} skill?", "do you know a {} skill?", "recommend an {} skill",
+          "show me the top {} skills", "{} skill for my agent", "{} skill for Claude Code", "is there a {} skill?",
+          "can you find a {} skill", "what is the best {} skill", "which {} skill is best", "a skill for {}",
+          "find me a skill for {}", "skills for {}", "skills about {}", "a Claude skill for {}", "a tool for {}",
+          "what is the best skill for {}?", "help me find a skill for {}", "do you know a skill for {}",
+          "I want a skill that can help me with {}", "looking for something for {}", "please find a skill for {}",
+          "is there a skill for Claude Code for {}", "any skills for {}?", "which skills do I need for {}",
+          "got a skill for {}?", "skills related to {}", "which skills are there for {}")
+
+
+@pytest.mark.parametrize("asking", ASKING)
+def test_every_way_of_asking_is_the_same_goal(asking: str) -> None:
+    other = {t: got for t in TOPICS if (got := find.read_goal(asking.format(t)).terms) != find.read_goal(t).terms}
+    assert other == {}
 
 
 def test_asking_for_a_skill_finds_the_same(net: World, capsys: pytest.CaptureFixture[str]) -> None:
