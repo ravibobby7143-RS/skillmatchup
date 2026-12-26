@@ -26,7 +26,8 @@ _FILES = ("js", "json", "ts", "py", "md", "git", "txt", "yml", "yaml", "sh", "zi
 _TRIGGER = re.compile(r"\b(?:npx|pnpx|bunx|pnpm|yarn|bun|npm|skills?|plugin|git|gh|gemini|pip[\d.]*|pipx|uv|uvx|gem|"
                       r"cargo|go|brew|curl|wget|iwr|irm|invoke-webrequest|aria2c)(?![a-z])", re.I)
 _CUT = re.compile(r"&&|\|\||[;|`]|\$\(|<\(|\\[nrt](?![a-z])|\s#\s")
-_TAG = re.compile(r"</?(?:code|pre|kbd|p|li|b|strong|em|span|br|td|tt)(?:\s[^<>]{0,200})?/?>", re.I)
+_TAG = re.compile(r"</?(?:code|pre|kbd|samp|p|div|section|a|li|[uo]l|d[dlt]|h[1-6]|b|i|strong|em|small|span|br|"
+                  r"t[adhrt]|table|button|summary|details)(?:\s[^<>]{0,200})?/?>", re.I)
 _LIST = re.compile(r"[\"']\s*,\s*[\"']|[(\[]\s*[\"']")  # run(["git", "clone", "https://..."])
 _STRIP = "\"'()[]{}<>*,!%"
 _PROSE = frozenset(("then", "and", "or", "see", "open", "visit", "for", "with", "to", "learn", "if", "after", "before",
@@ -84,6 +85,9 @@ def _place(word: str, head: str) -> str | None:
         return f"{m[1].lower()}.{'org' if m[1].lower() in ('bitbucket', 'codeberg') else 'com'}"
     if h is None and head in _BY_NAME and (m := _SCP.fullmatch(word)):
         return m[1].lower()
+    if h is None and head in ("npm", "pnpm", "yarn", "bun", "npx", "bunx") and "@" in word and (
+            m := _SCP.fullmatch(word)):
+        return m[1].lower()
     if h is None and head in ("skills", "plugin", "gh") and (m := _BARE.fullmatch(word)) and (
             m[2] or m[1].rsplit(".", 1)[1].lower() not in _FILES):
         return m[1].lower()
@@ -92,7 +96,8 @@ def _place(word: str, head: str) -> str | None:
 
 def _name(word: str) -> str:
     """The program a word names: `/usr/bin/git`, `git.exe`, `/plugin`."""
-    return "" if "://" in word else word.lower().replace("\\", "/").rsplit("/", 1)[-1].removesuffix(".exe")
+    last = "" if "://" in word else word.lower().replace("\\", "/").rsplit("/", 1)[-1].removesuffix(".exe")
+    return m[1] if (m := re.fullmatch(r"\w+:(\w+)", last)) else last  # `run:git clone ...`
 
 
 def _segment(seg: str) -> Iterator[tuple[str, str]]:

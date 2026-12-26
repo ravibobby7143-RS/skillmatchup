@@ -57,6 +57,9 @@ prompt now states — see loop 2.)
   and named skills that were only counted before. All fixed, with tests.
 - **Audit round 5** (architect PASS, one low finding): with the very same text at two addresses the late warning could call the
   original you have a copy. Fixed.
+- **QA on the same code** (FAIL: two medium, both missing tests, the code was right): a better skill that waits to be read in full is
+  told when it was read, and a blocked skill stays named once when its topic was muted for a while. Both have a test now, and
+  a few more command forms (`<div>git clone ...`, `run:git clone ...`, `npm install git@...`) are read.
 - `scripts/check_readme.py --schedule` runs beside a schedule of your own: its real job gets another name.
 - `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
 
