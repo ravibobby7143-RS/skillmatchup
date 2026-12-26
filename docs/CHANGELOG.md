@@ -55,6 +55,9 @@ prompt now states — see loop 2.)
   source, looked that source up for every candidate, and showed the copy's address without the original's; two rare command
   forms. The architect: `check` was ten times slower with many candidates (medium), and late warnings had no limit per digest
   and named skills that were only counted before. All fixed, with tests.
+- **Audit round 5** (architect PASS, one low finding): with the very same text at two addresses the late warning could call the
+  original you have a copy. Fixed.
+- `scripts/check_readme.py --schedule` runs beside a schedule of your own: its real job gets another name.
 - `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
 
 ## Phase 13: `suggest` and the agent skill (2026-12-25)

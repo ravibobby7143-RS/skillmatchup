@@ -614,8 +614,12 @@ def late(conn: sqlite3.Connection, items: list[Installed]) -> list[Event]:
             rows_.setdefault(same(c), []).append(c)
     copies = {k: cs for k, cs in rows_.items() if all(guard.copied(conn, c, items) for c in cs)}
     # told by 0.1.1, which kept no address: one of several with this text can be the original
-    index = guard.known(c for cs in copies.values() for c in cs)
-    have = {same(c): s for s in items for c in (guard.came_from(conn, s, index) if index else [])}
+    index = guard.known(discovery.usable(conn) if copies else [])
+    urls, have = {c.url for cs in copies.values() for c in cs}, {}  # type: set[str], dict[str, Installed]
+    for s in items if copies else []:
+        mine_ = guard.came_from(conn, s, index)
+        if all(c.url in urls for c in mine_):  # it can as well be the original with the same text (audit A14-16)
+            have |= {same(c): s for c in mine_}
     out = []
     for key, cs in copies.items():
         c, mine = next((x for x in cs if x.category in topics), cs[0]), have.get(key)

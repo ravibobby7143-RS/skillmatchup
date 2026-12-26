@@ -523,6 +523,21 @@ def test_late_copies_come_a_few_at_a_time(missing: World, capsys: pytest.Capture
     assert f"{LATE} have, copy/cat{mine}/" in next(x for x in later if LATE in x)
 
 
+def test_a_late_original_with_the_very_same_text(missing: World, capsys: pytest.CaptureFixture[str], tmp_path: Path,
+                                                 monkeypatch: pytest.MonkeyPatch) -> None:
+    """A14-16: what you have can as well be the original: it is not called a copy."""
+    home = _user(tmp_path, monkeypatch)
+    missing.add("copy/cat", "pdf", _doc(60), stars=900, installs=40)
+    _w("add", "docs")
+    assert "copy/cat" in _run(capsys, "digest")
+    d = home / ".claude" / "skills" / "pdf"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(missing.repos["copy/cat"]["skills/pdf/SKILL.md"], encoding="utf-8")
+    missing.add("big/kit", "pdf", _doc(60), stars=10, installs=90_000)
+    text = "".join(_run(capsys, "digest") for _ in range(3))
+    assert f"{LATE} have" not in text and text.count(f"{LATE} were told about earlier, copy/cat") == 1
+
+
 def test_an_original_you_have_is_no_copy(missing: World, capsys: pytest.CaptureFixture[str], tmp_path: Path,
                                          monkeypatch: pytest.MonkeyPatch) -> None:
     """The same text is at two addresses, and one of them is the original."""
