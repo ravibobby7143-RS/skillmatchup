@@ -143,6 +143,9 @@ GOAL = "goal:"  # a one-time search with `find`: kept apart from the topics you 
 _DO = frozenset("add automatically build change check clean convert create do easily edit extract file files fix "
                 "generate handle improve keep learn make manage open organise organize prepare process quickly read "
                 "run save set show start turn update use work write writing".split())
+_FILL = frozenset("them they their into onto out via per all don does not no yes want wants wanted needs "
+                  "needed using used able every each which while over from but there here these those "
+                  "thing things then than".split())
 _STOP = frozenset("a an and or the for of in on to with my me i skill skills agent agents claude better best new find "
                   "tool tools help that this from by using use about how do does did what which when where why who can "
                   "could should would will want need needs please make get is are be it its we us our you your me some "
@@ -180,11 +183,55 @@ def label(cid: str) -> str:
 
 def core(terms: list[str]) -> list[str]:
     """The words that say what a goal is about: "extract tables from pdf" is about tables and pdf."""
-    return [w for w in terms if w not in _DO] or terms
+    return [w for w in terms if stem(w) not in _DO_STEMS] or terms
 
 
 def pattern(word: str) -> str:
     return r"(?<!\w)" + re.escape(word[:-1] if len(word) > 4 and word.endswith("s") else word)
+
+
+MOST_WORDS = 10  # of a goal
+_ENDINGS = r"(?:(?:i[sz])?(?:e[srd]?|ing|ers|able)|s|y|ies|ied|ions?|ors?|at(?:e[sd]?|ing|ions?|ors?)|ments?)?"
+
+
+def goal_terms(text: str) -> list[str]:
+    """Every word of a goal that says something, also "R" and "C"; the caller tells when there are too many."""
+    out = []
+    for w in re.findall(r"[\w+#.-]+", re.sub(r"['\u2019](?:s|t|re|ve|ll|d|m)\b", "", text.lower())):
+        w = w.strip(".-")
+        if (len(w) > 1 or w in ("c", "r", "x")) and w not in _STOP and w not in _FILL and w not in out:
+            out.append(w)
+    return out
+
+
+def stem(word: str) -> str:
+    """What the forms of an English word share: extract, extracts, extracting, extraction, extractor."""
+    w = word.lower()
+    if not (w.isascii() and w.isalpha()) or len(w) < 4 or w == "news":
+        return w
+    for end in ("ations", "ation", "ators", "ator", "izing", "ising", "izes", "ises", "ized", "ised", "ize", "ise",
+                "ments", "ment", "ions", "ion", "ings", "ing", "ies", "ied", "ors", "or", "ers", "er", "ed", "es", "s",
+                "e", "y"):
+        rest = w[:-len(end)]
+        if w.endswith(end) and len(rest) >= (4 if end not in ("s", "ing", "ings", "ed", "es", "e") else 3) \
+                and (end == "s" or re.search("[aeiouy]", rest)) and not w.endswith(("ss", "us", "is")):
+            double = end in ("ing", "ings", "ed", "er", "ers") and rest[-1] == rest[-2] and rest[-1] not in "aeiouls"
+            return rest[:-1] if double else rest
+    return w
+
+
+def goal_pattern(word: str) -> str:
+    """The word of a goal in any of its forms, as a whole word: "go" is not in "good", "pdfs" is "pdf"."""
+    if not word.isascii():  # no blanks between words in every language
+        return re.escape(word)
+    s, ends = stem(word), "s?"
+    if word.isalpha() and len(s) > 2:
+        twice = f"{s[-1]}(?:ing|ed|ers?)"  # plan, planning
+        ends = f"(?:s|{twice})?" if s == word and len(s) == 3 else f"(?:{twice}|{_ENDINGS})"  # "car" is not "care"
+    return rf"(?<![^\W\d_]){re.escape(s)}{ends}(?![^\W\d_]|[+#])"
+
+
+_DO_STEMS = frozenset(map(stem, _DO))
 
 
 def category(cid: str) -> Category:
@@ -193,10 +240,10 @@ def category(cid: str) -> Category:
     if cid in CATEGORIES:
         return CATEGORIES[cid]
     if cid.startswith(GOAL):
-        terms = _terms(cid.removeprefix(GOAL))
+        terms = goal_terms(cid.removeprefix(GOAL))
         about = core(terms)
-        return Category(cid, (" ".join(terms),), tuple(pattern(w) for w in about),
-                        tuple(Capability(w, w in about, (pattern(w),)) for w in terms))
+        return Category(cid, (" ".join(terms),), tuple(goal_pattern(w) for w in about),
+                        tuple(Capability(w, w in about, (goal_pattern(w),)) for w in terms))
     if not cid.startswith(CUSTOM):
         raise KeyError(cid)
     text = category_id(cid).removeprefix(CUSTOM)

@@ -117,7 +117,7 @@ skillmatchup plan --report "$HOME/.skillmatchup/runs/mine/report.json" --candida
 
 Say what the skill should do. `find` shows the exact words it would send, and searches after `--allow-network` or your yes at
 the terminal. That yes counts for this one search. Web and e-mail addresses, paths, file names and long numbers in your goal
-are left out; names of people or firms cannot be recognised, so look at the words.
+are left out, and what follows a path with blanks in it; up to 10 words of a goal are used. Names of people or firms cannot be recognised, so look at the words.
 
 - **Order:** 40 points for the goal and 60 for the [rubric](RUBRIC.md). Skills that cover every part of the goal come first;
   one with a WARNING about its origin comes last; a blocked one is only named. Stars and installs are at most 8 of 100 points.

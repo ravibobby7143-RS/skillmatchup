@@ -148,8 +148,8 @@ the user named the skill and said yes. First agree on what should happen:
 - **Compare first** with `eval run`: it sends both skills in full to Anthropic and uses the user's plan or credits, by
   default 40 Claude runs. Say that and get a separate yes.
 
-Then one at a time, with the folder, link and commit from `digest` or `watch list`. If neither names a folder, the topic is
-not on the watchlist: offer step 4 for it first.
+Then one at a time, with the folder, link and commit from `find --pick`, `digest` or `watch list`. If none of them names a
+folder, run step 1 for it first, or offer step 4.
 
 1. `skillmatchup scan <folder>`: advisory. Show the findings; a clean scan is no proof.
 2. Show the user the list of files and what the skill does; read its scripts. Ask: "Do you approve exactly these files?"

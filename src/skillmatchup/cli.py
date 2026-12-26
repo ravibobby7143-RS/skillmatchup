@@ -493,6 +493,8 @@ def cmd_find(a: argparse.Namespace) -> int:
     words = ", ".join(f'"{safe(w)}"' for w in g.words)
     if g.left_out:
         print(f"left out of the search, never sent: {', '.join(g.left_out)}", file=sys.stderr)
+    if g.ignored:
+        print(f"too many words: not searched and not compared: {', '.join(map(safe, g.ignored))}", file=sys.stderr)
     if not a.offline:
         print(f"this search sends these words to skills.sh and GitHub's search: {words}\nthen it asks GitHub for the "
               "public repositories that were found. Nothing about your skills is sent, and this yes is for this search "

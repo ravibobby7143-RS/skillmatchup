@@ -227,6 +227,8 @@ def install_steps(c: discovery.Stored, reason: str = "first skill for this topic
             f"--target-root {_q(str(root))} --name={_q(name)}",
             f"{sr} apply <plan-id> --accept-manual-override", f"{sr} rollback <plan-id>"]
     first = f"first get the whole skill into a NEW folder ({clone_hint(c.url)}); " if why else ""
+    if why and c.commit:  # what the default branch holds when you clone it can be newer
+        first += f"for the version that was read here, `git checkout {c.commit}` in it and pin with that commit; "
     return cmds, (taken + first + "scan is advisory; trust add shows every file and pins it; plan is a dry-run; apply "
                   "copies it into your skills folder; rollback removes it again. No eval has shown that it is good")
 
@@ -391,7 +393,7 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
                 cats = discovery.topics_of([s]) or [r for (r,) in conn.execute(
                     "SELECT category FROM candidates WHERE source_url=? ORDER BY category", (hit[0],))][:1]
                 if mine:  # the category of the fetched upstream when the name matches none (audit P7-R-1)
-                    cat = f" --category {_q(cats[0])}" if cats else " --category <category>"
+                    cat = f" --category {_q(gap.label(cats[0]))}" if cats else " --category <category>"
                     cmds = [f"{sr} trust add <new folder> --source {_q(hit[0])} --commit <40-hex sha>",
                             f"{sr} plan --manual-decision REPLACE --reason 'upstream update' --url {_q(hit[0])}{cat} "
                             f"--candidate <new folder> --current {_q(str(s.path))} "

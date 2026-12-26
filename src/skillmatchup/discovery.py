@@ -476,8 +476,33 @@ def topics() -> dict[str, dict[str, float]]:
     try:
         d = json.loads(_topics_file().read_text(encoding="utf-8"))
         return {str(k): {str(a): float(b) for a, b in v.items()} for k, v in d.items()}
-    except (OSError, ValueError, TypeError, AttributeError):
+    except (OSError, ValueError, TypeError, AttributeError, RecursionError):
         return {}
+
+
+def forget_goals(conn: sqlite3.Connection, keep: int) -> None:
+    """Only the last goals of `find` are remembered; what was read stays as any other skill that was read."""
+    from . import guard
+    known = [k for k in topics() if k.startswith(gap.GOAL)]
+    old = set(known[:-keep])
+    if not old:
+        return
+    for name in ("hits.json", "tried.json", "topics.json"):
+        try:
+            d = json.loads((db.home() / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError, RecursionError):
+            continue
+        if isinstance(d, dict):
+            db.write_atomic(db.home() / name, json.dumps({k: v for k, v in d.items() if k not in old}))
+    guard.forget(old)
+    for url, rj in conn.execute("SELECT source_url, rubric_json FROM candidates WHERE instr(rubric_json, ?) > 0",
+                                (f'"{gap.GOAL}',)).fetchall():
+        r = json.loads(rj)
+        by = r.get("by_category") or {}
+        if old & set(by):
+            r["by_category"] = {k: v for k, v in by.items() if k not in old} or {gap.GOAL: {"missing_required": []}}
+            conn.execute("UPDATE candidates SET rubric_json=? WHERE source_url=?", (json.dumps(r), url))
+    conn.commit()
 
 
 def note_topic(category: str, **values: float) -> None:
@@ -647,7 +672,7 @@ def _tried_all() -> dict[str, dict[str, float]]:
         d = json.loads((db.home() / "tried.json").read_text(encoding="utf-8"))
         return {str(k): {str(h): t for h, t in v.items() if isinstance(t, int | float)} for k, v in d.items()
                 if isinstance(v, dict)} if isinstance(d, dict) else {}
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return {}
 
 
@@ -938,7 +963,7 @@ def _state(name: str) -> dict[str, dict[str, list[str]]]:
     try:
         d = json.loads((db.home() / name).read_text(encoding="utf-8"))
         return {str(k): {str(r): [str(h) for h in hs] for r, hs in v.items()} for k, v in d.items()}
-    except (OSError, ValueError, TypeError, AttributeError):
+    except (OSError, ValueError, TypeError, AttributeError, RecursionError):
         return {}
 
 
@@ -946,7 +971,7 @@ def _moves() -> dict[str, str]:
     try:
         d = json.loads((db.home() / "moved.json").read_text(encoding="utf-8"))
         return {str(k): str(v) for k, v in d.items()} if isinstance(d, dict) else {}
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return {}
 
 
@@ -1073,6 +1098,11 @@ def _ref(known: dict[str, Any], repo: str) -> str:
     return b if re.fullmatch(r"[A-Za-z0-9._-]+", b) else "HEAD"
 
 
+def _same_version(old: dict[str, Any], c: Candidate) -> bool:
+    return bool(c.commit) and old.get("commit") == c.commit and old.get("files") == [c.files_read, c.files_total] and (
+        old.get("flagged") or []) == c.flagged and not old.get("gone")
+
+
 def store(conn: sqlite3.Connection, category: str, cands: list[Candidate], *, searched: bool = True) -> None:
     """One row per skill. What depends on the topic (capabilities, the comparison with yours) is kept per category
     in rubric_json.by_category (audit A9-A-3). A partly read copy never clears an earlier BLOCKED (audit A9-A-1)."""
@@ -1109,6 +1139,11 @@ def store(conn: sqlite3.Connection, category: str, cands: list[Candidate], *, se
                         "missing_required": gap.loses(c.gap_rows)}
         if searched:
             by[category].pop("unsearched", None)
+        if category.startswith(gap.GOAL) and old and old[2] == nh and _same_version(before, c) and any(
+                not k.startswith(gap.GOAL) for k in by):  # its score belongs to the topic you watch: another pool
+            conn.execute("UPDATE candidates SET rubric_json=? WHERE source_url=?",
+                         (json.dumps({**before, "by_category": by}), c.url))
+            continue
         conn.execute("""INSERT INTO candidates(category, name, source_url, raw_url, stars, installs, pushed_at, license,
                         content_hash, norm_hash, fetched_at, rubric_json, static_score, blocked)
                         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -1138,7 +1173,7 @@ def _folders() -> dict[str, dict[str, Any]]:
     try:
         d = json.loads((db.home() / "folders.json").read_text(encoding="utf-8"))
         return d if isinstance(d, dict) else {}
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return {}
 
 

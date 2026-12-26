@@ -29,8 +29,8 @@ Read this before you rely on SkillMatchup.
   that only repeats the right words scores higher than it should. Use the words such a skill would use, in English.
 - **`find` reads the first hits, not all.** It reads 10 unless you say more (`--limit`), those with the most words of your goal
   in their name first. "Best match" means of what was read.
-- **`find` cannot recognise names** of people, firms or projects in your goal. It leaves out addresses, paths, file names and
-  long numbers and shows the words before it sends them; after `--allow-network` it does not ask again.
+- **`find` cannot recognise names** of people, firms or projects in your goal. It leaves out addresses (also
+  `monday.com`), paths, file names and long numbers and shows the words before it sends them; after `--allow-network` it does not ask again.
 - **`suggest` knows a fixed list of topics** and reads three kinds of package lists. A field of work it does not know is not
   proposed; add it in your own words. A skill counts for a technology when its name or description mentions it.
 - **The agent skill relies on your agent** to follow its instructions. It was tried with Claude Code only

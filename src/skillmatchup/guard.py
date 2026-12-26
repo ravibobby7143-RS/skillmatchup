@@ -76,14 +76,11 @@ def note_listing(topic: str, hits: Iterable[tuple[str, str, int | None]]) -> Non
     _save(d)
 
 
-def forget_goals(keep: int) -> None:
-    """The listings of one-time searches (`find`) do not pile up."""
-    from . import gap
+def forget(topics: set[str]) -> None:
+    """The listings of old one-time searches (`find`) do not pile up."""
     d = _load()
-    old = [t for t in d["listed"] if t.startswith(gap.GOAL)][:-keep]
-    if old:
-        d["listed"] = {t: v for t, v in d["listed"].items() if t not in old}
-        _save(d)
+    d["listed"] = {t: v for t, v in d["listed"].items() if t not in topics}
+    _save(d)
 
 
 def note_repo(repo: str, there: bool) -> None:
