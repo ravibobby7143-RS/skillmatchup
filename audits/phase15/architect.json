@@ -1,25 +1,34 @@
 {
  "auditor": "architect",
- "loop": 4,
+ "loop": 5,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "A4-1",
+   "id": "A5-1",
    "severity": "medium",
-   "criterion": "P15.6",
-   "title": "'change management' and 'file management' are offered as the topic 'management' (A3-2 fixed for 'machine learning', still there, and partly new, for other goals)",
-   "evidence": "gap.core drops a word that is itself in _DO at any place, and now keeps the other forms after the first word. When the first word is the noun, it is lost and the general word stays: change management, file management -> topic 'management'; file manager -> 'manager'; file conversion -> 'conversion'; process automation, build automation -> 'automation'; work planning -> 'planning'; learning management system -> 'management system'; running coach -> 'coach'; writing assistant -> 'assistant'. Before this commit (2528c23) 'change management' gave the topic 'change management'. Fake world with a/cm/skills/change-management and b/pw/skills/password-management (more stars): `find \"change management\"` at a terminal asks 'Watch \"management\" as a topic, to hear about new ones?'; after yes the watchlist is custom:management, and after `discover management --yes`, `digest --peek` says 'best management skill found: b/pw/skills/password-management (static 58.5/60, topic fit 10/10)'. The same for 'file management'. The search is hit too: the second search word is 'management', and password-management gets goal fit 30/40 for 'change management'. The new test has only goals whose first word is not in _DO.",
-   "fix": "Drop a leading action word only when at least two other words of the core stay, and never when the goal has two words of which the second is a form of an action, a role or another general noun; simplest for the topic: use the whole goal when it has two words, unless the first is a plain verb followed by its object (create slides). Take file, files, change, process, work, build out of the rule when the next word is a noun form such as management, manager, automation, conversion. Test change management, file management, process automation, running coach, create slides."
+   "criterion": "P15.2/P15.4",
+   "title": "'find me an excel skill' counts 'skill' as a part of the goal, and the wrong skill becomes the best match",
+   "evidence": "This commit takes 'skill', 'tool' and 'agent' out of the ignored words (gap._SUBJECTS) and drops them only when find._FRAME matches, which needs the topic AFTER the word ('a skill for X'). With the topic before it, or another opening, the word stays, and as a core word with full weight: 'excel skill', 'find me an excel skill', 'best excel skill', 'a good pdf skill', 'kubernetes skills', 'skills about kubernetes', 'which skill can edit videos', 'what is the best skill for excel', 'I want to find a skill for excel', 'help me find a skill for excel'. Fake world: a/real/skills/excel-pro (Excel workbooks, formulas, charts; 900 stars) and b/meh/skills/skill-notes ('This skill keeps notes. This skill can also export the notes to excel. Not an excel editor.'; 1 star). `find excel`: best match excel-pro 98.5, skill-notes 69.4. `find \"find me an excel skill\"` and `find \"excel skill\"`: 'Best match of 2 read (79.4/100): b/meh/skills/skill-notes'; excel-pro is second with 78.5 and 'skill MISSING'. The bare word 'skill' is also sent as a search of its own, which spends hits of the limit on skills about anything, and the offered topic is 'excel skill', which a good Excel skill without that word never meets. Up to 7b010db the word was ignored. This is a common way to type a goal, and P15.8 and the README use 'find me a skill ...'.",
+   "fix": "Drop skill/skills (and 'agent skill') by default and keep them only where they are the object of an action or a subject: after create, write, build, make, evaluate, test, review, manage, install, or before creator, authoring, development. At least extend _FRAME with a trailing 'X skill(s)', 'skills about X', 'which/what (is the best) skill', 'help me find', 'I want to find'. Test these phrases for equal terms with 'excel'."
   },
   {
    "phase": 15,
-   "id": "A4-2",
+   "id": "A5-2",
    "severity": "low",
    "criterion": "P15.6",
-   "title": "The offered topic can exclude the best match itself: 'pdf table extraction'",
-   "evidence": "Now that 'extraction' stays in the core, the topic is 'pdf table extraction', and a watched topic needs every word, in singular or plural only. Fake world: a/one/skills/pdf-tables ('Extract tables from a pdf ...'). `find \"pdf table extraction\"`: 'Best match of 1 read (86.4/100)', extraction COVERED. After `watch add 'pdf table extraction'` and `discover 'pdf table extraction' --yes` there is no usable candidate for the topic, so the digest stays silent about this skill and others like it. At 2528c23 the topic was 'pdf table'. Low, because `watch add` prints that a skill must mention all of these words.",
-   "fix": "Leave words with a verb family (extraction, editing, conversion) out of Goal.topic when two other core words remain, or say at the offer that the skill must use exactly these words."
+   "title": "For the goal 'running' the offered topic is 'run'",
+   "evidence": "gap.plain turns the first word of the topic into its plain verb, also when it is the only word or the noun: read_goal('running').topic = 'run', 'running coach' -> 'run coach', 'training plans' -> 'train plans'. A watched topic counts every word that starts with its words, so the topic 'run' fits nearly every SKILL.md; round 3 took care that 'running' does not match 'run'. The user sees the topic and confirms it.",
+   "fix": "Use plain() only when another core word follows and the first word is an action, not for a goal of one word."
+  },
+  {
+   "phase": 15,
+   "id": "A5-3",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "Rest of A4-2: the topic 'pdf table extraction' still excludes the best match of the same goal",
+   "evidence": "read_goal('pdf table extraction').topic is unchanged. In round 4 `watch add` and `discover` with this topic left no usable candidate, although find called pdf-tables ('Extract tables from a pdf') the best match with extraction COVERED. Terms and pattern code for this case are the same now.",
+   "fix": "Leave a noun of a verb family out of the topic when two other core words remain, or document it in LIMITS."
   }
  ]
 }

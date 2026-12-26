@@ -1,0 +1,26 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase15": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "Q5-1",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "For a goal of one word in -ing the offered topic is the bare verb, which many skills say",
+   "evidence": "gap.plain turns the goals 'running', 'training', 'planning' and 'building' into the topics 'run', 'train', 'plan' and 'build'. Test world: a/coach (a running coach) and b/cron ('Run a job at night. Run it again. ...'). `find running --allow-network` prints `watch add run`; `discover run --yes` accepts both skills and has b/cron first, while the topic 'running' accepts only a/coach. This is the effect that round 3 removed for topics typed by the user. Low: with a second word it does not happen ('run shoes' accepts only a/coach), and the user sees the topic's name before the yes and can add 'running' instead.",
+   "fix": "Use plain() only when the topic has more than one word: `len(self.core) > 1`. Assert the topic of 'running'."
+  },
+  {
+   "phase": 15,
+   "id": "Q5-2",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "No test notices when plain() cuts words it does not know",
+   "evidence": "In gap.plain remove `and (b in _DO or wordforms.known(b))`: test_phase15.py stays green. 'translating' then gives the topic 'translat', and 'listing products' gives 'list products'; the current code keeps 'translating' and 'listing products'.",
+   "fix": "Add ('listing products', 'listing products') to test_the_topic_is_what_the_goal_is_about."
+  }
+ ]
+}

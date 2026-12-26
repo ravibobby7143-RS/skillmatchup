@@ -503,9 +503,33 @@ def test_to_do_is_not_to_do() -> None:
     ("I need a better Claude skill that can review code", "review code"), ("a tool to merge pdfs", "merge pdfs"),
     ("build an agent with the Claude API", "build agent claude api"), ("manage my to do list", "manage to-do list"),
     ("Is there a skill for my agent for docker", "docker"), ("evaluate agent skills", "evaluate agent skills"),
+    ("excel skill", "excel"), ("find me an excel skill", "excel"), ("a good pdf skill", "pdf"),
+    ("skills about kubernetes", "kubernetes"), ("what is the best skill for excel", "excel"),
+    ("skill creator", "skill creator"), ("search tool for Slack", "search slack"),
+    ("something that helps me write cover letters", "write cover letters"), ("which skill can help me learn Spanish",
+                                                                              "learn spanish"),
+    ("help me find a skill for excel", "excel"), ("write my own skills", "write skills"),
+    ("find an agent for docker", "docker"),
+    ("check my installed skills", "check installed skills"), ("a skill to test APIs", "test apis"),
     ("find a skill for Claude Code that writes tests", "writes tests"), ("find duplicates", "duplicates")])
 def test_what_only_asks_is_no_part_of_the_goal(goal: str, terms: str) -> None:
     assert " ".join(find.read_goal(goal).terms) == terms
+
+
+@pytest.mark.parametrize("goal", ["create a new skill", "find me a skill for creating skills", "build an agent",
+                                  "write a tool", "use Claude", "R", "plan b", "IT", "set up", "a/b", "C++"])
+def test_every_goal_ends_in_a_result(goal: str, net: World, monkeypatch: pytest.MonkeyPatch,
+                                     capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/one", "skill-creator", "Create a skill or an agent. Write a tool for Claude. Create skills.\n")
+    if goal == "IT":
+        assert "no word to search for" in _find(capsys, goal, "--allow-network", rc=2)
+        return
+    out = _find(capsys, goal, "--allow-network")
+    assert "SkillMatchup find:" in out and "watch add ''" not in out
+    d = _json(capsys, goal)
+    assert bool(d["topic"]) == bool(d["next"]["watch"])
+    _answers(monkeypatch, "y", *([""] if d["results"] else []), *(["n"] if d["topic"] else []))
+    _find(capsys, goal)
 
 
 def test_it_support_says_what_it_does_not_search() -> None:
@@ -517,7 +541,8 @@ def test_it_support_says_what_it_does_not_search() -> None:
     ("password manager", "password manager"), ("extracting tables from PDFs", "tables pdf"),
     ("clean up a CSV file", "csv"), ("change management", "change management"),
     ("file conversion", "file conversion"), ("process automation", "process automation"),
-    ("running coach", "run coach"),
+    ("running coach", "run coach"), ("running", "running"),
+    ("translating menus", "translating menu"),
     ("reviewing contracts", "review contracts"), ("sales process", "sales process"), ("change log", "change log"),
     ("open source licenses", "open source licenses"), ("the best way to write docs", "doc"),
     ("making slides", "slides"),

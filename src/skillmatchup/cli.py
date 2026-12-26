@@ -505,16 +505,17 @@ def cmd_find(a: argparse.Namespace) -> int:
             return 3
     with netguard.once(*(() if a.offline else ("skills.sh", "github"))):
         d = find.search(conn, g, items, offline=a.offline, limit=a.limit)
+    offer = d["topic"] and not d["watched"]
     watch_it = f"{_P()} watch add {shlex.quote(d['topic'])}"
     if a.json:
         print(json.dumps({**d, "next": {"pick": f"{_P()} find --pick <number>",
-                                        "watch": None if d["watched"] else watch_it}}, indent=1, default=str))
+                                        "watch": watch_it if offer else None}}, indent=1, default=str))
         return 0
     print(find.text(d, a.top))
     if not talk:
         if d["results"]:
             print(f"nothing was installed. To take one: `{_P()} find --pick <number>` prints its steps")
-        if not d["watched"]:
+        if offer:
             print(f"to hear about new ones: `{watch_it}`")
         return 0
     rc = 0
@@ -533,7 +534,7 @@ def cmd_find(a: argparse.Namespace) -> int:
         except ValueError as e:
             print(f"error: {_esc(e)}; nothing installed", file=sys.stderr)
             rc = 2
-    if not d["watched"] and _ask(f"Watch \"{safe(d['topic'])}\" as a topic, to hear about new ones? [y/N] "):
+    if offer and _ask(f"Watch \"{safe(d['topic'])}\" as a topic, to hear about new ones? [y/N] "):
         cmd_watch(argparse.Namespace(action="add", text=[d["topic"]], days=None, allow_network=False, json=False))
     return rc
 

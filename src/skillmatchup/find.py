@@ -49,12 +49,20 @@ _PRIVATE = (
     ("path", re.compile(rf"(?<!\S)(?!(?:{_KINDS})(?:/(?:{_KINDS}))+[,;:.!?)]*(?:\s|$))\S+[/\\]\S+[/\\]\S*", re.I)),
     ("long number", re.compile(r"(?<!\w)(?:[a-z]{2}(?=\d\d ?\d{4}))?[+(]{0,2}\d(?:[ ().,/-]{0,3}\d){4,}(?!\w)", re.I)),
 )
-_KIND = r"(?:(?:an?|the|some|any|new|good|better|best|great|free|agent|claude(?: code)?|ai) )*(?:skills?|tools?)"
+_KIND = (r"(?:(?:an?|the|some|any|new|good|better|best|great|free|agent|claude(?: code)?|ai) )*"
+         r"(?:skills?|tools?|agents?|something)")
 # "find me a skill for ..." asks; in "create a skill" the word is what the goal is about
-_FRAME = re.compile(rf"^(?:(?:please|can you|could you|i|i'm|we|need|want|would like|is there|are there|do you have|"
-                    rf"find|search|look|looking|get|show|give|recommend|suggest|me|us|for|to have) )*{_KIND}"
+_FRAME = re.compile(rf"^(?:(?:please|can you|could you|i|i'm|we|need|want|would like|is there|are there|do you have|find|"
+                    rf"search for|look for|looking for|get|show|give|recommend|suggest|me|us|for|to have) )*{_KIND}"
                     rf"(?: (?:for|with) (?:my agent|claude(?: code)?))?(?:,? (?:for|to|that|which|who|can|could|will|"
                     rf"helps?|me|us|lets?|i can|with)\b)+", re.I)
+# "excel skill" is about excel; the word counts only where a skill is what you want to work on
+_ASKED = re.compile(r"\b(?:(?:agent|claude(?: code)?|ai) )?(?:skills?|tools?)\b", re.I)
+_SUBJECT = re.compile(
+    r"\b(?:creat|build|writ|mak|design|develop|author|evaluat|test|improv|audit|compar|manag|review|updat|install|publish|"
+    r"packag|scan|check|optimi[sz]|organi[sz]|debug)(?:e|ing|e?s)? (?:(?:an?|the|my|our|your|new|own|custom|better|"
+    r"good|agent|claude(?: code)?|ai|existing|installed) )*(?:skills?|tools?)\b|"
+    r"\b(?:skills?|tools?) (?:creat|build|writ|mak|develop|evaluat|test|manage|audit|review)\w*", re.I)
 _CODE = re.compile(r"(?=.*\d)[\w+/=.-]{20,}|(?=\w*[a-z])\w*\d{5,}\w*|.{41,}", re.I)
 
 
@@ -92,9 +100,10 @@ class Goal:
 
     @property
     def topic(self) -> str:
-        """What to watch: few words, because a watched skill has to mention all of them."""
-        words = [w if i else gap.plain(w) for i, w in enumerate(self.core[:3])]
+        """What to watch: few words, because a watched skill has to mention all of them. "" when none is left."""
+        words = [gap.plain(w) if not i and len(self.core) > 1 else w for i, w in enumerate(self.core[:3])]
         words = [w[:-1] if re.fullmatch(r"[a-z]{2}[a-rt-z]s", w) and w != "news" else w for w in words]
+        words = [w for w in words if gap._terms(w)]  # "skill" and "R" are too common to watch
         return " ".join(words if len(" ".join(words)) <= 80 else words[:1])
 
     @property
@@ -114,6 +123,8 @@ def read_goal(text: str) -> Goal:
         rest, n = pattern.subn(_ending, rest)
         left += [kind] if n else []
     rest = re.sub(r"\bto do(?= (?:list|app|item|task)s?\b)", "to-do", _FRAME.sub("", rest.strip()), flags=re.I)
+    if not _SUBJECT.search(rest):
+        rest = _ASKED.sub(" ", rest)
     unsaid = ("IT",) if re.search(r"\bIT\b", rest) and rest != rest.upper() else ()  # no text tells it from "it"
     kept = [_word(x) for x in rest.split()]
     left += [x for _, x in kept if x]
@@ -281,7 +292,7 @@ def search(conn: sqlite3.Connection, goal: Goal, items: list[Installed], *, offl
         "unread": st.waiting, "errors": dict(st.errors), "not_fetched": {
             k: v for k, v in st.not_fetched.items() if "/".join(k.lower().split("/")[:2]) not in gone},
         "resume_at": st.resume_at, "topic": goal.topic,
-        "watched": gap.category_id(goal.topic) in config.interests()}
+        "watched": bool(goal.topic) and gap.category_id(goal.topic) in config.interests()}
     db.write_atomic(_file(), json.dumps(to_pick(goal, rows)))
     discovery.forget_goals(conn, KEEP_GOALS)
     return out

@@ -147,7 +147,7 @@ _DO = frozenset("add automatically build change check clean convert create do ea
                 "run save set setup show start turn update use work write writing".split())
 _FILL = frozenset("them they their into onto out via per all don does not no yes want wants wanted needs "
                   "needed using used able every each which while over from but there here these those "
-                  "way ways thing things then than up down off over again only etc "
+                  "own helps helping way ways thing things then than up down off over again only etc "
                   "against between without within during before after through across under above around among "
                   "toward towards along behind below near since until upon".split())
 _STOP = frozenset("a an and or the for of in on to with my me i skill skills agent agents claude better best new find "
