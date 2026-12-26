@@ -1,6 +1,8 @@
 # Changelog
 
 ## Criteria changes
+Phase 14 (2026-12-26): a new frozen section "Phase 14 — four fixes from the first real use (0.1.2)" (P14.1–P14.9) was appended to ACCEPTANCE.md before any phase-14 code. It supersedes the phase-13 auditor verdicts (G0.8 = four phase-14 auditors) and the phase-10 rule that a better skill among the older search hits is never announced (P14.6); every phase 1–13 machine check must still pass (P14.8). Earlier sections are unchanged.
+
 Phase 13 (2026-12-25): a new frozen section "Phase 13 — `suggest` and the agent skill" (P13.1–P13.9) was appended to ACCEPTANCE.md before any phase-13 code. It supersedes the phase-12 auditor verdicts (G0.8 = four phase-13 auditors); every phase 1–12 machine check must still pass (P13.8). In P11.4 the commands that install the agent skill from the internet are recorded as not run there, with the reason; `scripts/prove_skill.py` runs the installer. Earlier sections are unchanged.
 
 Phase 12 (2026-12-23): a new frozen section "Phase 12 — new name and first public release" (P12.1–P12.6) was appended to ACCEPTANCE.md before any phase-12 code. The owner chose the name `skillmatchup` and asked for the first public release. It supersedes the phase-11 auditor verdicts (G0.8 = four phase-12 auditors) and replaces "not renamed" in P8.5 and "license status not decided" in P11.2. The former name, SkillRadar, was then replaced in the text of the earlier sections too; nothing else in them changed.

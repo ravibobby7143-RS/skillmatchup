@@ -301,3 +301,32 @@ phase-13 auditors. P11.4 is recorded again: the README now starts with the skill
 - P13.8 Phase 1-12 machine checks still pass; G0.1-G0.7 pass with `gate --online`; four phase-13 auditors PASS.
 - P13.9 After publishing (observed, reported to the owner): CI green, release v0.1.1, PyPI 0.1.1 installs with uv and pipx,
   and the skill installs from the public repository.
+
+## Phase 14 — four fixes from the first real use (0.1.2)
+
+Frozen 2026-12-26 before any phase-14 code. Found while the owner used 0.1.1 (docs/BACKLOG.md); the owner asked for a
+patch release and for PyPI. G0.8 = four fresh phase-14 auditors. P14.6 replaces the rule of P10 that a better skill among
+the older search hits is never announced. Everything else is unchanged.
+
+- P14.1 A folder `.trash` is no place for installed skills: what lies in it is not counted, compared, proposed from,
+  scanned or reported, and nothing in it is touched. The same skill outside it is still found. The first digest after the
+  update announces nothing because of this.
+- P14.2 "test" in a name counts as coding only in the context of software: `sox-testing` is finance work, while
+  `test-driven-development`, `testing-strategy`, `systematic-debugging` and `clerk-testing` are coding. Names written with
+  underscores or in camelCase are matched word by word. `suggest`, `check` and the digest use the same rule.
+- P14.3 The digest warns, with the link and the facts, about: a publisher whose repository cannot be found while skills.sh
+  lists its skills; a name that a far more installed skill of another owner has; text that is nearly the same as another
+  owner's skill; nearly equal install counts across a publisher's skills. A sign is called a reason to look, never proof. A
+  skill that names the original it is adapted from is said to do so and is not called a fake. An unchanged warning is not
+  repeated.
+- P14.4 A skill that tells the agent to install something from outside GitHub and the package registries is blocked, never
+  recommended, and named once with the place it points to.
+- P14.5 Every finding of the digest says where it comes from: for a skill found online the repository, its owner's kind, its
+  age, the exact commit, the license and the day it was read; for an installed one its source and how it is known, or that it
+  is unknown.
+- P14.6 When a skill read later beats the best one told for a topic, the digest tells it once, also when its search hit is
+  old. A lower one, and one told before, is not told.
+- P14.7 The tests use facts from the real digest of 2026-12-25: the listing of `buruviqis88/agent-skills-kit`, and the PDF
+  skill of `appautomaton`, which is adapted, not fake. No text of a third-party skill is in the repository.
+- P14.8 Phase 1-13 machine checks still pass; G0.1-G0.7 pass with `gate --online`; four phase-14 auditors PASS.
+- P14.9 After publishing (observed, reported to the owner): CI green, release v0.1.2, PyPI 0.1.2 installs with uv and pipx.
