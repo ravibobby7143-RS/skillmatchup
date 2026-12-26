@@ -171,11 +171,8 @@ own words work too.
 skillmatchup watch add trading --allow-network
 ```
 
-The next ones are `skillmatchup watch add crypto` or `skillmatchup watch add "kubernetes helm"`.
-
-```bash
-skillmatchup watch list
-```
+The next ones are `skillmatchup watch add crypto` or `skillmatchup watch add "kubernetes helm"`. `skillmatchup watch list`
+shows them all.
 
 The first look tells the best skill found so far. After that you only hear about skills that were newly listed or
 changed, or that beat the best one you were told, and only above a [fixed threshold](docs/RUBRIC.md). Too much of one topic? Pause it:
@@ -192,7 +189,11 @@ More: [examples/watchlist.md](examples/watchlist.md).
 skillmatchup schedule --install --daily --online --at 09:00
 ```
 
-`skillmatchup schedule --status` shows the next run and the last one.
+`skillmatchup schedule --status` shows the next run and the last one. To stop it:
+
+```bash
+skillmatchup schedule --uninstall
+```
 
 For once a week use `--weekly --day mon`. The job runs through launchd on macOS and Task Scheduler on Windows; on Linux
 the command prints a crontab line to add yourself. On macOS and Windows a run your computer slept
