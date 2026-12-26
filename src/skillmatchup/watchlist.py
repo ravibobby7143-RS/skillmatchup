@@ -613,7 +613,7 @@ def late(conn: sqlite3.Connection, items: list[Installed]) -> list[Event]:
         if not all(guard.copied(conn, c, items) for c in cs):
             continue
         c = next((x for x in cs if x.category in topics), cs[0])
-        have = next((s for s in items if guard.came_from(conn, s, c)), None)
+        have = next((s for s in items if guard.came_from(conn, s, [c])), None)
         if have is None and c.category not in topics:
             continue
         text = f"possible copy: a skill you {'have' if have else 'were told about earlier'}"

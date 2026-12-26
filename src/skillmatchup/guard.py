@@ -250,21 +250,25 @@ def copied(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> bool:
     return any(s.warning and s.kind == "same-text" for s in signs(conn, c, items))
 
 
-def came_from(conn: sqlite3.Connection, s: Installed, c: Stored) -> bool:
-    """Whether an installed skill is this one: the same text, or its source."""
+def came_from(conn: sqlite3.Connection, s: Installed, cs: list[Stored]) -> list[Stored]:
+    """Which of these an installed skill is: those with the same text, else its source. The text first: what a skill
+    says about its own source can be made up (audit S14-18)."""
     from . import digest
-    return s.norm_hash == c.norm_hash or provenance.canonical(c.url) == provenance.canonical(
-        digest.installed_source(conn, s) or "")
+    if same := [c for c in cs if c.norm_hash == s.norm_hash]:
+        return same
+    src = provenance.canonical(digest.installed_source(conn, s) or "")  # once per skill (audit S14-19)
+    return [c for c in cs if provenance.canonical(c.url) == src]
 
 
-def copy_of(conn: sqlite3.Connection, s: Installed, items: list[Installed]) -> tuple[Stored, str] | None:
-    """The skill an installed one came from and the warning about it, if that one may be a copy (audit P14-17). With the
-    same text as one that has no such warning, you may as well have that one: nothing is said."""
-    here = {c.url: c for c in discovery.usable(conn) if came_from(conn, s, c)}
-    if not here or not all(copied(conn, c, items) for c in here.values()):
+def copy_of(conn: sqlite3.Connection, s: Installed, items: list[Installed]) -> tuple[str, list[str]] | None:
+    """For an installed skill that may be a copy: the warning, and the addresses of the original and of the copy (audit
+    P14-17). With the same text as one that has no such warning, you may as well have that one: nothing is said."""
+    here = came_from(conn, s, discovery.usable(conn))
+    if not here or not all(copied(conn, c, items) for c in here):
         return None
-    c = next(iter(here.values()))
-    return c, next(x.text for x in signs(conn, c, items) if x.warning and x.kind == "same-text")
+    twin = _twin(conn, here[0], items)
+    return (next(x.text for x in signs(conn, here[0], items) if x.warning and x.kind == "same-text"),
+            [*([twin[3]] if twin else []), here[0].url])
 
 
 def signs(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> list[Sign]:

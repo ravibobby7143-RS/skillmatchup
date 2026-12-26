@@ -151,7 +151,7 @@ def _segment(seg: str) -> Iterator[tuple[str, str]]:
         if kind == "run" and (used in ("-m", "--module") or _PROGRAM.search(low) and h is None):
             head = kind = ""  # what follows are its own arguments
             continue
-        if odd and head == "brew" and h is not None and not low.endswith((".rb", ".git")):
+        if odd and head == "brew" and h is not None and not re.split(r"[?#]", low)[0].endswith((".rb", ".git")):
             continue  # `brew install docker https://docker.com`
         if odd and (kind != "run" or not used or used in _FROM):
             yield str(h), word
@@ -184,8 +184,8 @@ def _loads(words: list[str]) -> tuple[list[tuple[str, str]], list[str]] | None:
                 names = True
             if raw != "-O" or _name(words[at]) != "curl":
                 files.append(after)
-        elif low[:1] == ">":
-            files.append(raw.lstrip(">|"))
+        elif re.match(r"[1&]?>", raw):  # `>file`, `1> file`
+            files.append(raw.lstrip("1&>|") or after)
         elif low.startswith("--") and "=" in low and low.split("=")[0] in _INTO:
             files.append(raw.split("=", 1)[1].strip(_STRIP))
         elif low == "--remote-name" or low.startswith("-o") and len(low) > 2:
@@ -216,7 +216,8 @@ def foreign(line: str) -> list[tuple[str, str]]:
             if any(SKILL_FOLDER.search(f) and not _DATA.search(f) or inside and _CODE.search(f) for f in files):
                 out += places[:1]
         elif loaded and inside and {"tar", "bsdtar", "unzip", "7z"} & set(first):
-            out += loaded[:1]
+            if "tar" not in "".join(first) or re.search(r"tar\s+(?:-?\w*x|--extract)", seg):  # not `tar tz`: a list
+                out += loaded[:1]
         elif loaded and _UNPACK & set(first) and (m := SKILL_FOLDER.search(seg)) and not _DATA.search(seg.rstrip()):
             out += loaded[:1]
     return list(dict.fromkeys(out))

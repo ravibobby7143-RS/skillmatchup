@@ -462,8 +462,8 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
                                   "there will be no updates; read its files if you do not know the author"))
             acted = True
         if found := guard.copy_of(conn, s, items):  # (audits P14-17, A14-11)
-            actions.append(Action("REVIEW", s.name, str(s.path), f"it may be a copy: {found[1]}",
-                                  [watchlist.link(found[0].url)], [],
+            actions.append(Action("REVIEW", s.name, str(s.path), found[0],
+                                  [watchlist.link(u) for u in found[1]], [],
                                   "a hint, no proof: look at the original before you keep it"))
             acted = True
         if not acted:
