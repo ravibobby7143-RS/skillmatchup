@@ -26,6 +26,14 @@ pass (P6.9). Phases 1–5 criteria text is unchanged. ACCEPTANCE.md is otherwise
 QA showed it was not independent of `dates_are_dates`, so it was replaced by `amount_2dp_format`, which the T05
 prompt now states — see loop 2.)
 
+## Phase 14: four fixes from the first real use (2026-12-26)
+
+- `guard.py` (signs of copies and fakes, vanished publishers, provenance), the scan rule `foreign-install`, the bar in
+  `watchlist.news`, `gap.Weak` and `gap.words`, `.trash` in `SKIP_DIRS`, `gate --phase 14`. Version 0.1.2.
+- The limits for "nearly equal install counts" come from the listing of the first real digest: of 713 publishers only the one
+  whose repository does not exist has 75% of its skills within 1%.
+- `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
+
 ## Phase 13: `suggest` and the agent skill (2026-12-25)
 
 - `suggest`, `digest --peek`, the setting `watch.from_skills`, `skills/skillmatchup/SKILL.md`, `scripts/prove_skill.py`,

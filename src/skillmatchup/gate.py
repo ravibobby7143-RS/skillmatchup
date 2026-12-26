@@ -22,7 +22,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL_RUN = ROOT / "evals" / "excel" / "runs" / "phase2-canonical"
 AUDITORS = ("architect", "security", "qa", "product")
-MIN_TESTS = {1: 10, 2: 40, 3: 55, 4: 65, 5: 65, 6: 450, 7: 600, 8: 690, 9: 1180, 10: 1350, 11: 1700, 12: 1700, 13: 1860}
+MIN_TESTS = {1: 10, 2: 40, 3: 55, 4: 65, 5: 65, 6: 450, 7: 600, 8: 690, 9: 1180, 10: 1350, 11: 1700, 12: 1700, 13: 1860,
+             14: 1980}
 
 
 @dataclass
@@ -1513,7 +1514,7 @@ def phase10() -> list[Check]:
                          "test_crypto_means_coins_not_cryptography",
                          "test_first_look_tells_the_best_and_then_silence",
                          "test_later_only_new_or_changed_skills_are_news",
-                         "test_an_older_hit_read_later_is_never_news",
+                         "test_an_older_hit_read_later_is_news_only_if_it_beats_the_best",
                          "test_none_good_enough_is_said_and_not_notified",
                          "test_blocked_and_unfit_skills_are_never_findings", "test_the_threshold_is_the_published_one",
                          "test_a_topic_you_have_a_skill_for_is_compared_with_it",
@@ -1848,8 +1849,47 @@ def phase13() -> list[Check]:
     ]
 
 
+def phase14() -> list[Check]:
+    prior = [Check(f"p13 {c.id}", c.ok, c.detail) for c in PHASES[13]()]
+    bad = [f"{c.id}: {_deepest(c.detail)}" for c in prior if c.ok is not True]
+
+    def nodes(title: str, *names: str) -> Check:
+        return nodes_passed(title, ["tests/test_phase14.py::" + n for n in names])
+    return [
+        nodes("P14.1 what is in .trash is not installed",
+              "test_what_lies_in_the_trash_is_not_installed", "test_the_update_itself_is_no_news"),
+        nodes("P14.2 names count in their context, word by word",
+              "test_a_name_counts_in_its_context", "test_a_search_hit_without_a_description_is_read_first",
+              "test_split_names_give_technologies_too"),
+        nodes("P14.3 copies and fakes, with the real listing",
+              "test_the_signs_of_the_real_listing", "test_a_vanished_publisher_is_told_once_with_its_facts",
+              "test_a_suspicious_publisher_is_looked_up_once", "test_no_publisher_is_looked_up_without_a_yes",
+              "test_no_connection_is_no_vanished_publisher", "test_a_publisher_that_is_back_is_no_longer_named",
+              "test_only_topics_you_watch_give_warnings",
+              "test_a_skill_you_have_from_a_vanished_publisher_is_named_first",
+              "test_the_warnings_are_few_per_digest_and_none_is_lost",
+              "test_the_real_adapted_skill_is_not_called_a_fake", "test_a_copy_that_hides_its_origin_is_warned_about",
+              "test_a_claim_counts_only_if_it_names_the_original",
+              "test_a_name_that_is_not_far_more_installed_is_no_sign", "test_a_damaged_memory_stops_nothing"),
+        nodes("P14.4 installs from elsewhere are blocked",
+              "test_installing_from_elsewhere_is_blocked", "test_installing_from_github_or_a_registry_is_not",
+              "test_the_install_rule_takes_no_time", "test_a_blocked_skill_is_named_once_with_the_place"),
+        nodes("P14.5 every finding says where it comes from",
+              "test_every_finding_says_where_it_comes_from", "test_unknown_facts_are_called_unknown"),
+        nodes("P14.6 a better one among the older hits is told once",
+              "test_each_better_one_is_told_once_and_lower_ones_never",
+              "test_a_better_one_is_notified_and_peek_counts_nothing",
+              "test_after_the_update_a_better_one_that_was_kept_quiet_is_told",
+              "test_a_best_that_disappears_makes_no_lower_one_news", "test_the_rows_of_an_older_version_are_read"),
+        nodes("P14.7 facts, not texts, of the real digest",
+              "test_the_fixtures_hold_facts_and_no_text_of_others", "test_check_and_digest_agree_about_sox"),
+        Check("P14.8 phase 1-13 machine checks still pass (G0.8 superseded by phase 14)", not bad,
+              f"{len(prior) - len(bad)}/{len(prior)} pass" + (f"; failing: {' | '.join(bad)}" if bad else "")),
+    ]
+
+
 PHASES = {1: phase1, 2: phase2, 3: phase3, 4: phase4, 5: phase5, 6: phase6, 7: phase7, 8: phase8, 9: phase9,
-          10: phase10, 11: phase11, 12: phase12, 13: phase13}
+          10: phase10, 11: phase11, 12: phase12, 13: phase13, 14: phase14}
 
 
 def run(phase: str, online: bool = False) -> dict[str, Any]:

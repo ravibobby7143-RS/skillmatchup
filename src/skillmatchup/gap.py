@@ -16,11 +16,33 @@ class Capability:
 
 
 @dataclass(frozen=True)
+class Weak:
+    """A word that belongs to the topic only in its context (P14.2): "testing" is software work in `api-testing` and
+    audit work in `sox-testing`. A sign in the name decides first, then a word of another field in the name, then the
+    description. Where no description is known (a search index) the word alone counts."""
+    word: str
+    sign: str  # in the name or the description: it is about this topic
+    other: str  # in the name: it is about something else
+
+    def fits(self, name: str, about: str | None) -> bool:
+        def has(pattern: str, text: str) -> bool:
+            return bool(re.search(pattern, text, re.I))
+        return has(self.word, name) and (has(self.sign, name) or not has(self.other, name) and (
+            about is None or has(self.sign, about)))
+
+
+def words(name: str) -> str:
+    """A name word by word: `code_review`, `codeReview` and `code-review` are one name (P14.2)."""
+    return " ".join(re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z0-9])(?=[A-Z][a-z])|_", " ", name).split())
+
+
+@dataclass(frozen=True)
 class Category:
     id: str
     queries: tuple[str, ...]
     relevance: tuple[str, ...]  # a hit must match one of these in name/description
     capabilities: tuple[Capability, ...]
+    weak: Weak | None = None
 
 
 def _c(id_: str, req: bool, *pats: str) -> Capability:
@@ -56,11 +78,19 @@ CATEGORIES: dict[str, Category] = {
     )),
     "coding": Category("coding", ("code review", "refactor", "debugging", "testing"),
                        # not every "...-review" skill is about code (a contract or pipeline review is not)
-                       (r"\bcod(e|ing)\b|refactor|debug|\btest|\btdd\b|pull.?request",), (
+                       (r"\bcod(e|ing)\b|refactor|debug|\btdd\b|test.?driven|pull.?request",), (
         _c("review", False, r"\breview"), _c("tests", True, r"\btests?\b"), _c("security", False, r"secur"),
         _c("implement", True, r"\bimplement", r"\bfix", r"\brefactor", r"\bwrit(e|ing)\b"),
         _c("edge_cases", False, r"edge.?cases?", r"\bboundar", r"\binvalid\b"),
-    )),
+    ), Weak(r"\btest(s|ing|ers?|ify|cases?|suites?)?\b",
+            r"\b(code|coding|software|developers?|unit|e2e|end.to.end|integration|regression|smoke|api|sdk|cli|"
+            r"(web.?)?apps?|web|browser|frontend|backend|ui|playwright|cypress|selenium|jest|vitest|pytest|junit|mocks?|"
+            r"bugs?|debug\w*|features?|refactor\w*|coverage|ci|tdd|test.driven|"
+            r"write tests|test (plans?|suites?|cases?|strateg\w+)|"
+            r"python|javascript|typescript|golang|rust|swift|kotlin|java|csharp|cpp|perl|php|ruby|flutter|dart|react|vue)\b",
+            r"\b(sox|audits?|auditing|controls?|compliance|itgc|a.?b|ad|ads|creative|trad(e|es|ing)|"
+            r"hypothes[ie]s|statistical|usability|users?|blood|lab|medical|clinical|drugs?|food|water|soil|substantive|"
+            r"impairment|stress|market)\b")),
     "memory": Category("memory", ("memory", "knowledge base", "notes"), (r"memor|knowledge|notes?",), (
         _c("persist", True, r"persist|store|save"), _c("recall", True, r"recall|retriev|search"),
     )),
@@ -68,7 +98,9 @@ CATEGORIES: dict[str, Category] = {
                         (r"financ|\baccounting\b|reconcil|ledger|journal.?entr",), (
         _c("reconcile", True, r"reconcil"), _c("journal", False, r"journal entr"),
         _c("statements", False, r"balance sheet|income statement|p&l"),
-    )),
+        # SoX is an audio program too
+    ), Weak(r"\bsox\b", r"\b(test(s|ing)?|audit\w*|controls?|compliance|404|financ\w*|itgc)\b",
+            r"\b(audio|sound|music|convert\w*)\b")),
     "trading": Category("trading", ("trading", "stock analysis", "backtesting"),
                         (r"\btrad(e|es|ing|er|ers)\b|trading|\bstocks?\b|backtest",), (
         _c("trade", True, r"\btrad(e|es|ing|er|ers)\b", r"\bstocks?\b", r"\bbacktest"),
@@ -79,7 +111,8 @@ CATEGORIES: dict[str, Category] = {
     )),
     # "crypto" in a name is as often cryptography: the text must be about coins (seen live: CTF and CryptoKit skills)
     "crypto": Category("crypto", ("crypto", "cryptocurrency", "defi"),
-                       (r"crypto(?!graph|kit|logy)|bitcoin|\bbtc\b|ethereum|\bdefi\b|blockchain|\bweb3\b|solana",), (
+                       (r"crypto(?![ _-]?(graph|kit|logy))|bitcoin|\bbtc\b|ethereum|\bdefi\b|blockchain|\bweb3\b|"
+                        r"solana",), (
         _c("coins", True, r"\bbitcoin", r"\bbtc\b", r"\bethereum\b", r"cryptocurrenc", r"\bdefi\b", r"\bon-?chain\b",
            r"\bblockchain", r"\bweb3\b", r"\bsolana\b", r"\bstablecoin", r"\baltcoin"),
         _c("market_data", False, r"market data", r"\bprices?\b", r"\bvolume\b", r"market cap"),

@@ -37,6 +37,7 @@ class Event:
     topic: str = ""  # new_candidate: the category it is news for
     detail: tuple[str, ...] = ()  # an interest finding: why, pros, cons, risks, install
     topics: tuple[str, ...] = ()  # ...and every topic it is for
+    origin: str = ""  # where it comes from (P14.5)
 
     @property
     def fingerprint(self) -> str:
@@ -572,12 +573,12 @@ def better_events(decisions: list[dict[str, str]], items: list[Installed] | None
     def installed(d: dict[str, str]) -> bool:
         if items is None:
             return True
-        from .discovery import categories_of
+        from .discovery import topics_of
         if d.get("lost") or d.get("superseded"):  # said separately: see lost_reports
             return False
         th = d.get("current_hash")
         # the same rule as check._eval_evidence: that exact copy, and the decision's category fits its name (A8-3)
-        return any(th and s.tree_hash == th and (not (c := categories_of([s.name])) or any(
+        return any(th and s.tree_hash == th and (not (c := topics_of([s])) or any(
             same_tasks(d.get("category"), x) for x in c))
                    for s in items)
     # filed under data or automation: the same news (audit Q9-H-4)
@@ -1060,7 +1061,7 @@ def compared(items: list[Installed]) -> list[str]:
     """The topics for which what is stored is compared with what you have. On this computer only."""
     active = config.active_interests()
     off = set(config.interests()) - set(active)  # muted and snoozed ones: also when you have a skill for them
-    return [c for c in dict.fromkeys([*discovery.categories_of([s.name for s in items]), *active]) if c not in off]
+    return [c for c in dict.fromkeys([*discovery.topics_of(items), *active]) if c not in off]
 
 
 def refresh_upstream(conn: sqlite3.Connection, items: list[Installed], *, offline: bool,
@@ -1093,7 +1094,7 @@ def upstream_flagged(conn: sqlite3.Connection, url: str) -> list[str]:
 
 def _topic_of(s: Installed) -> str:
     """A topic to file this skill's own source under."""
-    if cats := discovery.categories_of([s.name]):
+    if cats := discovery.topics_of([s]):
         return cats[0]
     try:
         return gap.category_id(re.sub(r"[^A-Za-z0-9]+", " ", s.name)[:80])
@@ -1167,7 +1168,7 @@ def _refresh_upstream(conn: sqlite3.Connection, items: list[Installed], *, offli
     are used. Refreshes discovery for the categories of installed skills and returns {repo_url: archived} for
     installed skills whose CURRENT provenance (confirmed for their current content) is a GitHub repo. Anything
     that could not be checked is described in `skipped` (so silence never hides 'could not check')."""
-    from . import compare, watchlist
+    from . import compare, guard, watchlist
     skipped = skipped if skipped is not None else []
     mine, looked = config.active_interests(), {}  # type: tuple[list[str], dict[str, set[str]]]
     archived: dict[str, bool] = {}
@@ -1233,6 +1234,11 @@ def _refresh_upstream(conn: sqlite3.Connection, items: list[Installed], *, offli
             watchlist.confirm(conn, cat, items, load_decisions(), fresh=fresh)
         except Exception as e:  # noqa: BLE001 - as above
             skipped.append(f"{_label(cat)}: the best skill could not be read in full ({type(e).__name__})")
+    if not offline and not out_of_quota:
+        try:
+            guard.look_up(conn, mine)
+        except Exception as e:  # noqa: BLE001 - as above
+            skipped.append(f"suspicious publishers could not be looked up ({type(e).__name__})")
     urls = {u for s in items if (u := installed_source(conn, s))}  # the same source rule as updates (A8-B-6)
     gh = sorted(u for u in urls if u.startswith("https://github.com/"))
     no_consent = 0
@@ -1396,6 +1402,7 @@ def render(events: list[Event]) -> str:
     lines = [f"SkillMatchup digest - {len(events)} change(s)"]
     for e in events:  # author-controlled names: control characters escaped, never drawn
         lines.append(f"- [{e.kind}] {safe(e.summary)}\n    {'link' if e.detail else 'evidence'}: {safe(e.evidence)}")
+        lines += [f"    provenance: {safe(e.origin)}"] if e.origin else []
         lines += [f"    {safe(x)}" for x in e.detail]
     return "\n".join(lines)
 
@@ -1471,7 +1478,8 @@ def in_quiet_hours(window: str, now: dt.time) -> bool:
 
 
 def _top(events: list[Event]) -> Event:
-    order = ("security_scan", "better_candidate", "update_available", "deprecation", "remove_old", "new_candidate")
+    order = ("security_scan", "better_candidate", "update_available", "deprecation", "remove_old", "publisher_warning",
+             "new_candidate", "blocked_skill")
     return min(events, key=lambda e: order.index(e.kind) if e.kind in order else len(order))
 
 

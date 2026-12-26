@@ -52,6 +52,22 @@ def _r(id_: str, sev: str, pat: str, why: str, flags: int = re.I) -> Rule:  # no
     return Rule(id_, sev, re.compile(pat, flags), why)
 
 
+# An install command and where it gets things from (P14.4). `https://github.com@other.example/` is not GitHub, and a
+# skills command also takes a bare host name. A documentation address (example.com, localhost) is none.
+_ELSEWHERE = (r"(?:(?:https?|git|ssh)(?:\+(?:https?|ssh|git))?://|git\+(?:https?|ssh)://|git@)"
+              r"(?!(?:git@)?(?:www\.)?(?:github\.com|raw\.githubusercontent\.com|codeload\.github\.com|pypi\.org|"
+              r"files\.pythonhosted\.org|registry\.npmjs\.org)(?::443)?[/:])"
+              r"(?!(?:[\w-]+\.)*(?:example(?:\.\w+)?|localhost|127\.0\.0\.1)(?:[:/\s]|$))[^\s'\"`<>|]+")
+FOREIGN_INSTALL = (
+    r"\b(?:(?:npx|pnpx|bunx|(?:pnpm|yarn)\s+dlx|git\s+(?:clone|submodule\s+add))\s+(?:-\S+\s+(?:\d+\s+)?)*['\"]?|"
+    r"(?:skills\s+(?:add|install)|plugin\s+(?:marketplace\s+add|install|add)|pip3?\s+install|pipx\s+install|"
+    r"uv\s+(?:pip\s+install|add|tool\s+install)|(?:npm|pnpm|yarn|bun)\s+(?:i|install|add)|"
+    r"gem\s+install|cargo\s+install|go\s+install|brew\s+(?:install|tap))\b[^\n|;&#`(<]{0,160}?)" + _ELSEWHERE
+    + r"|\bskills\s+(?:add|install)\s+(?:-\S+\s+)*(?!(?:www\.)?github\.com\b)(?:[a-z0-9-]+\.)+"
+      r"(?!(?:js|json|ts|py|md|git|txt|ya?ml|sh|zip)\b)[a-z]{2,}(?:/|\s|$)"
+    + r"|\b(?:curl|wget)\b(?=[^\n|;]{0,300}\.(?:claude|agents|codex|cursor)[/\\]skills[/\\])[^\n|;]{0,300}?"
+    + _ELSEWHERE)
+
 RULES: list[Rule] = [
     _r("remote-exec-pipe", "critical",
        r"\b(curl|wget)\b[^\n|]{0,200}(\|[^\n|]{0,120}){0,3}\|\s*(sudo(\s+-\S+)*\s+)?(\S*/)?"
@@ -127,6 +143,8 @@ RULES: list[Rule] = [
        r"\b(npx|pnpx|bunx|uvx|pipx\s+run|uv\s+(run|tool\s+run)\s+--with|pip3?\s+install|npm\s+(i|install|exec)|"
        r"yarn\s+(add|dlx)|pnpm\s+(add|dlx))\b[^\n]{0,120}(https?://|git\+|github:|\S+\.git\b)",
        "installs/runs a package straight from a URL or git repo (remote code, unpinned)"),
+    _r("foreign-install", "high", FOREIGN_INSTALL,
+       "installs something from outside GitHub and the package registries: nothing here can check who offers it"),
     _r("lolbin-download", "high", r"\bcertutil(\.exe)?\b[^\n]{0,80}-urlcache|\bbitsadmin(\.exe)?\b[^\n]{0,80}/transfer",
        "Windows download helper (certutil/bitsadmin)"),
     _r("shell-true", "medium", r"shell\s*=\s*True|os\.system\s*\(|\bos\.popen\s*\(", "shell execution"),

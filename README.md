@@ -249,7 +249,9 @@ Details: [safety model](docs/SAFETY.md) · [threat model](docs/THREAT_MODEL.md) 
 - **Trading and crypto have no eval tasks**, nor do finance, memory and your own topics. There you have a score and the
   files to read, not a test.
 - **"Best" means best of what was read so far.** Without a GitHub login that is a few skills per topic and run. A better
-  older one found later shows up in `watch list` without a notification.
+  older one is told when it is read, which can take weeks.
+- **Warnings about copies and fakes are hints.** They compare names, texts and install counts, and can miss a careful fake
+  or suspect an honest one.
 - **Sandboxed evals need macOS.** On Linux and Windows an eval runs the skills you pinned with your own
   rights and no sandbox. Only Excel, document and design evals can reach a
   decision there; coding, security, automation and data evals always end INCONCLUSIVE.

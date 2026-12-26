@@ -39,8 +39,9 @@ score + topic fit. Topic fit is 0-10: the share of the topic's capabilities its 
 only ever recommended when the scan does not block it, no required capability is MISSING and it has at least 40 of the
 60 static points. If you have a skill for the topic, one that scores higher than yours goes first. The first
 look at a topic tells its one best skill. After that a skill is news only when it was newly listed or its content
-changed since it was last read. An older search hit that is read later is never announced, even when it is better:
-`watch list` shows it as the best so far. Stars, order, address or score alone are never news. Both services answer
+changed since it was last read, or when it beats the best one told so far although its search hit is older: each such
+skill is told once, a lower one never. Of two good ones, one with a warning about its origin goes last ([WATCH.md](WATCH.md)).
+Stars, order, address or score alone are never news. Both services answer
 with the top of a longer list (GitHub 10 repositories, skills.sh 100 skills per search word); what enters a full list
 later counts as new only if the repository was created, or the skill last committed to, after your first look. The same
 holds for a repository whose folders are opened for the first time only after that look. Before a

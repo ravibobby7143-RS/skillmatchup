@@ -1,9 +1,9 @@
 """The interest watchlist: topics you want to hear about even when you have no skill for them (ACCEPTANCE P10).
 
-The first look at a topic tells one finding, its best. After that only a skill that is newly listed or whose content
-changed is news, and only above the published threshold; a better one among the older search hits is shown in `watch
-list`, never announced (seen live: a second run minutes later told one). What was
-told is remembered by content, so another address, another topic or a comeback is never news again."""
+The first look at a topic tells one finding, its best. After that news is a skill that is newly listed or whose content
+changed, above the published threshold, and one that beats the best one told so far, also when its search hit is old
+(P14.6: the backlog is read over weeks, and "you will find it in `watch list`" told nobody). What was told is remembered
+by content, so another address, another topic or a comeback is never news again."""
 
 from __future__ import annotations
 
@@ -17,7 +17,21 @@ import urllib.parse
 from collections.abc import Callable
 from typing import Any
 
-from . import check, compare, config, db, digest, discovery, frontmatter, gap, netguard, provenance, security, trust
+from . import (
+    check,
+    compare,
+    config,
+    db,
+    digest,
+    discovery,
+    frontmatter,
+    gap,
+    guard,
+    netguard,
+    provenance,
+    security,
+    trust,
+)
 from .digest import Event
 from .discovery import Stored
 from .inventory import Installed
@@ -71,6 +85,7 @@ def _checked(s: dict[str, Any]) -> dict[str, Any]:
           "attempts": isinstance(s.get("attempts"), dict) and all(_number(v, 1e6) for v in s["attempts"].values()),
           "hits": isinstance(s.get("hits"), dict) and all(_number(v, 100) for v in s["hits"].values()),
           "repos": isinstance(s.get("repos"), dict) and all(isinstance(v, dict) for v in s["repos"].values()),
+          "bar": isinstance(s.get("bar"), list) and len(s["bar"]) == 2 and all(_number(v, 100) for v in s["bar"]),
           "best": isinstance(b, dict) and _number(b.get("static"), 100) and _number(b.get("fit"), 10)
           and all(isinstance(b.get(k), str) for k in ("name", "url", "id"))}
     return {k: v for k, v in s.items() if ok.get(k, True)}
@@ -180,9 +195,27 @@ def _could_be(conn: sqlite3.Connection, s: dict[str, Any], c: Stored) -> float:
     return out - pts + min(15.0, pts * total / read) if read else out
 
 
-def _front(s: dict[str, Any], good: list[Stored]) -> list[Stored]:
-    """The one to recommend: of those that score higher than what you have, if there are any (audit P10-B-2)."""
-    return ([c for c in good if c.higher] or good)[:1]
+def _front(conn: sqlite3.Connection, good: list[Stored], items: list[Installed]) -> list[Stored]:
+    """The one to recommend: of those that score higher than what you have, if there are any (audit P10-B-2); one with a
+    warning about its origin only if the next ones have one too (P14.3)."""
+    top = [c for c in good if c.higher] or good
+    return next(([c] for c in top[:10] if not guard.doubtful(conn, c, items)), top[:1])
+
+
+def _mark(c: Stored) -> list[float]:
+    """How good a recommendation is, in the order `_front` uses: higher than what you have first, then the rank."""
+    return [float(bool(c.higher)), rank(c)]
+
+
+def _bar(s: dict[str, Any], cands: list[Stored], told: set[str]) -> list[float] | None:
+    """The best that was ever told for this topic; what beats it is news. Before 0.1.2 it was not kept: then it is the
+    best of those that were told and are still there, or the best one shown so far."""
+    if s.get("bar"):
+        return list(s["bar"])
+    if marks := [_mark(c) for c in cands if same(c) in told]:
+        return max(marks)
+    b = s.get("best")
+    return [0.0 if b.get("yours") else 1.0, float(b["static"]) + float(b["fit"])] if b else None
 
 
 def _is_new(conn: sqlite3.Connection, s: dict[str, Any], c: Stored) -> bool:
@@ -215,11 +248,15 @@ def _news(conn: sqlite3.Connection, s: dict[str, Any], cands: list[Stored]) -> l
 News = list[tuple[Stored, str]]
 
 
+def _told(conn: sqlite3.Connection, d: dict[str, Any]) -> set[str]:
+    return {k.removeprefix("candidate:") for (k,) in
+            conn.execute("SELECT key FROM digest_state WHERE key LIKE 'candidate:%'").fetchall()} | set(d["told"])
+
+
 def _untold(conn: sqlite3.Connection, d: dict[str, Any]) -> Callable[[News], News]:
     """Leaves out what was told already; the same skill at two addresses is one (audit Q10-A-5). ONE rule for what is
     read again before it is told and for what is told (audit S10-F-1)."""
-    known = {k.removeprefix("candidate:") for (k,) in
-             conn.execute("SELECT key FROM digest_state WHERE key LIKE 'candidate:%'").fetchall()} | set(d["told"])
+    known = _told(conn, d)
     return lambda chosen: list({same(c): (c, k) for c, k in reversed(chosen) if same(c) not in known}.values())[::-1]
 
 
@@ -264,10 +301,11 @@ def confirm(conn: sqlite3.Connection, cid: str, items: list[Installed], decision
         good = sorted((c for c in cands if _could_be(conn, s, c) >= MIN_STATIC),
                       key=lambda c: (-_could_be(conn, s, c) - fit(c), c.url))
         # one that still cannot be read in full waits, so the one after it can be told
+        front = _front(conn, good, items)
         news = [c for c, _ in _untold(conn, d)(_news(conn, s, cands))
                 if c.name not in done or not open_(conn, s, c)][:PER_TOPIC] if s.get("first") else []
-        unread = {c.url for c in [*news, *_front(s, good)] if fresh is not None and c.name not in fresh}
-        c = next((c for c in [*news, *_front(s, good), *good[:1]]
+        unread = {c.url for c in [*news, *front] if fresh is not None and c.name not in fresh}
+        c = next((c for c in [*news, *front, *good[:1]]
                   if c.name not in done and (c.url in unread or open_(conn, s, c))
                   and (left is None or left >= (c.files[1] if c.files[1] <= MAX_FILES else 0) + 3)), None)
         if c is None:
@@ -396,7 +434,7 @@ def details(conn: sqlite3.Connection, c: Stored, why: str, items: list[Installed
         risks.append(compare.unmatched(c.category))
     risks.append("never evaluated: the score is about the files, not proof that it works")
     cmds, hint = check.install_steps(c, "from my watchlist")
-    return (f"why: {why}; topic fit {fit(c):g}/10, "
+    return (*guard.lines(guard.signs(conn, c, items)), f"why: {why}; topic fit {fit(c):g}/10, "
             + ", ".join(f"{NAMES[k]} {float(v['points']):g}/{v['max']}"
                         + (" (not all files)" if k == "security" and miss else "") for k, v in comps.items()),
             "pros: " + ("; ".join(pros) or "none stands out"), "cons: " + ("; ".join(cons) or "none found in its text"),
@@ -412,7 +450,9 @@ def _why(kind: str, s: dict[str, Any], good: list[Stored], yours: str, topic: st
                 + (f"; {promising} promising one(s) could not be read in full yet: if one is better, `watch list` will "
                    "show it" if promising else ""))  # audit A10-D-3
     return {"new": "newly listed or published since you first looked at this topic",
-            "changed": "its content changed since it was last read"}[kind]
+            "changed": "its content changed since it was last read",
+            "better": "an older search hit that was not told before; it ranks higher than the best one told so far"
+            }[kind]
 
 
 def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
@@ -428,13 +468,16 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
         cands = pool(conn, cid, own, items, decisions)
         wait = {c.url for c in cands if open_(conn, s, c) and _could_be(conn, s, c) >= MIN_STATIC}
         good = [c for c in cands if c.static >= MIN_STATIC and c.url not in wait]
-        best = _front(s, good)
+        best = _front(conn, good, items)
+        before = _told(conn, d)
+        bar = _bar(s, cands, before)
         s.pop("best", None)
         s.pop("none", None)
         if best:
             s["best"] = {"name": best[0].name, "url": best[0].url, "static": best[0].static, "fit": fit(best[0]),
                          "id": same(best[0]), "unread": len(missed(best[0])), "read": read_on(conn, best[0]),
-                         "yours": _yours(cid, items) if best[0].higher is False else ""}
+                         "yours": _yours(cid, items) if best[0].higher is False else "",
+                         "signs": guard.lines(guard.signs(conn, best[0], items))}
         else:
             s["none"] = f"{len(wait)} promising one(s) still have to be read in full" if wait else \
                 _no_reason(conn, cid, cands)
@@ -443,7 +486,16 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
             continue  # only partly looked at: not "none good enough", and the first finding is still to come
         first = not s.get("first")
         s["first"] = s.get("first") or time.time()
-        chosen = untold([(c, "best") for c in best] if first else _news(conn, s, cands))
+        found = _news(conn, s, cands) if not first else []
+        beats = [(c, "better") for c in best if not first and bar and _mark(c) > bar and c.higher is not False
+                 and same(c) not in _names(s.get("passed")) and c.url not in {x.url for x, _ in found}]
+        chosen = untold([(c, "best") for c in best] if first else [*beats, *found])
+        if best and (first or same(best[0]) in before | {same(c) for c, _ in chosen}):
+            s["bar"] = max(bar or [0.0, 0.0], _mark(best[0]))
+        elif bar:
+            s["bar"] = bar
+        # judged in full once: more stars alone do not make it news later (P10.2)
+        s["passed"] = sorted(_names(s.get("passed")) | {same(c) for c in cands if c.url not in wait})[-KEEP_NAMES:]
         now = [(c, k) for c, k in chosen if c.url not in wait]
         for c, kind in now[:PER_TOPIC]:
             if same(c) in picks:
@@ -496,7 +548,7 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
         short = f"{head} (static {c.static:g}/60, not evaluated): {_short_name(c)}"
         out.append(Event("new_candidate", f"candidate:{key}", text, link(c.url), key,
                          short, c.category,
-                         details(conn, c, why, items), tuple(labels)))
+                         details(conn, c, why, items), tuple(labels), guard.origin(conn, c.url)))
         told[key] = time.time()
     return out, lambda: _save(d)
 
@@ -592,7 +644,9 @@ def rows(now: float | None = None) -> list[dict[str, Any]]:
                    f"{s.get('none') or 'nothing usable'}; " + _outlook(cid, state, until, "the next runs go on")
         if s.get("unanswered") and state == "active":
             text += f"; the last try ({_minute(s['unanswered'])}) got no answer from the searches"
+        marks = best.get("signs") if best else None
         out.append({"topic": cid.removeprefix(gap.CUSTOM), "state": state,
+                    "signs": [str(x) for x in marks] if isinstance(marks, list) else [],
                     "until": until if state == "snoozed" else None,
                     "looked": dt.datetime.fromtimestamp(float(looked)).astimezone().isoformat(timespec="minutes")
                     if looked else None, "best": best, "copy": _copy(best), "partly": bool(looked) and not s.get("all"),
@@ -607,6 +661,7 @@ def text(rs: list[dict[str, Any]]) -> str:
         out.append(f"{safe(r['topic'])}  [{state}]  last looked: {(r['looked'] or 'never')[:16].replace('T', ' ')}"
                    + (" (not all of it yet)" if r["partly"] else " (the best is from data already on this computer)"
                       if r["best"] and not r["looked"] else "") + f"\n    {safe(r['result'])}")
+        out += [f"    {safe(x)}" for x in r["signs"]]
         if r["copy"]:
             out.append(f"    its downloaded copy: {safe(r['copy']['folder'])}" + (
                 f"  commit {r['copy']['commit']}" if r["copy"]["commit"] else ""))

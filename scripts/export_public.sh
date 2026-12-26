@@ -99,7 +99,9 @@ pats=()
 add() { [ -n "${1:-}" ] && [ "${#1}" -ge 3 ] && pats+=("$1"); return 0; }
 add "$HOME"
 add "$(id -un)"
-add "$(hostname -s 2>/dev/null || true)"
+# "Mac" is what some networks call every Mac: it names no machine, and it is in "macOS" all over the documents
+host=$(hostname -s 2>/dev/null || true)
+[[ "$host" =~ ^([Mm]ac|[Ll]ocalhost)$ ]] || add "$host"
 add "$(scutil --get LocalHostName 2>/dev/null || true)"
 mail=$(git -C "$src" config user.email || true)
 # the author this export is made under is public by choice: that very address is no hit, any other one is

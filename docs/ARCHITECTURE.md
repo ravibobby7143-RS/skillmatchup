@@ -49,7 +49,7 @@ SkillMatchup builds only the gap:
    Two of your own lock files (home folder and global) that name different sources: the one whose upstream holds this
    exact content, else the one it was seen with before, else unknown.
 9. **Watchlist** (`watchlist.py`, phase 10): topics you follow without having a skill for them; the first look tells the
-   best one read so far, later only new or changed ones ([WATCH.md](WATCH.md)).
+   best one read so far, later new or changed ones and one that beats the best told ([WATCH.md](WATCH.md)).
 10. **GitHub login** (`login.py`, phase 11, optional): read from `GITHUB_TOKEN`, `GH_TOKEN` or, once switched on, from
    `gh`; held in memory, added by `netguard` to requests to `api.github.com` only. Each login has its own limit in
    `github_quota.json`, under a short one-way mark. With a login a digest reads four times as many hits per topic; it
@@ -60,7 +60,10 @@ SkillMatchup builds only the gap:
    `config.approve` adds. After that `digest.watched` holds watchlist topics only (`watch.from_skills` off), while
    `digest.compared` still covers what is installed, on this computer. `digest --peek` stops before anything counts as
    told. The skill is a text file that tells an agent which of these commands to run and when to ask.
-12. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
+12. **Copies, fakes and provenance** (`guard.py`, phase 14): what skills.sh listed per topic and which repositories were not
+   found is kept in `publishers.json`. From that, the stored texts and what GitHub says about a repository come the warnings
+   of the digest and `watch list`, and the provenance line of every finding. `security.py` blocks installs from elsewhere.
+13. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
    machine's and owner's identifiers (read at run time) and secrets; see docs/PUBLISH_PLAN.md.
 
 ## Language: Python 3.11 and newer
@@ -91,6 +94,7 @@ cli.py ── inventory ─┬─ frontmatter (parse SKILL.md)
          digest ──── change-only diff of state → message or silence
          watch ───── schedule (launchd, Task Scheduler, crontab line), one run at a time
          watchlist ─ topics without a skill, best so far, what counts as new
+         guard ───── signs of copies and fakes, vanished publishers, where a finding comes from
          compare ─── a candidate against the skill you have, from recorded evals
          login ───── optional GitHub login, used by netguard only
          config ──── settings in config.json

@@ -106,7 +106,8 @@ _NOT = re.compile(r"\b(?:not|never|without|no|except)\b(?!-| only)|n['\u2019]t\b
 def _named(topic: str, name: str, description: str) -> str:
     """Where an installed skill names a technology: in its "name" or "description", or "" if it does not."""
     word, end = re.escape(topic).replace(r"\ ", r"[\s-]+"), r"(?!\w|-free)"
-    if re.search(rf"(?<!\w){word}{end}", re.sub(r"[-_:/]+", " ", name), re.I):
+    plain = re.sub(r"[-_:/]+", " ", name)
+    if any(re.search(rf"(?<!\w){word}{end}", n, re.I) for n in (plain, gap.words(plain))):
         return "name"
     proper, description = PROPER.get(topic), description[:5000]
     for m in re.finditer(rf"(?<![\w-]){proper or word}{end}", description, 0 if proper else re.I):
@@ -120,7 +121,7 @@ def from_skills(items: list[Installed]) -> dict[str, Proposal]:
     out: dict[str, Proposal] = {}
     names: dict[str, dict[str, str]] = {}
     for s in items:
-        for cid in discovery.categories_of([s.name]):
+        for cid in discovery.topics_of([s]):
             names.setdefault(cid, {})[s.name] = "name"
         for t in WORDS:
             if where := _named(t, s.name, s.doc.description):

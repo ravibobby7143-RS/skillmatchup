@@ -195,7 +195,7 @@ def _updated_candidate(d: dict[str, Any]) -> str | None:
 
 def _eval_evidence(s: Installed, decisions: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Recorded eval decisions whose CURRENT skill is exactly this installed copy (same tree hash)."""
-    out, cats = [], discovery.categories_of([s.name])
+    out, cats = [], discovery.topics_of([s])
     for d in decisions:
         if not d.get("lost") and d.get("current_hash") == s.tree_hash and (
                 not cats or any(digest.same_tasks(d.get("category"), c) for c in cats)):
@@ -258,7 +258,7 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
     actions: list[Action] = []
     statuses: list[SkillStatus] = []
     not_checked: list[str] = []
-    cats_without_data = {c for c in discovery.categories_of([s.name for s in items])
+    cats_without_data = {c for c in discovery.topics_of(items)
                          } | set(config.interests())
     cats_without_data -= set(config.interests()) - set(config.active_interests())  # muted: not asked for (P10-B-5)
     cats_without_data -= discovery.known_topics(conn)
@@ -376,7 +376,7 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
                 if others := [c for c in copies[1:] if user_managed(c)]:
                     why += ("; the same version is also in " + ", ".join(safe(_tilde(str(c.path))) for c in others)
                             + f": update it there too (`{sr} check` again after this one)")
-                cats = discovery.categories_of([s.name]) or [r for (r,) in conn.execute(
+                cats = discovery.topics_of([s]) or [r for (r,) in conn.execute(
                     "SELECT category FROM candidates WHERE source_url=? ORDER BY category", (hit[0],))][:1]
                 if mine:  # the category of the fetched upstream when the name matches none (audit P7-R-1)
                     cat = f" --category {_q(cats[0])}" if cats else " --category <category>"
@@ -398,7 +398,7 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
         elif not src:
             no_source += 1
         # 3. unevaluated candidates in its category (an 'evaluate me' signal, never a replace)
-        cats = discovery.categories_of([s.name])
+        cats = discovery.topics_of([s])
         for cat in cats + [t for t in own_words if t not in cats and compare.same_job(t, gap.category(t), s)]:
             lab = cat.removeprefix(gap.CUSTOM)
             req = [c.id for c in gap.category(cat).capabilities if c.required]

@@ -21,6 +21,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from . import config, db, frontmatter, gap, netguard, rubric, security, trust
+from .inventory import Installed
 from .invoke import safe, unsafe
 
 MAX_FILES = 80
@@ -39,6 +40,7 @@ class Candidate:
     license: str | None = None
     last_commit: str | None = None
     committed: str = ""  # ...with its time
+    about: dict[str, Any] = field(default_factory=dict)  # its repository, see about_repo
     local_dir: Path | None = None
     facts: dict[str, Any] = field(default_factory=dict)
     score: rubric.Score | None = None
@@ -127,10 +129,12 @@ PUBLIC = " is:public"
 PRIVATE = "a private repository"
 
 
-def relevant(cat: gap.Category, name: str, text: str = "") -> bool:
-    hay = f"{name} {text}"
+def relevant(cat: gap.Category, name: str, text: str = "", about: str | None = None) -> bool:
+    """`about`: the skill's description, where it is known; it settles a word that several fields use (P14.2)."""
+    split = gap.words(name)
+    hay = f"{name} {split} {text}"
     # require a word-boundary relevance hit so "excellence" never matches "excel"
-    return any(re.search(p, hay, re.I) for p in cat.relevance)
+    return any(re.search(p, hay, re.I) for p in cat.relevance) or bool(cat.weak and cat.weak.fits(split, about))
 
 
 def batch_meta(conn: sqlite3.Connection, repos: list[str], *, offline: bool, ask: Ask | None) -> dict[str, Any]:
@@ -161,7 +165,9 @@ def batch_meta(conn: sqlite3.Connection, repos: list[str], *, offline: bool, ask
     facts = _facts()
     if not offline and out:
         facts = {**{k: v for k, v in facts.items() if k not in out}, **{
-            k: {f: v.get(f) for f in ("full_name", "stargazers_count", "default_branch", "license", "archived")}
+            k: {**{f: v.get(f) for f in ("full_name", "stargazers_count", "default_branch", "license", "archived",
+                                         "description", "created_at", "fork")},
+                "owner": {"type": about_repo(v)["owner"]}}
             for k, v in out.items()}}
         db.write_atomic(db.home() / "repositories.json", json.dumps(dict(list(facts.items())[-3000:])))
     # the answers are cached per group of repositories, and an offline run groups them differently (audit P9-J-2)
@@ -176,6 +182,14 @@ def _facts() -> dict[str, dict[str, Any]]:
         return {}
 
 
+def about_repo(repo: dict[str, Any]) -> dict[str, Any]:
+    """What a repository says about its origin (for the copycat warnings and the provenance of a finding)."""
+    who = repo.get("owner")
+    return {"owner": str(who.get("type") or "") if isinstance(who, dict) else "",
+            "created": str(repo.get("created_at") or "")[:10], "description": str(repo.get("description") or "")[:300],
+            "archived": repo.get("archived") is True, "fork": repo.get("fork") is True}
+
+
 def github_meta(conn: sqlite3.Connection, c: Candidate, *, offline: bool, ask: Ask | None,
                 known: dict[str, Any] | None = None) -> None:
     repo: object = (known or {}).get(c.repo.lower())
@@ -185,7 +199,7 @@ def github_meta(conn: sqlite3.Connection, c: Candidate, *, offline: bool, ask: A
         if repo.get("private"):  # only the login sees it; skills.sh can still list it (audits S11-1, S11-B-1)
             netguard.forget(f"https://api.github.com/repos/{c.repo}")
             raise netguard.NetError(f"{PRIVATE} is not read (https://github.com/{c.repo})")
-        c.meta_known = True
+        c.meta_known, c.about = True, about_repo(repo)
         c.stars = _int(repo.get("stargazers_count"))
         lic = repo.get("license") or {}
         spdx = lic.get("spdx_id") if isinstance(lic, dict) else None
@@ -649,6 +663,7 @@ def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, 
 
     Pool candidates from skills.sh AND GitHub search. The pool is interleaved by source in each source's own
     relevance order (NOT by installs/stars), capped at `limit`, then every pooled candidate is scored by the rubric."""
+    from . import guard
     cat = gap.category(category)
     st = stats or DiscoveryStats()
     seen: set[str] = set()
@@ -656,6 +671,7 @@ def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, 
     from_gh: list[Candidate] = []
     # your own words: a hit without them in its name comes after the others, and its SKILL.md decides (audit A9-K-2)
     own_words, late, unnamed = category.startswith(gap.CUSTOM), [], set()
+    listing: list[tuple[str, str, int | None]] = []
     for q in cat.queries:
         try:
             hits = search_skills_sh(conn, q, offline=offline, ask=ask)
@@ -670,6 +686,7 @@ def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, 
             name, source, sid = str(s.get("name", "")), str(s.get("source", "")), str(s.get("skillId", ""))
             if source.count("/") != 1:
                 continue
+            listing.append((source, sid, _int(s.get("installs"))))
             key = f"{source.lower()}::{sid.lower()}"
             if not relevant(cat, name):
                 unnamed.add(key)
@@ -680,6 +697,8 @@ def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, 
             if key not in seen:
                 seen.add(key)
                 sh_lists[-1].append(Candidate(repo=source, skill_path=sid, installs=_int(s.get("installs"))))
+    if "skills.sh" not in st.errors:
+        guard.note_listing(category, listing)
     from_sh = _round_robin(*sh_lists)
     gh_lists: list[list[str]] = []
     known: dict[str, Any] = {}
@@ -802,8 +821,10 @@ def _read(conn: sqlite3.Connection, c: Candidate, st: DiscoveryStats, known: dic
           *, offline: bool, ask: Ask | None, only_skill_md: bool) -> bool:
     """Facts, files and commit of one candidate. False (and the reason in `st`) when it is gone, off topic
     (`topic`) or unreadable."""
+    from . import guard
     try:
         github_meta(conn, c, offline=offline, ask=ask, known=known)
+        guard.note_repo(c.repo, True)
         shas = repo_blobs(conn, c.repo, c.ref, offline=offline, ask=ask)
         paths = [p for p in shas if p != CUT_OFF]
         c.as_of = netguard.cached_at(_tree_url(c.repo, c.ref))
@@ -880,6 +901,8 @@ def _read(conn: sqlite3.Connection, c: Candidate, st: DiscoveryStats, known: dic
             st.resume_at = e.reset if isinstance(e, netguard.RateLimited) else st.resume_at
         return True
     except netguard.NetError as e:
+        if guard.GONE.search(str(e)):
+            guard.note_repo(c.repo, False)
         if str(e).startswith(PRIVATE) or re.match(
                 r"HTTP (404|451) .*/repos/[^/]+/[^/]+($|/git/trees/)", str(e)):  # the whole repository (A9-F-4)
             for url, rj in conn.execute("SELECT source_url, rubric_json FROM candidates WHERE "
@@ -1096,7 +1119,7 @@ def store(conn: sqlite3.Connection, category: str, cands: list[Candidate], *, se
                                   "files": [c.files_read, c.files_total], "flagged": c.flagged, "by_category": by,
                                   "twins": c.twins, "copies": c.copies, "blob": c.blob, "past": past, "dated": dated,
                                   "names": names, "near": near,
-                                  "copied_from": c.copied_from, **gone}),
+                                  "copied_from": c.copied_from, "about": c.about or before.get("about") or {}, **gone}),
                       # only a scan finding is remembered: --require-license is a filter for that one search
                       c.score.static_total, int(c.score.blocked and bool(c.flagged))))
     conn.commit()
@@ -1439,3 +1462,9 @@ def usable(conn: sqlite3.Connection, category: str | None = None) -> list[Stored
 
 def categories_of(names: list[str]) -> list[str]:
     return [k for k, cat in gap.CATEGORIES.items() if any(relevant(cat, n) for n in names)]
+
+
+def topics_of(items: list[Installed]) -> list[str]:
+    """The built-in topics your skills are about: by name, with the description where the name alone is not enough."""
+    return [k for k, cat in gap.CATEGORIES.items()
+            if any(relevant(cat, s.name, about=s.doc.description or "") for s in items)]

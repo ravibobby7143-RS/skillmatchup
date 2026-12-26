@@ -29,15 +29,17 @@ skills.sh and GitHub's search; never names of your skills). `watch list`, `remov
 `snooze <topic> --days 14` manage it; none of them uses the network.
 
 - The first look tells the ONE best skill found so far, also when you already have a skill for the topic (it then says
-  how yours compares). After that only a skill that is newly listed or changed is news.
+  how yours compares). After that news is a skill that is newly listed or changed, and one that beats the best one told so
+  far.
 - "Read so far" is meant literally: a look reads about 6 search hits per topic. An older hit that is read later is
-  never announced; if it is better, `watch list` shows it as the best so far. The best one is read
+  told once if it ranks higher than the best one you were told ("better ... skill found"), otherwise never. The best one is read
   again at every online look, also when the searches no longer name it; if that was not possible for some days, its age is
   said. If you have a skill in a folder of the same name, the printed commands install the new one next to it.
   "None good enough" is said only after every hit was read.
 - Before a skill is told all its text files are read and scanned (up to 40). With `github.content api` this counts
   against GitHub's 60 requests an hour, so with many topics a finding can come a few days later. A
   [GitHub login](GITHUB_LOGIN.md) raises that to 5,000.
+- Warnings about copies and fakes come with the finding and in `watch list`; see below.
 - `mute` also silences a topic that is only watched because you have a skill for it.
 - `skillmatchup suggest` proposes topics. After you approved some there, only the topics on your watchlist are searched, no
   longer those of the skills you have: the setting `watch.from_skills` is then off. `skillmatchup config set
@@ -46,6 +48,29 @@ skills.sh and GitHub's search; never names of your skills). `watch list`, `remov
 **Install the tool first** (`uv tool install skillmatchup`). The job runs the Python that `skillmatchup` itself runs on, so a
 temporary `uvx` copy is refused, and on macOS so is a checkout in Desktop, Documents or Downloads (macOS does not let
 background jobs read those folders).
+
+## Copies, fakes and where a finding comes from
+
+Every finding has a line `provenance:`. For a skill found online: the repository, whether its owner is a person or an
+organization, since when it exists, the exact commit, the license and the day it was read. For an installed one: its source
+and how that is known (you confirmed it, a lock file, the same content, its own claim), or that it is unknown.
+
+For the topics on your watchlist a digest also tells, once each:
+
+- **Publishers that cannot be found.** skills.sh keeps listing skills whose repository is gone. If they also have the names
+  of far more installed skills (10 times as often, at least 1,000 installs), or nearly equal install counts, the line says
+  "possible fake publisher". It says so first if you have a skill from it.
+- **Skills that install from elsewhere.** An instruction such as `npx skills add https://gitee.com/...` leads outside GitHub
+  and the package registries, where nothing here can check who offers it. Such a skill is blocked and never recommended.
+
+A recommended skill can carry a `WARNING:` (its text is nearly the same as a far more installed one and it does not say so;
+its repository is gone) or a `note:` (another owner has a far more installed skill of that name; equal install counts; an
+archived repository). One with a warning is only recommended when the next ones have one too. A skill that names the original
+it is adapted from is said to do so and is not called a fake.
+
+These are reasons to look, not proof. The install counts come from skills.sh and are not checked. To settle a doubt, a digest
+with network asks GitHub about at most 3 such publishers, each at most once in 30 days; their names come from skills.sh, not
+from your computer.
 
 ## Missed runs
 

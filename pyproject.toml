@@ -1,6 +1,6 @@
 [project]
 name = "skillmatchup"
-version = "0.1.1"
+version = "0.1.2"
 description = "Know when a better agent skill exists. See the reasons before you change anything."
 dynamic = ["readme"]  # README.md with full links: hatch_build.py
 requires-python = ">=3.11"

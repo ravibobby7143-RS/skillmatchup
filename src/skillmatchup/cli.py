@@ -26,6 +26,7 @@ from . import (
     frontmatter,
     gap,
     gate,
+    guard,
     hygiene,
     inventory,
     invoke,
@@ -894,7 +895,7 @@ def cmd_eval(a: argparse.Namespace) -> int:
                       "(Excel: --suite base), run the harder ones again (--suite hard)")
         for d in now:  # audit Q9-H-3
             mine = here.get(str(d.get("current_hash")))
-            cats = discovery.categories_of([mine.name]) if mine else []
+            cats = discovery.topics_of([mine]) if mine else []
             if d["decision"] != "REPLACE" or d.get("report") != os.path.abspath(run_dir / "report.json"):
                 continue
             if d.get("superseded"):  # audit Q9-X-4
@@ -1333,6 +1334,10 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
         except Exception as e:  # noqa: BLE001 - never hides the local findings (S10-A-4)
             found_new = []
             skipped.append(f"your watchlist could not be compared ({type(e).__name__})")
+        try:
+            events += guard.events(conn, items)
+        except Exception as e:  # noqa: BLE001 - as above
+            skipped.append(f"publishers could not be checked for copies and fakes ({type(e).__name__})")
         mine, keys = config.interests(), {e.key for e in found_new}
         events += found_new + [e for e in watchlist.forgotten(digest.new_candidate_events(
             conn, None, own, topics=[t for t in digest.watched(items) if t not in mine], items=items))
@@ -1342,6 +1347,7 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     known = digest.told_in_part(conn, whole, found)
     if a.peek:  # nothing below: it is what makes something count as told (P13.5)
         shown = digest.shown([e for e in digest.new_events(conn, events, record=False) if e.key not in known])
+        shown = guard.with_origin(conn, shown, items)
         print(digest.render(shown) if shown else "nothing new in what is stored on this computer")
         for x in skipped:
             if "offline and not cached" not in x:
@@ -1359,7 +1365,7 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     digest.note_findings(conn, whole, found)
     digest.forget_baselines(conn, items)
     fresh = digest.new_events(conn, events, record=False)
-    shown = digest.shown([e for e in fresh if e.key not in known])
+    shown = guard.with_origin(conn, digest.shown([e for e in fresh if e.key not in known]), items)
     out = Path(a.out).absolute() if a.out else None
     digest.write_digest(digest.render(shown), Path(a.out) if a.out else None)
     owed = watch.state().get("pending") if a.scheduled and a.notify else None  # an earlier run died before telling you
@@ -1390,7 +1396,8 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     # upstream-archive keys are kept when that check could not run, so they don't re-fire on the next good run
     live = {e.key for e in digest.new_candidate_events(conn, None, also_lower=True)}
     digest.prune_state(conn, events, also_live=live,
-                       keep_prefixes=(*(("deprecation:https://",) if skipped else ()),  # and findings in the unread
+                       keep_prefixes=("publisher:", "blocked:",  # told once, also when a search leaves it out for a day
+                                      *(("deprecation:https://",) if skipped else ()),  # and findings in the unread
                                       *(f"security:{s.tree_hash}" for s in old)),
                        elsewhere=digest.seen_elsewhere(conn, live | {e.key for e in events}, items))
     if skipped:  # stdout stays silent when nothing changed; what could NOT be checked is said once per change

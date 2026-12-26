@@ -142,17 +142,19 @@ def test_later_only_new_or_changed_skills_are_news(online: World, capsys: pytest
     assert _run(capsys, "digest") == ""
 
 
-def test_an_older_hit_read_later_is_never_news(online: World, capsys: pytest.CaptureFixture[str],
-                                               monkeypatch: pytest.MonkeyPatch) -> None:
-    """Only new and changed skills are news (P10.2; seen live: the second run told a better one of the backlog). The
-    better one is shown in `watch list`."""
+def test_an_older_hit_read_later_is_news_only_if_it_beats_the_best(
+        online: World, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    """P14.6 replaces the rule of P10.2 that such a hit is never told: a better one is told once, a lower one not."""
     monkeypatch.setattr(digest, "REFRESH_LIMIT", 1)
     for i, x in enumerate(("a/one", "b/two", "c/three")):
         online.add(x, f"trading-{i}", (THIN if i < 2 else GOOD) + str(i), stars=100)
         online.when[f"skills/trading-{i}"] = f"{dt.date.today() - dt.timedelta(days=100 * (i < 2))}T00:00:00Z"
     _w("add", "trading")
-    outs = [_run(capsys, "digest") for _ in range(5)]
-    assert "best trading skill found" in outs[0] and "trading-2" not in outs[0] and outs[1:] == [""] * 4
+    outs = [_run(capsys, "digest") for _ in range(6)]
+    assert "best trading skill found" in outs[0] and "trading-2" not in outs[0]
+    later = [o for o in outs[1:] if o]
+    assert len(later) == 1 and "better trading skill found: c/three/skills/trading-2" in later[0]
+    assert "https://github.com/c/three/tree/main/skills/trading-2" in later[0] and "ranks higher" in later[0]
     assert 'best so far: "c/three/skills/trading-2"' in watchlist.rows()[0]["result"]
 
 
@@ -181,7 +183,7 @@ def test_blocked_and_unfit_skills_are_never_findings(online: World, capsys: pyte
 def test_the_threshold_is_the_published_one() -> None:
     t = " ".join((Path(__file__).parents[1] / "docs" / "RUBRIC.md").read_text(encoding="utf-8").split())
     assert f"at least {watchlist.MIN_STATIC:g} of the 60 static points" in t
-    assert "never announced" in t and sum(rubric.STATIC_WEIGHTS.values()) == 60
+    assert "beats the best one told" in t and sum(rubric.STATIC_WEIGHTS.values()) == 60
 
 
 def test_a_topic_you_have_a_skill_for_is_compared_with_it(online: World, tmp_path: Path,

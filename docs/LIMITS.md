@@ -29,6 +29,13 @@ Read this before you rely on SkillMatchup.
   proposed; add it in your own words. A skill counts for a technology when its name or description mentions it.
 - **The agent skill relies on your agent** to follow its instructions. It was tried with Claude Code only
   ([evals/live/phase13](../evals/live/phase13/README.md)); other agents can behave differently.
+- **Warnings about copies and fakes are hints, not proof** ([WATCH.md](WATCH.md)). The names and install counts come from
+  skills.sh and can be made up; texts are compared only with skills that were read; what a skill says about its origin is its
+  own claim. A careful fake with its own text, a living repository and uneven counts gives no warning.
+- **Installs from elsewhere are found in commands**, not in plain sentences ("get it from our site"), and not behind a
+  redirect or a short link on GitHub itself.
+- **A topic is guessed from a skill's name**, for "test" also from its description. An unusual name can still land in the
+  wrong topic; `watch mute` silences one.
 - **The static scan is advisory.** A clean scan is not proof of safety; nothing is installed unless you reviewed
   and pinned it (`trust add`).
 - **Update detection needs a known source** (confirmed provenance, `metadata.source`, your pin, or an identical

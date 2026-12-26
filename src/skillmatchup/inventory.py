@@ -17,7 +17,8 @@ from typing import Any
 from . import db, frontmatter
 from .invoke import safe
 
-SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "quarantine", "uploads", "outputs"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "quarantine", "uploads", "outputs",
+             ".trash", ".Trash"}  # what you or an app removed is not installed (P14.1)
 
 
 @dataclass

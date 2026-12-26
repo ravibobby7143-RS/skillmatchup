@@ -3,6 +3,28 @@
 What changes for people who use SkillMatchup. The detailed development log, with every audit finding, is
 [docs/CHANGELOG.md](docs/CHANGELOG.md). Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.2 (2026-12-26)
+
+[Release notes](docs/releases/v0.1.2.md).
+
+### Added
+
+- Warnings about copies and fakes in the digest and `watch list`: publishers whose repository is gone, names and texts of far
+  more installed skills, nearly equal install counts. A skill that says what it is adapted from is not called a fake.
+- Every finding of a digest says where it comes from (`provenance:`).
+- Skills that tell your agent to install from outside GitHub and the package registries are blocked and named once.
+
+### Changed
+
+- A better skill among the older search results is now told once instead of only appearing in `watch list`. The first digests
+  after the update can therefore tell a few that were kept quiet.
+
+### Fixed
+
+- Skills in a `.trash` folder no longer count as installed.
+- `sox-testing` is finance work, not coding: "test" in a name counts only in the context of software. Names such as
+  `code_review` and `unitTest` are read word by word.
+
 ## 0.1.1 (2026-12-25)
 
 [Release notes](docs/releases/v0.1.1.md).
