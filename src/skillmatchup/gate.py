@@ -1874,7 +1874,7 @@ def phase14() -> list[Check]:
         nodes("P14.4 installs from elsewhere are blocked",
               "test_installing_from_elsewhere_is_blocked", "test_installing_from_github_or_a_registry_is_not",
               "test_the_install_rule_takes_no_time", "test_a_blocked_skill_is_named_once_with_the_place",
-              "test_a_blocked_skill_about_something_else_is_no_news", "test_another_block_is_not_called_an_install"),
+              "test_another_block_is_not_called_an_install"),
         nodes("P14.5 every finding says where it comes from",
               "test_every_finding_says_where_it_comes_from", "test_unknown_facts_are_called_unknown"),
         nodes("P14.6 a better one among the older hits is told once",

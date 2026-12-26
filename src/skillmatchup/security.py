@@ -62,8 +62,8 @@ FOREIGN_INSTALL = (
     r"\b(?:(?:npx|pnpx|bunx|(?:pnpm|yarn)\s+dlx|git\s+(?:clone|submodule\s+add))\s+(?:-\S+\s+(?:\d+\s+)?)*['\"]?|"
     r"(?:skills\s+(?:add|install)|plugin\s+(?:marketplace\s+add|install|add)|pip3?\s+install|pipx\s+install|"
     r"uv\s+(?:pip\s+install|add|tool\s+install)|(?:npm|pnpm|yarn|bun)\s+(?:i|install|add)|"
-    r"gem\s+install|cargo\s+install|go\s+install|brew\s+(?:install|tap))\b(?:[^\n|;&#`(<\\,:.]|[:.](?!\s)){0,160}?)" + _ELSEWHERE
-    + r"|\bskills\s+(?:add|install)\s+(?:-\S+\s+)*(?!(?:www\.)?github\.com\b)(?:[a-z0-9-]+\.)+"
+    r"gem\s+install|cargo\s+install|go\s+install|brew\s+(?:install|tap))\b"
+    r"(?:[^\n|;&#`(<\\,:.]|[:.](?!\s)){0,160}?)" + _ELSEWHERE + r"|\bskills\s+(?:add|install)\s+(?:-\S+\s+)*(?!(?:www\.)?github\.com\b)(?:[a-z0-9-]+\.)+"
       r"(?!(?:js|json|ts|py|md|git|txt|ya?ml|sh|zip)\b)[a-z]{2,}(?:/|\s|$)"
     + r"|\b(?:curl|wget)\b(?=[^\n|;]{0,300}\.(?:claude|agents|codex|cursor)[/\\]skills[/\\])[^\n|;]{0,300}?"
     + _ELSEWHERE)

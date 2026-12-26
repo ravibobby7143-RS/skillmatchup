@@ -302,8 +302,7 @@ def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
     for name, url, cat, rj, nh in conn.execute("SELECT name, source_url, category, rubric_json, norm_hash FROM "
                                                "candidates WHERE blocked=1 ORDER BY source_url").fetchall():
         about = discovery._by_category(cat, rj)
-        fits = {t for t, v in about.items() if not v.get("missing_required")}  # one that is not about it is no news
-        if not fits & set(topics) or json.loads(rj or "{}").get("gone"):
+        if not set(about) & set(topics) or json.loads(rj or "{}").get("gone"):
             continue
         if f := foreign(discovery.folder_of(name)):
             out.append(Event(
