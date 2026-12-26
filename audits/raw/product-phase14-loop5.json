@@ -1,0 +1,17 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase14": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "P14-21",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "docs/BACKLOG.md marks as met that a vanished publisher is also shown in `watch list`; it is not",
+   "evidence": "BACKLOG item 3, 'Done when (met): each of the three cases gives one plain warning with the link, in the digest and in `watch list`'. test_prod.py::test_01_kit at 2db2ade: the digest warns about buruviqis88/agent-skills-kit, `watch list` shows only 'none good enough'. CHANGELOG.md and docs/WATCH.md say it correctly (`watch list` shows the signs of the best skill only). BACKLOG is older than this round; I had not compared this sentence before.",
+   "fix": "Write: in the digest; `watch list` shows the signs of the best skill, and `check` an installed skill whose repository is gone."
+  }
+ ]
+}

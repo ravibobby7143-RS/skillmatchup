@@ -1,0 +1,26 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "A14-14",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "`check` became about ten times slower: guard.copy_of looks up the source of an installed skill once per stored candidate",
+   "evidence": "New in round 3's fix. copy_of calls usable() for every installed skill and came_from() for every candidate, and came_from calls digest.installed_source each time. architect/perf4.py: 300 candidates make 300 source lookups for ONE skill; 150 skills and 300 candidates: 12.5 s (extrapolated from 15 skills), 800 candidates: 30.7 s. architect/perf3.py, whole check.analyse, 150 skills and 300 candidates: 15.6 s, 1.6 s with copy_of switched off; 30 skills and 1,500 candidates: 23.0 s against 1.4 s. The time grows with skills x candidates, whatever the topics or texts. Synthetic data, but such sizes are ordinary after some weeks of digests. The output is right.",
+   "fix": "Look up the source once per installed skill and find candidates by address and text hash in one map per run: the same work took 0.05 s for 150 skills and 800 candidates."
+  },
+  {
+   "phase": 14,
+   "id": "A14-15",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "Copies that a digest only counted are named in the next one as 'a skill you were told about earlier', without a limit",
+   "evidence": "cli passes only the shown events to watchlist.note_told, but all fresh ones count as told; so copies folded into 'N more new or changed candidate(s)' have no `warned` mark. architect/test_i.py::test_many[True]: topic of an own skill, 12 copies and the original. Digest 1 spells out 5 candidates and counts the rest; digest 2 has a separate 'possible copy: a skill you were told about earlier' for each of the copies it had not named (cat2, cat3, cat4, ...). They were never named before. Publisher and blocked warnings are limited to 5 per digest, these are not.",
+   "fix": "Limit late warnings per digest like the others (the rest follows), and say 'counted earlier' or use a neutral wording when `where` has no entry."
+  }
+ ]
+}

@@ -221,7 +221,9 @@ def foreign(line: str) -> list[tuple[str, str]]:
             if any(SKILL_FOLDER.search(f) and not _DATA.search(f) or inside and _CODE.search(f) for f in files):
                 out += places[:1]
         elif loaded and inside and {"tar", "bsdtar", "unzip", "7z"} & set(first):
-            if "tar" not in "".join(first) or re.search(r"tar\s+(?:-?\w*x|--extract)", seg):  # not `tar tz`: a list
+            at = next((i for i, w in enumerate(words) if _name(w.strip(_STRIP)).endswith("tar")), None)
+            if at is None or any(re.fullmatch(r"-\w*x\w*|--extract|--get" if i else r"-?\w*x\w*|--extract|--get", w)
+                                 for i, w in enumerate(words[at + 1:])):  # not `tar tz`: a list
                 out += loaded[:1]
         elif loaded and _UNPACK & set(first) and (m := SKILL_FOLDER.search(seg)) and not _DATA.search(seg.rstrip()):
             out += loaded[:1]

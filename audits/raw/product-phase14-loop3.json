@@ -1,0 +1,35 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "P14-17",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "The late 'possible copy' message never reaches a user who installed the recommended copy",
+   "evidence": "test_r5.py::test_installed_it: the digest recommends copy/cat pdf with install steps (its original is not known yet); the folder is copied into the skills folder; then anthropics/skills pdf (99% the same text, 257,928 installs against 40) is listed and read. Three further digests say nothing, `watch list` says 'nothing read so far scores higher than what you have', and `check` says 'No action needed' and KEEP. Without the installation the same steps give the message (test_r4.py::test_late_new_original). Cause: `late` in watchlist.news is built from `cands`, and pool() leaves out what you have. docs/WATCH.md promises 'A skill you were told about before its original was read is named once more when the two turn out to be alike', and the message itself says 'before you install or keep it'.",
+   "fix": "Build `late` from all stored candidates that were told (discovery.usable for the topic), also those you have, and say 'you have it' for them; ideally a REVIEW or note in `check` too. Test with the copy installed."
+  },
+  {
+   "phase": 14,
+   "id": "P14-18",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "The late message is not given for topics of installed skills, although the documentation reads as if it were",
+   "evidence": "test_r4.py::test_late_installed_topic (empty watchlist, one pdf skill): copy/cat is told as 'new docs candidate' without a sign; after the original was read only the original is told, nothing about the copy. In docs/WATCH.md the promise directly follows 'Topics of your installed skills get the same signs'. `check` does put the copy last with a remark, and no install steps were given, hence low.",
+   "fix": "Do the same for told candidates of these topics, or write 'for topics on your watchlist'."
+  },
+  {
+   "phase": 14,
+   "id": "P14-19",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "`discover` shows the WARNING but its result line still names the copy as the best",
+   "evidence": "test_prod.py::test_05: the row of copy/cat now has the WARNING, then 'Result: WORTH TESTING: 2 candidate(s) score higher ... (best copy/cat/skills/pdf)'. The digest and `check` put it last. (Rest of P14-15.)",
+   "fix": "Name the best one without a warning in the result line, or add 'see its WARNING'."
+  }
+ ]
+}

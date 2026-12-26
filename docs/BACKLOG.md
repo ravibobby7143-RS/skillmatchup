@@ -32,8 +32,9 @@ How each one works now: [docs/CHANGELOG.md](CHANGELOG.md), phase 14.
   names of well-known skills. The digest only says that a repository "could not be read".
 - **Fix:** warn when a listed repository is gone, when a search hit carries the name of a much more installed skill from
   another publisher, and when the repository of a recommended skill is archived. Say it as a reason to look, not as proof.
-- **Done when (met):** each of the three cases gives one plain warning with the link, in the digest and in `watch list`, and an
-  unchanged warning is not repeated.
+- **Done when (met):** each of the three cases gives one plain warning with the link in the digest, and an unchanged warning is
+  not repeated. `watch list` shows the signs of the best skill of a topic; a publisher that vanished is named in the digest,
+  and in `check` when you have a skill of it.
 
 ### 4. A better find among the unread results is not announced
 

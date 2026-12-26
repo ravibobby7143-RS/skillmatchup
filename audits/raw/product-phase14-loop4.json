@@ -1,0 +1,17 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase14": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "P14-20",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "The REVIEW line for a possible copy in `check` says the same thing twice and links only the copy",
+   "evidence": "test_r5.py::test_installed_it: 'why: it may be a copy: its text is 99% the same as anthropics/skills/skills/pdf (257,928 installs) <link>; it does not say so: it may be a copy, so take the original'. The `link:` row shows only copy/cat, while `how:` asks to look at the original, whose address stands only inside the sentence.",
+   "fix": "Leave out the leading 'it may be a copy: ' and put the link of the original in the link rows too."
+  }
+ ]
+}

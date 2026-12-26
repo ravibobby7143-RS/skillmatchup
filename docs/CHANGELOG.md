@@ -60,6 +60,8 @@ prompt now states — see loop 2.)
 - **QA on the same code** (FAIL: two medium, both missing tests, the code was right): a better skill that waits to be read in full is
   told when it was read, and a blocked skill stays named once when its topic was muted for a while. Both have a test now, and
   a few more command forms (`<div>git clone ...`, `run:git clone ...`, `npm install git@...`) are read.
+- **Last round:** four PASS on the same commit. The low findings that were cheap are fixed (`tar -z -x`, a sentence in the
+  backlog); a few rules without a test of their own stay named in `audits/phase14/qa.json`.
 - `scripts/check_readme.py --schedule` runs beside a schedule of your own: its real job gets another name.
 - `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
 

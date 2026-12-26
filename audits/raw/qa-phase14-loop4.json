@@ -1,0 +1,17 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase14": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "Q14-15",
+   "severity": "low",
+   "criterion": "P14.3, P14.6",
+   "title": "A few rules still have no failing test (rest of Q14-14)",
+   "evidence": "Single mutations at 2db2ade that test_phase14.py does not catch (other files not run in this round): watchlist._better without the doubt filter; confirm() not reading the 'better' one first; late with any() instead of all(), and without 'what you have first'; the text 'its text was not read yet' shown always for a namesake; places.py npm addresses without the '@' condition. In my earlier probes the doubt filter and confirm() changed nothing visible, and the code itself behaved correctly.",
+   "fix": "Optional: assert 'the text of this one is different' for a namesake that was read, and the order in `late` with the installed copy found last."
+  }
+ ]
+}

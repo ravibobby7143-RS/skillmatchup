@@ -1,0 +1,17 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase14": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "A14-16",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "With word-for-word the same text at two addresses, the late warning says you have the copy although you may have the original; `check` says nothing",
+   "evidence": "architect/test_j.py::test_identical[False-original] and [True-original]: copy/cat pdf has exactly the text of anthropics/skills pdf and is told first; you install the original's file; then the original is read. The digest says once 'possible copy: a skill you have, copy/cat/skills/pdf (installed as pdf)' and 'look at the original before you keep it'. watchlist.late keeps only the candidate at the told address (`where`) and looks the installed skill up among copies only, so it does not see that the original has the same text. guard.copy_of covers this case on purpose ('With the same text as one that has no such warning, you may as well have that one: nothing is said'), so digest and check disagree. The warning itself, that copy/cat may be a copy, is right.",
+   "fix": "In late, look the installed skill up in guard.known(all usable) and count it as `have` only if every match is a copy, as in copy_of; otherwise use the 'were told about earlier' wording."
+  }
+ ]
+}

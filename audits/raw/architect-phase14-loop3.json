@@ -1,0 +1,35 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "A14-11",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "The late warning 'possible copy: a skill you were told about earlier' never comes when you installed that skill, nor for topics of your installed skills",
+   "evidence": "watchlist.news looks for `late` only in pool(): that leaves out what you have, and only watchlist topics are visited. guard.annotate sees only new candidates. architect/test_h.py::test_late: copy/cat pdf (40 installs) is told while the original (257,928 installs) cannot be read; then the original is read. [watched]: the warning comes. [watched+installed]: you installed the skill as told: 3 digests say nothing about the copy, `check` says 'up to date'. [own_topic] (no watchlist, the default): the original is told as another new candidate, nothing about the copy told before. [own_topic_installed]: nothing. WATCH.md: 'A skill you were told about before its original was read is named once more when the two turn out to be alike'; the event itself says 'before you install or keep it'.",
+   "fix": "Look for late copies among all told candidates still stored (usable, not pool) for watched topics of both kinds, and say it when it is installed; show it in `check` as REVIEW like a vanished source."
+  },
+  {
+   "phase": 14,
+   "id": "A14-12",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "A copy already told WITH its warning is warned about again when its topic is put on the watchlist",
+   "evidence": "`warned` is filled only by watchlist.news, not when guard.annotate marked the event. architect/test_h.py::test_warned_by_annotate_then_watched: digest 1 (topic of an own skill) tells copy/cat as 'possible copy or fake, look first'; after `watch add docs` the next digest tells 'possible copy: a skill you were told about earlier' with the same facts. P14.3: an unchanged warning is not repeated.",
+   "fix": "Remember the warning at one place for both ways, for example mark origin:<hash> as told when annotate adds a warning."
+  },
+  {
+   "phase": 14,
+   "id": "A14-13",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "`check` still computes the signs of the same candidates once per installed skill",
+   "evidence": "Better than in round 2, not gone. architect/perf2.py (synthetic worst case): 300 candidates and 20 skills: 1.8 s (was 7.5 s); 1,500 and 30: 10.4 s (was 27.4 s), 10.0 s of it in 600 doubtful calls for the same 20 candidates.",
+   "fix": "Keep the doubtful set per topic for the run."
+  }
+ ]
+}

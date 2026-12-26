@@ -1,0 +1,44 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "Q14-11",
+   "severity": "medium",
+   "criterion": "P14.6",
+   "title": "No test proves that a better skill still waiting to be read in full is told later",
+   "evidence": "In watchlist.news let `passed` also take the skills that wait (`{same(c) for c in [*settled, *cands]}`). Survived test_phase14, 7, 8, 9, 10, 11, 13 and test_apply_digest, the test files that run digests with a watchlist. (test_phase9 was run at 1700d17; that file and this line are the same at ff15055.) Probe: THIN is told, an older GOOD with a second file cannot be read in full for two runs (reread does nothing), then it can. Today: 'better trading skill found: o1/r' once. With the mutation: silence for good, which P14.6 forbids. The code is right; only the test is missing.",
+   "fix": "Add that sequence as a test: silence while it waits, told once when it is read in full."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-12",
+   "severity": "medium",
+   "criterion": "P14.4",
+   "title": "No test proves that a blocked skill stays 'named once' when its topic pauses",
+   "evidence": "Remove \"blocked:\" from keep_prefixes in cli._digest. Survived test_phase14, 7, 8, 9, 10, 11, 13 and test_apply_digest, the test files that run digests with a watchlist. Probe: blocked skill named; topic muted, digest; unmuted, digest. Today it is named once; with the mutation a second time. P14.4 says once. The code is right; only the test is missing. (publisher: and origin: are covered.)",
+   "fix": "Extend test_a_blocked_skill_of_a_topic_you_do_not_watch_is_not_told: digest while muted, unmute, digest: silence."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-13",
+   "severity": "low",
+   "criterion": "P14.4",
+   "title": "Some install commands are not recognised or not named",
+   "evidence": "No finding and not blocked: `<div>git clone https://gitee.com/a</div>`, `<a href='x'>git clone https://gitee.com/a</a>` (only a fixed list of tags is removed) and `run:git clone https://gitee.com/a`. Blocked by the older remote-package-exec rule but never named with the place: `npm install git@gitee.com:a/b.git`.",
+   "fix": "Remove any HTML tag that is not an address placeholder; read user@host:path for npm too, or say so in LIMITS."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-14",
+   "severity": "low",
+   "criterion": "P14.3, P14.6",
+   "title": "Other rules without a failing test",
+   "evidence": "Survived test_phase14.py only, not run elsewhere at this HEAD: _better without the doubt filter; confirm() not reading the 'better' one first; `late` with any() instead of all() for one text at several addresses, without the `where` address, or without 'what you have first'; copied() for any warning; the text 'was not read yet' always shown for a namesake; the WARNING mark in the discover conclusion. In my probes of the doubt filter nothing visible changed.",
+   "fix": "Add tests where the rule is worth keeping; the namesake text and the WARNING mark need one assertion each."
+  }
+ ]
+}
