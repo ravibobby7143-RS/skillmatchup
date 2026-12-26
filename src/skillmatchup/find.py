@@ -28,13 +28,16 @@ KEEP_GOALS = 20  # searches whose hits stay on this computer
 _FILES = ("xlsx", "xlsm", "xls", "csv", "pdf", "docx", "doc", "pptx", "json", "md", "txt", "sql", "ipynb", "png", "jpg",
           "svg", "html")
 _END = r"(?=[\s,;:!?)\"']|$)"
-_REST = rf"(?:.*[/\\])?(?:\S*\.\w{{1,8}}{_END}|.*?\.(?:{'|'.join(_FILES)}){_END}|.*)"
+_NEXT = r"(?=\s*(?:[,;:!?)\"']|$)|\s+(?:to|into|as|in|for|and|with|from|by|now)\b)"  # a file of another kind ends here
+_REST = rf"(?:.*[/\\])?(?:\S*\.\w{{1,8}}{_NEXT}|.*?\.(?:{'|'.join(_FILES)}){_END}|.*)"
 _MARKS = str.maketrans(dict.fromkeys("\u201c\u201d\u201e\u201f\u00ab\u00bb`", '"')
                        | dict.fromkeys("\u2018\u2019\u201a\u201b", "'"))
 _NAMES = re.compile(r"\S+\.js|asp\.net|vb\.net|\.net|socket\.io|draw\.io", re.I)  # products, not addresses
+_KINDS = ("html|css|js|javascript|ts|typescript|react|vue|angular|node|python|java|go|rust|php|ruby|sql|json|xml|yaml|"
+          "csv|tsv|pdf|excel|word|powerpoint|docx|xlsx|pptx|png|jpe?g|svg|gif|webp|ios|android|web|windows|mac|macos|linux")
 _PRIVATE = (
     ("quoted path or file name", re.compile(r"(?<!\w)(?:\"[^\"\n]*(?:[/\\][^\"\n]*|\.\w{1,8}\s*)\"|"
-                                            r"'[^'\n]*(?:[/\\][^'\n]*|\.\w{1,8}\s*)')")),
+                                            r"'(?:[^'\n]|'(?=\w))*(?:[/\\](?:[^'\n]|'(?=\w))*|\.\w{1,8}\s*)'(?!\w))")),
     ("web address", re.compile(r"\b(?!file:)[a-z][a-z0-9+.-]*://\S+(?:.*[/\\]\S*)?|\bwww\.\S+", re.I)),
     ("e-mail address", re.compile(r"\S+@\S+")),
     ("network address", re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b\S*|"
@@ -42,8 +45,8 @@ _PRIVATE = (
                                    r"(?<!\S)(?=[\d.-]*[a-z])[\w.-]+:\d{2,5}(?!\w)\S*", re.I)),
     ("web address", re.compile(r"(?<!\S)[(\"']?(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?/\S*", re.I)),
     ("path and what follows it", re.compile(
-        rf"(?<![^\s\"'(=:,<\[{{])(?:file:|~\w*|\.{{1,2}}|[a-z]:|[$%]{{?\w+[%}}]?)?[/\\]{_REST}", re.I)),
-    ("path", re.compile(r"\S+[/\\]\S+[/\\]\S*")),
+        rf"(?<![^\s\"'(=:,<\[{{@*])(?:file:|~\w*|\.{{1,2}}|[a-z]:|[$%]{{?\w+[%}}]?)?[/\\]{_REST}", re.I)),
+    ("path", re.compile(rf"(?<!\S)(?!(?:{_KINDS})(?:/(?:{_KINDS}))+(?![\w/])\S*)\S+[/\\]\S+[/\\]\S*", re.I)),
     ("long number", re.compile(r"(?<!\w)(?:[a-z]{2}(?=\d\d ?\d{4}))?[+(]{0,2}\d(?:[ ().,/-]{0,3}\d){4,}(?!\w)", re.I)),
 )
 _CODE = re.compile(r"(?=.*\d)[\w+/=.-]{20,}|(?=\w*[a-z])\w*\d{5,}\w*|.{41,}", re.I)
@@ -120,7 +123,7 @@ def read_goal(text: str) -> Goal:
 def parts(goal: Goal, name: str, description: str, body: str) -> dict[str, tuple[str, bool]]:
     """For each word of the goal: is it covered, and does the skill itself say so in its name or description? The same
     rule for a skill found and for yours."""
-    head = f"{re.sub(r'[-_/.]+', ' ', gap.words(name))}\n{description}"
+    head = f"{name}\n{re.sub(r'[-_/.]+', ' ', gap.words(name))}\n{description}"
     out = {}
     for w in goal.terms:
         form = wordforms.pattern(w)

@@ -162,12 +162,25 @@ def forms(word: str) -> frozenset[str]:
     for r in tuple(roots):
         roots |= set(_FAMILY.get(r, ()))
     itself = {r for r in roots if r in _AS_IT_IS}
-    if len(roots) > 1 and w.endswith(("s", "ing", "ed")):
+    if len(bases(w)) > 1 and w.endswith(("s", "ing", "ed")):
         roots.discard(w)  # "notes" is a form itself, there is no "noteses"
-    made: set[str] = {w}
+    made: set[str] = {w, w + "s"} if w.endswith("ing") else {w}  # listings
     for r in roots:
         made |= _inflect(r)
-    return frozenset(_british({m for m in made if m == w or m in itself or m not in _AS_IT_IS}))
+    return frozenset(_british({m for m in made if m in (w, w + "s") or m in itself or m not in _AS_IT_IS}))
+
+
+def _whole(found: set[str] | frozenset[str]) -> str:
+    return rf"(?<![^\W\d_])(?:{'|'.join(sorted(found, key=lambda f: (-len(f), f)))})(?![^\W\d_]|[+#])"
+
+
+def singular_or_plural(word: str) -> str:
+    """For a topic you watch: "queries" and "query", but "running" is not "run", which every skill says."""
+    w = word.lower()
+    if not (w.isascii() and w.isalpha()):
+        return re.escape(word)
+    one = {w} if not w.endswith("s") else {b for b in bases(w) if not b.endswith(("ing", "ed")) or b + "s" == w}
+    return _whole({w} | {f for b in one for f in _inflect(b) if f == b or f.endswith("s")})
 
 
 @functools.lru_cache(maxsize=4096)
@@ -175,10 +188,13 @@ def pattern(word: str) -> str:
     """A regular expression for the word in any of its forms, as a whole word: "go" is not in "good"."""
     if not word.isascii():  # no blanks between words in every language
         return re.escape(word)
+    if word.lower() == "setup":
+        return _whole({"setups?", "set(?:s|ting)?[- ]up"})
     if word.isalpha():
-        found = "|".join(sorted(forms(word), key=lambda f: (-len(f), f)))
-    elif re.search("[a-z]", word, re.I):  # "a/b", "10-k" and "node.js" are written with and without the sign
-        found = re.sub(r"(?<=\w)(?:\\-|\\\.|/|_)(?=\w)", r"[-._/ ]?", re.escape(word)) + "s?"
+        found_forms = forms(word)
+        return _whole(found_forms | {f"e-{f[1:]}" for f in found_forms if f.startswith("email")})
+    if re.search("[a-z]", word, re.I):  # "a/b", "10-k" and "node.js": also without the sign, but not "to do"
+        found = re.sub(r"(?<=\w)(?:\\-|\\\.|/|_)(?=\w)", r"[-._/]?", re.escape(word)) + "s?"
     else:
         found = re.escape(word)
     return rf"(?<![^\W\d_])(?:{found})(?![^\W\d_]|[+#])"

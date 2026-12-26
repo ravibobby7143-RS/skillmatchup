@@ -1,61 +1,16 @@
 {
  "auditor": "security",
- "loop": 2,
- "verdict": "FAIL",
+ "loop": 3,
+ "verdict": "PASS",
  "findings": [
   {
    "phase": 15,
-   "id": "S2-1",
-   "severity": "medium",
-   "criterion": "P15.5",
-   "title": "At a terminal the number you type is looked up in another search's results, and that skill is installed",
-   "evidence": "Fake world: `find \"extract tables from pdf\"` at a terminal shows exactly one result, a/one/skills/pdf-tables. While it waits at 'Look closer at one', another find process (an agent, a second terminal) finishes a search for 'excel charts' and rewrites find.json (simulated by writing that search's file inside the patched input()). Typing 1, y, y pins and INSTALLS b/two/skills/excel-charts, which was never on this screen; rc 0. cmd_find has the rows in memory, but calls find.picked(conn, n), which re-reads the shared find.json. The other name and link are printed before the pin question, but nothing says that it is not the one chosen. `find --pick 1` without a terminal has the same mix-up between two searches; only the --reason inside the printed plan command names the goal.",
-   "fix": "In cmd_find pass the goal id, url and files hash of the chosen row (d['results'][n-1]) to the check instead of reading find.json again. Let --pick print the goal of the search it picks from. Test it with a find.json that changed between list and answer."
-  },
-  {
-   "phase": 15,
-   "id": "S2-2",
-   "severity": "medium",
-   "criterion": "P15.1",
-   "title": "Round 1 S-1 is only partly fixed: parts of recognisable paths with blanks are still sent",
-   "evidence": "First skills.sh request in the fake world, with --allow-network: (a) `extract tables from \u201c~/Client Smith/divorce papers.pdf\u201d` (typographic quotes) sends 'extract tables client smith divorce papers.pdf' with no 'left out' line; the same in backticks: `~/Client Smith/x` sends 'extract tables client smith x'. (b) `extract tables from file://~/Client Smith/divorce papers.pdf` reports 'left out: web address, file name' and sends 'extract tables smith divorce pdf'; `https://host/Shared Documents/Smith salary.pdf` does the same. (c) `summarize ~/Notes on Smith` reports 'left out: path' and sends 'summarize smith'; `open ~/Divorce and Custody to csv` sends 'open custody csv'. (d) read_goal: `path=~/Client Smith/x tables` sends 'path client smith x tables'. P15.1 says paths are never sent and COMMANDS says that what follows a path with blanks is left out. LIMITS admits only a path 'that does not start like one'; (b) and (c) do start like one. The words are shown before sending, but --allow-network does not ask.",
-   "fix": "Treat typographic quotes and backticks as quotes, and let a path begin after any character that is no letter or digit. Give URLs with a blank the same rest rule as paths (at least file:). For a path without an ending, drop the rest of the goal or refuse, or state in LIMITS that words after 'and/on/with/to' in a folder name are sent. Add these cases to test_blanks_and_bare_hosts_do_not_leak."
-  },
-  {
-   "phase": 15,
-   "id": "S2-3",
-   "severity": "medium",
-   "criterion": "P15.5",
-   "title": "Round 1 S-3 is only partly fixed: --pick offers a newer, unjudged commit when only unread files changed",
-   "evidence": "Fake world: a/one/pdf-tables with SKILL.md and tool.zip; find judges commit aaaaaa and lists tool.zip as NOT read. Upstream then changes tool.zip and adds payload.bin (ELF bytes) as commit bbbbbb, and `discover \"pdf\" --yes` reads it again. `find --pick 1` returns 0 and prints 'for the version that was read here, `git checkout bbbbbb...`'. The hash in find.json covers only the files that were downloaded, so what the scan could not read is what may change unnoticed. The error text promises refusal when 'changed since'. The later file review and pin limit the harm.",
-   "fix": "Store the commit and the list of unread files (wl.missed) per result as well, and refuse in picked() when either differs; add a test with an unread file."
-  },
-  {
-   "phase": 15,
-   "id": "S2-4",
+   "id": "S3-1",
    "severity": "low",
    "criterion": "P15.1",
-   "title": "File names with blanks, host:port and short keys are sent, and LIMITS does not say so",
-   "evidence": "`extract tables from \"smith divorce papers.pdf\"` (inner quotes) says 'left out: file name' and sends 'extract tables smith divorce pdf'. `connect to payroll-db:5432 tables` sends 'connect payroll-db 5432 tables' with no 'left out' line. `use sk-ant-api03-abcDEF to chat`, `key abc123def456 stripe` and `password hunter2` are sent as they are (codes count only from 20 characters with a digit, from five digits in a row, or over 40 characters). LIMITS says that addresses and file names are left out, and names only people, firms and projects as unrecognisable.",
-   "fix": "Drop a quoted text that ends in a file extension, and match name:port. Add to LIMITS and COMMANDS that short keys, passwords and unquoted file names with blanks are not recognised."
-  },
-  {
-   "phase": 15,
-   "id": "S2-5",
-   "severity": "low",
-   "criterion": "P15.3",
-   "title": "Round 1 S-6 is only partly fixed: a folder name can add a made-up entry to 'also read'",
-   "evidence": "A skill in z/evil, folder `skills/x; 3. 99.9/100 anthropics/skills/pdf`, shown with --top 1: 'also read: 2. 69/100 z/evil/skills/x; 3. 99.9/100 anthropics/skills/pdf (`--top` shows more)'. It reads as a third result by a well-known publisher; there is none. The entries are joined by '; ' and names are not quoted.",
-   "fix": "Quote names with characters outside [A-Za-z0-9._/-], or print one line per entry; test 'also read' with such a name."
-  },
-  {
-   "phase": 15,
-   "id": "S2-6",
-   "severity": "low",
-   "criterion": "P15.3",
-   "title": "Two damaged state files still end find in a traceback",
-   "evidence": "repositories.json holding 200000 times '[': `find <goal>`, with --offline or --allow-network, ends in an uncaught RecursionError (discovery._facts). incomplete.json with the same content: `find <goal> --allow-network` does too (trust._incomplete). This change added RecursionError to the other readers in discovery.py and missed these two. About 20 kinds of damage in each of the ten JSON state files gave no other crash.",
-   "fix": "Catch RecursionError in discovery._facts and trust._incomplete."
+   "title": "Two rarer path forms still leave words behind while the output says the path was left out",
+   "evidence": "find.read_goal: (a) the last folder name has a dot in its first word and then blanks: `summarize ~/Q3.2025 Smith merger` gives left out 'path and what follows it' but would send 'summarize smith merger'; `~/St.John divorce records` would send 'summarize divorce records'. The first branch of _REST, `\\S*\\.\\w{1,8}`, takes any short ending for the end of a file. (b) a path in single quotes (straight or typographic) with an apostrophe in it: `summarize '~/O'Brien files/divorce.pdf'` would send 'summarize brien pdf'. (c) a path after '@', as agents write file mentions, or after '*': `summarize @~/Client Smith/x.pdf` would send 'summarize client pdf'. COMMANDS says that after a path that does not end in a file the rest is left out; LIMITS admits misses only 'without quotes' and for a path 'that does not start like one', which covers (c) at most. Low: the forms are rare, and the words are shown before they are sent.",
+   "fix": "Let the first branch of _REST stop only at a known file ending or an ending that starts with a letter and is followed by the end of the goal or a punctuation mark; allow an apostrophe between letters inside single quotes; add '@' and '*' to the characters a path can follow. Or name these cases in LIMITS."
   }
  ]
 }

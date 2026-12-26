@@ -144,10 +144,12 @@ GOAL = "goal:"  # a one-time search with `find`: kept apart from the topics you 
 # words that say what to do, not what it is about: they never make a search hit relevant alone
 _DO = frozenset("add automatically build change check clean convert create do easily edit extract file files fix "
                 "generate handle improve keep learn make manage open organise organize prepare process quickly read "
-                "run save set show start turn update use work write writing".split())
+                "run save set setup show start turn update use work write writing".split())
 _FILL = frozenset("them they their into onto out via per all don does not no yes want wants wanted needs "
                   "needed using used able every each which while over from but there here these those "
-                  "thing things then than up down off over again only etc".split())
+                  "thing things then than up down off over again only etc "
+                  "against between without within during before after through across under above around among "
+                  "toward towards along behind below near since until upon".split())
 _STOP = frozenset("a an and or the for of in on to with my me i skill skills agent agents claude better best new find "
                   "tool tools help that this from by using use about how do does did what which when where why who can "
                   "could should would will want need needs please make get is are be it its we us our you your me some "
@@ -184,8 +186,9 @@ def label(cid: str) -> str:
 
 
 def core(terms: list[str]) -> list[str]:
-    """The words that say what a goal is about: "extract tables from pdf" is about tables and pdf."""
-    return [w for w in terms if not wordforms.forms(w) & _DO] or terms
+    """The words that say what a goal is about: "extract tables from pdf" is about tables and pdf. Another form of such
+    a verb says what to do only at the start: "extracting tables", but "machine learning", "password manager"."""
+    return [w for i, w in enumerate(terms) if w not in _DO and (i or not wordforms.forms(w) & _DO)] or terms
 
 
 def pattern(word: str) -> str:
@@ -197,8 +200,10 @@ MOST_WORDS = 10  # of a goal
 
 def goal_terms(text: str) -> list[str]:
     """Every word of a goal that says something, also "R" and "C"; the caller tells when there are too many."""
-    out = []
-    for w in re.findall(r"\ba/b\b|[\w+#.-]+", re.sub(r"['\u2019](?:s|t|re|ve|ll|d|m)\b", "", text.lower())):
+    out: list[str] = []
+    text = re.sub(r"['\u2019](?:s|t|re|ve|ll|d|m)\b", "", text.lower())
+    text = re.sub(r"\bset(?:ting)?[- ]up\b", "setup", text)
+    for w in re.findall(r"\ba/b\b|[\w+#.-]+", text):
         w = w.strip(".-")
         if (len(w) > 1 or w.isalpha() and w not in "aist") and w not in _STOP and w not in _FILL and w not in out:
             out.append(w)
@@ -219,7 +224,7 @@ def category(cid: str) -> Category:
         raise KeyError(cid)
     text = category_id(cid).removeprefix(CUSTOM)
     terms = _terms(text)
-    pats = [f"(?:{pattern(w)}|{wordforms.pattern(w)})" for w in terms]  # "queries" is also in "Write a SQL query"
+    pats = [f"(?:{pattern(w)}|{wordforms.singular_or_plural(w)})" for w in terms]
     return Category(cid, (text,), tuple(pats), tuple(Capability(w, True, (p,)) for w, p in zip(terms, pats,
                                                                                                strict=True)))
 

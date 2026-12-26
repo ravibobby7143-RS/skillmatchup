@@ -1,52 +1,25 @@
 {
  "auditor": "architect",
- "loop": 2,
+ "loop": 3,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "A2-1",
+   "id": "A3-1",
    "severity": "medium",
-   "criterion": "P15.4",
-   "title": "A stem cut to three letters is another word: 'notes' is COVERED by 'not', and the wrong skill is the best match",
-   "evidence": "gap.stem('notes') = 'not', and the endings in goal_pattern are optional, so the bare stem matches. re.search(gap.goal_pattern('notes'), 'do not') is a match; so are letter/'let me', sites/'sit', care/'car', plane/'plan', rate/'rat', story/'store', cookies/'cook'. Fake world (fixture net): a/not/skills/meeting-planner, text 'Plan a meeting. Do not book twice. Do not invite strangers.', 900 stars, and b/real/skills/meeting-notes, a long text about meeting minutes, 0 stars. `find \"meeting notes\" --allow-network --json`: headline 'Best match of 2 read (85.5/100): a/not/skills/meeting-planner', notes COVERED; the real meeting-notes skill is second with 83.5. An installed skill 'Schedule a meeting; do not double book' is reported as covering 'notes' too. 'not' twice is in nearly every SKILL.md, so any goal with note/notes is affected. RUBRIC: 'only as a whole word'. This is the class of round-1 finding A-3, new through the stem. The test has car/care but not care/car.",
-   "fix": "Never let the bare stem match when a final 'e' (or 'es', 'y', 'er') was cut: require one of the endings then, or cut only 's' when the stem would have 3 letters (notes -> note). Test note, notes, letter, care, site, plane, rate, story."
+   "criterion": "P15.11 (earlier phases still hold); CHANGELOG 'Changed'",
+   "title": "The wider word forms of custom topics make an unrelated installed skill 'yours' for the topic, and check then drops the suggestion",
+   "evidence": "gap.category for custom topics now uses wordforms.pattern, and compare.same_job counts an installed skill as being about the topic when its text has the words twice. forms('running') has run/runs/ran, forms('shipping') has ship. Fake world: installed xlsx skill with the text 'run the script. run recalc.py before you finish.', watched topic 'running', found skill running-coach (a running plan). HEAD: `discover running` says 'NONE BETTER: 1 usable candidate(s), none scores higher than what you have'; `check` says 'No action needed' and '1 running candidate(s) found, none scores higher'; `digest --peek` has the con 'what you have (xlsx) scores as high or higher: no reason to switch'. With the pattern of 0.1.2 in the same world: 'NEW: no skill of yours names it or covers its words' and check lists 'REVIEW running'. The same with 'shipping' and a skill that says 'ship' twice. Nearly every SKILL.md says 'run' twice. It hits topics of one word in -ing whose verb is common in instructions. So existing watchlists change their answer after the update.",
+   "fix": "For custom topics add only the plural/singular forms (this covers the 'sql queries' example), not the verb forms of an -ing word; or keep the old pattern in same_job. Test 'running' with an installed skill that only says 'run'."
   },
   {
    "phase": 15,
-   "id": "A2-2",
+   "id": "A3-2",
    "severity": "medium",
-   "criterion": "P15.4",
-   "title": "Plain plurals are still not the same word: 'apis' does not find API, 'tax' does not find taxes (round-1 A-2 only partly fixed)",
-   "evidence": "stem() refuses every word that ends in 'is' or 'us', and goal_pattern allows only 's' after a three-letter word. Not matched: apis/API, gpus/GPU, menus/menu, emojis/emoji, tax/taxes, copies/copy, cities/city, quiz/quizzes. Fake world, api-tester with 'Test a REST API. Test every API endpoint. A REST client.': `find \"test rest api\"` says 'Best match of 1 read (84.4/100)', all COVERED; `find \"test rest apis\"` says 'No result covers all of the goal ... misses apis (71.1/100)'. Skill taxes-helper 'Prepare your taxes. Taxes for freelancers.': `find \"prepare tax\"` says 'Nothing found that can be offered; try other or fewer words' (dropped as off topic), `find \"prepare taxes\"` says 'Best match (83.6/100)'. RUBRIC says that a word counts in its forms; round-1 A-2 named apis.",
-   "fix": "Strip a plural s after 'i' and 'u' unless the word is in a short list (analysis, basis, status, bus, virus ...); allow 'es' after s, x, z, ch, sh also for three-letter words; map ies/y also for short stems. Test both directions."
-  },
-  {
-   "phase": 15,
-   "id": "A2-3",
-   "severity": "medium",
-   "criterion": "P15.2/P15.3",
-   "title": "A skill read earlier for a topic is ranked and described with old facts: stars, score and 'archived' are not updated",
-   "evidence": "The new skip in discovery.store (_same_version, the fix of A-9) keeps the whole old row when commit and files are the same. Stars, installs, the 'about' facts, the date-dependent maintenance points and the token median are not part of a commit, and find.result shows the stored row, not what was just read. Fake world: a/one read with `discover \"pdf tables\" --yes` (1 star, not archived); then the search answers archived=true and 60000 stars, same commit; `find \"extract tables from pdf\" --allow-network --json`: score 88.5, popularity 0.9/8, '1 stars', signs []. Without the earlier discover, same world: 95.6, popularity 8/8, '60,000 stars', signs ['note: its repository is archived: there will be no more updates']. An archived repository gets no new commit, so this is the usual case there, and the note is lost for good. Ranking mixes pools too: a skill of ~4236 tokens read before has short text 10/10 ('vs median 4236') beside results measured against median 1787, where it would get 4.2. Two results in one list are not scored by the same rule. The fact that the row belongs to a topic, not that it is watched, is enough: any one-off discover does it.",
-   "fix": "Always update facts (stars, installs, about, pushed_at, fetched_at) in the row; keep only the topic's static_score and components apart, and store the score of the goal under by_category[goal] (or give result() the freshly scored candidate). Test archived and stars after an earlier discover."
-  },
-  {
-   "phase": 15,
-   "id": "A2-4",
-   "severity": "low",
    "criterion": "P15.6",
-   "title": "Forgetting is by first use, not by last use: a goal that was just repeated is forgotten first",
-   "evidence": "forget_goals takes known[:-keep] in the order of topics.json, and note_topic keeps the old position of a known goal. find G, 19 other goals, G again, one more goal: G is gone from topics.json while the 19 goals used once and longer ago are kept. The docstring says 'Only the last goals of `find` are remembered'. The effect is small: only what was tried and listed for G is lost.",
-   "fix": "In note_topic (or in _remember) take the goal out and put it at the end, or sort by a stored time."
-  },
-  {
-   "phase": 15,
-   "id": "A2-5",
-   "severity": "low",
-   "criterion": "P15.3",
-   "title": "An offline search says that hits it has just read were not read",
-   "evidence": "Offline, discover does not note what it tried, so st.waiting counts every hit. Fixture world with two skills: `find \"extract tables from pdf\" --allow-network`, then `find \"tables in pdf files\" --offline --json`: 2 results of 2 hits, unread = 2; the text says '2 more search hit(s) were not read: `--limit` reads more', which no limit can change.",
-   "fix": "Subtract the hits read in this run (st.done) from the count, or leave the line out offline."
+   "title": "For 'machine learning' find offers to watch 'machine', and the digest then recommends a state-machine skill",
+   "evidence": "gap.core drops every word that shares a form with a verb in _DO, also when it is the noun the goal is about: 'machine learning' -> core and topic 'machine'; 'project management' -> 'project'; 'time management' -> 'time'; 'password manager' -> 'password'. Fake world with a/ml/skills/machine-learning-kit and b/sm/skills/state-machine: `find \"machine learning\"` at a terminal asks 'Watch \"machine\" as a topic, to hear about new ones?'; after yes the watchlist is custom:machine, and after `discover machine --yes` `digest --peek` says 'best machine skill found: b/sm/skills/state-machine (static 58.5/60, topic fit 10/10)'. P15.6 promises to watch the goal. 'learning' and 'management' also count only 1/3 in the goal fit, though RUBRIC gives that weight to words that only say what to do. This was there before round 2 too (_DO_STEMS); I missed it then.",
+   "fix": "Treat a _DO word as an action only at the start of the goal (or when typed as the plain verb); after a word of the core, forms such as learning, management and manager belong to the core. At least build Goal.topic from the first words of the whole goal when it has two or three words. Test machine learning, project management, password manager."
   }
  ]
 }

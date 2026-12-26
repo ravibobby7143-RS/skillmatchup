@@ -1,0 +1,53 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "P3-1",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "False MISSING: a goal word in -ing never matches its own plural (listing/listings), and 'compress' does not match 'Compresses'",
+   "evidence": "Fake world, `find \"<goal>\" --allow-network`. 'write a product listing' with 'Write product listings that sell' -> 'No result covers all of the goal. The closest of 1 read misses listing (74/100)'; an installed skill 'Write product listings' is PARTIAL (listing MISSING). 'job posting' with 'Job postings for small firms' -> misses posting. 'compress images' with 'Compresses images to WebP' -> misses compress (71.1/100), an installed 'Compresses images' is PARTIAL. It is no single rare word: wordforms.forms(w) lacks w+'s' for each of listing, posting, briefing, drawing, painting, recording, booking, building, training, rating, heading, filing, finding, warning, rendering, mapping, embedding and others (34 tried; only meeting, landing, setting and wedding, which are in _AS_IT_IS, have it). The other direction works (listings finds listing). RUBRIC.md promises the simple forms. Cause: forms() does roots.discard(w) for every word that ends in s, ing or ed when there is another root: 'listing' then has only the forms of list/liste, and 'compress' (in _FAMILIES, ends in s) only those of compression/compressor; 'embed' loses 'embeds' the same way.",
+   "fix": "Discard w only when w ends in a plural s that bases() took off; always add w+'s' for -ing words; never discard a word that is in _FAMILY. Test listing/listings, posting/postings, compress/compresses, embed/embeds."
+  },
+  {
+   "phase": 15,
+   "id": "P3-2",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "False COVERED: 'to-do' matches the plain words 'to do'",
+   "evidence": "New in this round: wordforms.pattern makes every sign in a word optional or a blank, so 'to-do' is `to[-._/ ]?dos?` and is found in 'how to do', 'what to do', 'to do this'. `find \"manage my to-do list\" --allow-network` with the installed skill 'runbook' ('Manage deploys: what to do when they fail, as a list') -> 'what you have: runbook is the closest, COVERED (manage COVERED, to-do COVERED, list COVERED)'; SKILL.md then makes the agent say that the user may not need a new one. The candidate 'incident' ('Manage incidents: how to do a rollback, a list of steps') gets 90.2/100 with all parts COVERED, next to 91.1 for the real to-do skill. Two 'to do' anywhere in a SKILL.md are enough for COVERED. A to-do list is among the most ordinary goals.",
+   "fix": "Do not allow a blank inside words made only of stop words ('to-do': to-do, todo, todos), except in a name, where the signs were turned into blanks. Test 'to-do' against 'what to do'."
+  },
+  {
+   "phase": 15,
+   "id": "P3-3",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "Small words still count as a full part of the goal: against, between, without; and 'set up' misses 'setup'",
+   "evidence": "P2-3 is fixed for 'up' only; 'against' was named there too. `find \"run SQL against Snowflake\" --allow-network` -> searches sent: \"run sql against snowflake\", \"sql\", \"against\", \"snowflake\"; the skill 'Run SQL on Snowflake' is second with 'against: MISSING' (79.1/100), 'Run SQL checks against Snowflake' is the 'Best match' (90.1/100); the installed 'Run Snowflake SQL' is PARTIAL (against MISSING); topic offered: 'sql against snowflake'. 'sync notes between Obsidian and Notion' -> 'No result covers all of the goal ... misses between', one of the three single-word searches is \"between\", topic 'sync notes between'. 'write blog posts without cliches' -> misses without, topic 'blog posts without'. 'set up CI' with a skill ci-setup ('CI setup for GitHub'), also installed -> 'No result covers all of the goal ... misses set', yours PARTIAL.",
+   "fix": "Put the prepositions in _FILL (against, between, without, within, across, through, during, before, after, under, around, among, ...), and read 'set up' as 'setup' before the words are split. Test these sentences."
+  },
+  {
+   "phase": 15,
+   "id": "P3-4",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "Alternatives with two slashes are taken for a path: 'HTML/CSS/JavaScript' is dropped",
+   "evidence": "`find \"build a website with HTML/CSS/JavaScript\" --allow-network` -> 'left out of the search, never sent: path'; words sent: \"build website\", \"website\"; a WordPress skill is 'Best match', 91.1/100, all COVERED. 'TCP/IP/UDP networking' -> \"networking\". It is announced, but as 'path', and LIMITS.md speaks of real paths only.",
+   "fix": "Say in the notice how to write it (with commas or blanks), or keep short parts without a dot, digit or leading sign that are common technical words; name it in LIMITS.md."
+  },
+  {
+   "phase": 15,
+   "id": "P3-5",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "'emails' does not find 'e-mails', and such a skill is not even listed",
+   "evidence": "`find \"write emails\" --allow-network` with one hit 'Write e-mails that get answers' -> nothing is offered, because the only word that says what the goal is about does not match; the reverse ('write e-mails' with 'Write emails') works.",
+   "fix": "Add email / e-mail to the word forms in both directions."
+  }
+ ]
+}

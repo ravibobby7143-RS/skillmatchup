@@ -1,88 +1,43 @@
 {
  "auditor": "qa",
- "loop": 2,
- "verdict": "FAIL",
+ "loop": 3,
+ "verdict": "PASS",
  "findings": [
   {
    "phase": 15,
-   "id": "Q2-1",
-   "severity": "medium",
-   "criterion": "P15.1",
-   "title": "A host name with a port is sent to skills.sh and GitHub, with no 'left out' line",
-   "evidence": "In the test world (`net`), `find 'backup postgres at db.smith-corp.com:5432' --allow-network` requests https://skills.sh/api/search?q=backup%20postgres%20db.smith-corp.com%205432 and prints no 'left out' line. 'logs from smith.internal:9200' sends 'smith.internal 9200'; 'test http server smith-host:8080' sends 'smith-host 8080'. The same host without a port, or with a path after the port (db.smith-corp.com:5432/payroll), is left out. Cause: find._word looks for a dotted ending at the end of the word, and ':5432' hides it; the web-address pattern in _PRIVATE needs a '/' after the port. P15.1: addresses are never sent. LIMITS names the 'Tax 2025/plan.md' case but not this one.",
-   "fix": "Treat `host(.host)*:digits` as a network address in _PRIVATE, and add host:port with and without a dot to test_blanks_and_bare_hosts_do_not_leak."
-  },
-  {
-   "phase": 15,
-   "id": "Q2-2",
-   "severity": "medium",
-   "criterion": "P15.11",
-   "title": "The linter fails at HEAD, so G0.2 and the CI step `ruff check .` fail",
-   "evidence": "On a clean checkout: `uv run --no-sync ruff check .` -> 'Found 3 errors': tests/test_phase15.py:124, :136 and :137, E501 (121, 122 and 125 > 120). mypy is clean.",
-   "fix": "Wrap the three lines."
-  },
-  {
-   "phase": 15,
-   "id": "Q2-3",
-   "severity": "medium",
-   "criterion": "P15.2",
-   "title": "Round-1 finding Q-2 is only partly fixed: no test notices when the score is dropped from the order",
-   "evidence": "In find.search change the sort key to (warning, misses, url), without -r['score']: all 97 tests of test_phase15.py pass. In test_the_score_decides_among_equals the expected order a/good, b/long, c/star is also the alphabetical order of the URLs, which is the tie-break. Reversing the score or sorting by popularity is noticed now. The code itself is right.",
-   "fix": "Rename the repositories so that the best score has the last URL (e.g. z/good, m/long, a/star)."
-  },
-  {
-   "phase": 15,
-   "id": "Q2-4",
-   "severity": "medium",
-   "criterion": "P15.7",
-   "title": "The test that `find` starts no eval cannot fail",
-   "evidence": "test_no_text_calls_it_better_and_no_eval_starts patches harness.run with raising=False, but evals/harness.py has no `run` (hasattr is False; the entry is run_matrix). Mutation: a harness.run_matrix call with one contestant, one task and a ClaudeCliRunner (exe=/usr/bin/false) at the start of find.search: all 97 tests pass, and a marker file written after the call proves it ran. The code itself starts no eval.",
-   "fix": "Patch harness.run_matrix and runners.ClaudeCliRunner.run without raising=False."
-  },
-  {
-   "phase": 15,
-   "id": "Q2-5",
-   "severity": "low",
-   "criterion": "P15.3/P15.10",
-   "title": "No test notices when unread suspicious publishers are no longer looked up",
-   "evidence": "Replace guard.look_up(conn, [goal.id]) in find.search by pass: all tests pass, because test_the_real_fake_publisher_is_a_warning_and_never_offered also learns of the missing repository by reading its hits. With the same listing, one good hit and `--limit 1`, the current code names buruviqis88/agent-skills-kit under 'gone'; the mutation names nobody.",
-   "fix": "Run that test also with --limit 1 and a better named hit."
-  },
-  {
-   "phase": 15,
-   "id": "Q2-6",
+   "id": "Q3-1",
    "severity": "low",
    "criterion": "P15.3",
-   "title": "No test notices when the risks are blank or the missing parts are absent from the cons",
-   "evidence": "In find.result_text print only '   risks: ', or in find.result drop the line that puts '<word> MISSING/PARTIAL' into the cons: all tests pass. test_a_result_says_everything asserts only the labels 'cons: ' and 'risks: '.",
-   "fix": "Assert one real risk and one 'tables MISSING' con."
+   "title": "No test notices when the warning is missing in the 'also read' list",
+   "evidence": "In find.text drop the '[WARNING]  ' part of the lines under 'also read': test_phase15.py stays green. With the original and its copy of test_a_warned_one_comes_last_and_is_no_best and `--top 1`, the current code prints '2. 94.8/100  [WARNING]  copy/cat/skills/pdf-tables'; the mutation prints the copy with its score and no warning. The pick still shows it.",
+   "fix": "In that test also run `--top 1` and assert '[WARNING]  copy/cat'."
   },
   {
    "phase": 15,
-   "id": "Q2-7",
+   "id": "Q3-2",
    "severity": "low",
-   "criterion": "P15.3/P15.5",
-   "title": "The new rule _same_version has no test for a newer commit",
-   "evidence": "In discovery.store remove `_same_version(before, c) and`: all tests pass. Reproduction: `discover terraform --yes`, then a new commit bbb adds ref.md and leaves SKILL.md unchanged, then `find 'terraform big'` and `--pick 1`. Current code shows and pins bbb; the mutation shows and pins the old commit aaa for the new files.",
-   "fix": "Add this case to test_a_watched_topic_keeps_its_score."
+   "criterion": "P15.2/P15.3",
+   "title": "No test notices when a search shows the stored score of a watched topic instead of its own",
+   "evidence": "In find.result use c.static for 'score' and 'rubric' instead of judged.static_total: tests stay green. Reproduction: `discover terraform --yes` with two skills of different length, then `find 'terraform big' --limit 1`: the current code shows rubric 51.1, the sum of its components; the mutation shows 46.17 next to components that add up to 51.1. The new test checks the components only.",
+   "fix": "In test_a_watched_topic_keeps_its_score assert that rubric equals the sum of the component points."
   },
   {
    "phase": 15,
-   "id": "Q2-8",
+   "id": "Q3-3",
    "severity": "low",
-   "criterion": "P15.5/P15.3",
-   "title": "Four smaller rules still have no test that can fail",
-   "evidence": "Each mutation leaves test_phase15.py green. (1) cmd_find: replace the check of --pick with other options by False; after a search `--pick 1 --allow-network`, `--pick 1 --offline` and `<goal> --pick 1` then exit 0 instead of 2. Round-1 Q-9 named this; test_odd_options_are_refused still has no search on record. (2) check.install_steps: drop the new `git checkout <commit>` hint for a skill that was not read whole. (3) find.text: drop the line 'N more search hit(s) were not read'. (4) cmd_find --json: next.watch always null.",
-   "fix": "(1) search first in that test and assert the text of the error; (2)-(4) one assert each."
+   "criterion": "P15.6",
+   "title": "No test covers a skill that belongs to two watched topics (`scored_for`)",
+   "evidence": "In discovery.store always take own[0] as the topic: tests stay green. Reproduction: a long skill found by `discover aws --yes` (with three short ones) and then by `discover terraform --yes`, then `find 'terraform aws' --limit 1`: the current code leaves its stored score at 51.1; with the mutation the search changes it to 41.19 in both topics.",
+   "fix": "Add a second topic to test_a_watched_topic_keeps_its_score."
   },
   {
    "phase": 15,
-   "id": "Q2-9",
+   "id": "Q3-4",
    "severity": "low",
    "criterion": "P15.1",
-   "title": "Two privacy patterns have no test that reaches them",
-   "evidence": "Remove the 'quoted path' entry of find._PRIVATE, or the second half of the 'path' entry (relative paths): all tests pass. Without the first, 'merge \"Smith Docs/divorce papers\" into one' sends smith, docs, divorce, papers; without the second, 'read clients/Smith/notes for tasks' sends clients, smith, notes. The current code leaves both out.",
-   "fix": "Add both sentences to test_blanks_and_bare_hosts_do_not_leak."
+   "title": "The new rule for blanks in a web address is not reached by its test",
+   "evidence": "In find._PRIVATE take '(?:.*[/\\\\]\\S*)?' out of the web-address pattern: tests stay green, because the 'path' entry catches the rest of 'https://host.example/Client Docs/Smith/divorce.pdf'. With one slash after the blank, 'see https://host.example/Client/Smith Docs/x now', the mutation sends 'docs x'; the current code sends neither.",
+   "fix": "Use 'https://host.example/a/My Smith/x' in test_blanks_and_bare_hosts_do_not_leak."
   }
  ]
 }

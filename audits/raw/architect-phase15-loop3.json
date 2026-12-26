@@ -1,0 +1,26 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "A3-1",
+   "severity": "medium",
+   "criterion": "P15.11 (earlier phases still hold); CHANGELOG 'Changed'",
+   "title": "The wider word forms of custom topics make an unrelated installed skill 'yours' for the topic, and check then drops the suggestion",
+   "evidence": "gap.category for custom topics now uses wordforms.pattern, and compare.same_job counts an installed skill as being about the topic when its text has the words twice. forms('running') has run/runs/ran, forms('shipping') has ship. Fake world: installed xlsx skill with the text 'run the script. run recalc.py before you finish.', watched topic 'running', found skill running-coach (a running plan). HEAD: `discover running` says 'NONE BETTER: 1 usable candidate(s), none scores higher than what you have'; `check` says 'No action needed' and '1 running candidate(s) found, none scores higher'; `digest --peek` has the con 'what you have (xlsx) scores as high or higher: no reason to switch'. With the pattern of 0.1.2 in the same world: 'NEW: no skill of yours names it or covers its words' and check lists 'REVIEW running'. The same with 'shipping' and a skill that says 'ship' twice. Nearly every SKILL.md says 'run' twice. It hits topics of one word in -ing whose verb is common in instructions. So existing watchlists change their answer after the update.",
+   "fix": "For custom topics add only the plural/singular forms (this covers the 'sql queries' example), not the verb forms of an -ing word; or keep the old pattern in same_job. Test 'running' with an installed skill that only says 'run'."
+  },
+  {
+   "phase": 15,
+   "id": "A3-2",
+   "severity": "medium",
+   "criterion": "P15.6",
+   "title": "For 'machine learning' find offers to watch 'machine', and the digest then recommends a state-machine skill",
+   "evidence": "gap.core drops every word that shares a form with a verb in _DO, also when it is the noun the goal is about: 'machine learning' -> core and topic 'machine'; 'project management' -> 'project'; 'time management' -> 'time'; 'password manager' -> 'password'. Fake world with a/ml/skills/machine-learning-kit and b/sm/skills/state-machine: `find \"machine learning\"` at a terminal asks 'Watch \"machine\" as a topic, to hear about new ones?'; after yes the watchlist is custom:machine, and after `discover machine --yes` `digest --peek` says 'best machine skill found: b/sm/skills/state-machine (static 58.5/60, topic fit 10/10)'. P15.6 promises to watch the goal. 'learning' and 'management' also count only 1/3 in the goal fit, though RUBRIC gives that weight to words that only say what to do. This was there before round 2 too (_DO_STEMS); I missed it then.",
+   "fix": "Treat a _DO word as an action only at the start of the goal (or when typed as the plain verb); after a word of the core, forms such as learning, management and manager belong to the core. At least build Goal.topic from the first words of the whole goal when it has two or three words. Test machine learning, project management, password manager."
+  }
+ ]
+}

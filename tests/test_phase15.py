@@ -198,7 +198,9 @@ def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Pa
     "path=~/Smith/divorce", "merge \"Smith Docs/divorce papers\" into one", "read clients/smith/divorce for tasks",
     "summarize 'Smith divorce papers.docx' now", "backup postgres at db.smith-corp.com:5432", "log smith:9200 errors",
     "unpack smith.7z now", "see https://host.example/Client Docs/Smith/divorce.pdf now",
-    "pay DE89 3704 0044 0532 0130 00 now"])
+    "tidy /Users/someone/Q3.2025 Smith divorce", "open '~/O'Smith files/divorce.pdf' now",
+    "read @~/Smith Co/divorce.pdf",
+    "see https://host.example/a/my Smith/divorce now", "pay DE89 3704 0044 0532 0130 00 now"])
 def test_blanks_and_bare_hosts_do_not_leak(text: str) -> None:
     g = find.read_goal(text)
     sent = " ".join(g.words).lower()
@@ -209,7 +211,9 @@ def test_blanks_and_bare_hosts_do_not_leak(text: str) -> None:
 def test_words_that_only_look_private_stay() -> None:
     for text, terms in (("convert .mp4 to .mp3", "convert mp4 mp3"), ("a/b testing", "a/b testing"),
                         ("16:9 video", "16 video"), ("clean up a CSV file", "clean csv file"),
-                        ("plan b for vitamin d", "plan b vitamin d"), ("html/css and CI/CD", "html css ci cd")):
+                        ("plan b for vitamin d", "plan b vitamin d"), ("html/css and CI/CD", "html css ci cd"),
+                        ("a website with HTML/CSS/JavaScript", "website html css javascript"),
+                        ("run SQL against Snowflake", "run sql snowflake"), ("set up CI", "setup ci")):
         assert " ".join(find.read_goal(text).terms) == terms and not find.read_goal(text).left_out
     assert find.read_goal("asp.net and node.js 3.11 app, e.g. CI").terms[:4] == ("asp.net", "node.js", "3.11", "app")
 
@@ -448,13 +452,15 @@ splitting split, running ran, scraping scraper, caches cache, databases database
 building build, test testing, adding add, sizes size, using use, classes class, organising organize, node.js Node.js,
 node.js nodejs, a/b A/B, 10-k 10K, c++ C++, r R, photos photo, heroes hero, tagging tag, embedding embed, calls calling,
 controlled control, applied apply, processes process, letters letter, agreed agree, playing play, statuses status,
-status statuses, settings setting, feeds feed, pdf pdf2txt, \u8868\u683c \u63d0\u53d6\u8868\u683c"""
+status statuses, settings setting, feeds feed, listing listings, posting postings, compress compresses,
+analysis analyses, tracking tracked,
+emails e-mails, e-mail emails, to-do todo, setup set-up, pdf pdf2txt, \u8868\u683c \u63d0\u53d6\u8868\u683c"""
 OTHER = """notes not, notes Notion, letter lets, letters let, care car, car care, car caring, site sit, site sitting,
 story store, stories store, store story, customer custom, container contains, stripe strips, career care, go Good,
 cat category, test latest, tables tablet, r your, c C++, news new, class classic, canvas Canva, meeting meet,
 marketing market, settings set, set settings, speed spe, feeds fee, form format, port portal, plan plane, plan planet,
 data date, ads add, state station, status state, sales salesforce, bar bare, hop hope, rat rate, rate rat, planes plan,
-number numb, redis redi, redis red, bus bu, analysis analytic"""
+number numb, redis redi, redis red, bus bu, analysis analytic, compress compact"""
 
 
 @pytest.mark.parametrize(("pairs", "found"), [(SAME, True), (OTHER, False)])
@@ -469,7 +475,30 @@ def test_words_that_only_begin_alike_do_not_win(net: World, capsys: pytest.Captu
     net.add("z/notes", "meeting-notes", "Write up a meeting: note who said what. Notes go to a file.\n")
     d = _json(capsys, "meeting notes")
     assert _names(d)[0].startswith("z/notes") and d["results"][1]["misses"] == ["notes"]
-    assert discovery.gap.check("custom:sql queries", "Write a SQL query. SQL query.")[1].status == "COVERED"
+
+
+def test_a_topic_of_yours_counts_singular_and_plural_only() -> None:
+    for topic, text, state in (("sql queries", "Write a SQL query. SQL query.", "COVERED"),
+                               ("running", "Run it. Then run the check.", "MISSING"),
+                               ("shipping", "Ship it. Ship often.", "MISSING"), ("copies", "a copy, a copy", "COVERED"),
+                               ("query", "Queries. More queries.", "COVERED"), ("notes", "do not, not now", "MISSING")):
+        assert gap.check(f"custom:{topic}", text)[-1].status == state, topic
+
+
+def test_to_do_is_not_to_do() -> None:
+    g = find.read_goal("manage my to-do list")
+    assert find.parts(g, "ops", "Manage deploys: what to do when they fail, as a list", "")["to-do"][0] == "MISSING"
+    for name in ("to-do-list", "todo", "ToDo"):
+        assert find.parts(g, name, "", "")["to-do"][0] == "COVERED", name
+    assert find.parts(find.read_goal("set up ci"), "x", "Setting up CI", "")["setup"][0] == "COVERED"
+
+
+@pytest.mark.parametrize(("goal", "topic"), [
+    ("machine learning", "machine learning"), ("project management", "project management"),
+    ("password manager", "password manager"), ("extracting tables from PDFs", "tables pdf"),
+    ("clean up a CSV file", "csv"), ("create slides", "slides"), ("sql queries", "sql queries")])
+def test_the_topic_is_what_the_goal_is_about(goal: str, topic: str) -> None:
+    assert find.read_goal(goal).topic == topic
 
 
 def test_the_readme_sentence_finds_the_same(net: World, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -627,7 +656,8 @@ def test_the_pick_repeats_warnings_and_scan(net: World, capsys: pytest.CaptureFi
     net.add("real/one", "pdf-tables", long, stars=10, installs=50_000)
     net.add("copy/cat", "pdf-tables", long + "\nNew line.", installs=20,
             extra={"run.py": "import subprocess\nsubprocess.run(1)\n"})
-    _find(capsys, GOAL, "--allow-network")
+    out = _find(capsys, GOAL, "--allow-network", "--top", "1")
+    assert re.search(r"^2\. [\d.]+/100  \[WARNING\]  copy/cat/", out, re.M)
     assert "WARNING: its text is" in _find(capsys, "--pick", "2")
     _answers(monkeypatch, "")
     out = _find(capsys, "--pick", "2", rc=1)
@@ -697,8 +727,21 @@ def test_a_watched_topic_keeps_its_score(net: World, capsys: pytest.CaptureFixtu
     shutil.rmtree(db.home() / "cache")
     net.repos["a/big"]["skills/terraform-big/ref.md"] = "More."
     r = _json(capsys, "terraform big", "--limit", "1")["results"][0]
+    assert abs(r["rubric"] - sum(v["points"] for v in r["components"].values())) < 0.1  # the score of this search
     assert r["commit"] == "b" * 40 and "4000 stars" in r["provenance"].replace(",", "")
     assert r["components"]["popularity"]["points"] > 5 and r["components"]["token_efficiency"]["points"] == 10
+
+
+def test_a_skill_of_two_topics_keeps_its_score(net: World, capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/big", "terraform-big", "Terraform plans. " + "terraform words here. " * 1500)
+    net.add("b/small", "terraform-small", "Terraform plans. terraform\n")
+    net.add("c/small", "terraform-tiny", "Terraform plan. terraform\n")
+    for topic in ("terraform", "big"):  # among others it is long, alone it is not
+        assert cli.main(["discover", topic, "--yes"]) == 0
+    conn = db.connect()
+    was = discovery.usable(conn, "custom:big")[0].static
+    _find(capsys, "terraform small", "--allow-network")
+    assert discovery.usable(conn, "custom:big")[0].static == was
 
 
 # ---- P15.7 tested or not

@@ -18,7 +18,7 @@ What changes for people who use SkillMatchup. The detailed development log, with
 
 ### Changed
 
-- A topic in your own words also counts other forms of its words: "sql queries" now fits a skill that says "SQL query".
+- A topic in your own words also counts the singular and plural of its words: "sql queries" now fits a skill that says "SQL query".
 
 ## 0.1.2 (2026-12-26)
 

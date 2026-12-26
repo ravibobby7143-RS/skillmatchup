@@ -54,7 +54,7 @@ can never be read (programs, archives, links, very large files) is named as a ri
 the goal is about, 1/3 if it only says what to do ("create", "manage"). Half of a word's points are for being covered: COVERED
 (in the name or description, or twice in the text) counts 1, PARTIAL (once in the text) 0.5, MISSING 0. The other half is for
 being in the name or description, where a skill says what it is for. A word counts in its forms ("copies",
-"copying" and "copy") and only as a whole word: "notes" is not in "not". Forms that make another word, as "extraction" for
+"copying" and "copy") and only as a whole word: "notes" is not in "not". "to-do" is also "todo", not "to do". Forms that make another word, as "extraction" for
 "extract", count for the common ones in the list of `wordforms.py`. Words are compared, not meanings.
 
 ## Eval score — 40 points (after head-to-head evals)

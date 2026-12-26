@@ -47,6 +47,10 @@ prompt now states — see loop 2.)
   the commit is compared too. More private parts were sent (typographic quotes, `file://`, "~/Notes on ...", `host:5432`): a path
   takes the rest of the goal unless it ends in a file. A skill of a watched topic showed old facts in a search: each search has
   its own score. "up" counted as a part of the goal and "a/b" vanished. Tests that could not fail were rewritten.
+- **Audit round 3** (security and QA PASS; architect and product FAIL, 5 medium). Word forms of a verb made "running" in a watched topic
+  match every skill that says "run": a topic counts singular and plural only. "machine learning" was offered as the topic
+  "machine": a form such as "learning" is an action only at the start of a goal. "listing" missed "listings", "to-do" matched "to
+  do", and "against" counted as a part of the goal. Rare forms of paths and a list such as HTML/CSS/JavaScript are read right.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 
