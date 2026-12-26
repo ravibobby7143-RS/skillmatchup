@@ -330,3 +330,37 @@ the older search hits is never announced. Everything else is unchanged.
   skill of `appautomaton`, which is adapted, not fake. No text of a third-party skill is in the repository.
 - P14.8 Phase 1-13 machine checks still pass; G0.1-G0.7 pass with `gate --online`; four phase-14 auditors PASS.
 - P14.9 After publishing (observed, reported to the owner): CI green, release v0.1.2, PyPI 0.1.2 installs with uv and pipx.
+
+## Phase 15 — `find`: from a goal to a skill (0.1.3)
+
+Frozen 2026-12-26 before any phase-15 code. The owner asked for it, for a release and for PyPI. G0.8 = four fresh phase-15
+auditors. P11.4 is recorded again: the README now starts with `find`. Everything else is unchanged.
+
+- P15.1 `skillmatchup find "<goal>"` takes a goal in plain words. It sends nothing without `--allow-network` or a yes at the
+  terminal, and says before that exactly which words would go to skills.sh and GitHub. That yes is for this search only: it
+  allows no later request. Addresses, e-mail addresses, paths and long numbers in a goal are never sent.
+- P15.2 The ranking comes from the published rubric plus how well the skill's own text covers the goal. Installs and stars count
+  only as the rubric's popularity (at most 8 of 60 points): a more popular skill with less of everything else ranks lower. A
+  skill with a warning about its origin ranks after every one without. A blocked one is never ranked or offered; it is named
+  with the reason.
+- P15.3 Every result shows: a link; owner, repository, commit and license; its age and last update; the score by component;
+  pros, cons and risks; warnings about copies and fakes; the findings of the scan and what was not read; and how it was tested.
+  What is unknown is called unknown.
+- P15.4 Overlap: for each part of the goal, whether the result and what you have installed cover it: COVERED, PARTIAL or
+  MISSING. The installed skill that covers the goal best is named, or that there is none.
+- P15.5 `find` never installs, replaces or removes. The user picks one. Then the steps are: scan, review and pin of the exact
+  files, a dry-run plan, apply, and the rollback command. At a terminal `find` can walk through them; each of pin and apply
+  needs its own yes, and Enter means no. Without a terminal it prints the commands for `--pick N` and runs none of them.
+- P15.6 After the results `find` offers to watch the goal as a topic. Only a yes adds it; without a terminal it prints the
+  command. Adding it allows no requests by itself.
+- P15.7 Tested or not: where an eval suite exists and you have a skill for the job, the result names the verdict of an eval of
+  exactly this version (a tie is INCONCLUSIVE), or that there was none and the command for one. Everywhere else it says
+  "untested". `find` never starts an eval, and never calls a skill better without a verdict.
+- P15.8 The agent skill starts on "find me a skill for ...", shows the words and asks before it sends them, repeats links,
+  warnings and overlap, and installs only after a pick, a review with a pin, a dry-run and a second yes.
+- P15.9 The README starts with `find`: the one-line install of the skill, then an example whose output was recorded from a real
+  run.
+- P15.10 The tests use no network and include the vanished publisher `buruviqis88/agent-skills-kit` and the adapted PDF skill of
+  `appautomaton`. `find` is an original implementation: no code or text of another skill finder is in the repository.
+- P15.11 Phase 1-14 machine checks still pass; G0.1-G0.7 pass with `gate --online`; four phase-15 auditors PASS.
+- P15.12 After publishing (observed, reported to the owner): CI green, release v0.1.3, PyPI 0.1.3 installs with uv and pipx.
