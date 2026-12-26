@@ -246,6 +246,27 @@ def doubtful(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> boo
     return any(s.warning for s in signs(conn, c, items))
 
 
+def copied(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> bool:
+    return any(s.warning and s.kind == "same-text" for s in signs(conn, c, items))
+
+
+def came_from(conn: sqlite3.Connection, s: Installed, c: Stored) -> bool:
+    """Whether an installed skill is this one: the same text, or its source."""
+    from . import digest
+    return s.norm_hash == c.norm_hash or provenance.canonical(c.url) == provenance.canonical(
+        digest.installed_source(conn, s) or "")
+
+
+def copy_of(conn: sqlite3.Connection, s: Installed, items: list[Installed]) -> tuple[Stored, str] | None:
+    """The skill an installed one came from and the warning about it, if that one may be a copy (audit P14-17). With the
+    same text as one that has no such warning, you may as well have that one: nothing is said."""
+    here = {c.url: c for c in discovery.usable(conn) if came_from(conn, s, c)}
+    if not here or not all(copied(conn, c, items) for c in here.values()):
+        return None
+    c = next(iter(here.values()))
+    return c, next(x.text for x in signs(conn, c, items) if x.warning and x.kind == "same-text")
+
+
 def signs(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> list[Sign]:
     """What to know about a skill before trusting its name, warnings first."""
     repo, about, mine = "/".join(c.name.split("/")[:2]), _about(conn, c.url), _installs(conn, c.url)

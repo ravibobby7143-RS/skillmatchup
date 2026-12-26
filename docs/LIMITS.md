@@ -32,9 +32,11 @@ Read this before you rely on SkillMatchup.
 - **Warnings about copies and fakes are hints, not proof** ([WATCH.md](WATCH.md)). The names and install counts come from
   skills.sh and can be made up; texts are compared only with skills that were read; what a skill says about its origin is its
   own claim. A careful fake with its own text, a living repository and uneven counts gives no warning.
-- **Installs from elsewhere are found in commands on one line** (`skills add`, `plugin marketplace add`, `git clone`, `gh
-  repo clone`, package installers, downloads into a skills folder; data files such as `.json` and `.csv` do not count), not in plain sentences ("get it from our site"), not
-  behind variables or a script that builds the command, and not when `cd` and the download are on two lines.
+- **Installs from elsewhere are found in commands on one line**: `skills add`, `plugin marketplace add`, `gemini extensions
+  install`, `git clone`, `gh repo clone`, npm, pnpm, yarn, bun, pip, pipx, uv, gem, cargo and brew, and downloads into a skills
+  folder (data files such as `.json` and `.csv` do not count). Not read: plain sentences ("get it from our site"), other
+  installers (deno, conda, `go install`), variables, a script that builds the command, and a `cd` on another line than the
+  download. A link right after a package name (`npm install x https://...`) can be taken for a place to install from.
 - **A topic is guessed from a skill's name**, for "test" also from its description. An unusual name can still land in the
   wrong topic; `watch mute` silences one.
 - **The static scan is advisory.** A clean scan is not proof of safety; nothing is installed unless you reviewed

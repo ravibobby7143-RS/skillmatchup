@@ -329,17 +329,25 @@ def _discover_one(conn: sqlite3.Connection, a: argparse.Namespace, cid: str, ext
     earlier = [c.name for c in discovery.usable(conn, cid) if c.higher and provenance.canonical(c.url) not in now
                and not {provenance.canonical(c.url), f"nh:{c.norm_hash}"} & own
                and not digest.evaluated(conn, done, cid, c.url, c.content_hash, items)]
-    concl = _conclusion(rows, baseline, label, st, compare.unmatched(cid), earlier, _updates(conn, items, now))
     by_url = {c.url: c for c in discovery.usable(conn)}
     for r in rows:  # what to know about its origin (audit P14-15)
         r["signs"] = guard.lines(guard.signs(conn, by_url[r["url"]], items)) if r["url"] in by_url else []
+    concl = _conclusion(rows, baseline, label, st, compare.unmatched(cid), earlier, _updates(conn, items, now))
     return {"interest": cid, "label": label, "stats": st.__dict__, "installed_baseline": baseline, "candidates": rows,
             "conclusion": concl, "text": _discover_text(a, label, st, baseline, rows, concl)}
+
+
+WARNED = "; it has a WARNING: look at its origin first"
+
+
+def _warned(r: dict[str, Any]) -> bool:
+    return any(x.startswith("WARNING") for x in r.get("signs") or [])
 
 
 def _conclusion(rows: list[dict[str, Any]], baseline: list[dict[str, Any]], label: str,
                 st: discovery.DiscoveryStats, unmatched: str, earlier: list[str], updates: list[bool]) -> str:
     ok = [r for r in rows if not r["score"]["blocked"] and not r["loses_required"] and not r["relation"]]
+    ok.sort(key=_warned)  # none with a warning is named as the best while there is another (audit P14-19)
     gaps = [f"{'GitHub' if k == 'github' else k} search was unavailable" for k in st.errors]
     if st.not_fetched:
         gaps.append(f"{len(st.not_fetched)} candidate(s) or repositories could not be read")
@@ -377,7 +385,8 @@ def _conclusion(rows: list[dict[str, Any]], baseline: list[dict[str, Any]], labe
                 "without one of your words")]
         return f"NONE: {len(rows)} read, none usable: " + ", ".join(f"{n} {t}" for n, t in why if n) + part
     if not baseline:
-        return (f"NEW: {unmatched}; {len(ok)} usable candidate(s) for {label}, best static score {ok[0]['id']}{part}")
+        return (f"NEW: {unmatched}; {len(ok)} usable candidate(s) for {label}, best static score {ok[0]['id']}"
+                f"{WARNED if _warned(ok[0]) else ''}{part}")
     higher = [r for r in ok if r["higher_than_installed"]]
     hi = [r for r in higher if not r["evaluated"]]
     if higher and not hi:
@@ -385,7 +394,8 @@ def _conclusion(rows: list[dict[str, Any]], baseline: list[dict[str, Any]], labe
                 f"for each ({', '.join(sorted({r['evaluated'] for r in higher}))}): see `{_P()} check`{part}")
     if hi:
         return (f"WORTH TESTING: {len(hi)} candidate(s) score higher than what you have on the static rubric "
-                f"(best {hi[0]['id']}) - not proven better until an eval says so{part}")
+                f"(best {hi[0]['id']}{WARNED if _warned(hi[0]) else ''}) - not proven better until an eval says "
+                f"so{part}")
     return f"NONE BETTER: {len(ok)} usable candidate(s), none scores higher than what you have{part}"
 
 
@@ -1339,6 +1349,10 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
             found_new = []
             skipped.append(f"your watchlist could not be compared ({type(e).__name__})")
         try:
+            events += watchlist.late(conn, items)
+        except Exception as e:  # noqa: BLE001 - as above
+            skipped.append(f"earlier finds could not be checked for copies ({type(e).__name__})")
+        try:
             events += guard.events(conn, items)
         except Exception as e:  # noqa: BLE001 - as above
             skipped.append(f"publishers could not be checked for copies and fakes ({type(e).__name__})")
@@ -1381,6 +1395,7 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
         watch.note(pending={"title": title, "text": body, "n": len(shown) + n_owed})
     digest.note_told(conn, told_part)
     remember()
+    watchlist.note_told(shown)
     digest.mark_emitted(conn, fresh)  # only after the digest was written (and before notifying: a notification
     told = "not requested"            # failure can never make the same changes re-append next run)
     if a.notify:  # one local notification, only when something changed and never in quiet hours

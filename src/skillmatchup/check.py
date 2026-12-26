@@ -258,7 +258,9 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
     by_hash: dict[str, list[Installed]] = {}
     for s in items:
         by_hash.setdefault(s.tree_hash, []).append(s)
+    from . import watchlist
     actions: list[Action] = []
+    doubts: dict[str, bool] = {}
     statuses: list[SkillStatus] = []
     not_checked: list[str] = []
     cats_without_data = {c for c in discovery.topics_of(items)
@@ -411,7 +413,10 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
                     and provenance.canonical(c.url) != provenance.canonical(src or "")
                     and provenance.canonical(c.url) not in own]  # A7-V-4: same rule as digest
             up = [c for c in pool if c.higher is not False]
-            odd_ones = {c.url for c in up[:20] if guard.doubtful(conn, c, items)}  # last (audit P14-1)
+            for x in up[:20]:  # each once for all your skills (audit A14-13)
+                if x.url not in doubts:
+                    doubts[x.url] = guard.doubtful(conn, x, items)
+            odd_ones = {c.url for c in up[:20] if doubts[c.url]}  # last (audit P14-1)
             up.sort(key=lambda c: c.url in odd_ones)
             fresh = [(c.name, c.url, c.static) for c in up]
             odd = "; the last of them may be a copy of a better known one: look first" if {
@@ -455,6 +460,11 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
             actions.append(Action("REVIEW", s.name, str(s.path), "the repository it comes from could not be found on "
                                   f"GitHub when it was last asked for: {repo}", [f"https://github.com/{repo}"], [],
                                   "there will be no updates; read its files if you do not know the author"))
+            acted = True
+        if found := guard.copy_of(conn, s, items):  # (audits P14-17, A14-11)
+            actions.append(Action("REVIEW", s.name, str(s.path), f"it may be a copy: {found[1]}",
+                                  [watchlist.link(found[0].url)], [],
+                                  "a hint, no proof: look at the original before you keep it"))
             acted = True
         if not acted:
             actions.append(Action("KEEP", s.name, str(s.path), "; ".join(st.notes) or "nothing better or newer known"))

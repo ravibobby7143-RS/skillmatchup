@@ -69,7 +69,8 @@ A recommended skill can carry a `WARNING:` (its text is nearly the same as a far
 its repository is gone) or a `note:` (another owner has a far more installed skill of that name; equal install counts; an
 archived repository). One with a warning is recommended only when the next ones have one too; a newly listed one is told as
 "possible copy or fake, look first", without the steps to install it. Topics of your installed skills get the same signs. A
-skill you were told about before its original was read is named once more when the two turn out to be alike. A
+skill you were told about before its original was read is named once more when the two turn out to be alike: for every
+topic that is looked for, and for any skill you installed, which `check` then lists under REVIEW too. A
 skill that names the original it is adapted from is quoted as saying so, its own claim, and is not called a fake.
 
 These are reasons to look, not proof. The install counts come from skills.sh and are not checked. To settle a doubt, a digest

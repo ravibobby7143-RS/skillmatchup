@@ -36,9 +36,12 @@ _HEADS = _RUNNERS | {"pnpm", "yarn", "bun", "npm", "git", "gh", "gemini", "pipx"
                      "plugin"}
 _BY_NAME = frozenset(("skills", "plugin", "git", "gh", "gemini"))  # one place, not a list of packages
 _NEXT = {"git": ("submodule",), "gh": ("repo", "skill", "extension"), "plugin": ("marketplace",), "uv": ("pip", "tool"),
+         "yarn": ("global",),
          "gemini": ("extensions", "extension")}
 _ADD = frozenset(("install", "add", "i"))
-_YES = frozenset(("-y", "--yes", "-q", "--quiet", "--silent", "-s", "--no-install", "--bun", "--isolated"))
+_YES = frozenset(("-y", "--yes", "-q", "--quiet", "--silent", "-s", "--no-install", "--bun", "--isolated",
+                  "--frozen", "--locked", "--script", "--active", "--no-sync", "--no-project", "--no-dev", "--offline",
+                  "--refresh", "--managed-python", "--all-extras", "--all-groups", "--exact", "--no-cache", "--cask"))
 _FROM = frozenset(("--from", "--with", "--package", "-p", "--index-url", "--extra-index-url", "--index", "--registry",
                    "--default-index", "--find-links", "-f"))
 _SKILLS_CLI = re.compile(r"(?:@[\w-]+/)?(?:add-)?skills?(?:@[\w.-]+)?", re.I)
@@ -49,6 +52,8 @@ _INTO = frozenset(("-o", "--output", "--output-dir", "--output-document", "-p", 
 _UNPACK = frozenset(("tar", "unzip", "bsdtar", "7z", "mv", "cp", "install", "tee", "rsync"))
 _DATA = re.compile(r"\.(?:json|jsonl|csv|tsv|txt|html?|xml|log|png|jpe?g|gif|svg|webp|pdf|xlsx?|docx?|pptx?|"
                    r"parquet|db)$", re.I)  # what a skill fetches for its work, not a skill
+_PROGRAM = re.compile(r"\.(?:py|m?js|ts|sh)$")
+_SHORT_O = re.compile(r"-[fsSLkgiIjJlnNpqRvVaBG0-6#Z]*O[OfsSLkgiIjJlnNpqRvVaBG0-6#Z]*")  # `curl -OL`: its own name
 _CODE = re.compile(r"\.(?:md|zip|tar|t?gz|tgz|skill|sh|py|m?js|ts)$", re.I)
 
 
@@ -100,7 +105,8 @@ def _segment(seg: str) -> Iterator[tuple[str, str]]:
         if not word:
             continue
         if kind != "packages" and name in _HEADS or re.fullmatch(r"pip[\d.]*", name):
-            head, kind, option, early = "pip" if re.fullmatch(r"pip[\d.]*", name) else name, "", "", []
+            early = early if head == "uv" else []  # `uv --index-url https://... pip install x`
+            head, kind, option = "pip" if re.fullmatch(r"pip[\d.]*", name) else name, "", ""
             kind = "run" if head in _RUNNERS else ""
             continue
         if _SKILLS_CLI.fullmatch(low) and kind != "place":
@@ -129,7 +135,9 @@ def _segment(seg: str) -> Iterator[tuple[str, str]]:
         if not kind:  # still looking for the verb
             if odd and used:
                 early.append((str(h), word))
-            elif head in ("git", "gh") and low == "clone" or low in _ADD or head == "brew" and low == "tap":
+            elif head in ("git", "gh") and low == "clone" or low in _ADD or (head, low) in (
+                    ("npm", "ci"), ("brew", "tap")):
+                head = "tap" if low == "tap" else head
                 kind = "place" if head in _BY_NAME else "packages"
                 yield from early
             elif head in ("pnpm", "yarn", "bun", "npm") and low in ("dlx", "x", "exec") or (head, low) == ("uv", "run"):
@@ -140,6 +148,11 @@ def _segment(seg: str) -> Iterator[tuple[str, str]]:
         if kind == "packages" and (raw[0] in "([" or "](" in word):  # `npm install react (https://react.dev)`
             head = kind = ""
             continue
+        if kind == "run" and (used in ("-m", "--module") or _PROGRAM.search(low) and h is None):
+            head = kind = ""  # what follows are its own arguments
+            continue
+        if odd and head == "brew" and h is not None and not low.endswith((".rb", ".git")):
+            continue  # `brew install docker https://docker.com`
         if odd and (kind != "run" or not used or used in _FROM):
             yield str(h), word
         if kind != "packages" and (h is not None and used not in _FROM or not used):
@@ -162,7 +175,11 @@ def _loads(words: list[str]) -> tuple[list[tuple[str, str]], list[str]] | None:
                 places.append((h, word))
             continue
         after = rest[i + 1].strip(_STRIP) if i + 1 < len(rest) else ""
-        if low in _INTO or re.fullmatch(r"-[a-z]*o", low):
+        if _name(words[at]) == "curl" and _SHORT_O.fullmatch(raw):
+            names = True
+        elif low in ("-d", "--dir") and _name(words[at]) != "aria2c":
+            continue  # curl: what it sends
+        elif low in _INTO or re.fullmatch(r"-[a-z]*o", low):
             if raw == "-O" or re.fullmatch(r"-[a-zA-Z]*O", raw):  # curl: the name in the address; wget: a file
                 names = True
             if raw != "-O" or _name(words[at]) != "curl":
@@ -198,6 +215,8 @@ def foreign(line: str) -> list[tuple[str, str]]:
             loaded += places
             if any(SKILL_FOLDER.search(f) and not _DATA.search(f) or inside and _CODE.search(f) for f in files):
                 out += places[:1]
+        elif loaded and inside and {"tar", "bsdtar", "unzip", "7z"} & set(first):
+            out += loaded[:1]
         elif loaded and _UNPACK & set(first) and (m := SKILL_FOLDER.search(seg)) and not _DATA.search(seg.rstrip()):
             out += loaded[:1]
     return list(dict.fromkeys(out))

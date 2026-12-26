@@ -47,6 +47,10 @@ prompt now states — see loop 2.)
   read before its original was called different and never corrected; a told skill that gained points let a lower one count as
   better; `a/bc` was named when `a/b` was archived. Low: slow comparison with many candidates, a tool named like an owner taken
   for an origin, a notification that cut its caveat, no signs in `discover`. All fixed, with tests.
+- **Audit round 3** (security PASS; the others FAIL, no high). Medium: the late warning about a copy did not reach you when you had
+  installed the skill, nor for topics that come from your skills. It is now a step of its own (`watchlist.late`), and `check`
+  lists such a skill under REVIEW. Low: the result line of `discover` named a copy as the best, a warning was repeated when a
+  topic was added to the watchlist, `check` compared the same candidates for every skill, some rare command forms.
 - `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
 
 ## Phase 13: `suggest` and the agent skill (2026-12-25)

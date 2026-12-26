@@ -63,7 +63,7 @@ def load() -> dict[str, Any]:
     except (OSError, ValueError, RecursionError):
         d = {}
     d = d if isinstance(d, dict) else {}
-    out: dict[str, Any] = {"topics": {}, "told": {}, "warned": {}}
+    out: dict[str, Any] = {"topics": {}, "told": {}, "warned": {}, "where": {}}
     for k in out:
         v = d.get(k)
         out[k] = v if isinstance(v, dict) else {}
@@ -481,7 +481,6 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
     told: dict[str, Any] = d["told"]
     untold = _untold(conn, d)
     picks: dict[str, tuple[Stored, str, str, list[str]]] = {}
-    late: dict[str, Stored] = {}  # told before its original was read (audit P14-13)
     for cid in config.active_interests():
         s = d["topics"].setdefault(cid, {})
         label = cid.removeprefix(gap.CUSTOM)
@@ -491,8 +490,6 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
         best = _front(conn, good, items)
         before = _told(conn, d)
         bar = _bar(conn, s, cands, before, items)
-        late |= {same(c): c for c in cands if same(c) in before and same(c) not in d["warned"]
-                 and any(x.warning and x.kind == "same-text" for x in guard.signs(conn, c, items))}
         s.pop("best", None)
         s.pop("none", None)
         if best:
@@ -583,14 +580,50 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
                          short, c.category,
                          rows_, tuple(labels), guard.origin(conn, c.url)))
         told[key] = time.time()
-    for key, c in late.items():
-        text = "possible copy: a skill you were told about earlier"
-        out.append(Event("publisher_warning", f"origin:{key}", f"{text}, {c.name}", link(c.url), key,
-                         f"{text}: {_short_name(c)}", c.category, (
-                             *guard.lines(guard.signs(conn, c, items)),
-                             "what to do: look at the original before you install or keep it; this is no proof"),
-                         (c.category.removeprefix(gap.CUSTOM),), guard.origin(conn, c.url)))
     return out, lambda: _save(d)
+
+
+def note_told(events: list[Event]) -> None:
+    """Where each told candidate was, and whether it was told with a warning: `late` needs both."""
+    new = [e for e in events if e.kind == "new_candidate" and e.key.startswith("candidate:")]
+    if not new:
+        return
+    d = load()
+    for e in new:
+        key = e.key.removeprefix("candidate:")
+        d["where"][key] = link(e.evidence)
+        if any(x.startswith("WARNING") for x in e.detail):
+            d["warned"][key] = time.time()
+    for k in ("where", "warned"):
+        d[k] = dict(list(d[k].items())[-KEEP_NAMES:])
+    _save(d)
+
+
+def late(conn: sqlite3.Connection, items: list[Installed]) -> list[Event]:
+    """Skills told before their original was read that turn out to be alike (audits P14-13, P14-17, A14-11): for every
+    topic that is looked for, and whatever the topic when you have the skill by now. Once each."""
+    d, topics = load(), digest.watched(items)
+    told, rows_ = _told(conn, d) - set(d["warned"]), {}  # type: set[str], dict[str, list[Stored]]
+    for c in discovery.usable(conn):
+        if same(c) in told and d["where"].get(same(c), link(c.url)) == link(c.url):
+            rows_.setdefault(same(c), []).append(c)
+    out = []
+    for key, cs in rows_.items():
+        # told by 0.1.1, which kept no address: one of several with this text can be the original
+        if not all(guard.copied(conn, c, items) for c in cs):
+            continue
+        c = next((x for x in cs if x.category in topics), cs[0])
+        have = next((s for s in items if guard.came_from(conn, s, c)), None)
+        if have is None and c.category not in topics:
+            continue
+        text = f"possible copy: a skill you {'have' if have else 'were told about earlier'}"
+        named = f" (installed as {have.name})" if have else ""
+        out.append(Event("publisher_warning", f"origin:{key}", f"{text}, {c.name}{named}", link(c.url), key,
+                         f"{text}: {_short_name(c)}", c.category, (
+                *guard.lines(guard.signs(conn, c, items)),
+                f"what to do: look at the original before you {'keep' if have else 'install'} it; this is no proof"),
+            (c.category.removeprefix(gap.CUSTOM),), guard.origin(conn, c.url)))
+    return out
 
 
 def forgotten(events: list[Event]) -> list[Event]:
