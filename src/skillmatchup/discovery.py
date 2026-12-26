@@ -179,7 +179,7 @@ def _facts() -> dict[str, dict[str, Any]]:
     try:
         d = json.loads((db.home() / "repositories.json").read_text(encoding="utf-8"))
         return {str(k): v for k, v in d.items() if isinstance(v, dict)}
-    except (OSError, ValueError, AttributeError):
+    except (OSError, ValueError, AttributeError, RecursionError):
         return {}
 
 
@@ -507,7 +507,8 @@ def forget_goals(conn: sqlite3.Connection, keep: int) -> None:
 
 def note_topic(category: str, **values: float) -> None:
     d = topics()
-    db.write_atomic(_topics_file(), json.dumps({**d, category: {**d.get(category, {}), **values}}))
+    now = {**d.pop(category, {}), **values}
+    db.write_atomic(_topics_file(), json.dumps({**d, category: now}))  # the last used is last
 
 
 def score_all(cands: list[Candidate], category: str, today: dt.date, *, require_license: bool = False,
@@ -832,7 +833,7 @@ def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, 
         r = conn.execute("SELECT category, installs FROM candidates WHERE name=?", (cid,)).fetchone()
         if r and not offline and st.resume_at is None:
             reread(conn, cid, r[0], r[1], DiscoveryStats(), only_skill_md=skill_md_only)
-    st.waiting = sum(h not in tried for h in known_hits)
+    st.waiting = sum(h not in tried and h not in st.done for h in known_hits)
     st.hits = known_hits
     st.repos = named
     st.unopened = sum(r.lower() not in tried for r in gh_repos)
@@ -1098,11 +1099,6 @@ def _ref(known: dict[str, Any], repo: str) -> str:
     return b if re.fullmatch(r"[A-Za-z0-9._-]+", b) else "HEAD"
 
 
-def _same_version(old: dict[str, Any], c: Candidate) -> bool:
-    return bool(c.commit) and old.get("commit") == c.commit and old.get("files") == [c.files_read, c.files_total] and (
-        old.get("flagged") or []) == c.flagged and not old.get("gone")
-
-
 def store(conn: sqlite3.Connection, category: str, cands: list[Candidate], *, searched: bool = True) -> None:
     """One row per skill. What depends on the topic (capabilities, the comparison with yours) is kept per category
     in rubric_json.by_category (audit A9-A-3). A partly read copy never clears an earlier BLOCKED (audit A9-A-1)."""
@@ -1139,11 +1135,17 @@ def store(conn: sqlite3.Connection, category: str, cands: list[Candidate], *, se
                         "missing_required": gap.loses(c.gap_rows)}
         if searched:
             by[category].pop("unsearched", None)
-        if category.startswith(gap.GOAL) and old and old[2] == nh and _same_version(before, c) and any(
-                not k.startswith(gap.GOAL) for k in by):  # its score belongs to the topic you watch: another pool
-            conn.execute("UPDATE candidates SET rubric_json=? WHERE source_url=?",
-                         (json.dumps({**before, "by_category": by}), c.url))
-            continue
+        score, rows, topic = c.score, c.gap_rows, category
+        own = [k for k in by if not k.startswith(gap.GOAL)]
+        if category.startswith(gap.GOAL) and own:  # what is stored belongs to the topic you watch: another pool
+            topic = str(before.get("scored_for")) if before.get("scored_for") in own else own[0]
+            med = topics().get(topic, {}).get("median")
+            score = rubric.static_score(c.facts, dt.date.today(), int(med)) if med else score
+            score.blocked, score.block_reasons = c.score.blocked, c.score.block_reasons
+            try:
+                rows = gap.check(topic, text)
+            except (KeyError, ValueError):
+                rows = c.gap_rows
         conn.execute("""INSERT INTO candidates(category, name, source_url, raw_url, stars, installs, pushed_at, license,
                         content_hash, norm_hash, fetched_at, rubric_json, static_score, blocked)
                         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -1154,15 +1156,15 @@ def store(conn: sqlite3.Connection, category: str, cands: list[Candidate], *, se
                      (old[0] if old else category, c.id, c.url, c.raw_url, c.stars, c.installs, c.last_commit,
                       c.license, ch, nh,
                       _iso(c.as_of),
-                      json.dumps({**c.score.as_dict(), "missing_required": gap.loses(c.gap_rows),
+                      json.dumps({**score.as_dict(), "missing_required": gap.loses(rows), "scored_for": topic,
                                   "commit": c.commit, "committed": c.committed,
-                                  "gap": {r.capability: r.status for r in c.gap_rows},
+                                  "gap": {r.capability: r.status for r in rows},
                                   "files": [c.files_read, c.files_total], "flagged": c.flagged, "by_category": by,
                                   "twins": c.twins, "copies": c.copies, "blob": c.blob, "past": past, "dated": dated,
                                   "names": names, "near": near,
                                   "copied_from": c.copied_from, "about": c.about or before.get("about") or {}, **gone}),
                       # only a scan finding is remembered: --require-license is a filter for that one search
-                      c.score.static_total, int(c.score.blocked and bool(c.flagged))))
+                      score.static_total, int(c.score.blocked and bool(c.flagged))))
     conn.commit()
 
 

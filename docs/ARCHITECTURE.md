@@ -67,6 +67,7 @@ SkillMatchup builds only the gap:
 13. **Find** (`find.py`, phase 15): a goal in plain words becomes up to five searches without private parts. It uses the same
    reading, scan, rubric and signs as everything else, stored under its own `goal:` topic, so that `check` and the digest never
    take a one-time search for something you watch. `netguard.once` holds the yes for that one search in memory.
+   `wordforms.py` lists the forms in which a word counts; `find` and topics in your own words use it.
 14. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
    machine's and owner's identifiers (read at run time) and secrets; see docs/PUBLISH_PLAN.md.
 

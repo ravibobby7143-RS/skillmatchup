@@ -1,0 +1,71 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "P2-1",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "False MISSING: common English forms still do not match (APIs/API, deploy/deployment, refactor/refactoring, optimize/optimization, document/documentation, fix/fixing, analyze/analysis)",
+   "evidence": "Round-1 P-2 is fixed for its own examples only. Fake world `net`, `find \"<goal>\" --allow-network`, one candidate whose description has the other form, and an installed skill that has it too: 'test my APIs' with 'Test an API end to end' -> 'No result covers all of the goal. The closest of 1 read misses apis', yours PARTIAL (apis MISSING); the same for 'deploy to kubernetes' with 'Kubernetes deployment: deploying with kubernetes' (deploy MISSING), 'refactor python code' with 'Refactoring of Python code' (refactor MISSING), 'optimize images' with 'Image optimization' (optimize MISSING), 'document my API' with 'API documentation: documenting an API' (document MISSING), 'fix typescript errors' with 'Fixes / Fixing TypeScript errors' (fix MISSING), 'analyze sales data' with 'Sales data analysis' (analyze MISSING). By find.parts also PRs/PR, KPIs/KPI, transcribe/transcription, classify/classification, emails/e-mails. A missed word costs up to a full share of the 40 points and puts the skill after every one that 'covers all'. RUBRIC.md promises 'A word counts in its forms (extract, extracting, extraction)'. Causes in gap.stem/goal_pattern: a word in -is keeps its s (apis, kpis); 3-letter plurals (prs) are not cut; -y, -or, -ment are cut from words where they belong to the stem (deplo|y, refact|or, docu|ment) and _ENDINGS cannot put them back before another ending; three-letter words get only 's' or a doubled consonant; -ization/-ification are missing.",
+   "fix": "Compare stems on both sides (stem(goal word) == stem(text word)) instead of building a pattern from one side, with a small table for irregular pairs (analyze/analysis, transcribe/transcription) and plurals of abbreviations. Test at least the seven goals above, in both directions."
+  },
+  {
+   "phase": 15,
+   "id": "P2-2",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "False COVERED: the stem is cut so short that unrelated words match (letter/lets, stories/store, customer/custom, container/contains, notes/Notion)",
+   "evidence": "Fake world, `find \"<goal>\" --allow-network`. 'cover letter' with installed skill 'unit-tests' ('Covers unit tests and lets you run them') -> 'what you have: unit-tests is the closest, COVERED (cover COVERED, letter COVERED)'; a test skill that 'covers testing' and 'lets you run every test' gets 90.6/100, next to 91.1 for the real cover-letter skill. 'write user stories' with 'Write user data to a store' -> 'Best match', 91.1/100, all COVERED, and an installed key-value skill is COVERED too. 'customer feedback' with 'Custom CSS feedback for custom themes' -> 'Best match', 91.1/100, customer COVERED. 'docker container setup': container COVERED by 'contains'. 'take meeting notes': notes COVERED by 'Notion'. By find.parts also career/care, Stripe/strips, conversion/conversation, server/serves, poster/post, billing/billions, policy/police. 'lets', 'store', 'custom' and 'contains' are in very many SKILL.md files, and twice in the text is enough. SKILL.md then makes the agent say that the user may not need a new skill. RUBRIC.md: 'only as a whole word'.",
+   "fix": "Do not cut -er/-or/-ion/-ies to a stem that is another word: map -ies to -y, accept only the listed endings of the same family, keep nouns such as letter, customer, container, server, career whole. Test these pairs as 'not found'."
+  },
+  {
+   "phase": 15,
+   "id": "P2-3",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "Little words of ordinary phrases count as a full part of the goal: 'clean up a CSV file' is about 'up' and 'csv'",
+   "evidence": "'up' (also 'against') is in neither _STOP, _FILL nor _DO, so it has weight 1, more than 'clean'. `find \"clean up a CSV file\" --allow-network` -> sent: \"clean up csv file\", \"up\", \"csv\" (a search of its own for 'up'). Candidate 'csv-cleaner' ('Clean a CSV file: remove duplicate rows') gets 'up: MISSING', 75.8/100 and place 2; a skill whose text says 'up to 5 GB' is 'Best match', 92.6/100. The installed 'Clean CSV files' skill is only PARTIAL (up MISSING). The topic offered is 'up csv'. Same for 'set up CI', 'set up a monday.com board' (topic 'up board'), 'keep my changelog up to date' (topic 'changelog up date'), 'reconcile bank statements against the general ledger'.",
+   "fix": "Add particles and prepositions (up, down, off, out, against, between, across, without, before, after, during, ...) to _FILL; test 'clean up', 'set up' and 'up to date'."
+  },
+  {
+   "phase": 15,
+   "id": "P2-4",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "'A/B testing' becomes 'testing' without a word, and a Python test skill is the 'Best match' with everything COVERED",
+   "evidence": "goal_terms keeps the single letters c, r and x only; every other one is dropped and not named (Goal.ignored has only words over the limit). `find \"a/b testing\" --allow-network` -> words sent: \"testing\"; no 'not searched' line; candidate 'pytest-pro' ('Python testing') -> 'Best match of 1 read (91.1/100)', 'overlap: testing: COVERED'. 'A/B testing for landing pages' -> testing, landing, pages, and near topic none. This is what is left of round-1 P-1 (a dropped word gives a false full cover).",
+   "fix": "Keep 'a/b' as one term, and name every dropped token that is not a stop word in the 'not searched and not compared' line."
+  },
+  {
+   "phase": 15,
+   "id": "P2-5",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "The topic that `find` offers can exclude the skills that `find` just called COVERED",
+   "evidence": "Topics are matched by the old gap.pattern, and Goal.topic adapts only three-letter plurals. Function level: for 'write SQL queries' the topic is 'sql queries', and gap.loses(gap.check('custom:sql queries', 'Write a SQL query ...')) -> ['queries'], although find's own rule says COVERED; the same for 'user stories' with 'Write a user story' -> ['stories'], 'translated subtitles' with 'Translate a subtitle' -> ['translated'], and 'up csv' -> ['up']. A required word that is missing keeps a skill out of discovery.usable, thus out of the digest, while the offer says 'to hear about new ones'.",
+   "fix": "Match watched topics with the same word rule, or offer the topic in base forms."
+  },
+  {
+   "phase": 15,
+   "id": "P2-6",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "`find --json` does not say which words were left out or over the limit",
+   "evidence": "With more than 10 words and a file name, 'left out of the search ...' and 'too many words: not searched and not compared: stamp, sign' go to stderr only; the JSON has goal, parts and words, but no field for either. A program that reads stdout shows full cover for a cut goal. The text report on stdout does not have it either.",
+   "fix": "Add 'left_out' and 'ignored' to the JSON and one line to the text report."
+  },
+  {
+   "phase": 15,
+   "id": "P2-7",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "File types written with a dot are taken for file names, and a goal can shrink to its verb",
+   "evidence": "`find \"convert .mp4 to .mp3\" --allow-network` -> 'left out of the search, never sent: file name or web address', words sent: \"convert\"; 'x-convert' ('Convert units') is 'Best match', 91.1/100. '.heic', '.ics' are dropped too, '.jpg' is kept: the rule for a leading dot knows only the 17 types in _FILES.",
+   "fix": "A token that is only a dot and a short ending is a file type, not a name: keep the ending."
+  }
+ ]
+}

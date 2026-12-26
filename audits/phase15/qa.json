@@ -1,88 +1,88 @@
 {
  "auditor": "qa",
- "loop": 1,
+ "loop": 2,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "Q-1",
+   "id": "Q2-1",
    "severity": "medium",
    "criterion": "P15.1",
-   "title": "Parts of a path with a space, and web addresses without a scheme, are sent",
-   "evidence": "In the test world, `find 'merge C:\\<home>\\Jo Doe\\taxes.pdf and corp.example/secret' --allow-network` requests https://skills.sh/api/search?q=merge%20doe%20taxes.pdf%20corp.example%20secret. find.read_goal also keeps: 'open ~/My Taxes/a.pdf merge' -> taxes, a.pdf; 'open My Files/Tax 2025/plan.md in word' -> tax, plan.md (left_out is empty); 'ip fe80::1ff:fe23:4567:890a logs' -> fe80 1ff fe23 4567 890a; 'iban DE89 3704 0044 0532 0130 00 parser' -> de89. P15.1 says addresses and paths are NEVER sent; COMMANDS and LIMITS repeat it. The words are shown first, but with --allow-network nothing is asked. The path pattern stops at the first blank, and a web address counts only with :// or www. The file-name pattern runs before the split on / and needs the name to start after a blank, so 'Tax 2025/plan.md' and 'Doe\\\\taxes.pdf' are missed. The tests only have paths without blanks or in quotes.",
-   "fix": "Treat host.tld/..., IPv6 and a file name behind a slash as private; after an unquoted path start (~/, /, C:\\) that contains a blank drop everything up to the last slash plus the file name, or refuse and ask for quotes. Add these cases to test_private_things_are_left_out."
+   "title": "A host name with a port is sent to skills.sh and GitHub, with no 'left out' line",
+   "evidence": "In the test world (`net`), `find 'backup postgres at db.smith-corp.com:5432' --allow-network` requests https://skills.sh/api/search?q=backup%20postgres%20db.smith-corp.com%205432 and prints no 'left out' line. 'logs from smith.internal:9200' sends 'smith.internal 9200'; 'test http server smith-host:8080' sends 'smith-host 8080'. The same host without a port, or with a path after the port (db.smith-corp.com:5432/payroll), is left out. Cause: find._word looks for a dotted ending at the end of the word, and ':5432' hides it; the web-address pattern in _PRIVATE needs a '/' after the port. P15.1: addresses are never sent. LIMITS names the 'Tax 2025/plan.md' case but not this one.",
+   "fix": "Treat `host(.host)*:digits` as a network address in _PRIVATE, and add host:port with and without a dot to test_blanks_and_bare_hosts_do_not_leak."
   },
   {
    "phase": 15,
-   "id": "Q-2",
+   "id": "Q2-2",
+   "severity": "medium",
+   "criterion": "P15.11",
+   "title": "The linter fails at HEAD, so G0.2 and the CI step `ruff check .` fail",
+   "evidence": "On a clean checkout: `uv run --no-sync ruff check .` -> 'Found 3 errors': tests/test_phase15.py:124, :136 and :137, E501 (121, 122 and 125 > 120). mypy is clean.",
+   "fix": "Wrap the three lines."
+  },
+  {
+   "phase": 15,
+   "id": "Q2-3",
    "severity": "medium",
    "criterion": "P15.2",
-   "title": "No test notices when the order ignores or reverses the score",
-   "evidence": "In find.search replace -r['score'] in the sort key by r['score'] (worst first), by the popularity points, or remove it: all 54 tests of test_phase15.py still pass (no other test runs a find search). test_stars_and_installs_do_not_win passes because the popular skill misses the word 'tables', so the 'misses' key decides, not the score. The current code sorts correctly; the central promise of P15.2 is unproven.",
-   "fix": "Add two skills that both cover every word, the more popular one with the lower score (and with a URL that sorts first), and assert the order; also assert that scores fall within one group."
+   "title": "Round-1 finding Q-2 is only partly fixed: no test notices when the score is dropped from the order",
+   "evidence": "In find.search change the sort key to (warning, misses, url), without -r['score']: all 97 tests of test_phase15.py pass. In test_the_score_decides_among_equals the expected order a/good, b/long, c/star is also the alphabetical order of the URLs, which is the tie-break. Reversing the score or sorting by popularity is noticed now. The code itself is right.",
+   "fix": "Rename the repositories so that the best score has the last URL (e.g. z/good, m/long, a/star)."
   },
   {
    "phase": 15,
-   "id": "Q-3",
+   "id": "Q2-4",
    "severity": "medium",
-   "criterion": "P15.5",
-   "title": "No test notices when --pick N gives another skill than number N",
-   "evidence": "In find.picked replace `if c.url == urls[n - 1]` by no condition, or by urls[max(n - 2, 0)]: test_phase15.py stays green. Every successful pick in the tests is number 1 of a search with one result. The current code is right (checked with 2 results), but a regression would let the user review, pin and install the wrong skill.",
-   "fix": "Test --pick 2 and the terminal pick 2 with at least two results, and assert URL, folder and installed text."
+   "criterion": "P15.7",
+   "title": "The test that `find` starts no eval cannot fail",
+   "evidence": "test_no_text_calls_it_better_and_no_eval_starts patches harness.run with raising=False, but evals/harness.py has no `run` (hasattr is False; the entry is run_matrix). Mutation: a harness.run_matrix call with one contestant, one task and a ClaudeCliRunner (exe=/usr/bin/false) at the start of find.search: all 97 tests pass, and a marker file written after the call proves it ran. The code itself starts no eval.",
+   "fix": "Patch harness.run_matrix and runners.ClaudeCliRunner.run without raising=False."
   },
   {
    "phase": 15,
-   "id": "Q-4",
-   "severity": "medium",
-   "criterion": "P15.5",
-   "title": "--pick silently offers a result whose files changed since the search, although its refusal says 'changed since'",
-   "evidence": "find.json keeps only URLs. Test world: find shows a/one at commit aaaaaa with no scan finding; then the skill gets a new run.py with subprocess and a new commit, and another reader (`discover \"pdf tables\" --yes`) fetches it again; `find --pick 1` prints the trust/plan commands for commit bbbbbb and does not say that this is not the version that was shown. The error text in picked() promises that a result 'blocked, gone or changed since' is refused; only blocked works. A publisher recorded as gone since is still offered too, with a WARNING line. Steps still include scan and a review, so this misleads but does not bypass a check.",
-   "fix": "Store content_hash and commit next to each URL in find.json; in picked() refuse (search again) when they differ or when the repository is recorded as gone; test it."
+   "id": "Q2-5",
+   "severity": "low",
+   "criterion": "P15.3/P15.10",
+   "title": "No test notices when unread suspicious publishers are no longer looked up",
+   "evidence": "Replace guard.look_up(conn, [goal.id]) in find.search by pass: all tests pass, because test_the_real_fake_publisher_is_a_warning_and_never_offered also learns of the missing repository by reading its hits. With the same listing, one good hit and `--limit 1`, the current code names buruviqis88/agent-skills-kit under 'gone'; the mutation names nobody.",
+   "fix": "Run that test also with --limit 1 and a better named hit."
   },
   {
    "phase": 15,
-   "id": "Q-5",
-   "severity": "medium",
-   "criterion": "P15.3/P15.5",
-   "title": "No test notices when the warnings and scan findings disappear at the pick",
-   "evidence": "In cli._take set signs = [] (no WARNING about a copy or fake, at the terminal and in the printed steps), or empty the loop that prints the scan findings: test_phase15.py stays green. No test picks a skill that has a warning or a finding.",
-   "fix": "Pick the copy of test_a_warned_one_comes_last_and_is_no_best and a skill with run.py, both with and without a terminal, and assert the lines."
-  },
-  {
-   "phase": 15,
-   "id": "Q-6",
+   "id": "Q2-6",
    "severity": "low",
    "criterion": "P15.3",
-   "title": "No test notices when a failed source or unreadable hits are not reported",
-   "evidence": "In find.search set 'errors': {} or make not_fetched empty: tests stay green. test_an_incomplete_search_says_so covers only the used-up quota. With skills.sh failing the current code does say 'incomplete: skills.sh could not be asked'.",
-   "fix": "Test a search in which skills.sh fails and one in which a hit cannot be fetched."
+   "title": "No test notices when the risks are blank or the missing parts are absent from the cons",
+   "evidence": "In find.result_text print only '   risks: ', or in find.result drop the line that puts '<word> MISSING/PARTIAL' into the cons: all tests pass. test_a_result_says_everything asserts only the labels 'cons: ' and 'risks: '.",
+   "fix": "Assert one real risk and one 'tables MISSING' con."
   },
   {
    "phase": 15,
-   "id": "Q-7",
+   "id": "Q2-7",
    "severity": "low",
-   "criterion": "P15.4/P15.2",
-   "title": "Two tests do not reach the rule they were written for",
-   "evidence": "(1) Remove `if here not in texts` in find.search: test_the_same_text_twice_in_a_repository_is_shown_once still passes, because only one of the two folders is in the index and discovery reads one hit. With both listed the mutation shows two results. (2) Remove `any(got[w][1] for w in goal.core)` in closest(): test_the_overlap_names_the_closest_of_yours still passes because 'pdf' wins anyway; with only the 'notes' skill installed the mutation reports notes as COVERED instead of 'none'.",
-   "fix": "(1) list both folders in the index; (2) add a case where only the skill that merely mentions the words is installed."
+   "criterion": "P15.3/P15.5",
+   "title": "The new rule _same_version has no test for a newer commit",
+   "evidence": "In discovery.store remove `_same_version(before, c) and`: all tests pass. Reproduction: `discover terraform --yes`, then a new commit bbb adds ref.md and leaves SKILL.md unchanged, then `find 'terraform big'` and `--pick 1`. Current code shows and pins bbb; the mutation shows and pins the old commit aaa for the new files.",
+   "fix": "Add this case to test_a_watched_topic_keeps_its_score."
   },
   {
    "phase": 15,
-   "id": "Q-8",
+   "id": "Q2-8",
    "severity": "low",
-   "criterion": "P15.2",
-   "title": "Headline says 'none covers all of the goal' when a warned result does",
-   "evidence": "Test world: real/one misses 'extract', copy/cat (copy, WARNING) covers all three words. Output: 'Closest of 2 read: real/one/skills/pdf-tables (91.6/100), but none covers all of the goal; it misses: extract', while result 2 shows COVERED for every word.",
-   "fix": "Say 'none without a warning covers all of the goal' when a warned one does."
+   "criterion": "P15.5/P15.3",
+   "title": "Four smaller rules still have no test that can fail",
+   "evidence": "Each mutation leaves test_phase15.py green. (1) cmd_find: replace the check of --pick with other options by False; after a search `--pick 1 --allow-network`, `--pick 1 --offline` and `<goal> --pick 1` then exit 0 instead of 2. Round-1 Q-9 named this; test_odd_options_are_refused still has no search on record. (2) check.install_steps: drop the new `git checkout <commit>` hint for a skill that was not read whole. (3) find.text: drop the line 'N more search hit(s) were not read'. (4) cmd_find --json: next.watch always null.",
+   "fix": "(1) search first in that test and assert the text of the error; (2)-(4) one assert each."
   },
   {
    "phase": 15,
-   "id": "Q-9",
+   "id": "Q2-9",
    "severity": "low",
-   "criterion": "P15.1/P15.5",
-   "title": "Rules around the terminal and the one-time yes have no test",
-   "evidence": "All survive test_phase15.py: --json at a terminal may ask questions (drop `and not a.json`); questions with stdout piped (drop sys.stdout.isatty()); netguard.once not reset after an exception (no try/finally); a yes for skills.sh and GitHub counting for every service (`bool(_now)`); --pick together with --allow-network (drop the check: the listed cases still end with an error for another reason, no search on record). The code has these rules; I ran only the reset after an exception, which works, and read the others.",
-   "fix": "Add one short test per rule; for --pick with other options do a search first and assert the text of the error."
+   "criterion": "P15.1",
+   "title": "Two privacy patterns have no test that reaches them",
+   "evidence": "Remove the 'quoted path' entry of find._PRIVATE, or the second half of the 'path' entry (relative paths): all tests pass. Without the first, 'merge \"Smith Docs/divorce papers\" into one' sends smith, docs, divorce, papers; without the second, 'read clients/Smith/notes for tasks' sends clients, smith, notes. The current code leaves both out.",
+   "fix": "Add both sentences to test_blanks_and_bare_hosts_do_not_leak."
   }
  ]
 }

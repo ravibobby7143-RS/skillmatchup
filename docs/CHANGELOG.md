@@ -41,6 +41,12 @@ prompt now states — see loop 2.)
   it compares the files. Overlap, pros and cons used two rules and could contradict each other. Tests did not prove the order
   by score, the number of the pick, or the warnings at the pick. Low: old goals piled up in two files, a search changed the
   score in a watched topic, a skill's name could pose as a score, and a damaged `find.json` ended in a traceback.
+- **Audit round 2** (four FAIL; no high). Cutting a word to its stem took "notes" for "not" and "letter" for "let", and still
+  missed "apis" and "deployment". `wordforms.py` now lists the real forms of a word instead, and both lists of pairs are tests. A
+  number typed at the terminal was looked up in a file that another search can replace: it now means what is on the screen, and
+  the commit is compared too. More private parts were sent (typographic quotes, `file://`, "~/Notes on ...", `host:5432`): a path
+  takes the rest of the goal unless it ends in a file. A skill of a watched topic showed old facts in a search: each search has
+  its own score. "up" counted as a part of the goal and "a/b" vanished. Tests that could not fail were rewritten.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 

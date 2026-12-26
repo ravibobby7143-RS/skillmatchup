@@ -46,7 +46,7 @@ def _incomplete() -> dict[str, dict[str, list[str]]]:
         d = json.loads(_incomplete_file().read_text(encoding="utf-8"))
         return {str(k): {str(o): [str(x) for x in m] for o, m in (v.items() if isinstance(v, dict) else [("", v)])}
                 for k, v in d.items()}
-    except (OSError, ValueError, TypeError, AttributeError):
+    except (OSError, ValueError, TypeError, AttributeError, RecursionError):
         return {}
 
 

@@ -29,6 +29,7 @@ from . import (
     guard,
     netguard,
     provenance,
+    rubric,
     security,
     trust,
 )
@@ -419,13 +420,15 @@ def _short_name(c: Stored) -> str:
     return f'"{p[-1][:40]}" from {"/".join(x[:30] for x in p[:2])}'
 
 
-def judged(conn: sqlite3.Connection, c: Stored, items: list[Installed], covers: bool = True
+def judged(conn: sqlite3.Connection, c: Stored, items: list[Installed], score: rubric.Score | None = None
            ) -> tuple[dict[str, Any], list[str], list[str], list[str]]:
-    """(rubric components, pros, cons, risks) of a skill that was read. `covers`: with what it covers of its topic."""
+    """(rubric components, pros, cons, risks) of a skill that was read. `score`: of one search (`find`), which says
+    itself what is covered; else the stored one, with what it covers of its topic."""
     d = _raw(conn, c.url)
-    comps = {k: v for k, v in (d.get("components") or {}).items() if k in NAMES and isinstance(v, dict)}
+    parts = (score.as_dict() if score else d).get("components") or {}
+    comps = {k: v for k, v in parts.items() if k in NAMES and isinstance(v, dict)}
     good = [k for k, v in comps.items() if float(v["points"]) >= 0.75 * float(v["max"])]
-    skill = discovery._stored_text(c.name) if covers else ""
+    skill = discovery._stored_text(c.name) if score is None else ""
     rows = gap.check(c.category, skill) if skill else []
     covered = [r.capability for r in rows if r.status == gap.COVERED]
     thin = [f"{r.capability} {r.status}" + ("" if r.required else " (optional)") for r in rows

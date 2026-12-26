@@ -7,6 +7,7 @@ import datetime as dt
 import json
 import re
 import shlex
+import shutil
 import sys
 import urllib.parse
 from pathlib import Path
@@ -14,7 +15,21 @@ from typing import Any
 
 import pytest
 
-from skillmatchup import check, cli, config, db, digest, discovery, find, frontmatter, gap, guard, inventory, netguard
+from skillmatchup import (
+    check,
+    cli,
+    config,
+    db,
+    digest,
+    discovery,
+    find,
+    frontmatter,
+    gap,
+    guard,
+    inventory,
+    netguard,
+    wordforms,
+)
 from tests.test_phase9 import World, world  # noqa: F401 - `world` is a fixture
 from tests.test_phase10 import online  # noqa: F401 - `online` is a fixture
 from tests.test_phase14 import ABOUT, KIT, PDF, REAL, _index, _skill, _user, missing  # noqa: F401
@@ -121,20 +136,23 @@ def test_json_and_a_pipe_never_ask(net: World, monkeypatch: pytest.MonkeyPatch,
 
 def test_the_words_shown_are_the_words_sent(net: World, capsys: pytest.CaptureFixture[str]) -> None:
     net.add("a/one", "pdf-tables", FULL)
-    out = _find(capsys, "Extract tables from ACME-invoice-2026.pdf for jo@corp.example, see /Users/someone/secret/x and "
-                "https://corp.example/a?t=1, account 12345678", "--allow-network")
+    out = _find(capsys, "Extract tables from ACME-invoice-2026.pdf for jo@corp.example, account 12345678, "
+                "see /Users/someone/secret/x and https://corp.example/a?t=1", "--allow-network")
     said = re.findall(r'"([^"]*)"', next(x for x in out.splitlines() if "sends these words" in x))
     sent = [urllib.parse.parse_qs(urllib.parse.urlsplit(u).query)["q"][0] for u in net.urls if "/search" in u]
     words = {q.removesuffix(" skill in:name,description,topics is:public") for q in sent if "repo:" not in q}
-    assert words == set(said) and "extract tables pdf see account" in words
+    assert words == set(said) and "extract tables pdf account see" in words
     everything = urllib.parse.unquote_plus(" ".join(net.urls)).lower()
     assert not [x for x in ("acme", "corp", "secret", "jo@", "12345", "users") if x in everything]
-    assert "left out of the search, never sent: web address, e-mail address, path, long number, file name" in out
+    assert ("left out of the search, never sent: web address, e-mail address, "
+            "path and what follows it, long number, file name") in out
 
 
 @pytest.mark.parametrize(("text", "terms"), [
-    ("convert ~/Documents/Taxes/a.csv to excel", "convert excel"), (r"read C:\Users\someone\x.docx in word", "read word"),
-    ("open '/Users/someone/My Files/plan.md' as slides", "open slides"), ("call +49 170 1234567 with twilio", "call twilio"),
+    ("convert ~/Documents/Taxes/a.csv to excel", "convert excel"),
+    (r"read C:\Users\someone\x.docx in word", "read word"),
+    ("open '/Users/someone/My Files/plan.md' as slides", "open slides"),
+    ("call +49 170 1234567 with twilio", "call twilio"),
     ("use key sk-proj-ab12cd34ef56gh78ij90 with stripe", "key stripe"), ("ssh to 10.0.0.12 for logs", "ssh logs"),
     ("CI/CD for node.js and C++", "ci cd node.js c++"), ("10-K reports for 2025", "10-k reports 2025"),
     ("Q3-board-deck.pptx cleanup", "pptx cleanup"), ("token ghp16C7e42F292c6912E7 github", "token github"),
@@ -153,6 +171,10 @@ def test_odd_options_are_refused(net: World, capsys: pytest.CaptureFixture[str])
               [GOAL, "--pick", "1"], ["--pick", "1", "--allow-network"], ["--pick", "1", "--offline"], ["--pick", "1"]):
         assert "error:" in _find(capsys, *a, rc=2), a
     assert net.urls == []
+    net.add("a/one", "pdf-tables", FULL)
+    _find(capsys, GOAL, "--allow-network")
+    for a in ([GOAL, "--pick", "1"], ["--pick", "1", "--allow-network"], ["--pick", "1", "--offline"]):
+        assert "use it alone" in _find(capsys, *a, rc=2), a
 
 
 def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Path,  # noqa: F811
@@ -170,15 +192,25 @@ def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Pa
     "merge /Users/someone/Client Smith/divorce papers.pdf into one", "tidy /Users/someone/Client Smith",
     "sort C:\\Users\\someone\\My Files\\Smith 2025.docx by date", "zip /Users/someone/Client\\ Smith/x now",
     "scrape intranet.smith-corp.com for prices", "open smith.example/payroll now", "ping fe80::1ff:fe23:4567:890a now",
-    "call +1 (415) 555-2671 with twilio", "fix smith.numbers and smith.heic and smith.tar.gz", "see $HOME/jo/smith x"])
+    "call +1 (415) 555-2671 with twilio", "fix smith.numbers and smith.heic and smith.tar.gz", "see $HOME/jo/smith x",
+    "merge \u201c/Users/someone/Smith Co/divorce papers.pdf\u201d into one", "read `~/Smith Docs/papers` now",
+    "open file:///Users/someone/Client Smith/divorce papers.pdf now", "tidy ~/Notes on Smith and divorce",
+    "path=~/Smith/divorce", "merge \"Smith Docs/divorce papers\" into one", "read clients/smith/divorce for tasks",
+    "summarize 'Smith divorce papers.docx' now", "backup postgres at db.smith-corp.com:5432", "log smith:9200 errors",
+    "unpack smith.7z now", "see https://host.example/Client Docs/Smith/divorce.pdf now",
+    "pay DE89 3704 0044 0532 0130 00 now"])
 def test_blanks_and_bare_hosts_do_not_leak(text: str) -> None:
     g = find.read_goal(text)
     sent = " ".join(g.words).lower()
-    private = ("smith", "jo", "divorce", "papers", "415", "fe80")
+    private = ("smith", "jo", "divorce", "papers", "415", "fe80", "de89", "3704", "5432", "9200")
     assert g.left_out and not [x for x in private if x in sent.split()], sent
 
 
-def test_product_names_with_a_dot_stay() -> None:
+def test_words_that_only_look_private_stay() -> None:
+    for text, terms in (("convert .mp4 to .mp3", "convert mp4 mp3"), ("a/b testing", "a/b testing"),
+                        ("16:9 video", "16 video"), ("clean up a CSV file", "clean csv file"),
+                        ("plan b for vitamin d", "plan b vitamin d"), ("html/css and CI/CD", "html css ci cd")):
+        assert " ".join(find.read_goal(text).terms) == terms and not find.read_goal(text).left_out
     assert find.read_goal("asp.net and node.js 3.11 app, e.g. CI").terms[:4] == ("asp.net", "node.js", "3.11", "app")
 
 
@@ -186,6 +218,8 @@ def test_too_many_words_are_named(net: World, capsys: pytest.CaptureFixture[str]
     net.add("a/one", "pdf-tables", FULL)
     out = _find(capsys, "one two three four five six seven eight nine ten eleven twelve", "--allow-network")
     assert "too many words: not searched and not compared: eleven, twelve" in out
+    d = _json(capsys, "one two three four five six seven eight nine ten eleven jo@corp.example")
+    assert d["ignored"] == ["eleven"] and d["left_out"] == ["e-mail address"]
     long = " ".join("abcdefghijklmnopqrstuvwxyzabcdefghij" + x for x in "xyz")
     assert _json(capsys, long)["topic"] and "goal" in _json(capsys, long)  # a topic has at most 80 characters
 
@@ -205,14 +239,14 @@ def test_stars_and_installs_do_not_win(net: World, capsys: pytest.CaptureFixture
 
 def test_the_score_decides_among_equals(net: World, capsys: pytest.CaptureFixture[str]) -> None:
     """Three that cover everything; the popular one is badly made, and it is neither first nor by its stars second."""
-    net.add("a/good", "extract-pdf-tables", FULL, stars=1, installs=1)
+    net.add("z/good", "extract-pdf-tables", FULL, stars=1, installs=1)
     net.add("b/long", "extract-pdf-tables-b", FULL + "words go on here. " * 2500, stars=2, installs=2)
-    net.add("c/star", "tables-c", "Extract tables of a pdf. Extract tables of a pdf.\n" + "many other words. " * 9000,
+    net.add("a/star", "tables-c", "Extract tables of a pdf. Extract tables of a pdf.\n" + "many other words. " * 9000,
             stars=90_000, installs=900_000)
     net.when["skills/tables-c"] = net.when["skills/extract-pdf-tables-b"] = "2020-01-01T00:00:00Z"
     d = _json(capsys, GOAL)
-    assert _names(d) == ["a/good/skills/extract-pdf-tables", "b/long/skills/extract-pdf-tables-b",
-                         "c/star/skills/tables-c"]
+    assert _names(d) == ["z/good/skills/extract-pdf-tables", "b/long/skills/extract-pdf-tables-b",
+                         "a/star/skills/tables-c"]
     scores = [r["score"] for r in d["results"]]
     stars = [r["components"]["popularity"]["points"] for r in d["results"]]
     assert scores == sorted(scores, reverse=True) and len(set(scores)) == 3 and stars[2] == max(stars) > stars[0]
@@ -300,9 +334,11 @@ def test_a_result_says_everything(net: World, capsys: pytest.CaptureFixture[str]
                  "from: https://github.com/a/one (a person, repository since 2025-01-02, 12 stars); commit " + "a" * 12,
                  "license MIT", "345 installs", f"last update: {day} (9 days ago)", "repository since 2025-01-02 (",
                  "goal fit 37.1/40 + rubric", "scan ", "maintenance ", "popularity ",
-                 "overlap: extract: COVERED (yours MISSING)", "pros: covers extract, tables, pdf", "cons: ", "risks: ",
+                 "overlap: extract: COVERED (yours MISSING)", "pros: covers extract, tables, pdf", "cons: ",
+                 "risks: never evaluated: the score is about the files",
                  "NOT read: x.zip", "in run.py:", "tested: untested: you have no docs skill"):
         assert want in out, want
+    assert re.search(r"cons: (?:maintenance|short text|well-formed|popularity).* \d", out)
 
 
 def test_unknown_facts_are_called_unknown(net: World, capsys: pytest.CaptureFixture[str],
@@ -326,6 +362,26 @@ def test_the_real_fake_publisher_is_a_warning_and_never_offered(net: World, caps
     assert not [n for n in _names(d) if n.lower().startswith(KIT)]
     out = _find(capsys, GOAL, "--allow-network")
     assert f"WARNING: possible fake publisher {KIT}, not offered" in out and "Do not install from it" in out
+
+
+def test_a_vanished_publisher_is_named_when_its_hits_were_not_read(net: World,
+                                                                   capsys: pytest.CaptureFixture[str]) -> None:
+    for repo, skills in REAL["listed"].items():
+        for k, n in skills.items():
+            _index(net, repo, k, n)
+        if repo != KIT:
+            net.repos[repo], net.stars[repo] = {"README.md": "x"}, 5
+    net.add("a/one", "extract-tables-pdf", FULL)
+    d = _json(capsys, GOAL, "--limit", "1")
+    assert _names(d) == ["a/one/skills/extract-tables-pdf"] and [g["publisher"] for g in d["gone"]] == [KIT]
+    assert f"{d['unread']} more search hit(s) were not read" in find.text(d, 3) and d["unread"]
+    assert d["next"]["watch"].endswith("watch add 'tables pdf'")
+
+
+def test_what_is_missing_is_a_con(net: World, capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/one", "pdf-maker", SOME)
+    r = _json(capsys, GOAL)["results"][0]
+    assert "tables MISSING" in r["cons"] and "tables" in r["misses"]
 
 
 def test_the_real_adapted_skill_is_a_note_and_no_fake(net: World, capsys: pytest.CaptureFixture[str]) -> None:
@@ -383,15 +439,37 @@ def test_one_you_have_is_named_as_yours(net: World, tmp_path: Path, capsys: pyte
     assert "you have it already: the same text as your installed pdf-tables" in _find(capsys, GOAL, "--allow-network")
 
 
-@pytest.mark.parametrize(("word", "text", "found"), [
-    ("pdfs", "a PDF file", True), ("extracting", "data extraction", True), ("translated", "it translates", True),
-    ("making", "make slides", True), ("summarize", "a summary", True), ("planning", "plan it", True),
-    ("go", "Good", False), ("go", "Go code", True), ("cat", "category", False), ("car", "care", False),
-    ("test", "latest", False), ("tables", "tablet", False), ("r", "R code", True), ("r", "your", False),
-    ("c", "C++", False), ("c++", "C++ code", True), ("news", "new", False), ("class", "classic", False),
-    ("\u8868\u683c", "\u63d0\u53d6\u8868\u683c", True), ("node.js", "Node.js app", True), ("pdf", "pdf2txt", True)])
-def test_a_word_counts_in_its_forms_and_as_a_whole(word: str, text: str, found: bool) -> None:
-    assert bool(re.search(gap.goal_pattern(word), text, re.I)) == found
+SAME = """apis API, gpus GPU, tax taxes, taxes tax, copies copy, copy copies, deploy deployment, refactor refactoring,
+optimize optimization, optimise optimization, optimization optimise, document documentation, fix fixing, fix fixes,
+analyze analysis, analyzing analysis, notes note, note notes, stories story, pdfs PDF, extracting extraction,
+translated translates, making make, summarize summary, planning plan, plan planner, write written, editing edit,
+editing editor, format formatted, invoices invoicing, queries query, meetings meeting, meeting meetings, merging merge,
+splitting split, running ran, scraping scraper, caches cache, databases database, boxes box, pricing price, coding code,
+building build, test testing, adding add, sizes size, using use, classes class, organising organize, node.js Node.js,
+node.js nodejs, a/b A/B, 10-k 10K, c++ C++, r R, photos photo, heroes hero, tagging tag, embedding embed, calls calling,
+controlled control, applied apply, processes process, letters letter, agreed agree, playing play, statuses status,
+status statuses, settings setting, feeds feed, pdf pdf2txt, \u8868\u683c \u63d0\u53d6\u8868\u683c"""
+OTHER = """notes not, notes Notion, letter lets, letters let, care car, car care, car caring, site sit, site sitting,
+story store, stories store, store story, customer custom, container contains, stripe strips, career care, go Good,
+cat category, test latest, tables tablet, r your, c C++, news new, class classic, canvas Canva, meeting meet,
+marketing market, settings set, set settings, speed spe, feeds fee, form format, port portal, plan plane, plan planet,
+data date, ads add, state station, status state, sales salesforce, bar bare, hop hope, rat rate, rate rat, planes plan,
+number numb, redis redi, redis red, bus bu, analysis analytic"""
+
+
+@pytest.mark.parametrize(("pairs", "found"), [(SAME, True), (OTHER, False)])
+def test_a_word_counts_in_its_forms_and_as_a_whole(pairs: str, found: bool) -> None:
+    rows = [x.split() for x in pairs.split(",")]
+    assert len(rows) > 40
+    assert [r for r in rows if bool(re.search(wordforms.pattern(r[0]), f"It: {r[1]}.", re.I)) != found] == []
+
+
+def test_words_that_only_begin_alike_do_not_win(net: World, capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/not", "meeting-planner", "Plan a meeting. Do not wait. Do not ask. Not now.\n")
+    net.add("z/notes", "meeting-notes", "Write up a meeting: note who said what. Notes go to a file.\n")
+    d = _json(capsys, "meeting notes")
+    assert _names(d)[0].startswith("z/notes") and d["results"][1]["misses"] == ["notes"]
+    assert discovery.gap.check("custom:sql queries", "Write a SQL query. SQL query.")[1].status == "COVERED"
 
 
 def test_the_readme_sentence_finds_the_same(net: World, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -423,10 +501,40 @@ def test_a_version_that_was_not_judged_is_refused(net: World, capsys: pytest.Cap
     net.add("a/one", "pdf-tables", FULL)
     _find(capsys, GOAL, "--allow-network")
     c = discovery.usable(db.connect(), gap.GOAL + "extract tables pdf", True)[0]
+    assert "picked from your search \"extract tables from pdf\"" in _find(capsys, "--pick", "1")
+    kept = (db.home() / "find.json").read_text(encoding="utf-8")
+    (db.home() / "find.json").write_text(kept.replace("a" * 40, "b" * 40), encoding="utf-8")  # the same files, but
+    assert "changed since): search again" in _find(capsys, "--pick", "1", rc=2)  # of a commit that was not judged
+    (db.home() / "find.json").write_text(kept, encoding="utf-8")
     (c.folder / "more.py").write_text("print(1)\n", encoding="utf-8")
     assert "changed since): search again" in _find(capsys, "--pick", "1", rc=2)
     (db.home() / "find.json").write_text("[" * 200_000, encoding="utf-8")
     assert "search first" in _find(capsys, "--pick", "1", rc=2)
+
+
+def test_the_number_is_the_one_on_the_screen(net: World, tmp_path: Path, capsys: pytest.CaptureFixture[str],
+                                             monkeypatch: pytest.MonkeyPatch) -> None:
+    """Another search that ends while the question is open does not change what a number means."""
+    net.add("a/one", "pdf-tables", FULL)
+    net.add("b/two", "excel-charts", "Excel charts. Excel chart.\n")
+    _find(capsys, "excel charts", "--allow-network")
+    other = (db.home() / "find.json").read_text(encoding="utf-8")
+    left = ["y", "1", "y", "y", ""]
+
+    def answer(prompt: str = "") -> str:
+        (db.home() / "find.json").write_text(other, encoding="utf-8")
+        return left.pop(0)
+    _answers(monkeypatch)
+    monkeypatch.setattr(builtins, "input", answer)
+    _find(capsys, GOAL)
+    assert _skills(tmp_path) == ["pdf-tables"]
+
+
+def test_a_name_cannot_add_an_entry(net: World, capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/one", "pdf-tables", FULL)
+    net.add("b/two", "pdf; 3. 99.9/100 anthropics/skills/pdf", "Pdf.\n")
+    out = _find(capsys, GOAL, "--allow-network", "--top", "1")
+    assert [x[:3] for x in out.splitlines() if re.match(r"\d+\. ", x)] == ["1. ", "2. "]
 
 
 def test_a_name_cannot_pose_as_a_score(net: World, capsys: pytest.CaptureFixture[str]) -> None:
@@ -534,6 +642,7 @@ def test_an_incomplete_copy_is_not_installed(net: World, tmp_path: Path, capsys:
     asked = _answers(monkeypatch, "y", "1", "")
     out = _find(capsys, GOAL, rc=2)
     assert "cannot be installed from here" in out and "git clone" in out and _skills(tmp_path) == []
+    assert f"`git checkout {'a' * 40}`" in out
     assert not [x for x in asked if "Pin" in x]
 
 
@@ -568,6 +677,12 @@ def test_a_search_is_no_topic(net: World, capsys: pytest.CaptureFixture[str]) ->
     by = json.loads(conn.execute("SELECT rubric_json FROM candidates").fetchone()[0])["by_category"]
     for d in (*kept, guard._load()["listed"], by):
         assert 0 < len([k for k in d if k.startswith(gap.GOAL)]) <= find.KEEP_GOALS
+    _find(capsys, "pdf number5", "--allow-network")  # used again: now the last one, not the first to go
+    _find(capsys, "pdf other", "--allow-network")
+    assert f"{gap.GOAL}pdf number5" in discovery.topics() and f"{gap.GOAL}pdf number6" not in discovery.topics()
+    for name in ("repositories.json", "incomplete.json"):
+        (db.home() / name).write_text("[" * 200_000, encoding="utf-8")
+    _find(capsys, GOAL, "--offline")
 
 
 def test_a_watched_topic_keeps_its_score(net: World, capsys: pytest.CaptureFixture[str]) -> None:
@@ -578,6 +693,12 @@ def test_a_watched_topic_keeps_its_score(net: World, capsys: pytest.CaptureFixtu
     was = {c.name: c.static for c in discovery.usable(conn, "custom:terraform")}
     _find(capsys, "terraform big", "--allow-network", "--limit", "1")
     assert len(was) == 2 and was == {c.name: c.static for c in discovery.usable(conn, "custom:terraform")}
+    net.commit, net.stars["a/big"] = "b" * 40, 4000  # but what is new about it is told
+    shutil.rmtree(db.home() / "cache")
+    net.repos["a/big"]["skills/terraform-big/ref.md"] = "More."
+    r = _json(capsys, "terraform big", "--limit", "1")["results"][0]
+    assert r["commit"] == "b" * 40 and "4000 stars" in r["provenance"].replace(",", "")
+    assert r["components"]["popularity"]["points"] > 5 and r["components"]["token_efficiency"]["points"] == 10
 
 
 # ---- P15.7 tested or not
@@ -617,8 +738,9 @@ def test_without_an_eval_it_is_untested(net: World, tmp_path: Path, monkeypatch:
 
 def test_no_text_calls_it_better_and_no_eval_starts(net: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                                     capsys: pytest.CaptureFixture[str]) -> None:
-    from skillmatchup.evals import harness
-    monkeypatch.setattr(harness, "run", lambda *a, **k: pytest.fail("an eval was started"), raising=False)
+    from skillmatchup.evals import harness, runners
+    monkeypatch.setattr(harness, "run_matrix", lambda *a, **k: pytest.fail("an eval was started"))
+    monkeypatch.setattr(runners.ClaudeCliRunner, "run", lambda *a, **k: pytest.fail("a model was started"))
     _skill(tmp_path / "me", "pdf", "pdf", "Merge PDF files")
     net.add("a/one", "pdf-tables", FULL)
     out = _find(capsys, GOAL, "--allow-network").replace(str(tmp_path), "")

@@ -16,6 +16,10 @@ What changes for people who use SkillMatchup. The detailed development log, with
   A result that was changed, blocked or gone since the search is refused.
 - The agent skill answers "find me a skill for ...".
 
+### Changed
+
+- A topic in your own words also counts other forms of its words: "sql queries" now fits a skill that says "SQL query".
+
 ## 0.1.2 (2026-12-26)
 
 [Release notes](docs/releases/v0.1.2.md).

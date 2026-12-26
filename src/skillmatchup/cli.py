@@ -526,7 +526,7 @@ def cmd_find(a: argparse.Namespace) -> int:
         try:
             chosen = _again("Look closer at one to install it? Its number (Enter = none): ", number)
             if chosen:
-                goal, c = find.picked(conn, chosen[0])
+                goal, c = find.picked(conn, chosen[0], find.to_pick(g, rows))
                 rc = _take(conn, goal, c, items, True, False)
             else:
                 print("nothing installed")
@@ -546,8 +546,10 @@ def _take(conn: sqlite3.Connection, goal: str, c: discovery.Stored, items: list[
     cmds, hint = check.install_steps(c, reason)
     signs = guard.lines(guard.signs(conn, c, items))
     if not talk:
-        _print({"name": c.name, "url": c.url, "signs": signs, "commands": cmds, "about": hint}, as_json, "\n".join(
-            [f"{safe(c.name)}  {safe(c.url)}", *(safe(x) for x in signs), "the steps, nothing was run "
+        _print({"goal": goal, "name": c.name, "url": c.url, "signs": signs, "commands": cmds,
+                "about": hint}, as_json, "\n".join(
+            [f"{safe(c.name)}  {safe(c.url)}", f"picked from your search \"{safe(goal)}\"",
+             *(safe(x) for x in signs), "the steps, nothing was run "
              f"({safe(hint)}):", *(f"  {safe(x)}" for x in cmds)]))
         return 0
     print("\n".join([f"\n{safe(c.name)}  {safe(c.url)}", *(safe(x) for x in signs)]))

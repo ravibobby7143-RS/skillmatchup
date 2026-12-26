@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import check, compare, config, db, digest, discovery, frontmatter, gap, guard, rubric, security
+from . import check, compare, config, db, digest, discovery, frontmatter, gap, guard, rubric, security, wordforms
 from . import watchlist as wl
 from .inventory import Installed
 from .invoke import prog, safe
@@ -23,34 +23,47 @@ FIT = 40  # points for the goal, next to the 60 of the rubric
 WEAK = FIT / 2  # below this it is no good match for the goal
 KEEP_GOALS = 20  # searches whose hits stay on this computer
 
-# never sent: what a goal can hold about you or your computer. Where a path ends cannot be seen when a name in it has
-# blanks, so it takes everything up to its last slash, and then up to a file's ending or a word such as "to"
-_TO = r"(?=\s+(?:to|into|as|in|for|with|and|from|on|by|of|that|which|then|so)\b|[,;:!?)]|$)"
-_REST = rf"(?:.*[/\\])?(?:\S*\.\w{{1,8}}(?=[\s,;:!?)\"']|$)|.*?\.[A-Za-z]\w{{1,7}}(?=[\s,;:!?)\"']|$)|.*?{_TO})"
+# never sent: what a goal can hold about you or your computer. Where a path with blanks in it ends cannot be seen: it
+# takes everything up to its last slash and then up to the ending of a file; without one, all the rest of the goal
 _FILES = ("xlsx", "xlsm", "xls", "csv", "pdf", "docx", "doc", "pptx", "json", "md", "txt", "sql", "ipynb", "png", "jpg",
           "svg", "html")
+_END = r"(?=[\s,;:!?)\"']|$)"
+_REST = rf"(?:.*[/\\])?(?:\S*\.\w{{1,8}}{_END}|.*?\.(?:{'|'.join(_FILES)}){_END}|.*)"
+_MARKS = str.maketrans(dict.fromkeys("\u201c\u201d\u201e\u201f\u00ab\u00bb`", '"')
+                       | dict.fromkeys("\u2018\u2019\u201a\u201b", "'"))
 _NAMES = re.compile(r"\S+\.js|asp\.net|vb\.net|\.net|socket\.io|draw\.io", re.I)  # products, not addresses
 _PRIVATE = (
-    ("quoted path", re.compile(r"\"[^\"\n]*[/\\][^\"\n]*\"|'[^'\n]*[/\\][^'\n]*'")),
-    ("web address", re.compile(r"\b[a-z][a-z0-9+.-]*://\S+|\bwww\.\S+", re.I)),
+    ("quoted path or file name", re.compile(r"(?<!\w)(?:\"[^\"\n]*(?:[/\\][^\"\n]*|\.\w{1,8}\s*)\"|"
+                                            r"'[^'\n]*(?:[/\\][^'\n]*|\.\w{1,8}\s*)')")),
+    ("web address", re.compile(r"\b(?!file:)[a-z][a-z0-9+.-]*://\S+(?:.*[/\\]\S*)?|\bwww\.\S+", re.I)),
     ("e-mail address", re.compile(r"\S+@\S+")),
     ("network address", re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b\S*|"
-                                   r"(?<!\S)\[?[0-9a-f]*:[0-9a-f]*:[0-9a-f:%.\]/]*\S*", re.I)),
+                                   r"(?<!\S)\[?[0-9a-f]*:[0-9a-f]*:[0-9a-f:%.\]/]*\S*|"
+                                   r"(?<!\S)(?=[\d.-]*[a-z])[\w.-]+:\d{2,5}(?!\w)\S*", re.I)),
     ("web address", re.compile(r"(?<!\S)[(\"']?(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?/\S*", re.I)),
-    ("path", re.compile(rf"(?<!\S)[\"'(]?(?:~\w*|\.{{1,2}}|[a-z]:|[$%]\w+[%}}]?)?[/\\]{_REST}|"
-                        rf"\S+[/\\]\S+[/\\]{_REST}", re.I)),
-    ("long number", re.compile(r"(?<!\w)[+(]{0,2}\d(?:[ ().,/-]{0,3}\d){4,}(?!\w)")),
+    ("path and what follows it", re.compile(
+        rf"(?<![^\s\"'(=:,<\[{{])(?:file:|~\w*|\.{{1,2}}|[a-z]:|[$%]{{?\w+[%}}]?)?[/\\]{_REST}", re.I)),
+    ("path", re.compile(r"\S+[/\\]\S+[/\\]\S*")),
+    ("long number", re.compile(r"(?<!\w)(?:[a-z]{2}(?=\d\d ?\d{4}))?[+(]{0,2}\d(?:[ ().,/-]{0,3}\d){4,}(?!\w)", re.I)),
 )
 _CODE = re.compile(r"(?=.*\d)[\w+/=.-]{20,}|(?=\w*[a-z])\w*\d{5,}\w*|.{41,}", re.I)
+
+
+def _ending(m: re.Match[str]) -> str:
+    """Of a quoted file name its kind stays: "Jo's budget.xlsx" is about xlsx."""
+    end = re.search(r"\.(\w+)\s*[\"']$", m.group(0))
+    return f" {end[1]} " if end and end[1].lower() in _FILES and not re.search(r"[/\\]", m.group(0)) else " "
 
 
 def _word(token: str) -> tuple[str, str]:
     """(what is left of a word with a dot or a code in it, what was left out)"""
     w = token.strip("\"'(),;:!?").rstrip(".")
-    if "." in w and not _NAMES.fullmatch(w) and re.search(r"\.[a-z]\w+$", w, re.I):
+    if re.fullmatch(r"\.\w{1,8}", w):  # ".mp4" is a kind of file, not a name
+        return w[1:], ""
+    if not _NAMES.fullmatch(w) and re.search(r"\.(?:[a-z]\w+|7z|3gp)$|^[\w-]{2,}\.[a-z]$", w, re.I):
         end = w.rsplit(".", 1)[1].lower()
         if end in _FILES:  # "budget-2026.xlsx" is about xlsx; its name is yours
-            return end, "file name" if w[0] != "." else ""
+            return end, "file name"
         return "", "file name or web address"
     return ("", "key or code") if _CODE.fullmatch(w) else (token, "")
 
@@ -86,13 +99,13 @@ def read_goal(text: str) -> Goal:
     text = " ".join(text.split())
     if len(text) > 300:
         raise ValueError("say the goal in one sentence (at most 300 characters)")
-    rest, left = text, []
+    rest, left = text.translate(_MARKS), []
     for kind, pattern in _PRIVATE:
-        rest, n = pattern.subn(" ", rest)
+        rest, n = pattern.subn(_ending, rest)
         left += [kind] if n else []
     kept = [_word(x) for x in rest.split()]
     left += [x for _, x in kept if x]
-    said_words = tuple(gap.goal_terms(re.sub(r"[/\\]", " ", " ".join(w for w, _ in kept))))
+    said_words = tuple(gap.goal_terms(re.sub(r"(?!(?<=\ba)/b\b)[/\\]", " ", " ".join(w for w, _ in kept).lower())))
     terms = said_words[:gap.MOST_WORDS]
     if not terms or not any(any(ch.isalpha() for ch in w) for w in terms):
         raise ValueError("no word to search for; say what the skill should do, e.g. \"extract tables from pdf\"")
@@ -110,7 +123,7 @@ def parts(goal: Goal, name: str, description: str, body: str) -> dict[str, tuple
     head = f"{re.sub(r'[-_/.]+', ' ', gap.words(name))}\n{description}"
     out = {}
     for w in goal.terms:
-        form = gap.goal_pattern(w)
+        form = wordforms.pattern(w)
         said, n = bool(re.search(form, head, re.I)), len(re.findall(form, body, re.I))
         out[w] = (gap.COVERED if said or n >= 2 else gap.PARTIAL if n else gap.MISSING, said)
     return out
@@ -181,13 +194,14 @@ def _scan(folder: Path | None) -> list[str]:
 
 
 def result(conn: sqlite3.Connection, goal: Goal, c: discovery.Stored, items: list[Installed],
-           decisions: list[dict[str, Any]], today: dt.date) -> dict[str, Any]:
+           decisions: list[dict[str, Any]], today: dt.date, judged: rubric.Score) -> dict[str, Any]:
+    """`judged`: its score among what this search read; the stored one belongs to a topic you watch."""
     doc = frontmatter.parse(discovery._stored_text(c.name))
     got = parts(goal, f"{guard._folder(c.name)} {doc.name}", doc.description, doc.body)
     mine, have = closest(goal, items)
     row = conn.execute("SELECT pushed_at, license, norm_hash FROM candidates WHERE source_url=?", (c.url,)).fetchone()
     about, points = guard._about(conn, c.url), fit(goal, got)
-    comps, pros, cons, risks = wl.judged(conn, c, items, covers=False)  # that is said by the rule of the overlap
+    comps, pros, cons, risks = wl.judged(conn, c, items, judged)  # that is said by the rule of the overlap
     full = [w for w, (state, _) in got.items() if state == gap.COVERED]
     pros = ([f"covers {', '.join(full)}"] if full else []) + pros
     cons = [f"{w} {state}" for w, (state, _) in got.items() if state != gap.COVERED] + cons
@@ -200,7 +214,7 @@ def result(conn: sqlite3.Connection, goal: Goal, c: discovery.Stored, items: lis
         "repository": f"https://github.com/{repo}", "provenance": guard.origin(conn, c.url),
         "commit": c.commit, "files_hash": _files(c), "license": row[1], "last_update": _age(row[0], today),
         "repository_since": _age(about.get("created"), today),
-        "score": round(c.static + points, 1), "rubric": c.static, "goal_fit": points,
+        "score": round(judged.static_total + points, 1), "rubric": judged.static_total, "goal_fit": points,
         "components": {k: {"points": v["points"], "max": v["max"]} for k, v in comps.items()},
         "pros": pros, "cons": cons,
         "risks": [x for x in risks if not x.startswith(
@@ -235,16 +249,17 @@ def search(conn: sqlite3.Connection, goal: Goal, items: list[Installed], *, offl
     listed = guard._listed([goal.id])
     gone = {r: guard.why_gone(listed, r) for r in sorted(set(listed) & set(guard._load()["gone"]))}
     for c in found:
-        if (s := stored.get(c.url)) is None or guard.vanished(c.url):
+        if (s := stored.get(c.url)) is None or c.score is None or guard.vanished(c.url):
             continue
         here = (c.repo.lower(), s.norm_hash)  # the same text twice in one repository is one skill
         if here not in texts:
             texts.add(here)
-            rows.append(result(conn, goal, s, items, decisions, today))
+            rows.append(result(conn, goal, s, items, decisions, today, c.score))
     rows.sort(key=lambda r: (r["warning"], bool(r["misses"]), -r["score"], r["url"]))
     mine, have = closest(goal, items)
     out = {
-        "goal": goal.text, "parts": list(goal.terms), "words": list(goal.words), "results": rows,
+        "goal": goal.text, "left_out": list(goal.left_out), "ignored": list(goal.ignored),
+        "parts": list(goal.terms), "words": list(goal.words), "results": rows,
         "blocked": [{"name": c.id, "link": wl.link(c.url), "why": [*c.score.block_reasons, *_scan(c.local_dir)[:2]]}
                     for c in found if c.score and c.score.blocked],
         "gone": [{"publisher": r, "possible_fake": fake, "why": why} for r, (fake, why) in gone.items()],
@@ -254,7 +269,8 @@ def search(conn: sqlite3.Connection, goal: Goal, items: list[Installed], *, offl
             k: v for k, v in st.not_fetched.items() if "/".join(k.lower().split("/")[:2]) not in gone},
         "resume_at": st.resume_at, "topic": goal.topic,
         "watched": gap.category_id(goal.topic) in config.interests()}
-    _remember(conn, goal, rows)
+    db.write_atomic(_file(), json.dumps(to_pick(goal, rows)))
+    discovery.forget_goals(conn, KEEP_GOALS)
     return out
 
 
@@ -262,10 +278,10 @@ def _file() -> Path:
     return db.home() / "find.json"
 
 
-def _remember(conn: sqlite3.Connection, goal: Goal, rows: list[dict[str, Any]]) -> None:
-    db.write_atomic(_file(), json.dumps({"goal": goal.text, "id": goal.id, "at": time.time(),
-                                         "results": [[r["url"], r["files_hash"]] for r in rows]}))
-    discovery.forget_goals(conn, KEEP_GOALS)
+def to_pick(goal: Goal, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """What a number stands for: the link, the exact files and the commit that were judged."""
+    return {"goal": goal.text, "id": goal.id, "at": time.time(),
+            "results": [[r["url"], r["files_hash"], r["commit"] or ""] for r in rows]}
 
 
 def _files(c: discovery.Stored) -> str:
@@ -276,19 +292,19 @@ def _files(c: discovery.Stored) -> str:
         return ""
 
 
-def picked(conn: sqlite3.Connection, n: int) -> tuple[str, discovery.Stored]:
-    """Result number `n` of the last search, as it is stored now. Raises ValueError."""
+def picked(conn: sqlite3.Connection, n: int, shown: dict[str, Any] | None = None) -> tuple[str, discovery.Stored]:
+    """Result number `n` of the search on the screen (`shown`), else of the last one. Raises ValueError."""
     try:
-        d = json.loads(_file().read_text(encoding="utf-8"))
-        goal, cid, urls = str(d["goal"]), str(d["id"]), [(str(u), str(h)) for u, h in d["results"]]
+        d = shown or json.loads(_file().read_text(encoding="utf-8"))
+        goal, cid, urls = str(d["goal"]), str(d["id"]), [(str(u), str(h), str(at)) for u, h, at in d["results"]]
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         raise ValueError(f"nothing to pick from: search first, `{prog()} find \"<your goal>\"`") from None
     if not 1 <= n <= len(urls):
         raise ValueError(f"the last search (\"{goal}\") has the results 1 to {len(urls)}" if urls else
                          f"the last search (\"{goal}\") found nothing to pick")
-    url, files = urls[n - 1]
+    url, files, commit = urls[n - 1]
     c = next((c for c in discovery.usable(conn, cid, partly=True) if c.url == url), None)
-    if c is None or _files(c) != files or guard.vanished(url):  # another command can read a newer version
+    if c is None or (_files(c), c.commit or "") != (files, commit) or guard.vanished(url):
         raise ValueError(f"result {n} is no longer offered (blocked, gone or changed since): search again")
     return goal, c
 
@@ -342,12 +358,17 @@ def text(d: dict[str, Any], top: int) -> str:
            "what you have: " + (f"{mine['closest']} is the closest, {mine['verdict']} ("
                                 + ", ".join(f"{w} {s}" for w, s in mine["parts"].items()) + ")" if mine["closest"] else
                                 "MISSING: no skill of yours names what this goal is about")]
+    if d["left_out"]:
+        out.append(f"left out of the search, never sent: {', '.join(d['left_out'])}")
+    if d["ignored"]:
+        out.append(f"too many words: not searched and not compared: {', '.join(d['ignored'])}")
     for i, r in enumerate(d["results"][:top], 1):
         out += ["", *result_text(i, r)]
     out.append("")
     if more := d["results"][top:]:
-        out.append("also read: " + "; ".join(f"{i}. {r['score']:g}/100 {r['name']}"
-                                             for i, r in enumerate(more, top + 1)) + " (`--top` shows more)")
+        out.append("also read (`--top` shows more of them):")
+        out += [f"{i}. {r['score']:g}/100  {'[WARNING]  ' if r['warning'] else ''}{r['name']}"
+                for i, r in enumerate(more, top + 1)]
     out += [f"blocked, not offered: {b['name']}: {'; '.join(b['why'])} {b['link']}" for b in d["blocked"]]
     out += [f"WARNING: {'possible fake' if g['possible_fake'] else 'vanished'} publisher {g['publisher']}, not "
             f"offered: {'; '.join(g['why'])}. Do not install from it" for g in d["gone"]]
