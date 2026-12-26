@@ -810,7 +810,7 @@ def evaluated(conn: sqlite3.Connection, decisions: list[dict[str, Any]], categor
               d.get("url") == url, is_it(d, "current"))
              for d in sorted(reversed(decisions), key=lambda d: (_verdict(d), _settled(d)), reverse=True)
              if not d.get("lost") and not failed(d)  # audit P9-Z-1
-             and (category.startswith(gap.CUSTOM) or same_tasks(d.get("category"), category))]
+             and (gap.own_words(category) or same_tasks(d.get("category"), category))]
     about = [x for x in about if x[1] or x[2]]
     if not about:
         return ""

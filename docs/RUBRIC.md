@@ -48,6 +48,13 @@ holds for a repository whose folders are opened for the first time only after th
 skill is recommended all its text files are read and scanned (up to 40); without quota for that the finding waits. What
 can never be read (programs, archives, links, very large files) is named as a risk.
 
+## Goal fit — 40 points (`find` only)
+
+`find` adds to the static score how well a skill fits the goal you typed. Each word of the goal has a weight: 1 if it says what
+the goal is about, 1/3 if it only says what to do ("create", "manage"). Half of a word's points are for being covered: COVERED
+(in the name or description, or twice in the text) counts 1, PARTIAL (once in the text) 0.5, MISSING 0. The other half is for
+being in the name or description, where a skill says what it is for. Words are compared, not meanings.
+
 ## Eval score — 40 points (after head-to-head evals)
 
 | Component | Pts | How measured |

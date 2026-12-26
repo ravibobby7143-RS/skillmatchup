@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CANONICAL_RUN = ROOT / "evals" / "excel" / "runs" / "phase2-canonical"
 AUDITORS = ("architect", "security", "qa", "product")
 MIN_TESTS = {1: 10, 2: 40, 3: 55, 4: 65, 5: 65, 6: 450, 7: 600, 8: 690, 9: 1180, 10: 1350, 11: 1700, 12: 1700, 13: 1860,
-             14: 2050}
+             14: 2050, 15: 2200}
 
 
 @dataclass
@@ -1911,8 +1911,54 @@ def phase14() -> list[Check]:
     ]
 
 
+
+def phase15() -> list[Check]:
+    prior = [Check(f"p14 {c.id}", c.ok, c.detail) for c in PHASES[14]()]
+    bad = [f"{c.id}: {_deepest(c.detail)}" for c in prior if c.ok is not True]
+
+    def nodes(title: str, *names: str) -> Check:
+        return nodes_passed(title, ["tests/test_phase15.py::" + n for n in names])
+    return [
+        nodes("P15.1 a goal, and only words you saw are sent",
+              "test_nothing_is_sent_without_a_yes", "test_the_yes_is_for_this_search_only",
+              "test_the_words_shown_are_the_words_sent", "test_private_things_are_left_out",
+              "test_a_goal_without_a_word_is_refused", "test_odd_options_are_refused",
+              "test_offline_uses_what_was_read_and_sends_nothing"),
+        nodes("P15.2 the order comes from goal and rubric, not from stars",
+              "test_stars_and_installs_do_not_win", "test_one_that_misses_a_part_comes_after_one_that_covers_all",
+              "test_the_order_of_the_index_is_not_the_order_of_reading", "test_a_warned_one_comes_last_and_is_no_best",
+              "test_only_warned_ones_are_not_called_the_best", "test_a_blocked_one_is_named_and_never_offered",
+              "test_the_same_text_twice_in_a_repository_is_shown_once"),
+        nodes("P15.3 every result can be judged",
+              "test_a_result_says_everything", "test_unknown_facts_are_called_unknown",
+              "test_the_real_fake_publisher_is_a_warning_and_never_offered",
+              "test_the_real_adapted_skill_is_a_note_and_no_fake", "test_no_name_can_draw_a_line_of_its_own",
+              "test_an_incomplete_search_says_so", "test_a_search_that_finds_nothing"),
+        nodes("P15.4 the overlap with what you have",
+              "test_the_overlap_names_the_closest_of_yours", "test_the_overlap_can_be_all_or_nothing",
+              "test_one_you_have_is_named_as_yours"),
+        nodes("P15.5 you pick; every step has its own yes",
+              "test_without_a_terminal_the_steps_are_only_printed", "test_the_printed_steps_run_as_they_are",
+              "test_at_a_terminal_every_step_has_its_own_yes", "test_a_skill_of_that_name_is_never_replaced",
+              "test_a_pick_that_is_blocked_since_is_refused", "test_an_incomplete_copy_is_not_installed"),
+        nodes("P15.6 a topic is added only after a yes",
+              "test_only_a_yes_adds_the_topic", "test_a_search_is_no_topic"),
+        nodes("P15.7 tested, INCONCLUSIVE or untested",
+              "test_an_eval_of_this_version_is_named", "test_without_an_eval_it_is_untested",
+              "test_no_text_calls_it_better_and_no_eval_starts"),
+        nodes("P15.8 the agent skill finds by goal",
+              "test_the_agent_skill_finds_by_goal"),
+        nodes("P15.9 the README starts with find",
+              "test_the_readme_starts_with_find"),
+        nodes("P15.10 no network in the tests",
+              "test_a_whole_search_opens_no_connection"),
+        Check("P15.11 phase 1-14 machine checks still pass (G0.8 superseded by phase 15)", not bad,
+              f"{len(prior) - len(bad)}/{len(prior)} pass" + (f"; failing: {' | '.join(bad)}" if bad else "")),
+    ]
+
+
 PHASES = {1: phase1, 2: phase2, 3: phase3, 4: phase4, 5: phase5, 6: phase6, 7: phase7, 8: phase8, 9: phase9,
-          10: phase10, 11: phase11, 12: phase12, 13: phase13, 14: phase14}
+          10: phase10, 11: phase11, 12: phase12, 13: phase13, 14: phase14, 15: phase15}
 
 
 def run(phase: str, online: bool = False) -> dict[str, Any]:

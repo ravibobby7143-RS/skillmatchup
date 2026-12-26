@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import dataclasses
 import datetime as dt
 import functools
 import hashlib
@@ -657,20 +658,23 @@ def _hit(c: Candidate) -> str:
 def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, ask: Ask | None = None,
              limit: int = 20, extra: list[tuple[str, str]] | None = None, skill_md_only: bool = False,
              stats: DiscoveryStats | None = None, rotate: bool = False,
-             first: set[str] | None = None) -> list[Candidate]:
+             first: set[str] | None = None, words: tuple[str, ...] = (),
+             prefer: Callable[[str], float] | None = None) -> list[Candidate]:
     """`rotate` (the daily job, which reads only a few per run): the hits never read come first, then the ones read
-    longest ago, so every hit gets its turn (audit P9-E-1). `first`: hits that go before all of them.
+    longest ago, so every hit gets its turn (audit P9-E-1). `first`: hits that go before all of them. `words`: what to
+    search for instead of the topic's own words; `prefer`: hits whose name gets a higher number are read first.
 
     Pool candidates from skills.sh AND GitHub search. The pool is interleaved by source in each source's own
     relevance order (NOT by installs/stars), capped at `limit`, then every pooled candidate is scored by the rubric."""
     from . import guard
     cat = gap.category(category)
+    cat = dataclasses.replace(cat, queries=words) if words else cat
     st = stats or DiscoveryStats()
     seen: set[str] = set()
     sh_lists: list[list[Candidate]] = []  # one per search word, so no single word fills the pool
     from_gh: list[Candidate] = []
     # your own words: a hit without them in its name comes after the others, and its SKILL.md decides (audit A9-K-2)
-    own_words, late, unnamed = category.startswith(gap.CUSTOM), [], set()
+    own_words, late, unnamed = gap.own_words(category), [], set()
     listing: list[tuple[str, str, int | None]] = []
     for q in cat.queries:
         try:
@@ -757,6 +761,8 @@ def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, 
     late = list({_hit(c): c for c in reversed(late) if _hit(c) not in seen}.values())[::-1]
     st.unnamed = len(unnamed - seen - {_hit(c) for c in late})
     ordered = _round_robin(from_sh, from_gh) + late
+    if prefer:
+        ordered.sort(key=lambda c: -prefer(c.folder_name))
     if rotate:
         ordered.sort(key=lambda c: (_hit(c) not in (first or ()), tried.get(_hit(c), 0)))
         # stable: never read first, then the longest unread
@@ -771,7 +777,7 @@ def discover(conn: sqlite3.Connection, category: str, *, offline: bool = False, 
     # one request per file: every SKILL.md first, then the rest, smallest skill first - one candidate with hundreds of
     # files must not use up the hour before the others were even looked at (seen live: 671 files)
     twice = config.get("github.content") == "api" and not skill_md_only and not offline
-    topic = cat if category.startswith(gap.CUSTOM) else None
+    topic = cat if gap.own_words(category) else None
     for c in ordered:
         hit, before, stale, off = _hit(c), set(st.not_fetched), st.dropped_stale, st.off_topic
         if _read(conn, c, st, known, topic, offline=offline, ask=ask,
@@ -1443,8 +1449,11 @@ class Stored:
         return folder_of(self.name)
 
 
-def usable(conn: sqlite3.Connection, category: str | None = None) -> list[Stored]:
-    """Unblocked candidates that miss no required capability, best static score first, one entry per fitting
+def usable(conn: sqlite3.Connection, category: str | None = None, partly: bool = False) -> list[Stored]:
+    """`partly`: also those that miss a required capability. What only `find` looked for is no topic: it is listed when
+    it is asked for by name, and never by `check` or the digest.
+
+    Unblocked candidates that miss no required capability, best static score first, one entry per fitting
     category. ONE rule for `check` and the digest."""
     out = []
     for r in conn.execute("SELECT category, name, source_url, static_score, rubric_json, content_hash, norm_hash "
@@ -1454,7 +1463,8 @@ def usable(conn: sqlite3.Connection, category: str | None = None) -> list[Stored
             continue
         f = rj.get("files") or [0, 0]
         for cat, v in _by_category(r[0], r[4]).items():
-            if not v.get("missing_required") and category in (None, cat):
+            if (partly or not v.get("missing_required")) and (
+                    category == cat or category is None and not cat.startswith(gap.GOAL)):
                 out.append(Stored(cat, r[1], r[2], r[3], r[5], r[6], v.get("higher"), (f[0], f[1]),
                                   rj.get("commit"), v.get("against"), v.get("higher", 0) is None, bool(rj.get("past"))))
     return out

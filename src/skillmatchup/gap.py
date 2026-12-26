@@ -138,6 +138,11 @@ CATEGORIES: dict[str, Category] = {
 
 
 CUSTOM = "custom:"
+GOAL = "goal:"  # a one-time search with `find`: kept apart from the topics you watch
+# words that say what to do, not what it is about: they never make a search hit relevant alone
+_DO = frozenset("add automatically build change check clean convert create do easily edit extract file files fix "
+                "generate handle improve keep learn make manage open organise organize prepare process quickly read "
+                "run save set show start turn update use work write writing".split())
 _STOP = frozenset("a an and or the for of in on to with my me i skill skills agent agents claude better best new find "
                   "tool tools help that this from by using use about how do does did what which when where why who can "
                   "could should would will want need needs please make get is are be it its we us our you your me some "
@@ -164,16 +169,39 @@ def category_id(text: str) -> str:
     return CUSTOM + t.lower()
 
 
+def own_words(cid: str) -> bool:
+    """A topic or a goal in the user's words, not a built-in category."""
+    return cid.startswith((CUSTOM, GOAL))
+
+
+def label(cid: str) -> str:
+    return cid.removeprefix(CUSTOM).removeprefix(GOAL)
+
+
+def core(terms: list[str]) -> list[str]:
+    """The words that say what a goal is about: "extract tables from pdf" is about tables and pdf."""
+    return [w for w in terms if w not in _DO] or terms
+
+
+def pattern(word: str) -> str:
+    return r"(?<!\w)" + re.escape(word[:-1] if len(word) > 4 and word.endswith("s") else word)
+
+
 def category(cid: str) -> Category:
     """The built-in category, or one derived from the user's own words: every word is a capability a candidate must
     show (COVERED / PARTIAL / MISSING in its SKILL.md), and a hit must contain at least one of them."""
     if cid in CATEGORIES:
         return CATEGORIES[cid]
+    if cid.startswith(GOAL):
+        terms = _terms(cid.removeprefix(GOAL))
+        about = core(terms)
+        return Category(cid, (" ".join(terms),), tuple(pattern(w) for w in about),
+                        tuple(Capability(w, w in about, (pattern(w),)) for w in terms))
     if not cid.startswith(CUSTOM):
         raise KeyError(cid)
     text = category_id(cid).removeprefix(CUSTOM)
     terms = _terms(text)
-    pats = [r"(?<!\w)" + re.escape(w[:-1] if len(w) > 4 and w.endswith("s") else w) for w in terms]
+    pats = [pattern(w) for w in terms]
     return Category(cid, (text,), tuple(pats), tuple(Capability(w, True, (p,)) for w, p in zip(terms, pats,
                                                                                                strict=True)))
 

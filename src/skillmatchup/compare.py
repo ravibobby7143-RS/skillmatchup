@@ -42,12 +42,12 @@ def _upstream_facts(conn: Any, s: inventory.Installed, d: dict[str, Any]) -> Non
 def same_job(cid: str, cat: gap.Category, s: inventory.Installed) -> bool:
     """Is this installed skill about the topic? By name; for your own words also when its text covers all of them."""
     return discovery.relevant(cat, s.name, about=s.doc.description or "") or (
-        cid.startswith(gap.CUSTOM) and not gap.loses(gap.check(cid, f"{s.doc.description}\n{s.doc.body}")))
+        gap.own_words(cid) and not gap.loses(gap.check(cid, f"{s.doc.description}\n{s.doc.body}")))
 
 
 def unmatched(cid: str) -> str:
     """What "nothing installed for this topic" really means (audit P9-C-3): built-in topics are matched by name."""
-    return ("no skill of yours names it or covers its words" if cid.startswith(gap.CUSTOM) else
+    return ("no skill of yours names it or covers its words" if gap.own_words(cid) else
             "no skill of yours has it in its name (one that does this job under another name is not detected: "
             "make sure you do not have one already)")
 

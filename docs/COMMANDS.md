@@ -10,6 +10,7 @@ output where a command has it. In a source checkout put `uv run` in front.
 | `hygiene` | duplicates, skills unused for 90 days, token budget | no | nothing |
 | `suggest` | proposes topics from your skills, and from a project folder you name (`--projects`) | no | your watchlist, only what you approve |
 | `watch add / list / remove / mute / unmute / snooze` (or `interests`) | your topics, also those you have no skill for | no | your watchlist |
+| `find "<goal>"` | searches for a skill that does what you describe; `--pick N` prints how to take one | after your yes, for this search only | downloads to `~/.skillmatchup` |
 | `discover <topic>` | searches and ranks skills for a category or your own words | after consent | downloads to `~/.skillmatchup` |
 | `digest` | prints what changed since the last time, or nothing | after consent | its own state |
 | `digest --peek` | what a digest would tell from what is stored; nothing counts as told | no | nothing you see |
@@ -62,6 +63,7 @@ Find and look:
 
 | Command | What it does |
 |---|---|
+| `skillmatchup find "extract tables from pdf" --allow-network` | skills for a goal, compared with what you have |
 | `skillmatchup discover excel --yes` | skills.sh + GitHub search, ranked by the rubric (one-time consent) |
 | `skillmatchup discover "kubernetes helm"` | the same for any topic in your own words |
 | `skillmatchup watch add "terraform"` | puts a topic on your watchlist: for `--mine` and the scheduled digest |
@@ -111,7 +113,25 @@ skillmatchup plan --report "$HOME/.skillmatchup/runs/mine/report.json" --candida
 | `skillmatchup schedule --install --daily --at 09:00 --online` | installs it (or `--weekly --day mon`); install the tool first, not only `uvx`; without `--online` it only re-checks what is on this computer |
 | `skillmatchup schedule --status` | next run, last run and what happened (also: `--run-now`, `--uninstall`) |
 
-## Find: `skillmatchup discover`
+## Find: `skillmatchup find "<goal>"`
+
+Say what the skill should do. `find` shows the exact words it would send, and searches after `--allow-network` or your yes at
+the terminal. That yes counts for this one search. Web and e-mail addresses, paths, file names and long numbers in your goal
+are left out; names of people or firms cannot be recognised, so look at the words.
+
+- **Order:** 40 points for the goal and 60 for the [rubric](RUBRIC.md). Skills that cover every part of the goal come first;
+  one with a WARNING about its origin comes last; a blocked one is only named. Stars and installs are at most 8 of 100 points.
+- **Each result:** link, owner, commit, license, age and last update, score by part, pros, cons, risks, warnings about copies and
+  fakes, scan findings, files that were not read, and whether an eval has tested exactly this version.
+- **Overlap:** for each word of the goal COVERED, PARTIAL or MISSING, for the result and for the closest skill you have.
+- **Take one:** at a terminal type its number. You see its files, pin them, see the dry-run plan and apply it; each step asks,
+  Enter means no. Elsewhere `skillmatchup find --pick 1` prints the same steps and runs none. The last step undoes it.
+- **Watch it:** at the end `find` offers the goal as a topic. Only a yes adds it.
+
+`--limit` sets how many hits are read (10), `--top` how many are shown in full (3), `--offline` uses only what was read before,
+`--json` is for programs. What `find` reads does not appear in `check` or in a digest.
+
+## Search a topic: `skillmatchup discover`
 
 Categories: coding, finance, trading, crypto, excel, docs (PDF/Word), security, design, automation, data, memory, or any
 words of yours.

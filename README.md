@@ -2,7 +2,7 @@
 
 # SkillMatchup
 
-**Know when a better agent skill exists. See the reasons before you change anything.**
+**Find an agent skill for what you want to do, and know when a better one exists. See the reasons before you change anything.**
 
 [![CI](https://github.com/ravibobby7143-RS/skillmatchup/actions/workflows/ci.yml/badge.svg)](https://github.com/ravibobby7143-RS/skillmatchup/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)](pyproject.toml)
@@ -11,7 +11,7 @@
 [![Telemetry: none](https://img.shields.io/badge/telemetry-none-brightgreen)](docs/SAFETY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Quickstart](#60-second-quickstart) · [Commands](#commands) · [Watchlist](#watchlist-trading-and-crypto) ·
+[Find a skill](#find-a-skill) · [Quickstart](#60-second-quickstart) · [Commands](#commands) · [Watchlist](#watchlist-trading-and-crypto) ·
 [Safety](#safety-model) · [Limits](#limits) · [Docs](docs/README.md)
 
 ![SkillMatchup adds trading and crypto to a watchlist and reports the best skill it found for each](docs/assets/demo.gif)
@@ -22,11 +22,52 @@
 [as recorded](evals/demo/recording.json). The run used the optional [GitHub login](docs/GITHUB_LOGIN.md): 24 search hits
 read per topic instead of 6.</sub>
 
+## Find a skill
+
+Give your agent the skill, one line ([needs Node](https://nodejs.org/); [without it](#install)):
+
+```bash
+npx skills add ravibobby7143-RS/skillmatchup -g
+```
+
+Then ask: *"Find me a skill for extracting tables from PDFs."* Or in a terminal, with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx skillmatchup@latest find "extract tables from pdf" --allow-network
+```
+
+<!-- find:begin (lines of evals/demo/find.json, a real run on 2026-12-26) -->
+```text
+SkillMatchup find: extract tables from pdf
+Best match of 5 read: alterlab-ieu/alterlab-academic-skills/skills/research-tools/alterlab-pdf-extract ...
+what you have: pdf-merge is the closest, PARTIAL (extract MISSING, tables MISSING, pdf COVERED)
+
+1. alterlab-ieu/alterlab-academic-skills/skills/research-tools/alterlab-pdf-extract  86.3/100
+   https://github.com/alterlab-ieu/alterlab-academic-skills/tree/main/skills/research-tools/alterlab-pdf-extract
+   from: https://github.com/alterlab-ieu/alterlab-academic-skills (a person, repository since 2026-03-16, ...
+   last update: 2026-11-04 (52 days ago); repository since 2026-03-16 (9 months ago)
+   score: goal fit 40/40 + rubric 46.27/60 (scan 12/15, maintenance 9/12, short text 6.36/10, well-formed ...
+   overlap: extract: COVERED (yours MISSING); tables: COVERED (yours MISSING); pdf: COVERED (yours COVERED)
+   pros: covers extract, tables, pdf; maintenance 9/12 (last commit 2026-11-04); well-formed SKILL.md 8/10; ...
+   cons: short text 6.36/10 (~2807 tokens vs median 1784); popularity 5.91/8 (stars=108 installs=68)
+   scan: low: package-install in scripts/extract_to_table.py:154; low: package-install in ...
+   tested: untested: no eval has compared it with your pdf-merge
+
+...
+blocked, not offered: henkisdabro/wookstar-claude-plugins/plugins/documents/skills/pdf-extract: security: 0 ...
+WARNING: vanished publisher buruviqis88/agent-skills-kit, not offered: its repository cannot be found on ...
+```
+<!-- find:end -->
+
+<sub>Shortened from [a real run](evals/demo/find.json) without a login. It found this in under a minute; your results will
+differ.</sub>
+
+It ranks by how well a skill covers your goal and by a [published rubric](docs/RUBRIC.md), not by stars. It installs nothing: you
+pick one, look at its files, see a dry-run, and can undo it. Without `--allow-network` it shows the words it would send and asks.
+
 ## The problem
 
-You installed an Excel skill for your coding agent months ago. A better one has appeared since, or yours was abandoned,
-and you find out by accident. For topics you have no skill for, such as trading, you would have to keep searching.
-
+You installed an Excel skill months ago. A better one has appeared since, or yours was abandoned, and you find out by accident.
 SkillMatchup looks for you, once a day or once a week, and stays silent when nothing changed:
 
 - **Watch** any topic, also one you have no skill for. You get one notification when something is worth a look.
@@ -55,17 +96,11 @@ flowchart LR
 
 ## 60-second quickstart
 
-**In your agent**, one step ([needs Node](https://nodejs.org/); [without it](#install)):
+**In your agent:** install the skill as [above](#find-a-skill), then also ask *"Are any of my skills outdated?"* or *"Is there a
+better skill for Excel?"* It changes a skill only after you approved it, saw the files and saw a dry-run, and it asks before it
+downloads the command line below.
 
-```bash
-npx skills add ravibobby7143-RS/skillmatchup -g
-```
-
-Then ask it: *"Are any of my skills outdated?"* or *"Is there a better skill for Excel?"* It looks, explains with links,
-and changes a skill only after you approved it, saw the files and saw a dry-run. It uses the command line below and asks
-before it downloads that.
-
-**Or in a terminal.** You need [uv](https://docs.astral.sh/uv/).
+**In a terminal,** to keep it installed:
 
 <!-- install:begin (scripts/demo.sh runs this block verbatim in a fresh clone) -->
 ```bash
@@ -74,23 +109,8 @@ skillmatchup check
 ```
 <!-- install:end -->
 
-`check` reads only: it lists what you have and what to do about it. Not sure what to look for? This proposes topics from
-your skills and adds none without your yes:
-
-```bash
-skillmatchup suggest
-```
-
-Or name one yourself:
-
-```bash
-skillmatchup watch add trading --allow-network
-```
-
-```bash
-skillmatchup digest
-```
-
+`check` reads only: it lists what you have and what to do about it. `skillmatchup suggest` proposes topics to watch from your
+skills and adds none without your yes. Or name one yourself with `skillmatchup watch add trading --allow-network` and run `skillmatchup digest`.
 The first digest reads a few skills per topic and tells you the best one so far. That takes from one to a few minutes.
 
 ## Install
@@ -122,20 +142,14 @@ also needs git. uv downloads a suitable Python by itself; pipx must run on Pytho
 
 If `skillmatchup` is not found afterwards, run `uv tool update-shell` and open a new terminal.
 
-To remove it, take the schedule away first, then the tool. Your skills and `~/.skillmatchup` stay:
-
-```bash
-skillmatchup schedule --uninstall
-```
-
-```bash
-uv tool uninstall skillmatchup
-```
+To remove it, take the schedule away first (`skillmatchup schedule --uninstall`), then the tool
+(`uv tool uninstall skillmatchup`). Your skills and `~/.skillmatchup` stay.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
+| `skillmatchup find "<goal>"` | finds a skill for what you want to do and compares it with what you have; `--pick N` prints how to take one |
 | `skillmatchup check` | one report: what to update, replace or remove, and how |
 | `skillmatchup suggest` | proposes topics from your skills; `--projects <folder>` also looks at your projects, on this computer only |
 | `skillmatchup watch add "<topic>"` | watches a topic; also `list`, `remove`, `mute`, `snooze` |
@@ -158,13 +172,7 @@ own words work too.
 skillmatchup watch add trading --allow-network
 ```
 
-```bash
-skillmatchup watch add crypto
-```
-
-```bash
-skillmatchup watch add "kubernetes helm"
-```
+The next ones are `skillmatchup watch add crypto` or `skillmatchup watch add "kubernetes helm"`.
 
 ```bash
 skillmatchup watch list
@@ -185,27 +193,21 @@ More: [examples/watchlist.md](examples/watchlist.md).
 skillmatchup schedule --install --daily --online --at 09:00
 ```
 
-```bash
-skillmatchup schedule --status
-```
+`skillmatchup schedule --status` shows the next run and the last one.
 
 For once a week use `--weekly --day mon`. The job runs through launchd on macOS and Task Scheduler on Windows; on Linux
 the command prints a crontab line to add yourself. On macOS and Windows a run your computer slept
 through is made up once; cron does not do that.
 
 To also hear about new versions of the skills you already have, or that their repository was archived, say yes once.
-This sends the repository names and folders of your installed skills to GitHub:
-
-```bash
-skillmatchup digest --allow-upstream-check
-```
+`skillmatchup digest --allow-upstream-check`. This sends the repository names and folders of your installed skills to GitHub.
 
 ![macOS notification: SkillMatchup, 2 changes, best trading skill found](docs/assets/notification.png)
 
 <sub>A drawing, not a screenshot. The text is that of the recorded run; no picture of a real notification was taken. macOS shows these notifications under the name
 "Script Editor".</sub>
 
-## What a finding looks like
+## What a digest finding looks like
 
 From the recorded run (with a GitHub login), shortened ([full report](examples/digest-report.txt)):
 
@@ -259,8 +261,6 @@ Details: [safety model](docs/SAFETY.md) · [threat model](docs/THREAT_MODEL.md) 
   report file, or switch on email or a webhook.
 - **Linux and Windows are tested by [CI](https://github.com/ravibobby7143-RS/skillmatchup/actions) only**, with Python 3.11 to
   3.14. The live runs were made on one Mac with Python 3.13.
-- **Nothing is ever deleted automatically**, so quarantine grows until you empty it.
-- **The development history is not published**; this repository starts from one clean commit.
 
 All of them: [docs/LIMITS.md](docs/LIMITS.md).
 
@@ -271,7 +271,7 @@ They do different jobs and work well together. From their own READMEs, read on 2
 | | SkillMatchup | [`skills` CLI](https://github.com/vercel-labs/skills) | [SkillSync](https://github.com/tomaszboloz/SkillSync) | [SkillRadar](https://github.com/changchangidea-oss/SkillRadar) |
 |---|---|---|---|---|
 | Main job | tells you when a better or new skill appears | installs and updates skills for many agents | desktop app that updates skills and plugins | picks up to three skills for the task you describe |
-| Find skills | searches skills.sh and GitHub, ranks with reasons | `npx skills find` searches skills.sh | not described | bundled registry, filled from GitHub; ranks with reasons |
+| Find skills | `find "<goal>"` searches skills.sh and GitHub, ranks with reasons, compares with yours | `npx skills find` searches skills.sh | not described | bundled registry, filled from GitHub; ranks with reasons |
 | Watch topics and notify | yes | not described | periodic update checks | not described |
 | Update installed skills | says that there is a newer version, after a one-time yes | `npx skills update` | one click, or all at once | not described |
 | Compare two skills on tasks | yes | not described | not described | not described; it benchmarks its own choices |

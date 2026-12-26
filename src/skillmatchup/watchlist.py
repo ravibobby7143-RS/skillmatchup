@@ -419,7 +419,9 @@ def _short_name(c: Stored) -> str:
     return f'"{p[-1][:40]}" from {"/".join(x[:30] for x in p[:2])}'
 
 
-def details(conn: sqlite3.Connection, c: Stored, why: str, items: list[Installed]) -> tuple[str, ...]:
+def judged(conn: sqlite3.Connection, c: Stored, items: list[Installed]
+           ) -> tuple[dict[str, Any], list[str], list[str], list[str]]:
+    """(rubric components, pros, cons, risks) of a skill that was read."""
     d = _raw(conn, c.url)
     comps = {k: v for k, v in (d.get("components") or {}).items() if k in NAMES and isinstance(v, dict)}
     good = [k for k, v in comps.items() if float(v["points"]) >= 0.75 * float(v["max"])]
@@ -449,6 +451,12 @@ def details(conn: sqlite3.Connection, c: Stored, why: str, items: list[Installed
     if not _yours(c.category, items):
         risks.append(compare.unmatched(c.category))
     risks.append("never evaluated: the score is about the files, not proof that it works")
+    return comps, pros, cons, risks
+
+
+def details(conn: sqlite3.Connection, c: Stored, why: str, items: list[Installed]) -> tuple[str, ...]:
+    comps, pros, cons, risks = judged(conn, c, items)
+    miss = missed(c)
     cmds, hint = check.install_steps(c, "from my watchlist")
     return (*guard.lines(guard.signs(conn, c, items)), f"why: {why}; topic fit {fit(c):g}/10, "
             + ", ".join(f"{NAMES[k]} {float(v['points']):g}/{v['max']}"

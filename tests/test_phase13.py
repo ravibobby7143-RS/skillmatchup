@@ -392,6 +392,9 @@ def test_every_command_of_the_agent_skill_is_a_real_one(tmp_path: Path, no_netwo
         if argv == ["digest"]:  # the one that searches: only after `--allow-network`
             assert any("--allow-network" in x for x in ran)
             continue
+        if argv[0] == "find":  # phase 15: shows its words and sends nothing (3), or needs a yes or a search first
+            assert "--allow-network" in argv or cli.main(argv) == (2 if "--pick" in argv else 3), c
+            continue
         assert cli.main(argv) == 0, c
         ran.append(c)
     assert len(ran) == 7
@@ -408,16 +411,17 @@ def test_every_command_of_the_agent_skill_is_a_real_one(tmp_path: Path, no_netwo
 
 def test_the_agent_skill_looks_first_and_changes_last() -> None:
     text = SKILL.read_text(encoding="utf-8")
-    look = text[text.index("## 1. Look"):text.index("## 2.")]
+    look = text[text.index("## 2. Look"):text.index("## 3.")]
     assert _commands(look) == ["skillmatchup check", "skillmatchup watch list", "skillmatchup digest --peek",
                                "skillmatchup suggest"]
-    before_change = text[:text.index("## 4.")]
+    before_change = text[:text.index("## 5.")]
     assert not re.search(r"skillmatchup (apply|plan|trust|retire|rollback|eval)", before_change)
-    change = text[text.index("## 4."):]
+    change = text[text.index("## 5."):]
     change = change[change.index("Then one at a time"):]
     order = [change.index(f"skillmatchup {w}") for w in ("scan", "trust add", "plan", "apply", "rollback")]
     assert order == sorted(order) and change.count("Ask:") == 2
-    assert text.index("## 3. Search, after a yes") < text.index("--allow-network")
+    search = text.index("## 4. Watch topics, after a yes")
+    assert search < text.index("skillmatchup suggest --add") and "--allow-network" not in look
 
 
 def test_looking_changes_no_skill_and_no_setting(tmp_path: Path, no_network: None) -> None:
@@ -481,7 +485,7 @@ def test_the_change_steps_of_the_agent_skill_work(late: bool, world: World, tmp_
         folder = shlex.split(next(x for x in told.splitlines() if "skillmatchup" in x and " scan " in x))[-1]
         url, sha = "https://github.com/a/one/tree/main/skills/xlsx-pro", "a" * 40
     text = SKILL.read_text(encoding="utf-8")
-    change = text[text.index("## 4."):]
+    change = text[text.index("## 5."):]
     steps = [x for x in re.findall(r"`skillmatchup ([^`]+)`", change) if "..." not in x and "retire" not in x]
     plans = [x for x in steps if x.startswith("plan ")]
     assert ["INSTALL" in x for x in plans] == [True, False]

@@ -161,11 +161,24 @@ def service_for(url: str) -> str:
 
 
 def has_consent(conn: sqlite3.Connection, service: str) -> bool:
-    return conn.execute("SELECT 1 FROM consent WHERE service=?", (service,)).fetchone() is not None or (
+    return service in _now or conn.execute(
+        "SELECT 1 FROM consent WHERE service=?", (service,)).fetchone() is not None or (
         _for is not None and _for.split(":")[0] == service and has_consent(conn, _for))
 
 
 _for: str | None = None
+_now: frozenset[str] = frozenset()
+
+
+@contextlib.contextmanager
+def once(*services: str) -> Iterator[None]:
+    """A yes for what happens inside this block only: nothing is remembered."""
+    global _now
+    old, _now = _now, frozenset(services)
+    try:
+        yield
+    finally:
+        _now = old
 
 
 @contextlib.contextmanager

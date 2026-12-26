@@ -19,6 +19,8 @@ against are in the [threat model](THREAT_MODEL.md); how to report a problem is i
   file it cannot read. A static scan can still be evaded; see [THREAT_MODEL](THREAT_MODEL.md) T1 residual.
 - `REPLACE` plans must cite an eval report (decision REPLACE, no missing required capability, not blocked,
   candidate files hash-identical to what was evaluated). Anything else is an explicit, labelled manual override.
+- `find` asks before every search and shows the words; its yes is not remembered and allows nothing else. It installs nothing:
+  the steps after your pick are the same pin, dry-run plan and apply as always, each with its own question.
 - All network access goes through one module with per-service one-time consent; `--offline` uses cache only.
   The digest re-reads your **installed** skills' sources (new versions, archived) only after `digest --allow-upstream-check`
   (it sends those repo names to GitHub). `gate --online` additionally runs pip-audit (sends package names to

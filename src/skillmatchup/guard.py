@@ -76,6 +76,16 @@ def note_listing(topic: str, hits: Iterable[tuple[str, str, int | None]]) -> Non
     _save(d)
 
 
+def forget_goals(keep: int) -> None:
+    """The listings of one-time searches (`find`) do not pile up."""
+    from . import gap
+    d = _load()
+    old = [t for t in d["listed"] if t.startswith(gap.GOAL)][:-keep]
+    if old:
+        d["listed"] = {t: v for t, v in d["listed"].items() if t not in old}
+        _save(d)
+
+
 def note_repo(repo: str, there: bool) -> None:
     """Whether a repository could be found when it was last asked for."""
     d, repo = _load(), repo.lower()
@@ -382,6 +392,21 @@ def _from_there(conn: sqlite3.Connection, repo: str, items: list[Installed]) -> 
     return sorted({s.name for s in items if (digest.installed_source(conn, s) or "").lower().startswith(home)})
 
 
+def why_gone(listed: Listing, repo: str) -> tuple[bool, list[str]]:
+    """(does it look like a fake?, the reasons) for a listed publisher whose repository cannot be found."""
+    skills, taken, even = listed[repo], _taken(listed, repo), even_counts(listed[repo])
+    why = [f"its repository cannot be found on GitHub (deleted, renamed or private), but skills.sh still lists "
+           f"{len(skills)} of its skills"]
+    if taken:
+        some = ", ".join(f"{_slug(k)[:40]} ({o})" for k, o in taken[:4])
+        why.append(f"{len(taken)} {'has' if len(taken) == 1 else 'have'} the name of a far more installed skill of "
+                   f"someone else: {some}" + (f" and {len(taken) - 4} more" if len(taken) > 4 else ""))
+    if even:
+        why.append(_even_text(even, len(skills)) + ": usual when a kit is installed as a whole, and also what "
+                   "made-up numbers look like")
+    return bool(taken and even) or len(taken) >= 3, why  # one common name is no sign (audit P14-6)
+
+
 def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
     """Publishers that do not exist any more, and skills blocked for installing from elsewhere, for the topics you
     watch. At most a few per digest: the others were not told, so they follow."""
@@ -391,19 +416,8 @@ def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
     told = {k for (k,) in conn.execute("SELECT key FROM digest_state").fetchall()}
     ranked = []
     for repo in sorted(set(listed) & set(gone)):
-        skills, taken, even = listed[repo], _taken(listed, repo), even_counts(listed[repo])
         mine = _from_there(conn, repo, items)
-        why = [f"its repository cannot be found on GitHub (deleted, renamed or private), but skills.sh still lists "
-               f"{len(skills)} of its skills"]
-        if taken:
-            some = ", ".join(f"{_slug(k)[:40]} ({o})" for k, o in taken[:4])
-            why.append(f"{len(taken)} {'has' if len(taken) == 1 else 'have'} the name of a far more installed skill of "
-                       f"someone else: {some}"
-                       + (f" and {len(taken) - 4} more" if len(taken) > 4 else ""))
-        if even:
-            why.append(_even_text(even, len(skills)) + ": usual when a kit is installed as a whole, and also what "
-                       "made-up numbers look like")
-        doubt = bool(taken and even) or len(taken) >= 3  # one common name is no sign (audit P14-6)
+        doubt, why = why_gone(listed, repo)
         head = f"{'possible fake' if doubt else 'vanished'} publisher {repo}"
         # the caveat first: a notification cuts the end (audit P14-14)
         short = f"{'possible fake (a hint, no proof)' if doubt else 'vanished publisher'}: {repo[:50]} is not on GitHub"

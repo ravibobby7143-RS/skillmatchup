@@ -26,6 +26,7 @@ only while the content hash is unchanged (lock/metadata are re-derived on every 
 
 Other state is in small JSON files in the same folder, readable by you only: `config.json` (settings, never a GitHub
 token), `watchlist.json`, `watch-state.json` (the schedule's last run), `github_quota.json` (GitHub's limits, per login
-under a short one-way mark), and what was already read per topic (`hits.json`, `tried.json`, `topics.json` and others).
+under a short one-way mark), and what was already read per topic (`hits.json`, `tried.json`, `topics.json` and others). `find.json` is
+your last goal and its results, for `--pick`.
 `config.json`, `watchlist.json`, `watch.json` (your
 schedule) and `decisions.json` hold what you chose or measured: deleting them loses it. The others can be deleted; SkillMatchup then reads again from the beginning. `network.log` lists its own requests.

@@ -203,21 +203,27 @@ def _eval_evidence(s: Installed, decisions: list[dict[str, Any]]) -> list[dict[s
     return out
 
 
+def free_place(c: discovery.Stored) -> tuple[Path, str, str]:
+    """(skills folder, free folder name, what to know if the skill's own name is taken)"""
+    name = c.name.removesuffix("/.").rsplit("/", 1)[-1].replace("\\", "-")  # `plan` takes no path (audit S10-F-2)
+    root = inventory._user_home() / ".claude" / "skills"
+    if not os.path.lexists(root / name):
+        return root, name, ""
+    new = next(n for i in range(2, 10_000) if not os.path.lexists(root / (n := f"{name}-{i}")))
+    return root, new, (f"you already have a skill in the folder {safe(name)}: this puts the new one NEXT TO it, as "
+                       f"{safe(new)}; compare the two and keep one; ")  # INSTALL replaces none (audit P10-D-1)
+
+
 def install_steps(c: discovery.Stored, reason: str = "first skill for this topic") -> tuple[list[str], str]:
     """How to get a skill you do not have: look at it, pin it, dry-run, install (undoable). Runs exactly as printed."""
     from . import trust
     sr, why = _P(), trust.incomplete(c.folder) if os.path.isdir(c.folder) else "not downloaded"
     d = _q(str(c.folder)) if not why else "<new folder>"
-    name = c.name.removesuffix("/.").rsplit("/", 1)[-1].replace("\\", "-")  # `plan` takes no path (audit S10-F-2)
-    root, taken = inventory._user_home() / ".claude" / "skills", ""
-    if os.path.lexists(root / name):  # INSTALL never replaces a skill (audit P10-D-1)
-        new = next(n for i in range(2, 10_000) if not os.path.lexists(root / (n := f"{name}-{i}")))
-        taken, name = (f"you already have a skill in the folder {safe(name)}: this puts the new one NEXT TO it, as "
-                       f"{safe(new)}; compare the two and keep one; "), new
+    root, name, taken = free_place(c)
     cmds = [f"{sr} scan {d}", f"{sr} trust add {d} --source {_q(c.url)} "
             f"--commit {c.commit if c.commit and not why else '<40-hex sha>'}",
             f"{sr} plan --manual-decision INSTALL --reason {_q(reason)} --url {_q(c.url)} "
-            f"--category {_q(c.category.removeprefix(gap.CUSTOM))} --candidate {d} "
+            f"--category {_q(gap.label(c.category))} --candidate {d} "
             f"--target-root {_q(str(root))} --name={_q(name)}",
             f"{sr} apply <plan-id> --accept-manual-override", f"{sr} rollback <plan-id>"]
     first = f"first get the whole skill into a NEW folder ({clone_hint(c.url)}); " if why else ""

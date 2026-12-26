@@ -1,6 +1,8 @@
 # Changelog
 
 ## Criteria changes
+Phase 15 (2026-12-26): a new frozen section "Phase 15 — `find`: from a goal to a skill (0.1.3)" (P15.1–P15.12) was appended to ACCEPTANCE.md before any phase-15 code. It supersedes the phase-14 auditor verdicts (G0.8 = four phase-15 auditors); every phase 1–14 machine check must still pass (P15.11). Earlier sections are unchanged.
+
 Phase 14 (2026-12-26): a new frozen section "Phase 14 — four fixes from the first real use (0.1.2)" (P14.1–P14.9) was appended to ACCEPTANCE.md before any phase-14 code. It supersedes the phase-13 auditor verdicts (G0.8 = four phase-14 auditors) and the phase-10 rule that a better skill among the older search hits is never announced (P14.6); every phase 1–13 machine check must still pass (P14.8). Earlier sections are unchanged.
 
 Phase 13 (2026-12-25): a new frozen section "Phase 13 — `suggest` and the agent skill" (P13.1–P13.9) was appended to ACCEPTANCE.md before any phase-13 code. It supersedes the phase-12 auditor verdicts (G0.8 = four phase-13 auditors); every phase 1–12 machine check must still pass (P13.8). In P11.4 the commands that install the agent skill from the internet are recorded as not run there, with the reason; `scripts/prove_skill.py` runs the installer. Earlier sections are unchanged.
@@ -25,6 +27,13 @@ verdicts** (G0.8 = the four phase-6 auditors, who audit the whole tool); the pha
 pass (P6.9). Phases 1–5 criteria text is unchanged. ACCEPTANCE.md is otherwise unchanged in loops 1–5. (Loop 1 added T05 `date_display_format` for P2.1; loop-2
 QA showed it was not independent of `dates_are_dates`, so it was replaced by `amount_2dp_format`, which the T05
 prompt now states — see loop 2.)
+
+## Phase 15: `find` (2026-12-26)
+
+- `find.py`, `gap.GOAL`, `netguard.once`, `check.free_place`, `watchlist.judged`, `guard.why_gone`, `gate --phase 15`, a new first
+  section in the agent skill, the README example (`scripts/record_find.py`). Version 0.1.3.
+- Seen in the first live run: for "extract tables from pdf invoices" a well-kept skill that only makes PDFs was first. Skills
+  that miss a part of the goal now come after those that cover all of it.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 

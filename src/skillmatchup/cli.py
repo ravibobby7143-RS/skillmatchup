@@ -466,6 +466,113 @@ def _discover_text(a: argparse.Namespace, label: str, st: discovery.DiscoverySta
     return "\n".join(text)
 
 
+def cmd_find(a: argparse.Namespace) -> int:
+    """From a goal to a skill you pick. Installs nothing by itself; every step after the pick has its own question."""
+    from . import find
+    talk = sys.stdin.isatty() and sys.stdout.isatty() and not a.json
+    conn, items = db.connect(), inventory.scan()
+    said = " ".join(a.goal)
+    try:
+        if a.pick is not None:
+            if said or a.allow_network or a.offline:
+                raise ValueError("--pick takes a result of your last search; use it alone")
+            goal, c = find.picked(conn, a.pick)
+            return _take(conn, goal, c, items, talk, a.json)
+        if a.limit < 1 or a.top < 1:
+            raise ValueError("--limit and --top must be at least 1")
+        if a.offline and a.allow_network:
+            raise ValueError("--offline or --allow-network, not both")
+        if not said and talk:
+            said = _line("What should the skill do? ")
+        if not said.strip():
+            raise ValueError(f"what should the skill do? e.g. `{_P()} find \"extract tables from pdf\"`")
+        g = find.read_goal(said)
+    except ValueError as e:
+        print(f"error: {_esc(e)}", file=sys.stderr)
+        return 2
+    words = ", ".join(f'"{safe(w)}"' for w in g.words)
+    if g.left_out:
+        print(f"left out of the search, never sent: {', '.join(g.left_out)}", file=sys.stderr)
+    if not a.offline:
+        print(f"this search sends these words to skills.sh and GitHub's search: {words}\nthen it asks GitHub for the "
+              "public repositories that were found. Nothing about your skills is sent, and this yes is for this search "
+              "only", file=sys.stderr)
+        if not a.allow_network and not (talk and _ask("Send them? [y/N] ")):
+            print("nothing was sent" + ("" if talk else f"; to allow it: `{_P()} find {shlex.quote(said)} "
+                                        "--allow-network`"), file=sys.stderr)
+            return 3
+    with netguard.once(*(() if a.offline else ("skills.sh", "github"))):
+        d = find.search(conn, g, items, offline=a.offline, limit=a.limit)
+    watch_it = f"{_P()} watch add {shlex.quote(d['topic'])}"
+    if a.json:
+        print(json.dumps({**d, "next": {"pick": f"{_P()} find --pick <number>",
+                                        "watch": None if d["watched"] else watch_it}}, indent=1, default=str))
+        return 0
+    print(find.text(d, a.top))
+    if not talk:
+        if d["results"]:
+            print(f"nothing was installed. To take one: `{_P()} find --pick <number>` prints its steps")
+        if not d["watched"]:
+            print(f"to hear about new ones: `{watch_it}`")
+        return 0
+    rc = 0
+    if rows := d["results"]:
+        def number(x: str) -> list[int]:
+            if x and not (x.isascii() and x.isdigit() and 1 <= int(x) <= len(rows)):
+                raise ValueError(f"a number from 1 to {len(rows)}, or Enter for none")
+            return [int(x)] if x else []
+        try:
+            chosen = _again("Look closer at one to install it? Its number (Enter = none): ", number)
+            if chosen:
+                goal, c = find.picked(conn, chosen[0])
+                rc = _take(conn, goal, c, items, True, False)
+            else:
+                print("nothing installed")
+        except ValueError as e:
+            print(f"error: {_esc(e)}; nothing installed", file=sys.stderr)
+            rc = 2
+    if not d["watched"] and _ask(f"Watch \"{safe(d['topic'])}\" as a topic, to hear about new ones? [y/N] "):
+        cmd_watch(argparse.Namespace(action="add", text=[d["topic"]], days=None, allow_network=False, json=False))
+    return rc
+
+
+def _take(conn: sqlite3.Connection, goal: str, c: discovery.Stored, items: list[inventory.Installed], talk: bool,
+          as_json: bool) -> int:
+    """The steps for the one you picked. Without a terminal they are only printed."""
+    from . import check, guard
+    reason = f'I picked it with find for "{goal}"'
+    cmds, hint = check.install_steps(c, reason)
+    signs = guard.lines(guard.signs(conn, c, items))
+    if not talk:
+        _print({"name": c.name, "url": c.url, "signs": signs, "commands": cmds, "about": hint}, as_json, "\n".join(
+            [f"{safe(c.name)}  {safe(c.url)}", *(safe(x) for x in signs), "the steps, nothing was run "
+             f"({safe(hint)}):", *(f"  {safe(x)}" for x in cmds)]))
+        return 0
+    print("\n".join([f"\n{safe(c.name)}  {safe(c.url)}", *(safe(x) for x in signs)]))
+    if why := trust.incomplete(c.folder) if c.folder.is_dir() else "its copy on this computer is gone":
+        print(f"it cannot be installed from here: {safe(why)}\nthe steps ({safe(hint)}):\n"
+              + "\n".join(f"  {safe(x)}" for x in cmds))
+        return 2
+    for f in security.scan_dir(c.folder):
+        print(f"scan: {f.severity}: {f.rule} in {safe(f.file)}:{f.line}")
+    print(f"read its files first: {safe(str(c.folder))}")
+    if rc := cmd_trust(argparse.Namespace(action="add", path=str(c.folder), source=c.url, commit=c.commit, yes=False,
+                                          json=False)):
+        return rc
+    root, name, taken = check.free_place(c)
+    if taken:
+        print(safe(taken))
+    print("the dry-run plan; nothing has changed yet:")
+    p = applymod.make_plan(conn, category=gap.label(c.category), decision="INSTALL", reason=reason,
+                           candidate_dir=c.folder, candidate_url=c.url, target_root=root, current_dir=None,
+                           skill_name=name)
+    rc = cmd_apply(argparse.Namespace(plan_id=p.plan_id, yes=False, accept_manual_override=True,
+                                      accept_non_replace=False))
+    print(f"to undo it: `{_P()} rollback {p.plan_id}`" if rc == 0 else
+          f"not installed; the plan is kept: `{_P()} apply {p.plan_id} --accept-manual-override`")
+    return rc
+
+
 def cmd_watch(a: argparse.Namespace) -> int:
     """The interest watchlist. Never uses the network; the scheduled digest does the looking."""
     text = " ".join(a.text)
@@ -1582,6 +1689,16 @@ def build_parser() -> argparse.ArgumentParser:
                    help="record the upstream of one installed skill (a name must be unambiguous; else use its path)")
     s.add_argument("--no-prompt", action="store_true", help="never ask; list possible upstreams instead")
     s.set_defaults(fn=cmd_provenance)
+    s = sub.add_parser("find", help="find a skill for a goal in your own words; installs nothing by itself")
+    s.add_argument("goal", nargs="*", metavar="GOAL", help="what the skill should do, e.g. \"extract tables from pdf\"")
+    s.add_argument("--allow-network", action="store_true",
+                   help="send the words of the goal to skills.sh and GitHub's search, for this one search")
+    s.add_argument("--offline", action="store_true", help="use only what was read before; send nothing")
+    s.add_argument("--limit", type=int, default=10, help="how many search hits are read and scored (default 10)")
+    s.add_argument("--top", type=int, default=3, help="how many results are shown in full (default 3)")
+    s.add_argument("--pick", type=int, metavar="N", help="the steps to review and install result N of the last search")
+    s.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="machine-readable output")
+    s.set_defaults(fn=cmd_find)
     s = sub.add_parser("discover", help="find and rank skills for a category or for your own words")
     s.add_argument("interest", nargs="*", metavar="INTEREST",
                    help=f"a category ({', '.join(sorted(gap.CATEGORIES))}) or any words, e.g. \"kubernetes helm\"")

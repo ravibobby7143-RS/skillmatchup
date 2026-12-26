@@ -64,7 +64,10 @@ SkillMatchup builds only the gap:
    found is kept in `publishers.json`. From that, the stored texts and what GitHub says about a repository come the warnings
    of the digest and `watch list`, and the provenance line of every finding. `places.py` reads install
    commands word by word, and `security.py` blocks those that lead elsewhere.
-13. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
+13. **Find** (`find.py`, phase 15): a goal in plain words becomes up to five searches without private parts. It uses the same
+   reading, scan, rubric and signs as everything else, stored under its own `goal:` topic, so that `check` and the digest never
+   take a one-time search for something you watch. `netguard.once` holds the yes for that one search in memory.
+14. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
    machine's and owner's identifiers (read at run time) and secrets; see docs/PUBLISH_PLAN.md.
 
 ## Language: Python 3.11 and newer
