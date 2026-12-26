@@ -1,11 +1,11 @@
 {
  "what": "the public export's own tests, run inside the export",
  "passed": true,
- "tests": "2186 passed, 21 skipped of 2207 in 87s (8 processes)",
- "at": "2026-12-26T05:20:19+00:00",
- "commit": "af2982d20ada27345aa3ce2ce92cb6a6391be44e",
- "src": "f3504f701361bd995ab27168821c6add1bc82fac",
+ "tests": "2543 passed, 21 skipped of 2564 in 87s (6 processes)",
+ "at": "2026-12-26T06:44:32+00:00",
+ "commit": "da2a76fbecfd54a01662e0ae7ff284ec56ce9ac0",
+ "src": "ea955a5f1922164fbe286afda1f2a95d94ba28c3",
  "commits": 1,
  "remotes": 0,
- "files": 1588
+ "files": 1598
 }
