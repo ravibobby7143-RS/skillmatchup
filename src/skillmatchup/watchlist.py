@@ -583,17 +583,20 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
     return out, lambda: _save(d)
 
 
-def note_told(events: list[Event]) -> None:
-    """Where each told candidate was, and whether it was told with a warning: `late` needs both."""
-    new = [e for e in events if e.kind == "new_candidate" and e.key.startswith("candidate:")]
+def note_told(shown: list[Event], fresh: list[Event]) -> None:
+    """Where each candidate of this digest was, and whether it was told with a warning: `late` needs both. One that was
+    only counted ("5 more ...") has no address here: it was not named (audit A14-15)."""
+    new = {e.key: "" for e in fresh if e.kind == "new_candidate"} | {
+        e.key: link(e.evidence) for e in shown if e.kind == "new_candidate"}
+    warned = {e.key for e in shown if any(x.startswith("WARNING") for x in e.detail)}
     if not new:
         return
     d = load()
-    for e in new:
-        key = e.key.removeprefix("candidate:")
-        d["where"][key] = link(e.evidence)
-        if any(x.startswith("WARNING") for x in e.detail):
-            d["warned"][key] = time.time()
+    for k, url in new.items():
+        if k.startswith("candidate:"):
+            d["where"][k.removeprefix("candidate:")] = url
+            if k in warned:
+                d["warned"][k.removeprefix("candidate:")] = time.time()
     for k in ("where", "warned"):
         d[k] = dict(list(d[k].items())[-KEEP_NAMES:])
     _save(d)
@@ -601,29 +604,32 @@ def note_told(events: list[Event]) -> None:
 
 def late(conn: sqlite3.Connection, items: list[Installed]) -> list[Event]:
     """Skills told before their original was read that turn out to be alike (audits P14-13, P14-17, A14-11): for every
-    topic that is looked for, and whatever the topic when you have the skill by now. Once each."""
+    topic that is looked for, and whatever the topic when you have the skill by now. Once each, a few per digest."""
     d, topics = load(), digest.watched(items)
-    told, rows_ = _told(conn, d) - set(d["warned"]), {}  # type: set[str], dict[str, list[Stored]]
+    said = {k.removeprefix("origin:") for (k,) in
+            conn.execute("SELECT key FROM digest_state WHERE key LIKE 'origin:%'").fetchall()}
+    told, rows_ = _told(conn, d) - set(d["warned"]) - said, {}  # type: set[str], dict[str, list[Stored]]
     for c in discovery.usable(conn):
-        if same(c) in told and d["where"].get(same(c), link(c.url)) == link(c.url):
+        if same(c) in told and (d["where"].get(same(c)) or link(c.url)) == link(c.url):
             rows_.setdefault(same(c), []).append(c)
+    copies = {k: cs for k, cs in rows_.items() if all(guard.copied(conn, c, items) for c in cs)}
+    # told by 0.1.1, which kept no address: one of several with this text can be the original
+    index = guard.known(c for cs in copies.values() for c in cs)
+    have = {same(c): s for s in items for c in (guard.came_from(conn, s, index) if index else [])}
     out = []
-    for key, cs in rows_.items():
-        # told by 0.1.1, which kept no address: one of several with this text can be the original
-        if not all(guard.copied(conn, c, items) for c in cs):
+    for key, cs in copies.items():
+        c, mine = next((x for x in cs if x.category in topics), cs[0]), have.get(key)
+        if mine is None and (c.category not in topics or d["where"].get(key) == ""):
             continue
-        c = next((x for x in cs if x.category in topics), cs[0])
-        have = next((s for s in items if guard.came_from(conn, s, [c])), None)
-        if have is None and c.category not in topics:
-            continue
-        text = f"possible copy: a skill you {'have' if have else 'were told about earlier'}"
-        named = f" (installed as {have.name})" if have else ""
-        out.append(Event("publisher_warning", f"origin:{key}", f"{text}, {c.name}{named}", link(c.url), key,
-                         f"{text}: {_short_name(c)}", c.category, (
+        text = f"possible copy: a skill you {'have' if mine else 'were told about earlier'}"
+        named = f" (installed as {mine.name})" if mine else ""
+        out.append((mine is None, Event(
+            "publisher_warning", f"origin:{key}", f"{text}, {c.name}{named}", link(c.url), key,
+            f"{text}: {_short_name(c)}", c.category, (
                 *guard.lines(guard.signs(conn, c, items)),
-                f"what to do: look at the original before you {'keep' if have else 'install'} it; this is no proof"),
-            (c.category.removeprefix(gap.CUSTOM),), guard.origin(conn, c.url)))
-    return out
+                f"what to do: look at the original before you {'keep' if mine else 'install'} it; this is no proof"),
+            (c.category.removeprefix(gap.CUSTOM),), guard.origin(conn, c.url))))
+    return [e for _, e in sorted(out, key=lambda x: x[0])][:guard.PER_DIGEST]  # what you have first; the rest next time
 
 
 def forgotten(events: list[Event]) -> list[Event]:

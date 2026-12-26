@@ -53,7 +53,8 @@ prompt now states — see loop 2.)
   topic was added to the watchlist, `check` compared the same candidates for every skill, some rare command forms.
 - **Audit round 4** (product and security PASS, low findings only): `check` missed a copy that names the original as its own
   source, looked that source up for every candidate, and showed the copy's address without the original's; two rare command
-  forms. Fixed.
+  forms. The architect: `check` was ten times slower with many candidates (medium), and late warnings had no limit per digest
+  and named skills that were only counted before. All fixed, with tests.
 - `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
 
 ## Phase 13: `suggest` and the agent skill (2026-12-25)

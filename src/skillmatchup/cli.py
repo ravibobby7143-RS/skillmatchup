@@ -1395,7 +1395,7 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
         watch.note(pending={"title": title, "text": body, "n": len(shown) + n_owed})
     digest.note_told(conn, told_part)
     remember()
-    watchlist.note_told(shown)
+    watchlist.note_told(shown, fresh)
     digest.mark_emitted(conn, fresh)  # only after the digest was written (and before notifying: a notification
     told = "not requested"            # failure can never make the same changes re-append next run)
     if a.notify:  # one local notification, only when something changed and never in quiet hours

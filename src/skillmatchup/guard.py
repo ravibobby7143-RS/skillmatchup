@@ -250,20 +250,29 @@ def copied(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> bool:
     return any(s.warning and s.kind == "same-text" for s in signs(conn, c, items))
 
 
-def came_from(conn: sqlite3.Connection, s: Installed, cs: list[Stored]) -> list[Stored]:
+Known = dict[str, list[Stored]]
+
+
+def known(cs: Iterable[Stored]) -> Known:
+    """Candidates by their text and by their address: made once per run, looked up per skill (audit A14-14)."""
+    out: Known = {}
+    for c in cs:
+        for key in {f"nh:{c.norm_hash}", provenance.canonical(c.url)}:
+            out.setdefault(key, []).append(c)
+    return out
+
+
+def came_from(conn: sqlite3.Connection, s: Installed, cs: Known) -> list[Stored]:
     """Which of these an installed skill is: those with the same text, else its source. The text first: what a skill
     says about its own source can be made up (audit S14-18)."""
     from . import digest
-    if same := [c for c in cs if c.norm_hash == s.norm_hash]:
-        return same
-    src = provenance.canonical(digest.installed_source(conn, s) or "")  # once per skill (audit S14-19)
-    return [c for c in cs if provenance.canonical(c.url) == src]
+    return cs.get(f"nh:{s.norm_hash}") or cs.get(provenance.canonical(digest.installed_source(conn, s) or "")) or []
 
 
-def copy_of(conn: sqlite3.Connection, s: Installed, items: list[Installed]) -> tuple[str, list[str]] | None:
+def copy_of(conn: sqlite3.Connection, s: Installed, items: list[Installed], cs: Known) -> tuple[str, list[str]] | None:
     """For an installed skill that may be a copy: the warning, and the addresses of the original and of the copy (audit
     P14-17). With the same text as one that has no such warning, you may as well have that one: nothing is said."""
-    here = came_from(conn, s, discovery.usable(conn))
+    here = came_from(conn, s, cs)
     if not here or not all(copied(conn, c, items) for c in here):
         return None
     twin = _twin(conn, here[0], items)

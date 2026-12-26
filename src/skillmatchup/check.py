@@ -261,6 +261,7 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
     from . import watchlist
     actions: list[Action] = []
     doubts: dict[str, bool] = {}
+    known = guard.known(discovery.usable(conn))
     statuses: list[SkillStatus] = []
     not_checked: list[str] = []
     cats_without_data = {c for c in discovery.topics_of(items)
@@ -461,7 +462,7 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
                                   f"GitHub when it was last asked for: {repo}", [f"https://github.com/{repo}"], [],
                                   "there will be no updates; read its files if you do not know the author"))
             acted = True
-        if found := guard.copy_of(conn, s, items):  # (audits P14-17, A14-11)
+        if found := guard.copy_of(conn, s, items, known):  # (audits P14-17, A14-11)
             actions.append(Action("REVIEW", s.name, str(s.path), found[0],
                                   [watchlist.link(u) for u in found[1]], [],
                                   "a hint, no proof: look at the original before you keep it"))

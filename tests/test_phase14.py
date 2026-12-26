@@ -494,8 +494,33 @@ def test_a_copy_that_names_the_original_as_its_source(missing: World, capsys: py
     real = digest.installed_source
     monkeypatch.setattr(digest, "installed_source", lambda conn, s: asked.append(s.name) or real(conn, s))
     s = inventory.scan()[0]
-    assert guard.came_from(db.connect(), dataclasses.replace(s, norm_hash="x"), discovery.usable(db.connect()))
+    cs = guard.known(discovery.usable(db.connect()))
+    assert guard.came_from(db.connect(), dataclasses.replace(s, norm_hash="x"), cs)
     assert len(asked) == 1
+
+
+def test_late_copies_come_a_few_at_a_time(missing: World, capsys: pytest.CaptureFixture[str], tmp_path: Path,
+                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    """A14-15: 5 per digest, those you have first, and none that was only counted before."""
+    home = _user(tmp_path, monkeypatch)
+    for i in range(7):
+        missing.add(f"copy/cat{i}", f"pdf-{i}", _doc(60, f" more{i}"), stars=900, installs=40)
+    _skill(home, "docx-mine", "docx-mine", "Make docx", "Create a docx")
+    monkeypatch.setattr(digest, "REFRESH_LIMIT", 40)
+    first = _run(capsys, "digest")
+    assert "2 more new or changed" in first
+    named = {i for i in range(7) if f"copy/cat{i}/" in first}
+    mine = min(named)
+    d = home / ".claude" / "skills" / "mine"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(missing.repos[f"copy/cat{mine}"][f"skills/pdf-{mine}/SKILL.md"], encoding="utf-8")
+    missing.add("big/kit", "pdf", _doc(60), stars=10, installs=90_000)
+    monkeypatch.setattr(guard, "PER_DIGEST", 3)
+    later = [_run(capsys, "digest") for _ in range(4)]
+    assert [x.count(LATE) for x in later if LATE in x] == [3, 2]
+    text = "".join(later)
+    assert {i for i in range(7) if f"earlier, copy/cat{i}/" in text or f"have, copy/cat{i}/" in text} == named
+    assert f"{LATE} have, copy/cat{mine}/" in next(x for x in later if LATE in x)
 
 
 def test_an_original_you_have_is_no_copy(missing: World, capsys: pytest.CaptureFixture[str], tmp_path: Path,
