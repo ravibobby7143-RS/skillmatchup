@@ -1,10 +1,10 @@
 {
  "what": "every README command from a clean clone, which also answers for PyPI and GitHub",
- "commit": "f4817dbce2d8b50cd45d65c47f088817db79a0fe",
- "readme": "9b9a22ae485e11de062bd584353363c98636e1cc",
- "src": "312a203d7ebe13922cae5419dfd9c64427e01054",
+ "commit": "3978a9e1b0106ec1fe61a9075e0bf46df40b8feb",
+ "readme": "5fe17edaf955a652c9d686c48f7046dbbf16a8ff",
+ "src": "f3504f701361bd995ab27168821c6add1bc82fac",
  "passed": true,
- "at": "2026-12-25T06:03:59+00:00",
+ "at": "2026-12-26T05:14:51+00:00",
  "ran": 18,
  "not_run": 3,
  "commands": [
@@ -41,7 +41,7 @@
    "cmd": "skillmatchup digest",
    "ran": true,
    "exit": 0,
-   "seconds": 15.2
+   "seconds": 35.8
   },
   {
    "cmd": "mkdir -p ~/.claude/skills/skillmatchup && curl -fsSL -o ~/.claude/skills/skillmatchup/SKILL.md https://raw.githubusercontent.com/ravibobby7143-RS/skillmatchup/main/skills/skillmatchup/SKILL.md",
@@ -52,7 +52,7 @@
    "cmd": "uvx skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "cmd": "pipx install skillmatchup",
@@ -63,7 +63,7 @@
    "cmd": "uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup",
    "ran": true,
    "exit": 0,
-   "seconds": 0.1
+   "seconds": 0.6
   },
   {
    "cmd": "uv sync",
@@ -75,7 +75,7 @@
    "cmd": "uv run skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 0.3
+   "seconds": 0.4
   },
   {
    "cmd": "skillmatchup watch add crypto",
@@ -105,7 +105,7 @@
    "cmd": "skillmatchup schedule --install --daily --online --at 09:00",
    "ran": true,
    "exit": 0,
-   "seconds": 0.6
+   "seconds": 0.7
   },
   {
    "cmd": "skillmatchup schedule --status",
@@ -117,7 +117,7 @@
    "cmd": "skillmatchup digest --allow-upstream-check",
    "ran": true,
    "exit": 0,
-   "seconds": 24.9
+   "seconds": 54.9
   },
   {
    "cmd": "skillmatchup schedule --uninstall",
@@ -132,5 +132,6 @@
    "seconds": 0.0
   }
  ],
- "job_left_behind": false
+ "job_left_behind": false,
+ "own_schedule": "there was one and it is unchanged; the job ran under another name"
 }

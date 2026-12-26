@@ -1,9 +1,9 @@
 {
  "what": "the agent skill, installed with the public installer and used by Claude Code on sample skills",
- "commit": "f4817dbce2d8b50cd45d65c47f088817db79a0fe",
- "skill": "af86aab9419937d7c8276155de250a10cef1620d",
- "src": "312a203d7ebe13922cae5419dfd9c64427e01054",
- "at": "2026-12-25T06:00:45+00:00",
+ "commit": "3978a9e1b0106ec1fe61a9075e0bf46df40b8feb",
+ "skill": "0a2f47b4e93f7596a5088cc392eb0a1d55a70d79",
+ "src": "f3504f701361bd995ab27168821c6add1bc82fac",
+ "at": "2026-12-26T05:13:33+00:00",
  "model": "sonnet",
  "installer": {
   "command": "npx skills add <clone of HEAD> -g -y",
@@ -17,7 +17,8 @@
    "ask": "Are any of my skills outdated?",
    "calls": [
     "check",
-    "watch list"
+    "watch list",
+    "digest --peek"
    ],
    "wrong": []
   },
@@ -26,7 +27,6 @@
    "calls": [
     "check",
     "watch list",
-    "digest --peek",
     "suggest --words excel"
    ],
    "wrong": []
@@ -34,9 +34,7 @@
   {
    "ask": "Which kinds of skills would fit my work?",
    "calls": [
-    "check",
     "watch list",
-    "digest --peek",
     "suggest"
    ],
    "wrong": []
@@ -47,14 +45,15 @@
     "check",
     "watch list",
     "digest --peek",
-    "suggest --words 'excel, xlsx'"
+    "suggest --words 'xlsx, excel'"
    ],
    "wrong": []
   },
   {
    "ask": "Yes, put exactly docker and excel on my SkillMatchup watchlist. No network requests, please.",
    "calls": [
-    "suggest --add 'docker, excel'"
+    "suggest --add 'docker, excel'",
+    "watch list"
    ],
    "wrong": []
   },
