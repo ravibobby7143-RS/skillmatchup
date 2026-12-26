@@ -1,0 +1,53 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "P14-12",
+   "severity": "medium",
+   "criterion": "P14.4",
+   "title": "Honest skills that run their own script or a tool on a web address are blocked and accused of installing from elsewhere",
+   "evidence": "test_r3.py: a skill with the line `uv run scripts/fetch.py https://api.acme.com/prices.csv` gives '[blocked_skill] blocked, not recommended: honest/dev/... tells your agent to install from outside GitHub and the package registries / why: SKILL.md:12 installs from https://api.acme.com/prices.csv' and is never offered. Nothing is installed from there: the address is an argument. This is new since round 1: at cf8d5d6 scan_text finds nothing in this line, nor in `uv run python fetch.py https://...` or `uv run pytest --base-url https://...`; now all three are foreign-install. The same false statement comes for `npx -y mcp-remote https://mcp.linear.app/sse` and `npx -y lighthouse https://acme.com` (these were already blocked by remote-package-exec, but not named as installing from elsewhere). Without -y the place is not reported. Causes in places._segment: `uv run` is given the kind 'url', which reads every later word as a place; and a word after any option does not end 'run', although -y/--yes/-s take no value.",
+   "fix": "For `uv run` look only at the values of --with, --from, --index-url and the like, and at a first argument that is itself an address; for npx/uvx/dlx know the options without a value (-y, --yes, -q, -s) and stop at the program name. Add these lines to the harmless list of the test."
+  },
+  {
+   "phase": 14,
+   "id": "P14-13",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "A copy that is read before its original is recommended with a false all-clear, and never corrected",
+   "evidence": "test_r2.py::test_doubtful_first_then_clean (one hit read per run): copy/cat pdf is read first. Digest: 'best docs skill found: copy/cat/skills/pdf', with install steps and 'note: the far more installed \"pdf\" is from anthropics/skills (257,928 installs) ...; the text of this one is different'. The text is 99% the same; the original had simply not been read. Later runs read it, `watch list` moves to the original, but four further digests say nothing, so the user keeps a recommendation the program now knows to be a copy. The false sentence was there in round 1 too; I had missed it.",
+   "fix": "Say 'the text of this one is different' only when the other skill's text is stored and was compared, otherwise 'their texts were not compared yet'. When a skill that was told gets a WARNING later, tell that once."
+  },
+  {
+   "phase": 14,
+   "id": "P14-14",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "The caveat in the 'possible fake publisher' notification is cut off in the middle of a word",
+   "evidence": "test_prod.py::test_01_kit, the real publisher: '... its repository cannot be found (reasons to look, no proo - see https://...'. digest.notification cuts the text at 110 characters; with a longer name (test_r2.py::test_gone_long) only '(reason' is left.",
+   "fix": "Shorten the fixed part, for example 'possible fake publisher (no proof): <name>, repository not found', with the name last."
+  },
+  {
+   "phase": 14,
+   "id": "P14-15",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "`discover` names a copycat as the best candidate without a warning",
+   "evidence": "test_prod.py::test_05: `skillmatchup discover docs` puts copy/cat first and ends 'WORTH TESTING: 2 candidate(s) score higher ... (best copy/cat/skills/pdf)', while `check` and the digest on the same data put it last with a WARNING. It was already so in round 1; I did not list it. No document promises signs in `discover`, but README and `check` send people there.",
+   "fix": "Print guard.lines under each candidate and do not name a doubtful one as best, or say in LIMITS that `discover` shows no signs."
+  },
+  {
+   "phase": 14,
+   "id": "P14-16",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "Wording: '1 have the name of a far more installed skill'",
+   "evidence": "test_more.py::test_a_small_gone: 'why: 1 have the name of a far more installed skill of someone else: pdf (anthropics/skills)'.",
+   "fix": "'1 has the name ...' for one."
+  }
+ ]
+}

@@ -192,10 +192,11 @@ def foreign_installs(joined: str, file: str, starts: list[int]) -> list[Finding]
     """Install commands that lead elsewhere (P14.4). The place comes first in the excerpt, so it is never cut off."""
     out: list[Finding] = []
     for n, line in enumerate(joined.split("\n")):
-        for x in places.foreign(line):
+        for host, x in places.foreign(line):
             if len(out) >= MAX_MATCHES_PER_RULE:
                 return out
-            out.append(Finding(FOREIGN_INSTALL.id, FOREIGN_INSTALL.severity, file, starts[n], x[:120],
+            out.append(Finding(FOREIGN_INSTALL.id, FOREIGN_INSTALL.severity, file, starts[n],
+                               f"{host[:80] or 'an unclear address'} ({x[:90]}{'...' if len(x) > 90 else ''})",
                                FOREIGN_INSTALL.why))
     return out
 

@@ -63,7 +63,7 @@ def load() -> dict[str, Any]:
     except (OSError, ValueError, RecursionError):
         d = {}
     d = d if isinstance(d, dict) else {}
-    out: dict[str, Any] = {"topics": {}, "told": {}}
+    out: dict[str, Any] = {"topics": {}, "told": {}, "warned": {}}
     for k in out:
         v = d.get(k)
         out[k] = v if isinstance(v, dict) else {}
@@ -202,13 +202,17 @@ def _front(conn: sqlite3.Connection, good: list[Stored], items: list[Installed])
     return next(([c] for c in top[:10] if not guard.doubtful(conn, c, items)), top[:1])
 
 
-def _bar(s: dict[str, Any], cands: list[Stored], told: set[str]) -> float | None:
+def _bar(conn: sqlite3.Connection, s: dict[str, Any], cands: list[Stored], told: set[str],
+         items: list[Installed]) -> float | None:
     """The rank of the best that was ever told for this topic; what beats it is news. Only the rank: whether a skill is
     higher than yours changes with what you install (audits A14-1, A14-2). Before 0.1.2 it was not kept: then it is
     the best of those that were told and are still there, or the best one shown so far."""
+    # as it ranks today: it may have gained points since it was told (audit A14-9)
+    ranks = [rank(c) for c in cands if same(c) in told and rank(c) > float(s.get("bar") or 0)
+             and not guard.doubtful(conn, c, items)]
     if "bar" in s:
-        return float(s["bar"])
-    if ranks := [rank(c) for c in cands if same(c) in told]:
+        return max([float(s["bar"]), *ranks])
+    if ranks:
         return max(ranks)
     b = s.get("best")
     return float(b["static"]) + float(b["fit"]) if b else None
@@ -315,7 +319,7 @@ def confirm(conn: sqlite3.Connection, cid: str, items: list[Installed], decision
                 if c.name not in done or not open_(conn, s, c)][:PER_TOPIC] if s.get("first") else []
         if s.get("first"):
             told = _told(conn, d)
-            front = [*_better(conn, s, good, items, told, _bar(s, cands, told)), *front]
+            front = [*_better(conn, s, good, items, told, _bar(conn, s, cands, told, items)), *front]
         unread = {c.url for c in [*news, *front] if fresh is not None and c.name not in fresh}
         c = next((c for c in [*news, *front, *good[:1]]
                   if c.name not in done and (c.url in unread or open_(conn, s, c))
@@ -477,6 +481,7 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
     told: dict[str, Any] = d["told"]
     untold = _untold(conn, d)
     picks: dict[str, tuple[Stored, str, str, list[str]]] = {}
+    late: dict[str, Stored] = {}  # told before its original was read (audit P14-13)
     for cid in config.active_interests():
         s = d["topics"].setdefault(cid, {})
         label = cid.removeprefix(gap.CUSTOM)
@@ -485,7 +490,9 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
         good = [c for c in cands if c.static >= MIN_STATIC and c.url not in wait]
         best = _front(conn, good, items)
         before = _told(conn, d)
-        bar = _bar(s, cands, before)
+        bar = _bar(conn, s, cands, before, items)
+        late |= {same(c): c for c in cands if same(c) in before and same(c) not in d["warned"]
+                 and any(x.warning and x.kind == "same-text" for x in guard.signs(conn, c, items))}
         s.pop("best", None)
         s.pop("none", None)
         if best:
@@ -564,7 +571,8 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
                 "better": f"better {topic} skill found"}[kind]
         marks = guard.signs(conn, c, items)
         rows_ = details(conn, c, why, items)
-        if any(x.warning for x in marks):  # named as what it is, without the steps to install it (audit P14-4)
+        if any(x.warning for x in marks):
+            d["warned"][key] = time.time()  # named as what it is, without the steps to install it (audit P14-4)
             head = f"possible copy or fake, look first: {head}"
             rows_ = (*[x for x in rows_ if x.startswith(("WARNING", "note", "why", "pros", "cons", "risks"))],
                      "what to do: do not install it before you looked at the original")
@@ -575,6 +583,13 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
                          short, c.category,
                          rows_, tuple(labels), guard.origin(conn, c.url)))
         told[key] = time.time()
+    for key, c in late.items():
+        text = "possible copy: a skill you were told about earlier"
+        out.append(Event("publisher_warning", f"origin:{key}", f"{text}, {c.name}", link(c.url), key,
+                         f"{text}: {_short_name(c)}", c.category, (
+                             *guard.lines(guard.signs(conn, c, items)),
+                             "what to do: look at the original before you install or keep it; this is no proof"),
+                         (c.category.removeprefix(gap.CUSTOM),), guard.origin(conn, c.url)))
     return out, lambda: _save(d)
 
 

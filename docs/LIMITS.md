@@ -33,7 +33,7 @@ Read this before you rely on SkillMatchup.
   skills.sh and can be made up; texts are compared only with skills that were read; what a skill says about its origin is its
   own claim. A careful fake with its own text, a living repository and uneven counts gives no warning.
 - **Installs from elsewhere are found in commands on one line** (`skills add`, `plugin marketplace add`, `git clone`, `gh
-  repo clone`, package installers, downloads into a skills folder), not in plain sentences ("get it from our site"), not
+  repo clone`, package installers, downloads into a skills folder; data files such as `.json` and `.csv` do not count), not in plain sentences ("get it from our site"), not
   behind variables or a script that builds the command, and not when `cd` and the download are on two lines.
 - **A topic is guessed from a skill's name**, for "test" also from its description. An unusual name can still land in the
   wrong topic; `watch mute` silences one.

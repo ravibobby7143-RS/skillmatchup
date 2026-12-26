@@ -1,0 +1,44 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "Q14-7",
+   "severity": "medium",
+   "criterion": "P14.4",
+   "title": "places.py: SSH addresses for `skills add` and `plugin marketplace add` are no longer seen (regression)",
+   "evidence": "places._segment reads the user@host:path form only when head == 'git'. `/plugin marketplace add git@gitee.com:a/b.git`, `claude plugin marketplace add git@gitlab.com:a/b.git` and `npx skills add git@gitee.com:a/b` give no finding at all; round 1 (cf8d5d6) blocked all three. Fake world: a skill with GOOD + `/plugin marketplace add git@gitee.com:a/b.git` is told as 'best trading skill found' with install steps. `npx skills add git@gitee.com:a/b.git` is blocked only by the older remote-package-exec rule, so the digest is silent and never names the place. Also lost since round 1: `!git clone https://gitee.com/a` (notebook) and `<code>git clone https://gitee.com/a/b</code>`, because the first word is not exactly `git`.",
+   "fix": "Try _SCP for the heads skills, plugin and gh too (kind 'place'); strip a leading `!`, `%` and an HTML tag from the word before the command. Add these lines to ELSEWHERE, and `git@github.com:a/b.git` for skills and plugin to FINE."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-8",
+   "severity": "medium",
+   "criterion": "P14.5",
+   "title": "An archived repository is attributed to skills of another repository whose name starts the same",
+   "evidence": "with_origin compares canonical(source).startswith(canonical(evidence)) without a boundary. Fake world, `digest --allow-upstream-check`: skill `one` from a/bc, skill `two` from a/b, only a/b archived -> '[deprecation] upstream repository archived: https://github.com/a/b' with 'provenance: one, two: installed on this computer (claude-user); source https://github.com/a/bc/tree/main/skills/one (its own claim)'. The named source is the healthy repository, and `one` is called affected. Would happen for example with x/skills and x/skills-extra.",
+   "fix": "Compare owner/repo exactly, or require equality or a following '/'. Test with two repositories of which one name is the start of the other."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-9",
+   "severity": "medium",
+   "criterion": "P14.6",
+   "title": "No test proves that a new skill that was told raises the bar",
+   "evidence": "In watchlist.news replace `ranks += [rank(c) for c, _ in found ...` by an empty list: test_phase14.py and test_phase10.py pass (other files not run). My probe then shows what that rule prevents: best o0 told, better o1 told, new skill n/r (52.53 + 10) told, and at the next digest 'better trading skill found: o2/r' (47.09 + 6), a lower one, which P14.6 forbids. The unchanged code is right in the same probe.",
+   "fix": "Add that sequence as a test (THIN, a middle one, a newly listed GOOD, then an older middle one: silence)."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-10",
+   "severity": "low",
+   "criterion": "P14.2, P14.3, P14.4, P14.6",
+   "title": "Other rules without a failing test",
+   "evidence": "Survived test_phase14.py and test_phase10.py: _better without the doubt filter; the filter for doubtful ones in the bar; _better without `told`; `passed` including skills still waiting to be read; confirm() not reading the 'better' one in full; the `publisher:`/`blocked:` prefixes in prune_state; the place in the `blocked:` key; annotate in --peek; look_up not called from the digest; check.py `cats = topics_of([s])` back to categories_of. Survived test_phase14.py only (not run elsewhere): places.py pnpm/yarn dlx, uv tool/pip, uv run, brew tap, .exe, ftp, --proxy, --trusted-host, the link in a sentence; a command continued with a backslash; _DENIED reaching over a sentence end; '3 or more names' for a possible fake; `:mine` in the key; order of a skill you have; RateLimited; the check order in _new_topics; signs archived, fork and even-installs. Some may be equivalent changes or caught by a test file I did not run.",
+   "fix": "One line each in ELSEWHERE and FINE covers most of places.py; add tests for the doubt filter in _better, for prune_state and for look_up in a digest."
+  }
+ ]
+}

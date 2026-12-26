@@ -1,0 +1,26 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "A14-9",
+   "severity": "medium",
+   "criterion": "P14.6",
+   "title": "A lower skill is told as 'better ... it ranks higher than the best one told so far' when the told one's own score rose",
+   "evidence": "New in round 1's fix: news() raises the bar only with the ranks of `chosen`/`found`; before, max(bar, mark(best)) also followed the best told one. The bar stays at the rank the told skill had on the day it was told. architect/test_g.py::test_told_one_got_a_commit: trading-0 is told at 55.15 (last commit 100 days old); it gets a new commit without a change of its text and now has 61.15 (bar stays 55.15); trading-1, an old hit that could not be read until now, is read with 60.29: 'better trading skill found: o1/r/skills/trading-1 ... it ranks higher than the best one told so far'. False: the told one has 61.15 and `best` is still trading-0. The same with stars (test_told_one_rose: told one 63.5, announced one 62.63). P14.6: a lower one is not told.",
+   "fix": "In _bar take the maximum of the stored bar and the present ranks of the told candidates that are still there and carry no warning; test it with a told skill whose score rises."
+  },
+  {
+   "phase": 14,
+   "id": "A14-10",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "`check` and the first digest became slow with many stored candidates: the origin signs are computed again and again",
+   "evidence": "check.analyse calls guard.doubtful for up to 20 candidates per installed skill and topic, the same candidates for every skill of a topic; guard.annotate computes signs for every new candidate before `shown` cuts to 5 per topic. architect/perf2.py (synthetic, one topic, no candidate compared yet, so a worst case): 300 candidates and 20 skills: analyse 7.5 s, 7.3 s of it in 400 doubtful calls; 1,500 and 30 skills: 27.4 s, 26.9 s of it in 600 calls; annotate of 300 events 5.6 s and 15.2 s.",
+   "fix": "Keep the result per candidate for the run (key: address, content hash, installed set), and annotate only what `shown` shows."
+  }
+ ]
+}

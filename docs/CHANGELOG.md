@@ -41,6 +41,12 @@ prompt now states — see loop 2.)
   one common name made a "possible fake"; warnings repeated between folders; refused requests were repeated at every digest; a
   private repository was called vanished; notifications named an empty topic; two kinds of findings had a wrong provenance;
   eight rules had no test. All fixed, with tests.
+- **Audit round 2** (four FAIL; 1 high). All findings of round 1 were fixed; the new code had others. High: one pattern left in
+  `places.py` was slow on hostile text; it is gone. Medium: an address given to a script (`uv run fetch.py https://...`) counted
+  as a place to install from; `1. curl ...`, `git@other.example:a/b` for plugins and `<code>git clone ...` were missed; a copy
+  read before its original was called different and never corrected; a told skill that gained points let a lower one count as
+  better; `a/bc` was named when `a/b` was archived. Low: slow comparison with many candidates, a tool named like an owner taken
+  for an origin, a notification that cut its caveat, no signs in `discover`. All fixed, with tests.
 - `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
 
 ## Phase 13: `suggest` and the agent skill (2026-12-25)

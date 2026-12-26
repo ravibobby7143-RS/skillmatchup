@@ -925,7 +925,8 @@ def test_popularity_in_the_skills_index_is_never_news(online: World, capsys: pyt
     online.add("b/two", "trading-b", GOOD + "b", stars=900)
     _w("add", "trading")
     _run(capsys, "digest")
-    online.add("c/old", "trading-risen", GOOD + "c", stars=90_000, installs=90_000)
+    own = " ".join(f"step{i} trade{i} rule{i}" for i in range(80))  # not a copy of the others (P14.3)
+    online.add("c/old", "trading-risen", GOOD + own, stars=90_000, installs=90_000)
     assert [_run(capsys, "digest") for _ in range(3)] == [""] * 3
     online.when["skills/trading-born"] = LATER
     online.add("d/new", "trading-born", GOOD + "d", stars=900)

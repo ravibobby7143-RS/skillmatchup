@@ -330,6 +330,9 @@ def _discover_one(conn: sqlite3.Connection, a: argparse.Namespace, cid: str, ext
                and not {provenance.canonical(c.url), f"nh:{c.norm_hash}"} & own
                and not digest.evaluated(conn, done, cid, c.url, c.content_hash, items)]
     concl = _conclusion(rows, baseline, label, st, compare.unmatched(cid), earlier, _updates(conn, items, now))
+    by_url = {c.url: c for c in discovery.usable(conn)}
+    for r in rows:  # what to know about its origin (audit P14-15)
+        r["signs"] = guard.lines(guard.signs(conn, by_url[r["url"]], items)) if r["url"] in by_url else []
     return {"interest": cid, "label": label, "stats": st.__dict__, "installed_baseline": baseline, "candidates": rows,
             "conclusion": concl, "text": _discover_text(a, label, st, baseline, rows, concl)}
 
@@ -414,6 +417,7 @@ def _discover_text(a: argparse.Namespace, label: str, st: discovery.DiscoverySta
                                                  else (f" (like-for-like {r['score']['like_for_like']})" if na else ""))
         text.append(f"{i:>3} {safe(r['id'])[:58]:58s} {tot:>9} {str(r['score']['blocked']):7s}  "
                     f"{safe(','.join(r['loses_required'])) or '-'}\n      {safe(r['url'])}")
+        text += [f"      {safe(x)}" for x in r.get("signs") or []]
         if r.get("relation"):
             text.append(f"      this is {safe(r['relation'])}")
         if r.get("evaluated"):
@@ -1398,7 +1402,8 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     # upstream-archive keys are kept when that check could not run, so they don't re-fire on the next good run
     live = {e.key for e in digest.new_candidate_events(conn, None, also_lower=True)}
     digest.prune_state(conn, events, also_live=live,
-                       keep_prefixes=("publisher:", "blocked:",  # told once, also when a search leaves it out for a day
+                       # told once, also when a search leaves it out for a day
+                       keep_prefixes=("publisher:", "blocked:", "origin:",
                                       *(("deprecation:https://",) if skipped else ()),  # and findings in the unread
                                       *(f"security:{s.tree_hash}" for s in old)),
                        elsewhere=digest.seen_elsewhere(conn, live | {e.key for e in events}, items))

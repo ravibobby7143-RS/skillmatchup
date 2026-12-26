@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import config, db, discovery, gap, netguard, places, provenance, security
+from . import config, db, discovery, gap, netguard, provenance, security
 from .discovery import Stored
 from .inventory import Installed
 
@@ -42,6 +42,14 @@ class Sign:
 
 def _file() -> Path:
     return db.home() / "publishers.json"
+
+
+def _stamp() -> tuple[int, int]:
+    try:
+        st = _file().stat()
+    except OSError:
+        return 0, 0
+    return st.st_mtime_ns, st.st_size
 
 
 def _load() -> dict[str, dict[str, Any]]:
@@ -87,6 +95,11 @@ def vanished(source: str | None) -> str:
 
 
 def _listed(topics: Iterable[str] | None = None) -> Listing:
+    return _merged(str(_file()), _stamp(), None if topics is None else tuple(topics))
+
+
+@functools.lru_cache(maxsize=4)
+def _merged(path: str, stamp: tuple[int, int], topics: tuple[str, ...] | None) -> Listing:
     out: Listing = {}
     for t, repos in _load()["listed"].items():
         if (topics is None or t in topics) and isinstance(repos, dict):
@@ -130,20 +143,24 @@ def _about(conn: sqlite3.Connection, url: str) -> dict[str, Any]:
 
 _FROM = re.compile(r"\b(?:adapted|derived|forked|ported|copied|taken|modified) (?:version )?(?:from|of)\b|"
                    r"\b(?:based|built) (?:up)?on\b|\bfork of\b|\bcredits?:?\s", re.I)
-_DENIED = re.compile(r"\b(?:not|never|no|nor|neither|without|cannot|isn|wasn|aren|unlike|instead)\b", re.I)
+_DENIED = re.compile(r"\b(?:not|never|no|none|nothing|nobody|nor|neither|without|cannot|isn|wasn|aren|unlike|"
+                     r"instead)\b", re.I)
 
 
-def adapted(original: str, *texts: str) -> str:
-    """The sentence in which a skill names `original` (owner/repo) as what it comes from, or ''. Its own claim."""
+def adapted(original: str, *texts: str, whole: bool = False) -> str:
+    """The sentence in which a skill names `original` (owner/repo) as what it comes from, or ''. Its own claim.
+    `whole`: only with the name of the repository; an owner's name can be a common word or a tool (audit S14-13)."""
     owner = _owner(original)
     names = {owner, owner.rstrip("s")} if len(owner) > 4 else {owner}  # "Anthropic" is github.com/anthropics
+    names = {original.lower()} if whole else names
     for t in texts:
         for m in _FROM.finditer(t[:20_000]):
             before = re.split(r"[\n.;:!?]", t[max(0, m.start() - 160):m.start()])[-1]
             if _DENIED.search(before):  # "this is not adapted from ..." (audit S14-4)
                 continue
             part = re.split(r"[\n.;](?:\s|$)", t[m.start():m.start() + 160])[0]
-            if any(re.search(rf"(?<![\w]){re.escape(n)}(?![\w])", part, re.I) for n in names):
+            if any((hit := re.search(rf"(?<![\w]){re.escape(n)}(?![\w])", part, re.I)) and not _DENIED.search(
+                    part[:hit.start()]) for n in names):
                 return " ".join(part.split())[:80]
     return ""
 
@@ -164,6 +181,13 @@ def _parts(text: str) -> frozenset[int]:
     return frozenset(hash(x) for x in provenance.shingles(text))
 
 
+@functools.lru_cache(maxsize=1000)
+def _own(text: str) -> tuple[frozenset[int], frozenset[int]]:
+    """An installed skill is compared with every candidate: (sketch, all parts), kept."""
+    parts = _parts(text)
+    return frozenset(heapq.nsmallest(KEPT, parts)), parts
+
+
 @functools.lru_cache(maxsize=20_000)
 def _sketch(path: str, stamp: tuple[int, int]) -> frozenset[int]:
     """The smallest hashes of a stored SKILL.md: two texts that are 60% alike share about as many of them."""
@@ -180,8 +204,11 @@ def _likely(mine: frozenset[int], name: str) -> bool:
         st = p.stat()
     except OSError:
         return False
-    other = _sketch(str(p), (st.st_mtime_ns, st.st_size))
-    return len(mine & other) >= 0.35 * min(len(mine), len(other)) and bool(other)
+    return _near(mine, _sketch(str(p), (st.st_mtime_ns, st.st_size)))
+
+
+def _near(a: frozenset[int], b: frozenset[int]) -> bool:
+    return bool(a and b) and len(a & b) >= 0.35 * min(len(a), len(b))
 
 
 def _like(a: str, b: str) -> float:
@@ -203,9 +230,16 @@ def _twin(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> tuple[
     if found:
         _, like, name, n, url = max(found, key=lambda x: x[:3])
         return like, name, n, url
-    like, own = max(((_like(text, f"---\nname: {s.doc.name}\n---\n{s.doc.body}"), s) for s in items),
+    bodies = ((f"---\nname: {s.doc.name}\n---\n{s.doc.body}", s) for s in items)
+    like, own = max(((_like(text, b), s) for b, s in bodies if _near(mine, _own(b)[0])),
                     key=lambda x: x[0], default=(0.0, None))
     return (like, f"your installed {own.name}", None, "") if own and like >= SAME_TEXT else None
+
+
+def _compared(conn: sqlite3.Connection, repo: str, folder: str) -> bool:
+    """Whether the skill of that name there was read, so that the texts were compared (audit P14-13)."""
+    return any(name.lower().startswith(repo.lower() + "/") and _slug(_folder(name)) == _slug(folder)
+               and discovery._stored_text(name) for (name,) in conn.execute("SELECT name FROM candidates").fetchall())
 
 
 def doubtful(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> bool:
@@ -225,8 +259,8 @@ def signs(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> list[S
         far = url and (n or 0) >= MANY * max(1, mine or 0) and (n or 0) >= KNOWN
         original = url and (mine or 0) >= MANY * max(1, n or 0) and (mine or 0) >= KNOWN
         said = adapted(name, *texts) if url else ""
-        theirs = adapted(repo, str(_about(conn, url).get("description") or ""), discovery._stored_text(name)) if url \
-            else ""  # the other one names this as what it comes from (audit P14-3)
+        theirs = adapted(repo, str(_about(conn, url).get("description") or ""), discovery._stored_text(name),
+                         whole=True) if url else ""  # the other one names this as what it comes from (audit P14-3)
         what = f"its text is {like:.0%} the same as {name}" + (f" ({n:,} installs)" if n is not None else "")
         what += f" {url}" if url else ""
         if theirs:
@@ -244,7 +278,8 @@ def signs(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> list[S
         if said:
             how += f"; this one says itself: \"{said}\" (its own claim, not checked)"
         elif not any(s.kind == "same-text" for s in out):
-            how += "; the text of this one is different. Make sure which one you want"
+            how += ("; the text of this one is different" if _compared(conn, other, folder) else
+                    "; its text was not read yet, so this one can still be a copy") + ". Make sure which one you want"
         out.append(Sign("same-name", how, False))
     if even := even_counts(listed.get(repo.lower(), {})):
         out.append(Sign("even-installs", _even_text(even, len(listed[repo.lower()])) + ": usual when a kit is "
@@ -328,16 +363,18 @@ def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
                f"{len(skills)} of its skills"]
         if taken:
             some = ", ".join(f"{_slug(k)[:40]} ({o})" for k, o in taken[:4])
-            why.append(f"{len(taken)} have the name of a far more installed skill of someone else: {some}"
+            why.append(f"{len(taken)} {'has' if len(taken) == 1 else 'have'} the name of a far more installed skill of "
+                       f"someone else: {some}"
                        + (f" and {len(taken) - 4} more" if len(taken) > 4 else ""))
         if even:
             why.append(_even_text(even, len(skills)) + ": usual when a kit is installed as a whole, and also what "
                        "made-up numbers look like")
         doubt = bool(taken and even) or len(taken) >= 3  # one common name is no sign (audit P14-6)
         head = f"{'possible fake' if doubt else 'vanished'} publisher {repo}"
-        short = f"{head[:70]}: its repository cannot be found" + (" (reasons to look, no proof)" if doubt else "")
+        # the caveat first: a notification cuts the end (audit P14-14)
+        short = f"{'possible fake (a hint, no proof)' if doubt else 'vanished publisher'}: {repo[:50]} is not on GitHub"
         if mine:
-            short = f"you have a skill from a {head[:70]}: its repository cannot be found"
+            short = f"you have a skill from a {short}"
             head += f"; YOU HAVE {len(mine)} skill(s) from it: {', '.join(mine[:3])}"
         key = f"publisher:{repo}"  # told once, and once more when it is about a skill you have (audit A14-5)
         if f"{key}:mine" in told and not mine:
@@ -357,7 +394,7 @@ def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
             continue
         if f := foreign(discovery.folder_of(name)):
             out.append(Event(
-                "blocked_skill", f"blocked:{url}#{places.host(f.excerpt) or f.excerpt}",
+                "blocked_skill", f"blocked:{url}#{f.excerpt.split(' (')[0]}",
                 f"blocked, not recommended: {name} tells your agent to install from "
                 "outside GitHub and the package registries", provenance_link(url), "foreign",
                 "blocked: a skill that installs from outside GitHub",
@@ -441,8 +478,8 @@ def with_origin(conn: sqlite3.Connection, events: list[Any], items: list[Install
             web = e.evidence.startswith("https://")
             hits = [] if text else [s for p, s in by_path if p in f"{e.evidence} {e.key}"][:1] or [
                 s for s in items if s.tree_hash and s.tree_hash in e.key][:1] or [
-                s for s in items if web and provenance.canonical(digest.installed_source(conn, s) or "").startswith(
-                    provenance.canonical(e.evidence))][:3]
+                s for s in items if web and (provenance.canonical(digest.installed_source(conn, s) or "") + "/"
+                                             ).startswith(provenance.canonical(e.evidence) + "/")][:3]
             if hits:
                 src = digest.installed_source(conn, hits[0])
                 names = f"{', '.join(s.name for s in hits)}: " if web else ""
