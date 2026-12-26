@@ -1,4 +1,4 @@
-== commit c954e50b660b5e9aa142f4d82e55538e3ee443fb
+== commit 31b5ccd63e65b771b09ff387f5951281dec69425
 == clean clone + fresh venv (uv 0.13.5 (46776a95d 2026-10-21 aarch64-apple-darwin))
 fresh-venv: yes
 == install (the README install block, run verbatim, then the one from GitHub; PyPI and GitHub are answered by this clone; uv's tool dirs are inside the temp dir)
@@ -8,7 +8,7 @@ Installed 3 packages in 48ms
 Installed 1 executable: skillmatchup
 installed command: <temp>/bin/skillmatchup
 $ uv tool install git+https://github.com/ravibobby7143-RS/skillmatchup
-Installed 1 package in 13ms
+Installed 1 package in 12ms
 Installed 1 executable: skillmatchup
 == check (start here: one plain report, read-only - the output of the install block's last line)
 SkillMatchup check - 3 installed skill copies: 2 names, 2 distinct versions. Nothing was changed; no network was used.
@@ -57,7 +57,7 @@ ADVISORY static scan (heuristic - 0 findings does NOT mean safe): {'critical': 0
 - office_xlsx_manipulation vs current_xlsx: **INCONCLUSIVE** — tie: identical correctness on all 20 paired runs - these tasks do not separate the two skills, so there is no evidence either way; keep the installed skill and add discriminating tasks before any replace (a tie never becomes REPLACE)
 Discriminating tasks: **0 / 10** — NO task separates any pair of skills: in every (task, trial) all scored contestants got identical correctness, so this suite cannot justify a REPLACE (decisions are INCONCLUSIVE).
 == tests
-2543 passed, 21 skipped of 2564 in 81s (8 processes)
+2543 passed, 21 skipped of 2564 in 82s (8 processes)
 == gate --phase 2 (README quickstart step; the verdict is printed whatever it is)
 gate phase 2: FAIL | failing: ['[common] G0.5 pip-audit', '[p2] G0.8 four auditors PASS']
-DEMO OK in 172s
+DEMO OK in 173s
