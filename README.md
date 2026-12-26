@@ -181,7 +181,7 @@ The first look tells the best skill found so far. After that you only hear about
 changed, or that beat the best one you were told, and only above a [fixed threshold](docs/RUBRIC.md). Too much of one topic? Pause it:
 
 ```bash
-skillmatchup watch snooze crypto --days 14
+skillmatchup watch snooze trading --days 14
 ```
 
 More: [examples/watchlist.md](examples/watchlist.md).
