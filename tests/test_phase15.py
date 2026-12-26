@@ -228,7 +228,7 @@ def test_a_result_says_everything(net: World, capsys: pytest.CaptureFixture[str]
     net._ok = ok  # type: ignore[method-assign]
     out = _find(capsys, GOAL, "--allow-network")
     for want in ("1. a/one/skills/pdf-tables", "https://github.com/a/one/tree/main/skills/pdf-tables",
-                 "from: https://github.com/a/one (a person, repository since 2025-01-02, 12 stars); commit aaaaaaaaaaaa",
+                 "from: https://github.com/a/one (a person, repository since 2025-01-02, 12 stars); commit " + "a" * 12,
                  "license MIT", "345 installs", f"last update: {day} (9 days ago)", "repository since 2025-01-02 (",
                  "goal fit 37.1/40 + rubric", "scan ", "maintenance ", "popularity ",
                  "overlap: extract: COVERED (yours MISSING)", "pros: covers extract, tables, pdf", "cons: ", "risks: ",
