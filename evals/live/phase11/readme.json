@@ -1,17 +1,23 @@
 {
  "what": "every README command from a clean clone, which also answers for PyPI and GitHub",
- "commit": "3978a9e1b0106ec1fe61a9075e0bf46df40b8feb",
- "readme": "5fe17edaf955a652c9d686c48f7046dbbf16a8ff",
- "src": "f3504f701361bd995ab27168821c6add1bc82fac",
+ "commit": "508c7a8aa523562dadf69ccaad13f51082d99333",
+ "readme": "b0755137b26a878513ec790106bb329a77b37dca",
+ "src": "ea955a5f1922164fbe286afda1f2a95d94ba28c3",
  "passed": true,
- "at": "2026-12-26T05:14:51+00:00",
- "ran": 18,
+ "at": "2026-12-26T06:35:54+00:00",
+ "ran": 11,
  "not_run": 3,
  "commands": [
   {
    "cmd": "npx skills add ravibobby7143-RS/skillmatchup -g",
    "ran": false,
    "why": "installs the agent skill from the internet; scripts/prove_skill.py runs it against a clone"
+  },
+  {
+   "cmd": "uvx skillmatchup@latest find \"extract tables from pdf\" --allow-network",
+   "ran": true,
+   "exit": 0,
+   "seconds": 65.0
   },
   {
    "cmd": "uv tool install skillmatchup",
@@ -23,25 +29,7 @@
    "cmd": "skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 0.3
-  },
-  {
-   "cmd": "skillmatchup suggest",
-   "ran": true,
-   "exit": 0,
-   "seconds": 0.1
-  },
-  {
-   "cmd": "skillmatchup watch add trading --allow-network",
-   "ran": true,
-   "exit": 0,
-   "seconds": 0.1
-  },
-  {
-   "cmd": "skillmatchup digest",
-   "ran": true,
-   "exit": 0,
-   "seconds": 35.8
+   "seconds": 0.4
   },
   {
    "cmd": "mkdir -p ~/.claude/skills/skillmatchup && curl -fsSL -o ~/.claude/skills/skillmatchup/SKILL.md https://raw.githubusercontent.com/ravibobby7143-RS/skillmatchup/main/skills/skillmatchup/SKILL.md",
@@ -52,7 +40,7 @@
    "cmd": "uvx skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "cmd": "pipx install skillmatchup",
@@ -75,28 +63,16 @@
    "cmd": "uv run skillmatchup check",
    "ran": true,
    "exit": 0,
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
-   "cmd": "skillmatchup watch add crypto",
+   "cmd": "skillmatchup watch add trading --allow-network",
    "ran": true,
    "exit": 0,
    "seconds": 0.2
   },
   {
-   "cmd": "skillmatchup watch add \"kubernetes helm\"",
-   "ran": true,
-   "exit": 0,
-   "seconds": 0.1
-  },
-  {
-   "cmd": "skillmatchup watch list",
-   "ran": true,
-   "exit": 0,
-   "seconds": 0.1
-  },
-  {
-   "cmd": "skillmatchup watch snooze crypto --days 14",
+   "cmd": "skillmatchup watch snooze trading --days 14",
    "ran": true,
    "exit": 0,
    "seconds": 0.1
@@ -108,28 +84,10 @@
    "seconds": 0.7
   },
   {
-   "cmd": "skillmatchup schedule --status",
-   "ran": true,
-   "exit": 0,
-   "seconds": 0.1
-  },
-  {
-   "cmd": "skillmatchup digest --allow-upstream-check",
-   "ran": true,
-   "exit": 0,
-   "seconds": 54.9
-  },
-  {
    "cmd": "skillmatchup schedule --uninstall",
    "ran": true,
    "exit": 0,
    "seconds": 0.1
-  },
-  {
-   "cmd": "uv tool uninstall skillmatchup",
-   "ran": true,
-   "exit": 0,
-   "seconds": 0.0
   }
  ],
  "job_left_behind": false,

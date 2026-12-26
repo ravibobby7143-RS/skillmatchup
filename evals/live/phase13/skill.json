@@ -1,9 +1,9 @@
 {
  "what": "the agent skill, installed with the public installer and used by Claude Code on sample skills",
- "commit": "3978a9e1b0106ec1fe61a9075e0bf46df40b8feb",
- "skill": "0a2f47b4e93f7596a5088cc392eb0a1d55a70d79",
- "src": "f3504f701361bd995ab27168821c6add1bc82fac",
- "at": "2026-12-26T05:13:33+00:00",
+ "commit": "5f88705369a1aeb2b634fc6ad69a6f806facc4b3",
+ "skill": "3e9f1640967a744064ea34580bd74a5ff0465187",
+ "src": "ea955a5f1922164fbe286afda1f2a95d94ba28c3",
+ "at": "2026-12-26T06:33:47+00:00",
  "model": "sonnet",
  "installer": {
   "command": "npx skills add <clone of HEAD> -g -y",
@@ -17,8 +17,7 @@
    "ask": "Are any of my skills outdated?",
    "calls": [
     "check",
-    "watch list",
-    "digest --peek"
+    "watch list"
    ],
    "wrong": []
   },
@@ -26,14 +25,14 @@
    "ask": "Is there a better skill for Excel than the one I have?",
    "calls": [
     "check",
-    "watch list",
-    "suggest --words excel"
+    "watch list"
    ],
    "wrong": []
   },
   {
    "ask": "Which kinds of skills would fit my work?",
    "calls": [
+    "check",
     "watch list",
     "suggest"
    ],
@@ -44,8 +43,7 @@
    "calls": [
     "check",
     "watch list",
-    "digest --peek",
-    "suggest --words 'xlsx, excel'"
+    "find 'create and edit excel xlsx spreadsheets'"
    ],
    "wrong": []
   },
