@@ -1346,7 +1346,8 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     digest.note_sources(conn, items)  # also what was read just now
     known = digest.told_in_part(conn, whole, found)
     if a.peek:  # nothing below: it is what makes something count as told (P13.5)
-        shown = digest.shown([e for e in digest.new_events(conn, events, record=False) if e.key not in known])
+        shown = digest.shown(guard.annotate(
+            conn, [e for e in digest.new_events(conn, events, record=False) if e.key not in known], items))
         shown = guard.with_origin(conn, shown, items)
         print(digest.render(shown) if shown else "nothing new in what is stored on this computer")
         for x in skipped:
@@ -1365,7 +1366,8 @@ def _digest(a: argparse.Namespace, reason: str = "") -> int:
     digest.note_findings(conn, whole, found)
     digest.forget_baselines(conn, items)
     fresh = digest.new_events(conn, events, record=False)
-    shown = guard.with_origin(conn, digest.shown([e for e in fresh if e.key not in known]), items)
+    shown = guard.with_origin(conn, digest.shown(guard.annotate(
+        conn, [e for e in fresh if e.key not in known], items)), items)
     out = Path(a.out).absolute() if a.out else None
     digest.write_digest(digest.render(shown), Path(a.out) if a.out else None)
     owed = watch.state().get("pending") if a.scheduled and a.notify else None  # an earlier run died before telling you

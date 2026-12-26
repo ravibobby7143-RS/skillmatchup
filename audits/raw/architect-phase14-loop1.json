@@ -1,0 +1,80 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase14": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 14,
+   "id": "A14-1",
+   "severity": "medium",
+   "criterion": "P14.6",
+   "title": "A topic goes silent for good when the bar was set with 'higher than yours' and there is no own skill any more (also after an update from 0.1.1)",
+   "evidence": "watchlist._mark = [bool(c.higher), rank]. higher is None when you have no skill for the topic, so every mark is [0, x] and can never exceed a stored bar [1, y]. (a) architect/test_arch.py::test_own_skill_removed_blocks_forever: own weak skill trading-mine, first digest tells trading-0 (bar [1.0, 51.55]); own skill deleted; GOOD skill trading-1 (rank 59.58) is read later: 4 digests print nothing, `best` is trading-1, bar stays [1.0, 51.55]. Control without an own skill: 'better trading skill found' is told. (b) architect/test_f.py::test_upgrade_told_gone[True]: 0.1.1 state (no bar/passed), no own skill, the told skill was deleted upstream: _bar falls back to the unannounced best with first element 1.0 ('yours' is empty also when there is no own skill), bar [1.0, 57.55]; a better hit (59.58) read later is never told in 5 digests. With the told skill still there it is told.",
+   "fix": "Do not compare the higher flag across changes of what is installed: keep only the rank in the bar (higher as a filter), or store what it was compared against and recompute. In the 0.1.1 fallback use 0.0 when there is nothing to compare."
+  },
+  {
+   "phase": 14,
+   "id": "A14-2",
+   "severity": "medium",
+   "criterion": "P14.6",
+   "title": "A lower-ranked skill is told as 'better ... it ranks higher than the best one told so far' after you install the skill you were told",
+   "evidence": "Opposite effect of the same flag. architect/test_c.py::test_lower_told_after_installing_the_told_one: no own skill, told trading-0 (rank 59.55, bar [0.0, 59.55]); install it unchanged; trading-1 (static 55.55, fit 2, rank 57.55) is read: mark [1, 57.55] > [0, 59.55], so the digest says 'better trading skill found: o1/r/skills/trading-1 ... it ranks higher than the best one told so far'. False (57.55 < 59.55); P14.6: a lower one is not told.",
+   "fix": "Compare ranks only (see A14-1)."
+  },
+  {
+   "phase": 14,
+   "id": "A14-3",
+   "severity": "medium",
+   "criterion": "P14.6",
+   "title": "A later-read skill that beats the best one TOLD is never told when an untold skill is currently the best",
+   "evidence": "news() only considers `best` for 'better'. If `best` is in `passed` (judged lower once, its score rose since), every other candidate above the bar is hidden and then put in `passed` too. architect/test_e.py::test_masked: told o0 (61.15); o1 read (60.29, passed), rises to 63.24 by stars (silent, as intended); o2, an old hit whose repository answered 500 until now, is read with 63.24 > 61.15: 3 digests print nothing, o2 is untold for good.",
+   "fix": "Pick the front one among the candidates that are above the bar and not in `passed`, instead of testing only the overall best."
+  },
+  {
+   "phase": 14,
+   "id": "A14-4",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "A copycat found for a topic of a skill you have is offered without any warning",
+   "evidence": "Signs are added only in watchlist.details/rows. Topics that come from your installed skills (the default without a watchlist, watch.from_skills on) go through digest.new_candidate_events, which never calls guard. architect/test_arch.py::test_copycat_for_installed_topic: own skill pdf, no watchlist; anthropics/skills pdf (257,928 installs) and copy/cat pdf (same text plus one line, 40 installs). Digest: 'new docs candidate copy/cat/skills/pdf' is listed FIRST, before the original, with no WARNING or note. The same pair on the watchlist does get the WARNING. No document names this limit.",
+   "fix": "Add guard.signs lines to these events too (warned ones last), or state the restriction in P14.3's documents."
+  },
+  {
+   "phase": 14,
+   "id": "A14-5",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "The unchanged publisher warning is repeated each time the digest changes between a project folder and elsewhere",
+   "evidence": "guard.events uses payload 'mine' or 'gone' depending on the skills visible from the current folder. architect/test_arch.py::test_mine_flips: a project has xlsx from the vanished publisher; `digest --offline` alternately in the home folder and in the project: the same warning is printed 6 times out of 6. A daily job (home) plus a manual digest in the project repeats it daily. Also after you delete the skill as advised, the warning comes once more (test_f.py::test_mine_then_removed). seen_elsewhere solves this for other keys, by key only.",
+   "fix": "Re-emit only on gone -> mine and remember that it was told as 'mine' (for example a second key publisher:<repo>:mine that is kept)."
+  },
+  {
+   "phase": 14,
+   "id": "A14-6",
+   "severity": "low",
+   "criterion": "P14.4",
+   "title": "A blocked skill is named again after any edit of its text",
+   "evidence": "The key is blocked:<norm_hash>. architect/test_f.py::test_blocked_edit: after appending 'typo fixed' to its SKILL.md the same line with the same place is told again. P14.4 and WATCH.md say once.",
+   "fix": "Key by address plus the place it points to."
+  },
+  {
+   "phase": 14,
+   "id": "A14-7",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "Suspicious publishers can starve and are asked at every digest when GitHub answers with another error",
+   "evidence": "look_up records `asked` only on success or 'gone', and suspects() takes the first 3 by name. architect/test_f.py::test_starve: a/a, b/b, c/c answer 500, d/d would be 404: three calls ask a/a, b/b, c/c each time, d/d never. WATCH.md: 'each at most once in 30 days'.",
+   "fix": "Record failed tries with a short retry time and order by last try."
+  },
+  {
+   "phase": 14,
+   "id": "A14-8",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "Comparing texts costs much memory and time with many stored candidates",
+   "evidence": "_twin reads every stored SKILL.md for each candidate judged and keeps up to 4096 shingle sets. architect/perf.py with random words: 500 skills of 1,500 words 181 MB; 2,000: 589 MB, 1.0 s first and 0.2 s per later call; 4,500 of 1,000 words: 751 MB and 1.5 s for EVERY call (the cache no longer holds them). _front calls it for up to 10 candidates, per topic and per confirm round.",
+   "fix": "Keep hashed shingles (ints) and drop the cache per run; compute twins once per run, or prefilter by length/name."
+  }
+ ]
+}

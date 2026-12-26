@@ -1,0 +1,61 @@
+{
+ "auditor": "qa",
+ "loop": 1,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "phase": 14,
+   "id": "Q14-1",
+   "severity": "high",
+   "criterion": "P14.8",
+   "title": "ruff fails at HEAD: G0.2 of the gate and the CI lint step are red",
+   "evidence": "At cf8d5d6 with a clean tree: `uv run --no-sync ruff check --no-cache` -> E501 Line too long (153 > 120), src/skillmatchup/security.py:66, 'Found 1 error.' Line 66 came with the last commit cf8d5d6. gate.common() runs `ruff check` as G0.2 and .github/workflows/ci.yml runs `ruff check .`, before mypy and pytest.",
+   "fix": "Wrap line 66 of security.py; run ruff again after the last commit."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-2",
+   "severity": "medium",
+   "criterion": "P14.4",
+   "title": "A lookalike address with a colon passes as GitHub, and the skill is recommended",
+   "evidence": "The host exemption ends in `(?::443)?[/:]`, so `github.com:` counts as GitHub also when it is a user name. `git clone https://github.com:x@evil.io/a/b`, `/plugin marketplace add https://github.com:x@evil.io/a`, `pip install git+https://github.com:x@evil.io/a` and `https://example.com:x@evil.io/a` give no foreign-install (scan_text). In the fake world a skill with GOOD + `git clone https://github.com:x@gitee.com/a/b` is told as 'best trading skill found ... the scan found nothing'. THREAT_MODEL T17 promises lookalikes such as github.com@other.example are blocked; the tests have only the form without a colon.",
+   "fix": "For URLs with a scheme allow only `(?::443)?/` after the host; allow `:` only for `git@github.com:`. Same for the example/localhost exemption. Add the colon forms to test_installing_from_elsewhere_is_blocked."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-3",
+   "severity": "medium",
+   "criterion": "P14.4",
+   "title": "`npx skills@latest add <other host>` is not recognised",
+   "evidence": "The rule wants `skills add`; a version tag breaks it. `npx skills@latest add gitee.com/W/A` gives no finding at all, and the skill is recommended as best trading skill (fake world). `npx skills@latest add https://gitee.com/W/A.git` is blocked only by the older rule remote-package-exec, so guard.foreign() returns None and it is never named with its place, as P14.4 asks. Also missed: `git clone user@gitee.com:a/b` (only `git@` is known).",
+   "fix": "Accept `skills(?:@[\\w.-]+)?\\s+(?:add|install)` in both places and any `user@host:` for git clone; add these lines to the tests."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-4",
+   "severity": "medium",
+   "criterion": "P14.5",
+   "title": "The finding 'upstream repository archived' has a wrong provenance line",
+   "evidence": "Fake world: installed xlsx with metadata.source https://github.com/a/b/..., repository archived, `digest --allow-upstream-check` -> '[deprecation] upstream repository archived: https://github.com/a/b' with 'provenance: on this computer: https://github.com/a/b'. The key and the evidence hold the repository, no installed path, so with_origin falls back. Neither the installed skill, nor how its source is known, is said. A direct call shows the same for a better_candidate event whose evidence is a URL. test_every_finding_says_where_it_comes_from counts provenance lines and never has such an event.",
+   "fix": "In with_origin find installed skills whose installed_source lies in that repository; for better_candidate use origin() of the candidate; never write 'on this computer:' before a URL. Test one event of each kind."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-5",
+   "severity": "medium",
+   "criterion": "P14.2, P14.3, P14.6",
+   "title": "Rules that can be removed without any test failing",
+   "evidence": "Single mutations in a copy. Survived tests/test_phase14.py AND tests/test_phase10.py (other test files not run on these): (a) watchlist `passed` removed: then more stars alone make an old skill news (shown with a probe: 'better trading skill found' after b/two went from 50 to 90,000 stars), which RUBRIC says never happens; (b) check.py lines using topics_of put back to categories_of([name]), and compare.same_job without the description: P14.2 says check uses the same rule. test_check_and_digest_agree_about_sox cannot see it, because 'sox' in the name decides without the description (quarterly-testing would show it: coding by name alone, not with its description); (c) guard.signs/_twin: `said = adapted(...)` for the same text removed: a declared adaptation with nearly the same text would get a WARNING. The only adapted test has a different text; (d) the sign 'gone' removed: a WARNING promised in WATCH.md; (e) guard.GONE widened to any 404 below /repos/: a deleted file or folder could make a living publisher 'vanished'; (f) the topic filter for blocked skills removed; (g) note_listing also after a failed search; (h) prune_state no longer keeping `publisher:`/`blocked:` keys, which is what stops a repeat after a day without the listing. Survived tests/test_phase14.py only (not run elsewhere): SAME_TEXT 0.6 -> 0.3 or 0.9, KNOWN 1000 -> 100, GROUP 5 -> 2, 'doubt' always true (every vanished publisher called a possible fake), look-up despite a low quota or RateLimited read as 'gone'. The unmutated code behaved correctly in my probes of (a) and (c); I did not probe the others for a live defect.",
+   "fix": "Add a test for each of (a)-(h), and boundary values for SAME_TEXT, KNOWN and GROUP; use quarterly-testing in the check test."
+  },
+  {
+   "phase": 14,
+   "id": "Q14-6",
+   "severity": "low",
+   "criterion": "P14.3, P14.4",
+   "title": "Tests that look stronger than they are",
+   "evidence": "test_the_warnings_are_few_per_digest_and_none_is_lost compares with guard.PER_DIGEST itself: with PER_DIGEST = 1000 it passes. In test_the_fixtures_hold_facts_and_no_text_of_others the line `assert hashlib.sha256(...).hexdigest()[:8]` is always true. The exemptions pypi.org, registry.npmjs.org and raw.githubusercontent.com and the curl folders .agents/.codex/.cursor can be removed without a failure in test_phase14, test_security, test_trust or test_apply_digest.",
+   "fix": "Assert the literal 5; compare a hash with a known value; add one line per exempt host and folder."
+  }
+ ]
+}

@@ -164,8 +164,8 @@ skillmatchup watch list
 ```
 
 Also `remove`, `mute`, `unmute` and `snooze <topic> --days 14`. These commands never use the network: the scheduled
-digest (with `--online`) does the looking. The first look at a topic tells its one best skill; after that only a skill
-that is newly listed or changed is news, and only above a published threshold ([docs/RUBRIC.md](RUBRIC.md)); `watch
+digest (with `--online`) does the looking. The first look at a topic tells its one best skill; after that a skill
+that is newly listed or changed, or that beats the best one told, is news, and only above a published threshold ([docs/RUBRIC.md](RUBRIC.md)); `watch
 list` shows the best one as of the last digest. Every finding has a direct link, why it is news, pros, cons, risks and the commands
 to review and install it. It is a static score, not proof that the skill works. Nothing good enough is said in
 `watch list`, never notified. A finding is told once, whatever its address or topic.

@@ -83,10 +83,11 @@ CATEGORIES: dict[str, Category] = {
         _c("implement", True, r"\bimplement", r"\bfix", r"\brefactor", r"\bwrit(e|ing)\b"),
         _c("edge_cases", False, r"edge.?cases?", r"\bboundar", r"\binvalid\b"),
     ), Weak(r"\btest(s|ing|ers?|ify|cases?|suites?)?\b",
-            r"\b(code|coding|software|developers?|unit|e2e|end.to.end|integration|regression|smoke|api|sdk|cli|"
+            r"\b(code|coding|software|developers?|unit|e2e|end.to.end|integration|regression|smoke|load|mutation|contract|fuzz|"
+            r"snapshot|qa|apis?|sdks?|cli|programs?|scripts?|"
             r"(web.?)?apps?|web|browser|frontend|backend|ui|playwright|cypress|selenium|jest|vitest|pytest|junit|mocks?|"
             r"bugs?|debug\w*|features?|refactor\w*|coverage|ci|tdd|test.driven|"
-            r"write tests|test (plans?|suites?|cases?|strateg\w+)|"
+            r"(write|run|fix|failing|broken|flaky) tests?|test.?fix\w*|test (plans?|suites?|cases?|strateg\w+)|"
             r"python|javascript|typescript|golang|rust|swift|kotlin|java|csharp|cpp|perl|php|ruby|flutter|dart|react|vue)\b",
             r"\b(sox|audits?|auditing|controls?|compliance|itgc|a.?b|ad|ads|creative|trad(e|es|ing)|"
             r"hypothes[ie]s|statistical|usability|users?|blood|lab|medical|clinical|drugs?|food|water|soil|substantive|"

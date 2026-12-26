@@ -85,7 +85,7 @@ def _checked(s: dict[str, Any]) -> dict[str, Any]:
           "attempts": isinstance(s.get("attempts"), dict) and all(_number(v, 1e6) for v in s["attempts"].values()),
           "hits": isinstance(s.get("hits"), dict) and all(_number(v, 100) for v in s["hits"].values()),
           "repos": isinstance(s.get("repos"), dict) and all(isinstance(v, dict) for v in s["repos"].values()),
-          "bar": isinstance(s.get("bar"), list) and len(s["bar"]) == 2 and all(_number(v, 100) for v in s["bar"]),
+          "bar": _number(s.get("bar"), 100),
           "best": isinstance(b, dict) and _number(b.get("static"), 100) and _number(b.get("fit"), 10)
           and all(isinstance(b.get(k), str) for k in ("name", "url", "id"))}
     return {k: v for k, v in s.items() if ok.get(k, True)}
@@ -202,20 +202,29 @@ def _front(conn: sqlite3.Connection, good: list[Stored], items: list[Installed])
     return next(([c] for c in top[:10] if not guard.doubtful(conn, c, items)), top[:1])
 
 
-def _mark(c: Stored) -> list[float]:
-    """How good a recommendation is, in the order `_front` uses: higher than what you have first, then the rank."""
-    return [float(bool(c.higher)), rank(c)]
-
-
-def _bar(s: dict[str, Any], cands: list[Stored], told: set[str]) -> list[float] | None:
-    """The best that was ever told for this topic; what beats it is news. Before 0.1.2 it was not kept: then it is the
-    best of those that were told and are still there, or the best one shown so far."""
-    if s.get("bar"):
-        return list(s["bar"])
-    if marks := [_mark(c) for c in cands if same(c) in told]:
-        return max(marks)
+def _bar(s: dict[str, Any], cands: list[Stored], told: set[str]) -> float | None:
+    """The rank of the best that was ever told for this topic; what beats it is news. Only the rank: whether a skill is
+    higher than yours changes with what you install (audits A14-1, A14-2). Before 0.1.2 it was not kept: then it is
+    the best of those that were told and are still there, or the best one shown so far."""
+    if "bar" in s:
+        return float(s["bar"])
+    if ranks := [rank(c) for c in cands if same(c) in told]:
+        return max(ranks)
     b = s.get("best")
-    return [0.0 if b.get("yours") else 1.0, float(b["static"]) + float(b["fit"])] if b else None
+    return float(b["static"]) + float(b["fit"]) if b else None
+
+
+def _better(conn: sqlite3.Connection, s: dict[str, Any], good: list[Stored], items: list[Installed],
+            told: set[str], bar: float | None) -> list[Stored]:
+    """The best one that beats the bar, was not told and was not judged before: more stars alone do not make it news
+    later (P10.2), and one that was judged hides no other (audit A14-3)."""
+    if bar is None:
+        return []
+    passed = _names(s.get("passed")) | told
+    up = [c for c in good if c.higher is not False and same(c) not in passed and (
+        rank(c) if not open_(conn, s, c) else _could_be(conn, s, c) + fit(c)) > bar]
+    up.sort(key=lambda c: (not c.higher, -rank(c), c.url))
+    return next(([c] for c in up[:10] if not guard.doubtful(conn, c, items)), [])
 
 
 def _is_new(conn: sqlite3.Connection, s: dict[str, Any], c: Stored) -> bool:
@@ -304,6 +313,9 @@ def confirm(conn: sqlite3.Connection, cid: str, items: list[Installed], decision
         front = _front(conn, good, items)
         news = [c for c, _ in _untold(conn, d)(_news(conn, s, cands))
                 if c.name not in done or not open_(conn, s, c)][:PER_TOPIC] if s.get("first") else []
+        if s.get("first"):
+            told = _told(conn, d)
+            front = [*_better(conn, s, good, items, told, _bar(s, cands, told)), *front]
         unread = {c.url for c in [*news, *front] if fresh is not None and c.name not in fresh}
         c = next((c for c in [*news, *front, *good[:1]]
                   if c.name not in done and (c.url in unread or open_(conn, s, c))
@@ -441,17 +453,20 @@ def details(conn: sqlite3.Connection, c: Stored, why: str, items: list[Installed
             "risks: " + "; ".join(risks), f"install ({hint}):", *(f"  {x}" for x in cmds))
 
 
-def _why(kind: str, s: dict[str, Any], good: list[Stored], yours: str, topic: str, promising: int = 0) -> str:
+def _why(kind: str, s: dict[str, Any], good: list[Stored], yours: str, topic: str, promising: int = 0,
+         warned: bool = False) -> str:
     if kind == "best":  # says which ones were compared (audit P10-C-1)
         n = sum(bool(c.higher) for c in good)
         return (f"highest static score + topic fit of the {n or len(good)} usable {topic} skill(s) read so far that "
                 f"reach {MIN_STATIC:g}/60" + (f" and score higher than what you have ({yours})" if n else "")
                 + (f" ({s['waiting']} more search hits not read yet)" if s.get("waiting") else "")
-                + (f"; {promising} promising one(s) could not be read in full yet: if one is better, `watch list` will "
-                   "show it" if promising else ""))  # audit A10-D-3
+                + (f"; {promising} promising one(s) could not be read in full yet: if one is better, a digest will "
+                   "tell you" if promising else ""))  # audit A10-D-3
     return {"new": "newly listed or published since you first looked at this topic",
             "changed": "its content changed since it was last read",
-            "better": "an older search hit that was not told before; it ranks higher than the best one told so far"
+            "better": "an older search hit that was not told before; " + (
+                "the one told so far has a warning about its origin, this one has none" if warned else
+                "it ranks higher than the best one told so far")
             }[kind]
 
 
@@ -486,23 +501,25 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
             continue  # only partly looked at: not "none good enough", and the first finding is still to come
         first = not s.get("first")
         s["first"] = s.get("first") or time.time()
+        warned = bool(best) and guard.doubtful(conn, best[0], items)
         found = _news(conn, s, cands) if not first else []
-        beats = [(c, "better") for c in best if not first and bar and _mark(c) > bar and c.higher is not False
-                 and same(c) not in _names(s.get("passed")) and c.url not in {x.url for x, _ in found}]
+        beats = [] if first else [(c, "better") for c in _better(conn, s, good, items, before, bar)
+                                  if c.url not in {x.url for x, _ in found}]
         chosen = untold([(c, "best") for c in best] if first else [*beats, *found])
-        if best and (first or same(best[0]) in before | {same(c) for c, _ in chosen}):
-            s["bar"] = max(bar or [0.0, 0.0], _mark(best[0]))
-        elif bar:
-            s["bar"] = bar
-        # judged in full once: more stars alone do not make it news later (P10.2)
-        s["passed"] = sorted(_names(s.get("passed")) | {same(c) for c in cands if c.url not in wait})[-KEEP_NAMES:]
+        # one with a warning sets no bar: the next good one without is news (P14.3)
+        ranks = [rank(c) for c, _ in chosen if not (first and warned)] if first or beats else []
+        ranks += [rank(c) for c, _ in found if c.higher is not False and c.url not in wait
+                  and not guard.doubtful(conn, c, items)]
+        s.pop("bar", None)
+        if bar is not None or first and best:
+            s["bar"] = max([bar or 0.0, *ranks])
         now = [(c, k) for c, k in chosen if c.url not in wait]
         for c, kind in now[:PER_TOPIC]:
             if same(c) in picks:
                 picks[same(c)][3].append(label)
             else:
                 more = sum(_could_be(conn, s, x) + fit(x) > rank(c) for x in cands if x.url in wait)
-                picks[same(c)] = (c, kind, _why(kind, s, good, _yours(cid, items), label, more), [label])
+                picks[same(c)] = (c, kind, _why(kind, s, good, _yours(cid, items), label, more, not bar), [label])
         if len(now) > PER_TOPIC:
             c, kind, why, labels = picks[same(now[PER_TOPIC - 1][0])]
             picks[same(c)] = (c, kind, f"{why}; {len(now) - PER_TOPIC} more new or changed {label} skill(s) follow in "
@@ -515,6 +532,8 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
         # everything else is settled, also what you have or evaluated (audit A10-B-7)
         settled = [c for c in {x.url: x for x in [*discovery.usable(conn, cid), *cands]}.values()
                    if c.url not in wait and c.url not in later]
+        # judged once, also what you had when it was read: neither more stars nor an uninstall makes it "better" later
+        s["passed"] = sorted(_names(s.get("passed")) | {same(c) for c in settled})[-KEEP_NAMES:]
         # what no look has listed yet, only a manual `discover`, is still to be judged (audit A10-E-2)
         s["seen"] = sorted(_names(s.get("seen")) | {
             same(c) for c in settled if first or any(h in (s.get("hits") or {}) for h in _hits_of(s, c))})
@@ -543,12 +562,18 @@ def news(conn: sqlite3.Connection, items: list[Installed], own: set[str],
         topic = " and ".join(labels)
         head = {"best": f"best {topic} skill found", "new": f"new {topic} skill", "changed": f"changed {topic} skill",
                 "better": f"better {topic} skill found"}[kind]
+        marks = guard.signs(conn, c, items)
+        rows_ = details(conn, c, why, items)
+        if any(x.warning for x in marks):  # named as what it is, without the steps to install it (audit P14-4)
+            head = f"possible copy or fake, look first: {head}"
+            rows_ = (*[x for x in rows_ if x.startswith(("WARNING", "note", "why", "pros", "cons", "risks"))],
+                     "what to do: do not install it before you looked at the original")
         text = f"{head}: {c.name} (static {c.static:g}/60, topic fit {fit(c):g}/10, not evaluated)"
         # the fixed part first: a long or crafted folder name cannot push it out of a notification (audit S10-A-3)
         short = f"{head} (static {c.static:g}/60, not evaluated): {_short_name(c)}"
         out.append(Event("new_candidate", f"candidate:{key}", text, link(c.url), key,
                          short, c.category,
-                         details(conn, c, why, items), tuple(labels), guard.origin(conn, c.url)))
+                         rows_, tuple(labels), guard.origin(conn, c.url)))
         told[key] = time.time()
     return out, lambda: _save(d)
 

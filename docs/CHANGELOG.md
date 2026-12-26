@@ -32,6 +32,15 @@ prompt now states — see loop 2.)
   `watchlist.news`, `gap.Weak` and `gap.words`, `.trash` in `SKIP_DIRS`, `gate --phase 14`. Version 0.1.2.
 - The limits for "nearly equal install counts" come from the listing of the first real digest: of 713 publishers only the one
   whose repository does not exist has 75% of its skills within 1%.
+- **Audit round 1** (four FAIL; 4 high). The install rule was one large pattern: it missed `git clone -b main <other host>` and
+  `skills@latest add`, took `https://github.com:x@other.example/` for GitHub, blocked harmless lines and was slow on hostile
+  text. It is now `places.py`, one pass over the words of a line, with the host read as git and curl read it. A line was too
+  long for the linter. Medium: the record of the best told skill also held "higher than yours", so a topic could fall silent or a
+  lower skill be called better; a judged skill could hide a better one; topics of installed skills got no copycat signs; an
+  author could be taken for the copy; "not adapted from" counted as "adapted from"; a new copy was told like a recommendation;
+  one common name made a "possible fake"; warnings repeated between folders; refused requests were repeated at every digest; a
+  private repository was called vanished; notifications named an empty topic; two kinds of findings had a wrong provenance;
+  eight rules had no test. All fixed, with tests.
 - `scripts/export_public.sh` took the name some networks give every Mac ("Mac") for an identifier; it is left out now.
 
 ## Phase 13: `suggest` and the agent skill (2026-12-25)

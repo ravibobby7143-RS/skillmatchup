@@ -1,0 +1,106 @@
+{
+ "auditor": "product",
+ "loop": 1,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "phase": 14,
+   "id": "P14-1",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "A copycat is announced without any warning when the topic is not on the watchlist",
+   "evidence": "test_prod.py::test_05_installed_topic: one installed skill `pdf`, empty watchlist (the default), anthropics/skills pdf (257,928 installs) and copy/cat pdf (99% same text, 40 installs, says nothing). Digest: `new docs candidate copy/cat/skills/pdf (static 58.0/60)` is listed first, no WARNING or note; the notification names only copy/cat; `check` lists its link first. guard.signs is only called from watchlist.py (details, news, _front); digest.new_candidate_events never uses it. docs/WATCH.md says without this restriction 'A recommended skill can carry a WARNING'.",
+   "fix": "Add guard.lines(guard.signs(...)) to the findings of new_candidate_events (and the candidates in `check`), and put doubtful ones last."
+  },
+  {
+   "phase": 14,
+   "id": "P14-2",
+   "severity": "medium",
+   "criterion": "P14.3/P14.4",
+   "title": "Notification text is broken for every publisher warning and blocked skill: 'also a finding for  - see'",
+   "evidence": "test_prod.py::test_01_kit, one single change: 'possible fake publisher buruviqis88/agent-skills-kit: its repository cannot be found; also a finding for  - see https://skills.sh/...'. With a skill found too (test_03): 'also a finding for , docs'. digest.notification takes every event with `detail`; the new events have detail but no topic, so _label('') gives an empty name.",
+   "fix": "Skip events without a topic in `other` (or fill Event.topic); test the notification text of both new kinds."
+  },
+  {
+   "phase": 14,
+   "id": "P14-3",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "The original author's skill is called a possible copy although the popular one says it was adapted from it",
+   "evidence": "test_more.py::test_f_only_alice and test_e: bigkit/skills pdf (50,000 installs) contains 'Adapted from alice/tools.'; alice/tools pdf has 120 installs. Digest for alice: 'WARNING: its text is 99% the same as bigkit/skills/skills/pdf ...; it does not say so: it may be a copy, so take the original'. bigkit gets no line at all. In test_e alice ranks higher (64.5 against 59.17) and is passed over for the copy because of this warning. signs() only looks for the claim in the skill being judged, never in the twin.",
+   "fix": "Before warning, check adapted(this repo, text and description of the twin); if it names this one, say 'the other one says it is adapted from this' without a warning, and show the origin note on the twin."
+  },
+  {
+   "phase": 14,
+   "id": "P14-4",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "A newly listed copycat is still recommended with install steps, and the notification hides the warning",
+   "evidence": "test_prod.py::test_04_new_copy_later: the original was told, then copy/cat is listed. Digest: 'new docs skill: copy/cat/skills/pdf' with WARNING and the full install commands; notification: 'new docs skill (static 57.99/60, not evaluated): \"pdf\" from copy/cat - see <link of the copy>', no word of the warning. docs/WATCH.md: 'One with a warning is only recommended when the next ones have one too'; THREAT_MODEL T17: 'a skill with such a warning goes last'. Only _front obeys that; _news does not.",
+   "fix": "Do not tell a doubtful new or changed skill as a recommendation while a clean one exists, or tell it as a warning without install steps; in any case put 'possible copy' at the start of the short text."
+  },
+  {
+   "phase": 14,
+   "id": "P14-5",
+   "severity": "medium",
+   "criterion": "P14.5",
+   "title": "Provenance is missing or false for an eval winner and for an archived source",
+   "evidence": "test_origin.py (real deprecation_events and better_events): archived upstream of an installed skill gives 'provenance: on this computer: https://github.com/a/b'; a REPLACE decision gives 'provenance: on this computer: /tmp/r/report.json', without repository, commit, license or date of the candidate, or the source of the installed one. with_origin matches the full tree hash or path, but these keys hold the URL or only 16 characters of the hash.",
+   "fix": "Resolve better_candidate through its decision URL to origin(), and an archived source to the installed skill(s) that have it; the present test covers neither kind."
+  },
+  {
+   "phase": 14,
+   "id": "P14-6",
+   "severity": "medium",
+   "criterion": "P14.3",
+   "title": "One shared generic name is enough to call a deleted hobby repository a 'possible fake publisher'",
+   "evidence": "test_more.py::test_a_small_gone: joe/dotfiles, deleted, lists one skill `pdf` with 3 installs. Headline and notification: 'possible fake publisher joe/dotfiles: its repository cannot be found'; the notification has no caveat. Reason given: '1 have the name of a far more installed skill' (also a grammar error). Any popular name (pdf, code-review) meets the 10x/1,000 limit for small publishers. In the real listing the living publishers openai/skills (1) and nexu-io/open-design (2) also have such names, so the sign alone is common among honest ones. WATCH.md documents the rule, but P14.3 wants a reason to look, not an accusation.",
+   "fix": "Say 'possible fake' only with several signs (for example at least 3 taken names, or taken names and equal counts); otherwise 'vanished publisher' with the fact."
+  },
+  {
+   "phase": 14,
+   "id": "P14-7",
+   "severity": "low",
+   "criterion": "P14.6",
+   "title": "README, COMMANDS and one digest text still describe the old rule",
+   "evidence": "README.md:173 'After that you only hear about skills that were newly listed or changed' (its own Limits section says otherwise); docs/COMMANDS.md:167-168 'after that only a skill that is newly listed or changed is news'; watchlist._why('best', ..., promising=2) prints 'if one is better, `watch list` will show it', but the digest now tells it.",
+   "fix": "Add the better older find to both documents and say 'the digest will tell you' in _why."
+  },
+  {
+   "phase": 14,
+   "id": "P14-8",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "A warning about a publisher is shown once in the digest and nowhere else, also when you have a skill from it",
+   "evidence": "test_more.py::test_c_mine: xlsx installed from the vanished kit. The notification does not say that you have a skill from it; the advice is only 'do not install from it'; afterwards `watch list` says 'none good enough' and `check` says 'No action needed' and KEEP xlsx. CHANGELOG.md promises 'Warnings about copies and fakes in the digest and `watch list`: publishers whose repository is gone, ...', which is not so for publishers.",
+   "fix": "Show a REVIEW or note in `check` for such an installed skill, say 'you have a skill from it' (no name) in the short text, add advice for that case, and correct CHANGELOG or `watch list`."
+  },
+  {
+   "phase": 14,
+   "id": "P14-9",
+   "severity": "low",
+   "criterion": "P14.2",
+   "title": "Ordinary software testing skills no longer count as coding",
+   "evidence": "test_more.py::test_d_topics, discovery.relevant with description: False for 'test-fixing' ('Run tests and systematically fix all failing tests'), 'load-testing' ('Write k6 load tests for your APIs'; the pattern has api, not apis), 'mutation-testing' ('Find weak tests with Stryker') and 'qa-tester' ('Test a program and file issues'). At 504b454 the pattern \\btest matched all four names. Such a user is no longer offered or watched for coding.",
+   "fix": "Accept plurals (APIs) and phrases such as 'run tests', 'failing tests', 'load/mutation/contract test', 'qa', 'program'; add them to the test table."
+  },
+  {
+   "phase": 14,
+   "id": "P14-10",
+   "severity": "low",
+   "criterion": "P14.3",
+   "title": "The notes on an honest, living kit contradict each other",
+   "evidence": "test_prod.py::test_03_honest_kit: the first note ends 'No sign of a fake', the next says '6 of its 6 skills ... have nearly the same number of installs ...: usual when a kit is installed as a whole, and also what made-up numbers look like'. Both stay in `watch list`.",
+   "fix": "For a repository that exists, leave out the made-up-numbers half, or do not claim 'No sign of a fake' when another note follows."
+  },
+  {
+   "phase": 14,
+   "id": "P14-11",
+   "severity": "low",
+   "criterion": "P14.3-P14.5",
+   "title": "The agent skill does not tell the agent about the new warnings",
+   "evidence": "skills/skillmatchup/SKILL.md is unchanged: it accepts 0.1.1, which has no warnings, and never mentions WARNING, note, provenance, publisher_warning or blocked_skill. Its commands still fit, but nothing asks the agent to pass a WARNING on before it asks for approval to install.",
+   "fix": "Require 0.1.2 and add one line: always repeat WARNING lines and the provenance before asking for a yes."
+  }
+ ]
+}

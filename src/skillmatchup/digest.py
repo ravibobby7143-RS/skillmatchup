@@ -1490,7 +1490,7 @@ def notification(events: list[Event], report: Path | None = None, owed: int = 0)
     n = len(events) + owed
     link = top.evidence if top.evidence.startswith("https://") and n == 1 else str(report or top.evidence)
     other = [t for t in dict.fromkeys(t for e in events if e.detail for t in e.topics or (_label(e.topic),))
-             if t not in top.topics]  # each other topic once (audit P10-F-3)
+             if t and t not in (*top.topics, _label(top.topic))]  # each other topic once (audit P10-F-3)
     short = _CTRL.sub(" ", top.short or top.summary)  # skill names are author-controlled: no control chars / NUL
     where = safe(_CTRL.sub(" ", link))[:200]
     return f"SkillMatchup: {n} change{'s' if n > 1 else ''}", (

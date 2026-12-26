@@ -8,6 +8,7 @@ from __future__ import annotations
 import dataclasses
 import datetime as dt
 import functools
+import heapq
 import json
 import re
 import sqlite3
@@ -17,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import config, db, discovery, gap, netguard, provenance, security
+from . import config, db, discovery, gap, netguard, places, provenance, security
 from .discovery import Stored
 from .inventory import Installed
 
@@ -26,8 +27,8 @@ GROUP, SHARE, SPREAD = 5, 0.75, 1.01  # nearly equal counts: 5 or more, 75% of w
 SAME_TEXT = 0.6  # as for the source of an installed skill (provenance.FUZZY_THRESHOLD)
 PER_DIGEST = 5  # warnings about publishers and blocked skills; the others follow in the next digests
 ASK, AGAIN = 3, 30 * 86_400  # suspicious publishers whose repository is looked up per digest, and how often each
-GONE = re.compile(r"HTTP (404|410|451) .*/repos/[^/\s]+/[^/\s]+$|" + discovery.PRIVATE)  # the repository itself
-REPO = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
+GONE = re.compile(r"HTTP (404|410|451) .*/repos/[^/\s]+/[^/\s]+$")  # the repository itself, not a file in it
+REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,38}/(?!\.{1,2}$)[A-Za-z0-9_.-]{1,100}")  # as GitHub allows them
 
 Listing = dict[str, dict[str, int]]  # owner/repo -> skill -> installs
 
@@ -79,6 +80,12 @@ def note_repo(repo: str, there: bool) -> None:
     _save(d)
 
 
+def vanished(source: str | None) -> str:
+    """The repository of this source, if it could not be found when it was last asked for."""
+    m = re.match(r"https://github\.com/([^/\s]+/[^/\s]+)", source or "", re.I)
+    return m[1] if m and m[1].lower().removesuffix(".git") in _load()["gone"] else ""
+
+
 def _listed(topics: Iterable[str] | None = None) -> Listing:
     out: Listing = {}
     for t, repos in _load()["listed"].items():
@@ -123,6 +130,7 @@ def _about(conn: sqlite3.Connection, url: str) -> dict[str, Any]:
 
 _FROM = re.compile(r"\b(?:adapted|derived|forked|ported|copied|taken|modified) (?:version )?(?:from|of)\b|"
                    r"\b(?:based|built) (?:up)?on\b|\bfork of\b|\bcredits?:?\s", re.I)
+_DENIED = re.compile(r"\b(?:not|never|no|nor|neither|without|cannot|isn|wasn|aren|unlike|instead)\b", re.I)
 
 
 def adapted(original: str, *texts: str) -> str:
@@ -131,6 +139,9 @@ def adapted(original: str, *texts: str) -> str:
     names = {owner, owner.rstrip("s")} if len(owner) > 4 else {owner}  # "Anthropic" is github.com/anthropics
     for t in texts:
         for m in _FROM.finditer(t[:20_000]):
+            before = re.split(r"[\n.;:!?]", t[max(0, m.start() - 160):m.start()])[-1]
+            if _DENIED.search(before):  # "this is not adapted from ..." (audit S14-4)
+                continue
             part = re.split(r"[\n.;](?:\s|$)", t[m.start():m.start() + 160])[0]
             if any(re.search(rf"(?<![\w]){re.escape(n)}(?![\w])", part, re.I) for n in names):
                 return " ".join(part.split())[:80]
@@ -146,32 +157,55 @@ def _installs(conn: sqlite3.Connection, url: str) -> int | None:
     return None if r is None or r[0] is None else int(r[0])
 
 
+KEPT = 128  # how much of a text is kept to compare it with thousands of others (audit A14-8)
+
+
+def _parts(text: str) -> frozenset[int]:
+    return frozenset(hash(x) for x in provenance.shingles(text))
+
+
+@functools.lru_cache(maxsize=20_000)
+def _sketch(path: str, stamp: tuple[int, int]) -> frozenset[int]:
+    """The smallest hashes of a stored SKILL.md: two texts that are 60% alike share about as many of them."""
+    try:
+        text = Path(path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return frozenset()
+    return frozenset(heapq.nsmallest(KEPT, _parts(text)))
+
+
+def _likely(mine: frozenset[int], name: str) -> bool:
+    p = discovery.folder_of(name) / "SKILL.md"
+    try:
+        st = p.stat()
+    except OSError:
+        return False
+    other = _sketch(str(p), (st.st_mtime_ns, st.st_size))
+    return len(mine & other) >= 0.35 * min(len(mine), len(other)) and bool(other)
+
+
+def _like(a: str, b: str) -> float:
+    x, y = _parts(a), _parts(b)
+    return len(x & y) / len(x | y) if x and y else 0.0
+
+
 def _twin(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> tuple[float, str, int | None, str] | None:
     """The other owner's skill with nearly the same text: (likeness, name, installs, link)."""
     text, repo = discovery._stored_text(c.name), "/".join(c.name.split("/")[:2])
     if not text:
         return None
-    found: list[tuple[float, int, str, int | None, str]] = []
+    mine = frozenset(heapq.nsmallest(KEPT, _parts(text)))
+    found: list[tuple[int, float, str, int | None, str]] = []
     for name, url, n in conn.execute("SELECT name, source_url, installs FROM candidates").fetchall():
-        if _owner(name) != _owner(repo) and (like := _like(text, discovery._stored_text(name))) >= SAME_TEXT:
-            found.append((like, n or 0, name, n, url))
+        if _owner(name) != _owner(repo) and _likely(mine, name) and (
+                like := _like(text, discovery._stored_text(name))) >= SAME_TEXT:
+            found.append((n or 0, like, name, n, url))
     if found:
-        like, _, name, n, url = max(found, key=lambda x: (x[1], x[0]))
+        _, like, name, n, url = max(found, key=lambda x: x[:3])
         return like, name, n, url
-    like, s = max(((_like(text, f"---\nname: {s.doc.name}\n---\n{s.doc.body}"), s) for s in items),
-                  key=lambda x: x[0], default=(0.0, None))
-    return (like, f"your installed {s.name}", None, "") if s and like >= SAME_TEXT else None
-
-
-@functools.lru_cache(maxsize=4096)
-def _parts(text: str) -> frozenset[tuple[str, ...]]:
-    return frozenset(provenance.shingles(text))
-
-
-def _like(a: str, b: str) -> float:
-    """provenance.similarity, with the parts of each text kept: one skill is compared with all the others."""
-    x, y = _parts(a), _parts(b)
-    return len(x & y) / len(x | y) if x and y else 0.0
+    like, own = max(((_like(text, f"---\nname: {s.doc.name}\n---\n{s.doc.body}"), s) for s in items),
+                    key=lambda x: x[0], default=(0.0, None))
+    return (like, f"your installed {own.name}", None, "") if own and like >= SAME_TEXT else None
 
 
 def doubtful(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> bool:
@@ -191,25 +225,30 @@ def signs(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> list[S
         far = url and (n or 0) >= MANY * max(1, mine or 0) and (n or 0) >= KNOWN
         original = url and (mine or 0) >= MANY * max(1, n or 0) and (mine or 0) >= KNOWN
         said = adapted(name, *texts) if url else ""
+        theirs = adapted(repo, str(_about(conn, url).get("description") or ""), discovery._stored_text(name)) if url \
+            else ""  # the other one names this as what it comes from (audit P14-3)
         what = f"its text is {like:.0%} the same as {name}" + (f" ({n:,} installs)" if n is not None else "")
         what += f" {url}" if url else ""
-        if said:
+        if theirs:
+            what += f"; that one says it comes from here: \"{theirs}\""
+        elif said:
             what += f"; it says so itself: \"{said}\""
         elif far:
             what += "; it does not say so: it may be a copy, so take the original"
         if not original:  # a copy of it says nothing against the original
-            out.append(Sign("same-text", what, bool(far and not said)))
+            out.append(Sign("same-text", what, bool(far and not said and not theirs)))
     if big := namesake(listed, repo, folder, mine):
         other, n = big
         said = adapted(other, *texts)
         how = f"the far more installed \"{folder}\" is from {other} ({n:,} installs) https://github.com/{other}"
         if said:
-            how += f"; this one is another version and says so itself: \"{said}\". No sign of a fake"
+            how += f"; this one says itself: \"{said}\" (its own claim, not checked)"
         elif not any(s.kind == "same-text" for s in out):
             how += "; the text of this one is different. Make sure which one you want"
         out.append(Sign("same-name", how, False))
     if even := even_counts(listed.get(repo.lower(), {})):
-        out.append(Sign("even-installs", _even_text(even, len(listed[repo.lower()])), False))
+        out.append(Sign("even-installs", _even_text(even, len(listed[repo.lower()])) + ": usual when a kit is "
+                        "installed as a whole", False))
     if about.get("archived"):
         out.append(Sign("archived", "its repository is archived: there will be no more updates", False))
     if about.get("fork"):
@@ -221,7 +260,7 @@ def signs(conn: sqlite3.Connection, c: Stored, items: list[Installed]) -> list[S
 
 def _even_text(even: tuple[int, int, int], total: int) -> str:
     return (f"{even[0]} of its {total} skills seen on skills.sh have nearly the same number of installs ({even[1]:,} "
-            f"to {even[2]:,}): usual when a kit is installed as a whole, and also what made-up numbers look like")
+            f"to {even[2]:,})")
 
 
 def lines(found: list[Sign]) -> list[str]:
@@ -244,15 +283,20 @@ def look_up(conn: sqlite3.Connection, topics: Iterable[str]) -> None:
         left = netguard.core_left()
         if left is not None and left < 10:
             return
+        url = f"https://api.github.com/repos/{repo}"
         try:
-            found = netguard.get_json(conn, f"https://api.github.com/repos/{repo}", ask=None, ttl=0)
-            note_repo(repo, isinstance(found, dict) and not found.get("private"))
+            found = netguard.get_json(conn, url, ask=None, ttl=0)
+            if isinstance(found, dict) and found.get("private"):  # yours to read, nobody else's: nothing of it is kept
+                netguard.forget(url)
+            else:
+                note_repo(repo, True)
         except netguard.RateLimited:
             return
         except netguard.NetError as e:
-            if not GONE.search(str(e)):
-                continue
-            note_repo(repo, False)
+            if not re.match(r"HTTP \d", str(e)):
+                return  # no connection: asked again next time
+            if GONE.search(str(e)):
+                note_repo(repo, False)
         d = _load()
         d["asked"][repo] = time.time()
         _save(d)
@@ -275,6 +319,7 @@ def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
     from .digest import Event
     topics = config.active_interests()
     listed, gone, out = _listed(topics), _load()["gone"], []
+    told = {k for (k,) in conn.execute("SELECT key FROM digest_state").fetchall()}
     ranked = []
     for repo in sorted(set(listed) & set(gone)):
         skills, taken, even = listed[repo], _taken(listed, repo), even_counts(listed[repo])
@@ -286,34 +331,40 @@ def events(conn: sqlite3.Connection, items: list[Installed]) -> list[Any]:
             why.append(f"{len(taken)} have the name of a far more installed skill of someone else: {some}"
                        + (f" and {len(taken) - 4} more" if len(taken) > 4 else ""))
         if even:
-            why.append(_even_text(even, len(skills)))
-        doubt = bool(taken or even)
+            why.append(_even_text(even, len(skills)) + ": usual when a kit is installed as a whole, and also what "
+                       "made-up numbers look like")
+        doubt = bool(taken and even) or len(taken) >= 3  # one common name is no sign (audit P14-6)
         head = f"{'possible fake' if doubt else 'vanished'} publisher {repo}"
+        short = f"{head[:70]}: its repository cannot be found" + (" (reasons to look, no proof)" if doubt else "")
         if mine:
+            short = f"you have a skill from a {head[:70]}: its repository cannot be found"
             head += f"; YOU HAVE {len(mine)} skill(s) from it: {', '.join(mine[:3])}"
+        key = f"publisher:{repo}"  # told once, and once more when it is about a skill you have (audit A14-5)
+        if f"{key}:mine" in told and not mine:
+            continue
         ranked.append((not mine, not doubt, repo, Event(
-            "publisher_warning", f"publisher:{repo}", head, f"https://skills.sh/{repo}",
-            "mine" if mine else "gone", f"{head.split(';')[0]}: its repository cannot be found",
-            detail=(*(f"why: {w}" for w in why),
-                    "what to do: do not install from it; these are reasons to look, not proof of a fake"),
+            "publisher_warning", f"{key}:mine" if mine else key, head, f"https://skills.sh/{repo}", "gone", short,
+            detail=(*(f"why: {w}" for w in why), "what to do: " + (
+                "read the files of what you have from it, and do not expect updates; " if mine else
+                "do not install from it; ") + "these are reasons to look, not proof of a fake"),
             origin=f"skills.sh listing; https://github.com/{repo} answers \"not found\", last asked for on "
                    f"{dt.datetime.fromtimestamp(float(gone[repo]), dt.UTC).date()}")))
     out = [e for *_, e in sorted(ranked, key=lambda x: x[:3])]
-    for name, url, cat, rj, nh in conn.execute("SELECT name, source_url, category, rubric_json, norm_hash FROM "
-                                               "candidates WHERE blocked=1 ORDER BY source_url").fetchall():
+    for name, url, cat, rj in conn.execute("SELECT name, source_url, category, rubric_json FROM "
+                                           "candidates WHERE blocked=1 ORDER BY source_url").fetchall():
         about = discovery._by_category(cat, rj)
         if not set(about) & set(topics) or json.loads(rj or "{}").get("gone"):
             continue
         if f := foreign(discovery.folder_of(name)):
             out.append(Event(
-                "blocked_skill", f"blocked:{nh or url}", f"blocked, not recommended: {name} tells your agent to "
-                "install from outside GitHub and the package registries", provenance_link(url), "foreign",
+                "blocked_skill", f"blocked:{url}#{places.host(f.excerpt) or f.excerpt}",
+                f"blocked, not recommended: {name} tells your agent to install from "
+                "outside GitHub and the package registries", provenance_link(url), "foreign",
                 "blocked: a skill that installs from outside GitHub",
-                detail=(f"why: {f.file}:{f.line} `{f.excerpt}`", "what to do: nothing; it is never offered to you"),
+                detail=(f"why: {f.file}:{f.line} installs from {f.excerpt}",
+                        "what to do: nothing; it is never offered to you"),
                 origin=origin(conn, url)))
-    fresh = {k for (k,) in conn.execute("SELECT key FROM digest_state").fetchall()}
-    new = [e for e in out if e.key not in fresh]
-    return [e for e in out if e.key in fresh] + new[:PER_DIGEST]
+    return [e for e in out if e.key in told] + [e for e in out if e.key not in told][:PER_DIGEST]
 
 
 def provenance_link(url: str) -> str:
@@ -323,9 +374,9 @@ def provenance_link(url: str) -> str:
 
 def foreign(folder: Path) -> security.Finding | None:
     """The first instruction in a downloaded skill to install from elsewhere (it is read, never run)."""
-    rules = [r for r in security.RULES if r.id == "foreign-install"]
-    found = security.scan_dir(folder, rules) if folder.is_dir() else []  # it also names programs and archives
-    return next((f for f in found if f.rule == rules[0].id), None)
+    rule = security.FOREIGN_INSTALL
+    found = security.scan_dir(folder, [rule]) if folder.is_dir() else []  # it also names programs and archives
+    return next((f for f in found if f.rule == rule.id), None)
 
 
 # ---- provenance
@@ -352,9 +403,28 @@ def origin(conn: sqlite3.Connection, url: str) -> str:
         f"read on {str(read or 'unknown')[:10]}"])
 
 
+def annotate(conn: sqlite3.Connection, events: list[Any], items: list[Installed]) -> list[Any]:
+    """The signs of new candidates that come from the skills you have, not from the watchlist; those with a warning go
+    last (audits A14-4, P14-1)."""
+    good, bad = [], []
+    by_url = {c.url: c for c in discovery.usable(conn)}
+    for e in events:
+        found = signs(conn, c, items) if e.kind == "new_candidate" and not e.detail and (
+            c := by_url.get(e.evidence)) else []
+        if found:
+            e = dataclasses.replace(e, detail=tuple(lines(found)))
+        if any(s.warning for s in found):
+            bad.append(dataclasses.replace(e, summary=f"possible copy or fake, look first: {e.summary}",
+                                           short=f"possible copy or fake, look first: {e.short}"))
+        else:
+            good.append(e)
+    return good + bad
+
+
 def with_origin(conn: sqlite3.Connection, events: list[Any], items: list[Installed]) -> list[Any]:
     """Every finding says where it comes from (P14.5)."""
     from . import digest
+    decisions = digest.load_decisions()
     by_path = sorted(((str(s.path), s) for s in items), key=lambda x: -len(x[0]))
     out = []
     for e in events:
@@ -365,12 +435,20 @@ def with_origin(conn: sqlite3.Connection, events: list[Any], items: list[Install
                                  "coalesce(norm_hash, content_hash, source_url)=? ORDER BY source_url=? DESC",
                                  (e.payload, e.evidence)).fetchone()
                 text = origin(conn, r[0]) if r else ""
-            hit = next((s for p, s in by_path if p in f"{e.evidence} {e.key}"), None) or next(
-                (s for s in items if s.tree_hash and s.tree_hash in e.key), None) if not text else None
-            if hit is not None:
-                src = digest.installed_source(conn, hit)
-                text = f"installed on this computer ({hit.root}); " + (
-                    f"source {src} ({_how(conn, hit, src)})" if src else "its source is unknown")
+            if e.kind == "better_candidate":
+                d = next((d for d in decisions if (d.get("report") or d.get("url")) == e.evidence), {})
+                text = origin(conn, str(d["url"])) if d.get("url") else ""
+            web = e.evidence.startswith("https://")
+            hits = [] if text else [s for p, s in by_path if p in f"{e.evidence} {e.key}"][:1] or [
+                s for s in items if s.tree_hash and s.tree_hash in e.key][:1] or [
+                s for s in items if web and provenance.canonical(digest.installed_source(conn, s) or "").startswith(
+                    provenance.canonical(e.evidence))][:3]
+            if hits:
+                src = digest.installed_source(conn, hits[0])
+                names = f"{', '.join(s.name for s in hits)}: " if web else ""
+                text = f"{names}installed on this computer ({hits[0].root}); " + (
+                    f"source {src} ({_how(conn, hits[0], src)})" if src else "its source is unknown")
+            text = text or (e.evidence if web else "")
             e = dataclasses.replace(e, origin=text or f"on this computer: {e.evidence or 'the recorded finds'}")
         out.append(e)
     return out

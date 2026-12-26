@@ -39,7 +39,7 @@ skills.sh and GitHub's search; never names of your skills). `watch list`, `remov
 - Before a skill is told all its text files are read and scanned (up to 40). With `github.content api` this counts
   against GitHub's 60 requests an hour, so with many topics a finding can come a few days later. A
   [GitHub login](GITHUB_LOGIN.md) raises that to 5,000.
-- Warnings about copies and fakes come with the finding and in `watch list`; see below.
+- Warnings about the origin of a skill come with the finding, and for the best one also in `watch list`; see below.
 - `mute` also silences a topic that is only watched because you have a skill for it.
 - `skillmatchup suggest` proposes topics. After you approved some there, only the topics on your watchlist are searched, no
   longer those of the skills you have: the setting `watch.from_skills` is then off. `skillmatchup config set
@@ -58,15 +58,18 @@ and how that is known (you confirmed it, a lock file, the same content, its own 
 For the topics on your watchlist a digest also tells, once each:
 
 - **Publishers that cannot be found.** skills.sh keeps listing skills whose repository is gone. If they also have the names
-  of far more installed skills (10 times as often, at least 1,000 installs), or nearly equal install counts, the line says
-  "possible fake publisher". It says so first if you have a skill from it.
+  of far more installed skills (10 times as often, at least 1,000 installs), three or more, or one together with nearly
+  equal install counts, the line says
+  "possible fake publisher"; one such name alone is only "vanished". If you have a skill from it, the line says so, and
+  `check` shows it under REVIEW.
 - **Skills that install from elsewhere.** An instruction such as `npx skills add https://gitee.com/...` leads outside GitHub
   and the package registries, where nothing here can check who offers it. Such a skill is blocked and never recommended.
 
 A recommended skill can carry a `WARNING:` (its text is nearly the same as a far more installed one and it does not say so;
 its repository is gone) or a `note:` (another owner has a far more installed skill of that name; equal install counts; an
-archived repository). One with a warning is only recommended when the next ones have one too. A skill that names the original
-it is adapted from is said to do so and is not called a fake.
+archived repository). One with a warning is recommended only when the next ones have one too; a newly listed one is told as
+"possible copy or fake, look first", without the steps to install it. Topics of your installed skills get the same signs. A
+skill that names the original it is adapted from is quoted as saying so, its own claim, and is not called a fake.
 
 These are reasons to look, not proof. The install counts come from skills.sh and are not checked. To settle a doubt, a digest
 with network asks GitHub about at most 3 such publishers, each at most once in 30 days; their names come from skills.sh, not

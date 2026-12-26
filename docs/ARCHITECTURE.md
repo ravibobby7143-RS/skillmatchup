@@ -62,7 +62,8 @@ SkillMatchup builds only the gap:
    told. The skill is a text file that tells an agent which of these commands to run and when to ask.
 12. **Copies, fakes and provenance** (`guard.py`, phase 14): what skills.sh listed per topic and which repositories were not
    found is kept in `publishers.json`. From that, the stored texts and what GitHub says about a repository come the warnings
-   of the digest and `watch list`, and the provenance line of every finding. `security.py` blocks installs from elsewhere.
+   of the digest and `watch list`, and the provenance line of every finding. `places.py` reads install
+   commands word by word, and `security.py` blocks those that lead elsewhere.
 13. **Release** (phase 8): `scripts/export_public.sh` builds a one-commit public export, scanned for this
    machine's and owner's identifiers (read at run time) and secrets; see docs/PUBLISH_PLAN.md.
 

@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from . import compare, config, digest, discovery, frontmatter, gap, hygiene, inventory, provenance, security
+from . import compare, config, digest, discovery, frontmatter, gap, guard, hygiene, inventory, provenance, security
 from .inventory import USER_ROOTS, Installed, app_managed_root, known_roots
 from .invoke import prog as _P
 from .invoke import safe, unsafe
@@ -235,6 +235,8 @@ def _new_topics(conn: sqlite3.Connection, items: list[Installed], own: set[str])
         pool = watchlist.ready_first(conn, t, watchlist.pool(  # the order of the digest (P10-A-3)
             conn, t, own, items, digest.load_decisions()))
         if pool:
+            bad = {c.url for c in pool[:10] if guard.doubtful(conn, c, items)}
+            pool.sort(key=lambda c: c.url in bad and c.static >= watchlist.MIN_STATIC)  # as in the digest
             aged = watchlist.old_news(watchlist.read_on(conn, pool[0]))
             cmds, hint = install_steps(pool[0])
             miss = watchlist.missed(pool[0])
@@ -245,7 +247,8 @@ def _new_topics(conn: sqlite3.Connection, items: list[Installed], own: set[str])
                               "not evaluated)" + ("" if pool[0].static >= watchlist.MIN_STATIC else
                               f"; below the {watchlist.MIN_STATIC:g}/60 the watchlist asks for") + (
                                   f"; {len(miss)} of its files NOT read, e.g. {safe(miss[0])}" if miss else "") + (
-                                  f"; {aged}" if aged else ""),
+                                  f"; {aged}" if aged else "") + "".join(
+                                  f"; {x}" for x in guard.lines(guard.signs(conn, pool[0], items))),
                               [watchlist.link(c.url) for c in pool[:3]], cmds, hint))
     return out
 
@@ -407,8 +410,13 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
                     and c.norm_hash not in installed_nh
                     and provenance.canonical(c.url) != provenance.canonical(src or "")
                     and provenance.canonical(c.url) not in own]  # A7-V-4: same rule as digest
-            fresh = [(c.name, c.url, c.static) for c in pool if c.higher is not False]
-            best = "; the 3 with the best static score are listed" if len(fresh) > 3 else ""  # audit P9-E-4
+            up = [c for c in pool if c.higher is not False]
+            odd_ones = {c.url for c in up[:20] if guard.doubtful(conn, c, items)}  # last (audit P14-1)
+            up.sort(key=lambda c: c.url in odd_ones)
+            fresh = [(c.name, c.url, c.static) for c in up]
+            odd = "; the last of them may be a copy of a better known one: look first" if {
+                u for _, u, _ in fresh[:3]} & odd_ones else ""
+            best = odd + ("; the 3 with the best static score are listed" if len(fresh) > 3 else "")  # audit P9-E-4
             if pool and not fresh:
                 st.notes.append(f"{len(pool)} {lab} candidate(s) found, none scores higher on the static rubric")
             if fresh and not can_decide(cat):
@@ -442,6 +450,11 @@ def analyse(conn: sqlite3.Connection, items: list[Installed], *, unused: list[di
                                   "advisory scan finding (heuristic, not a published advisory): "
                                   + "; ".join(f"{x.rule} at {x.file}:{x.line}" for x in hits),
                                   [str(s.path / "SKILL.md")], *_review_scan(s)))
+            acted = True
+        if (repo := guard.vanished(src)):  # (audit P14-8)
+            actions.append(Action("REVIEW", s.name, str(s.path), "the repository it comes from could not be found on "
+                                  f"GitHub when it was last asked for: {repo}", [f"https://github.com/{repo}"], [],
+                                  "there will be no updates; read its files if you do not know the author"))
             acted = True
         if not acted:
             actions.append(Action("KEEP", s.name, str(s.path), "; ".join(st.notes) or "nothing better or newer known"))

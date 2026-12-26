@@ -171,7 +171,7 @@ skillmatchup watch list
 ```
 
 The first look tells the best skill found so far. After that you only hear about skills that were newly listed or
-changed, and only above a [fixed threshold](docs/RUBRIC.md). Too much of one topic? Pause it:
+changed, or that beat the best one you were told, and only above a [fixed threshold](docs/RUBRIC.md). Too much of one topic? Pause it:
 
 ```bash
 skillmatchup watch snooze crypto --days 14

@@ -9,8 +9,9 @@ What changes for people who use SkillMatchup. The detailed development log, with
 
 ### Added
 
-- Warnings about copies and fakes in the digest and `watch list`: publishers whose repository is gone, names and texts of far
-  more installed skills, nearly equal install counts. A skill that says what it is adapted from is not called a fake.
+- Warnings about copies and fakes in the digest: publishers whose repository is gone, names and texts of far more installed
+  skills, nearly equal install counts. `watch list` shows those of the best skill, and `check` names an installed skill
+  whose repository is gone. A skill that says what it is adapted from is not called a fake.
 - Every finding of a digest says where it comes from (`provenance:`).
 - Skills that tell your agent to install from outside GitHub and the package registries are blocked and named once.
 
