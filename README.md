@@ -261,6 +261,8 @@ Details: [safety model](docs/SAFETY.md) · [threat model](docs/THREAT_MODEL.md) 
   report file, or switch on email or a webhook.
 - **Linux and Windows are tested by [CI](https://github.com/ravibobby7143-RS/skillmatchup/actions) only**, with Python 3.11 to
   3.14. The live runs were made on one Mac with Python 3.13.
+- **Nothing is ever deleted automatically**, so quarantine grows until you empty it.
+- **The development history is not published**; this repository starts from one clean commit.
 
 All of them: [docs/LIMITS.md](docs/LIMITS.md).
 
