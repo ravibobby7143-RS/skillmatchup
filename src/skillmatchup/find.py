@@ -53,7 +53,8 @@ _KIND = (r"(?:(?:an?|the|some|any|new|good|better|best|great|free|agent|claude(?
          r"(?:skills?|tools?|agents?|something)")
 # "find me a skill for ..." asks; in "create a skill" the word is what the goal is about
 _FRAME = re.compile(rf"^(?:(?:please|can you|could you|i|i'm|we|need|want|would like|is there|are there|do you have|"
-                    rf"find|search for|look for|looking for|get|show|give|recommend|suggest|me|us|for|to have) )*{_KIND}"
+                    rf"find|search for|look for|looking for|get|show|give|recommend|suggest|me|us|for|to have) )*"
+                    rf"{_KIND}"
                     rf"(?: (?:for|with) (?:my agent|claude(?: code)?))?(?:,? (?:for|to|that|which|who|can|could|will|"
                     rf"helps?|me|us|lets?|i can|with)\b)+", re.I)
 # "excel skill" is about excel; the word counts only where a skill is what you want to work on
