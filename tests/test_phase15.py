@@ -197,6 +197,8 @@ def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Pa
     "open file:///Users/someone/Client Smith/divorce papers.pdf now", "tidy ~/Notes on Smith and divorce",
     "path=~/Smith/divorce", "merge \"Smith Docs/divorce papers\" into one", "read clients/smith/divorce for tasks",
     "read web/react-smith/divorce now", "use 'O'Smith files/divorce' now",
+    "scrape tables from smith-tools.com", "summarize divorce-skills.docx", "scrape tables from smith.tools",
+    "find me a skill for smith-tool.com charts", "excel skill of smith.skills/divorce",
     "summarize 'Smith divorce papers.docx' now", "backup postgres at db.smith-corp.com:5432", "log smith:9200 errors",
     "unpack smith.7z now", "see https://host.example/Client Docs/Smith/divorce.pdf now",
     "tidy /Users/someone/Q3.2025 Smith divorce", "open '~/O'Smith files/divorce.pdf' now",
@@ -205,6 +207,7 @@ def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Pa
 def test_blanks_and_bare_hosts_do_not_leak(text: str) -> None:
     g = find.read_goal(text)
     sent = " ".join(g.words).lower()
+    sent = re.sub(r"[-.]", " ", sent)
     private = ("smith", "jo", "divorce", "papers", "415", "fe80", "de89", "3704", "5432", "9200")
     assert g.left_out and not [x for x in private if x in sent.split()], sent
 
@@ -504,6 +507,13 @@ def test_to_do_is_not_to_do() -> None:
     ("build an agent with the Claude API", "build agent claude api"), ("manage my to do list", "manage to-do list"),
     ("Is there a skill for my agent for docker", "docker"), ("evaluate agent skills", "evaluate agent skills"),
     ("excel skill", "excel"), ("find me an excel skill", "excel"), ("a good pdf skill", "pdf"),
+    ("find me a code review skill", "code review"), ("a good security audit skill", "security audit"),
+    ("best web design skill", "web design"), ("API test skill", "api test"), ("design skill", "design"),
+    ("I need a code review tool", "code review"), ("review my skills", "review skills"),
+    ("learn how to create skills", "learn create skills"), ("test a skill", "test skill"),
+    ("sync skills between machines", "sync skills machines"), ("do you know a skill for SEO", "seo"),
+    ("a creative writing skill", "creative writing"), ("excel skills, please", "excel"),
+    ("which tool is best for json", "json"), ("skill for writing skills", "writing skills"),
     ("skills about kubernetes", "kubernetes"), ("what is the best skill for excel", "excel"),
     ("skill creator", "skill creator"), ("search tool for Slack", "search slack"),
     ("something that helps me write cover letters", "write cover letters"), ("which skill can help me learn Spanish",
@@ -530,6 +540,14 @@ def test_every_goal_ends_in_a_result(goal: str, net: World, monkeypatch: pytest.
     assert bool(d["topic"]) == bool(d["next"]["watch"])
     _answers(monkeypatch, "y", *([""] if d["results"] else []), *(["n"] if d["topic"] else []))
     _find(capsys, goal)
+
+
+def test_asking_for_a_skill_finds_the_same(net: World, capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/notes", "notes", "This skill keeps notes. This skill asks before a code review. A review of code.\n")
+    net.add("z/review", "code-review", "Code review of pull requests. Review the code.\n")
+    want = _json(capsys, "code review")["results"]
+    for goal in ("find me a code review skill", "a good code review tool", "do you know a skill for code review"):
+        assert _json(capsys, goal)["results"] == want and want[0]["owner"] == "z", goal
 
 
 def test_it_support_says_what_it_does_not_search() -> None:

@@ -1,43 +1,34 @@
 {
  "auditor": "product",
- "loop": 5,
+ "loop": 6,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "P5-1",
-   "severity": "high",
-   "criterion": "P15.1, P15.3",
-   "title": "`find` ends in a traceback after the requests were sent, for goals about a skill, an agent, a tool or Claude ('create a new skill', 'build an agent')",
-   "evidence": "New in this round. Fake world, `find \"<goal>\" --allow-network` with one matching skill: 'create a new skill', 'find me a skill for creating skills', 'build an agent', 'write a tool', 'use Claude' each raise an uncaught ValueError('an interest is a category name or 1-80 printable characters with at least one real word ...') out of cli.main: cmd_find -> find.search -> gap.category_id(goal.topic) (find.py, the 'watched' line). 6 to 8 requests were sent before; no result is shown, and `find --pick 1` then says 'nothing to pick from'. Cause: goal_terms keeps the words of _SUBJECTS now, but Goal.topic is checked with gap._terms, which still drops them through _STOP, so a topic of only such words has no word left. 'create a new skill' is the example of round 4 that this change was made for; the test reads the goal, but does not run a search.",
-   "fix": "Let _terms keep the words of _SUBJECTS when the topic is in the user's words, or offer no topic (watched: null, no `watch add` line) when it has no word a topic can use. Test whole searches for these five goals, text and --json, and at a terminal with a yes to the watch question."
-  },
-  {
-   "phase": 15,
-   "id": "P5-2",
+   "id": "P6-1",
    "severity": "medium",
    "criterion": "P15.4",
-   "title": "Other ordinary ways to ask still put 'skill' (and 'know') into the goal, and the right skill 'misses skill'",
-   "evidence": "New in this round: before, 'skill' was always dropped; now only when the sentence fits find._FRAME. Fake world with one skill 'seo' ('SEO audits for websites'): 'help me find a skill for SEO' and 'what is the best skill for SEO' -> sent \"skill seo\", \"skill\", \"seo\"; 'No result covers all of the goal. The closest of 1 read misses skill (71.1/100)'; topic 'skill seo'. 'do you know a skill for SEO' -> parts know, skill, seo; 'No good match', 64.4/100. 'which skill can help me learn Spanish' with 'Learn Spanish vocabulary' -> misses skill. The same skill is the 'Best match' for 'find me a skill for SEO'. One of the few searches is spent on \"skill\", which every hit fits, and a skill that says 'this skill' ranks before one that does not. COMMANDS.md says that such an opening does not count.",
-   "fix": "Treat '... skill(s)/tool(s) for/that/to ...' as the frame after any opening of small words: also help, what, which, is, know, know of, you, got, recommend. Or: drop 'skill' when other words that say what the goal is about are left and no verb such as create, write, build, test stands before it. Test these four sentences."
+   "title": "'find me a code review skill', 'a UI design skill', 'an SEO audit skill': the word 'skill' is a part of the goal again, and the right skill 'misses skill'",
+   "evidence": "The rest of P5-2, for the shortest way to ask. find._SUBJECT looks for a verb of its list directly before 'skill' or 'tool', but review, design, audit, test(ing), writing, check, scan and build are nouns there. Whole searches in the fake world: 'find me a code review skill' -> searches \"code review skill\", \"code\", \"review\", \"skill\", \"code review\"; 'Code review of pull requests' gets 'skill: MISSING' and 77.8/100, below a skill that only says 'This skill does code review. This skill asks questions.' (90.9/100, 'Best match'). With one matching skill each, 'a UI design skill', 'is there a web design skill', 'an SEO audit skill', 'a security audit skill', 'a creative writing skill' -> 'No result covers all of the goal. The closest of 1 read misses skill' (74 to 77.8/100), 'I need a unit testing tool' -> 'misses tool'. 'an excel skill' and 'project management skill' are right (91.1/100). COMMANDS.md says that 'skill' in 'an excel skill' does not count. One of the few searches is spent on \"skill\". Code review, design, testing and writing are among the most ordinary kinds of skills.",
+   "fix": "Count the word only when the verb starts the goal (after the frame and small words) or follows 'to'/'and', or when an article, 'my' or a plural stands between: 'review a skill', 'review my skills', 'test skills', but not 'code review skill'. Simplest: the verb must be the first word that is left. Test these seven goals with whole searches."
   },
   {
    "phase": 15,
-   "id": "P5-3",
-   "severity": "low",
-   "criterion": "P15.6",
-   "title": "The topic offered for a goal about an agent or Claude watches less than it says",
-   "evidence": "'build an agent with the Claude API' offers `watch add 'agent claude api'`, but gap.category(gap.category_id('agent claude api')) has the one part 'api' (the topic rule drops agent and claude), so every API skill fits: gap.loses is empty for 'Build an API with FastAPI'. 'ai agent' watches 'ai', 'claude api' watches 'api'. Checked at function level.",
-   "fix": "The same words must count in a topic as in the goal it was made from."
-  },
-  {
-   "phase": 15,
-   "id": "P5-4",
+   "id": "P6-2",
    "severity": "low",
    "criterion": "P15.4",
-   "title": "Two phrases that are read wrongly: 'search tool for Slack' and 'something that helps me ...'",
-   "evidence": "'search tool for Slack' is taken for a request, 'search' is dropped without a notice and only \"slack\" is searched: 'Post to Slack' is the best match (91.1), 'Search Slack messages' is second (90). 'something that helps me write cover letters' -> 'helps' is a part of the goal and a search of its own: 'Write cover letters' -> misses helps (79.1/100). 'help' is a stop word, 'helps' is not.",
-   "fix": "Take find/search/show as a request only before an article or 'me'; add helps/helping to _STOP."
+   "title": "'skills' is dropped without a notice after verbs that are not in the list: 'sync skills between machines'",
+   "evidence": "'sync skills between machines' -> searches \"sync machines\", \"sync\", \"machines\"; 'Sync files between machines' is the 'Best match' (91.1/100), 'Sync skills between machines' is second (90.8). The same by reading the pattern for share, convert, migrate, document. Unlike 'IT' the word is not named as not searched.",
+   "fix": "Name the word in the line 'not searched and not compared' when it is taken out anywhere but in the opening of the sentence."
+  },
+  {
+   "phase": 15,
+   "id": "P6-3",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "'do you know a skill for SEO' still counts 'know'",
+   "evidence": "Left from P5-2: sent \"know seo\", \"know\", \"seo\"; 'SEO audits' -> 'No result covers all of the goal ... misses know' (71.1/100); topic offered 'know seo'.",
+   "fix": "Add 'do you know (of)' to find._FRAME."
   }
  ]
 }

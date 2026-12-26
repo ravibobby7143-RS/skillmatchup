@@ -1,0 +1,35 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "P6-1",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "'find me a code review skill', 'a UI design skill', 'an SEO audit skill': the word 'skill' is a part of the goal again, and the right skill 'misses skill'",
+   "evidence": "The rest of P5-2, for the shortest way to ask. find._SUBJECT looks for a verb of its list directly before 'skill' or 'tool', but review, design, audit, test(ing), writing, check, scan and build are nouns there. Whole searches in the fake world: 'find me a code review skill' -> searches \"code review skill\", \"code\", \"review\", \"skill\", \"code review\"; 'Code review of pull requests' gets 'skill: MISSING' and 77.8/100, below a skill that only says 'This skill does code review. This skill asks questions.' (90.9/100, 'Best match'). With one matching skill each, 'a UI design skill', 'is there a web design skill', 'an SEO audit skill', 'a security audit skill', 'a creative writing skill' -> 'No result covers all of the goal. The closest of 1 read misses skill' (74 to 77.8/100), 'I need a unit testing tool' -> 'misses tool'. 'an excel skill' and 'project management skill' are right (91.1/100). COMMANDS.md says that 'skill' in 'an excel skill' does not count. One of the few searches is spent on \"skill\". Code review, design, testing and writing are among the most ordinary kinds of skills.",
+   "fix": "Count the word only when the verb starts the goal (after the frame and small words) or follows 'to'/'and', or when an article, 'my' or a plural stands between: 'review a skill', 'review my skills', 'test skills', but not 'code review skill'. Simplest: the verb must be the first word that is left. Test these seven goals with whole searches."
+  },
+  {
+   "phase": 15,
+   "id": "P6-2",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "'skills' is dropped without a notice after verbs that are not in the list: 'sync skills between machines'",
+   "evidence": "'sync skills between machines' -> searches \"sync machines\", \"sync\", \"machines\"; 'Sync files between machines' is the 'Best match' (91.1/100), 'Sync skills between machines' is second (90.8). The same by reading the pattern for share, convert, migrate, document. Unlike 'IT' the word is not named as not searched.",
+   "fix": "Name the word in the line 'not searched and not compared' when it is taken out anywhere but in the opening of the sentence."
+  },
+  {
+   "phase": 15,
+   "id": "P6-3",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "'do you know a skill for SEO' still counts 'know'",
+   "evidence": "Left from P5-2: sent \"know seo\", \"know\", \"seo\"; 'SEO audits' -> 'No result covers all of the goal ... misses know' (71.1/100); topic offered 'know seo'.",
+   "fix": "Add 'do you know (of)' to find._FRAME."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "A6-1",
+   "severity": "medium",
+   "criterion": "P15.2/P15.4",
+   "title": "'find me a code review skill' still counts 'skill' as a part of the goal, and the wrong skill is the best match (rest of A5-1)",
+   "evidence": "find._SUBJECT takes a stem of review, design, audit, test, scan, build ... directly before 'skill' or 'tool' for an action ('review my skill'), but there it is the noun of the topic: 'code review skill', 'find me a code review skill', 'what is the best code review skill', 'a good security audit skill', 'best web design skill', 'database design skill', 'find me a design skill', 'API test skill', 'I need a code review tool'. All keep 'skill'/'tool' as a core word. Fake world: a/real/skills/code-review (code review of pull requests; 900 stars) and b/meh/skills/skill-notes ('This skill keeps notes. This skill is a tool; the tool stores notes on code and code review. Review them.'; 1 star). `find \"code review\"`: best match code-review 98.5, skill-notes 69.2. `find \"find me a code review skill\"`: 'Best match of 2 read (75.9/100): b/meh/skills/skill-notes', although code-review has the higher score 85.2; it is second with 'skill MISSING'. 'I need a code review tool': the same, 69.2 before 85.2. The bare word 'skill' or 'tool' is also a search of its own. COMMANDS says that 'skill' in 'an excel skill' does not count. Code review and design are built-in topics of this program and among the most common goals. The tests have only topics that are no verb (excel, pdf, kubernetes).",
+   "fix": "Let the action count only at the start of the goal (after the frame), or when a determiner or 'agent' stands between it and 'skill' ('review my skills', 'create a skill', 'evaluate agent skills'); a noun before it ('code review skill') means the topic. For a first word directly before 'skill' ('design skill', 'test skill') prefer the topic, and keep 'write/create/build skills'. Test the phrases above for the same terms as without 'skill' or 'tool'."
+  }
+ ]
+}

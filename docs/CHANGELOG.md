@@ -56,7 +56,10 @@ prompt now states — see loop 2.)
   such as "job listings" accepted every skill that says "list".
 - **Audit round 5** (security and QA PASS; architect and product FAIL, 1 high, 2 medium). "create a new skill" ended in a traceback,
   because no word was left to watch: then no topic is offered, and tests run such goals to the end. "an excel skill" searched for
-  "skill" too: the word now counts only after "create", "evaluate" and the like. All reports: `audits/raw/*-phase15-loop*.json`.
+  "skill" too: the word now counts only after "create", "evaluate" and the like.
+- **Audit round 6** (QA PASS, the others FAIL, 2 medium). Dropping the word "tools" before the private parts were taken out split
+  `acme-tools.com` and sent it: now everything private goes first and the wording is read after that. "a code review skill" took
+  "review" for what to do with a skill. All reports: `audits/raw/*-phase15-loop*.json`.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 

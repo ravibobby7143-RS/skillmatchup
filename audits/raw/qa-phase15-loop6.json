@@ -1,0 +1,7 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase15": "PASS"
+ },
+ "findings": []
+}

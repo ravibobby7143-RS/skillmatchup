@@ -1,0 +1,17 @@
+{
+ "auditor": "security",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "S6-1",
+   "severity": "medium",
+   "criterion": "P15.1",
+   "title": "Regression: web addresses and file names that contain the word tool(s) or skill(s) are sent, without a 'left out' line",
+   "evidence": "Fake world, --allow-network: `find \"scrape tables from acme-tools.com\"` prints no 'left out' line and the first request is skills.sh/api/search?q=scrape tables acme com. `summarize divorce-skills.docx` sends 'summarize divorce docx'. read_goal: `acme.tools` leaves 'acme', `smith-tools.de` leaves 'smith de', `smith-tool.pages` leaves 'smith pages'. At 50b1a8e all of these were left out; `acme-corp.com` still is. Cause: read_goal now runs _ASKED.sub(' ', rest) before _word, and its \\b also matches next to '-' and '.', so 'acme-tools.com' becomes 'acme-' and '.com', which _word no longer recognises. A long key is split the same way (`sk-ant-tool-abcdefghij1234567890` leaves 'sk-ant'). P15.1 says addresses are never sent, COMMANDS and LIMITS say the same of web addresses and file names. '...tools' is common in host names and '.tools' is a top-level domain.",
+   "fix": "Run _word on the tokens first and remove the asked-for word afterwards, or let _ASKED match whole tokens only: (?<!\\S)...(?=[,;:.!?)]*(?:\\s|$)). Add acme-tools.com, acme.tools and divorce-skills.docx to the tests of what is left out."
+  }
+ ]
+}

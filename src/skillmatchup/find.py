@@ -52,17 +52,23 @@ _PRIVATE = (
 _KIND = (r"(?:(?:an?|the|some|any|new|good|better|best|great|free|agent|claude(?: code)?|ai) )*"
          r"(?:skills?|tools?|agents?|something)")
 # "find me a skill for ..." asks; in "create a skill" the word is what the goal is about
-_FRAME = re.compile(rf"^(?:(?:please|can you|could you|i|i'm|we|need|want|would like|is there|are there|do you have|"
-                    rf"find|search for|look for|looking for|get|show|give|recommend|suggest|me|us|for|to have) )*"
-                    rf"{_KIND}"
-                    rf"(?: (?:for|with) (?:my agent|claude(?: code)?))?(?:,? (?:for|to|that|which|who|can|could|will|"
-                    rf"helps?|me|us|lets?|i can|with)\b)+", re.I)
+_FRAME = re.compile(
+    r"^(?:(?:please|can you|could you|i|i'm|we|need|want|would like|is there|are there|do you have|do i have|do "
+    r"you know of|do you know|find|search for|look for|looking for|get|show|give|recommend|suggest|me|us|for|to "
+    r"have) )*"
+    rf"{_KIND}(?: (?:for|with) (?:my agent|claude(?: code)?))?"
+    r"(?:,? (?:for|to|that|which|who|can|could|will|helps?|me|us|lets?|i can|with)\b)+", re.I)
 # "excel skill" is about excel; the word counts only where a skill is what you want to work on
-_ASKED = re.compile(r"\b(?:(?:agent|claude(?: code)?|ai) )?(?:skills?|tools?)\b", re.I)
+_ASKED = re.compile(
+    r"(?<!\S)(?:(?:agent|claude(?: code)?|ai) )?(?:skills?|tools?)(?=[\s,;:.!?]*$|[,;:.!?]*\s+"
+    r"(?:for|about|to|that|which|who|with|in|on|using|can|and|or|is|are|please)\b)", re.I)
+_OF = r"(?:(?:an?|the|my|our|your|new|own|custom|better|good|agent|claude(?: code)?|ai|existing|installed) )"
 _SUBJECT = re.compile(
-    r"\b(?:creat|build|writ|mak|design|develop|author|evaluat|test|improv|audit|compar|manag|review|updat|install|publish|"
-    r"packag|scan|check|optimi[sz]|organi[sz]|debug)(?:e|ing|e?s)? (?:(?:an?|the|my|our|your|new|own|custom|better|"
-    r"good|agent|claude(?: code)?|ai|existing|installed) )*(?:skills?|tools?)\b|"
+    r"(?:^|\b(?:to|and|me|please|i) )(?:"
+    r"(?:creat|build|writ|mak|develop|author|evaluat|improv|compar|manag|updat|install|publish|packag|scan|check|"
+    r"optimi[sz]|organi[sz]|debug|sync|shar|copy|mov|remov|delet|backup|back up)(?:e|ing|e?s)? "
+    rf"{_OF}*(?:skills?|tools?)|"
+    rf"(?:design|test|audit|review)(?:ing|s)? (?:{_OF}+(?:skills?|tools?)|skills|tools))\b|"  # not "code review skill"
     r"\b(?:skills?|tools?) (?:creat|build|writ|mak|develop|evaluat|test|manage|audit|review)\w*", re.I)
 _CODE = re.compile(r"(?=.*\d)[\w+/=.-]{20,}|(?=\w*[a-z])\w*\d{5,}\w*|.{41,}", re.I)
 
@@ -123,13 +129,15 @@ def read_goal(text: str) -> Goal:
     for kind, pattern in _PRIVATE:
         rest, n = pattern.subn(_ending, rest)
         left += [kind] if n else []
-    rest = re.sub(r"\bto do(?= (?:list|app|item|task)s?\b)", "to-do", _FRAME.sub("", rest.strip()), flags=re.I)
+    kept = [_word(x) for x in rest.split()]
+    left += [x for _, x in kept if x]
+    # everything private is out: only now is the wording read, so that no change of a word can hide an address
+    rest = _FRAME.sub("", " ".join(w for w, _ in kept if w)).strip()
+    rest = re.sub(r"\bto do(?= (?:list|app|item|task)s?\b)", "to-do", rest, flags=re.I)
     if not _SUBJECT.search(rest):
         rest = _ASKED.sub(" ", rest)
     unsaid = ("IT",) if re.search(r"\bIT\b", rest) and rest != rest.upper() else ()  # no text tells it from "it"
-    kept = [_word(x) for x in rest.split()]
-    left += [x for _, x in kept if x]
-    said_words = tuple(gap.goal_terms(re.sub(r"(?!(?<=\ba)/b\b)[/\\]", " ", " ".join(w for w, _ in kept).lower())))
+    said_words = tuple(gap.goal_terms(re.sub(r"(?!(?<=\ba)/b\b)[/\\]", " ", rest.lower())))
     terms = said_words[:gap.MOST_WORDS]
     if not terms or not any(any(ch.isalpha() for ch in w) for w in terms):
         raise ValueError("no word to search for; say what the skill should do, e.g. \"extract tables from pdf\"")

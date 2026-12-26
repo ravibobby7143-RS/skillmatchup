@@ -1,34 +1,16 @@
 {
  "auditor": "architect",
- "loop": 5,
+ "loop": 6,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "A5-1",
+   "id": "A6-1",
    "severity": "medium",
    "criterion": "P15.2/P15.4",
-   "title": "'find me an excel skill' counts 'skill' as a part of the goal, and the wrong skill becomes the best match",
-   "evidence": "This commit takes 'skill', 'tool' and 'agent' out of the ignored words (gap._SUBJECTS) and drops them only when find._FRAME matches, which needs the topic AFTER the word ('a skill for X'). With the topic before it, or another opening, the word stays, and as a core word with full weight: 'excel skill', 'find me an excel skill', 'best excel skill', 'a good pdf skill', 'kubernetes skills', 'skills about kubernetes', 'which skill can edit videos', 'what is the best skill for excel', 'I want to find a skill for excel', 'help me find a skill for excel'. Fake world: a/real/skills/excel-pro (Excel workbooks, formulas, charts; 900 stars) and b/meh/skills/skill-notes ('This skill keeps notes. This skill can also export the notes to excel. Not an excel editor.'; 1 star). `find excel`: best match excel-pro 98.5, skill-notes 69.4. `find \"find me an excel skill\"` and `find \"excel skill\"`: 'Best match of 2 read (79.4/100): b/meh/skills/skill-notes'; excel-pro is second with 78.5 and 'skill MISSING'. The bare word 'skill' is also sent as a search of its own, which spends hits of the limit on skills about anything, and the offered topic is 'excel skill', which a good Excel skill without that word never meets. Up to 7b010db the word was ignored. This is a common way to type a goal, and P15.8 and the README use 'find me a skill ...'.",
-   "fix": "Drop skill/skills (and 'agent skill') by default and keep them only where they are the object of an action or a subject: after create, write, build, make, evaluate, test, review, manage, install, or before creator, authoring, development. At least extend _FRAME with a trailing 'X skill(s)', 'skills about X', 'which/what (is the best) skill', 'help me find', 'I want to find'. Test these phrases for equal terms with 'excel'."
-  },
-  {
-   "phase": 15,
-   "id": "A5-2",
-   "severity": "low",
-   "criterion": "P15.6",
-   "title": "For the goal 'running' the offered topic is 'run'",
-   "evidence": "gap.plain turns the first word of the topic into its plain verb, also when it is the only word or the noun: read_goal('running').topic = 'run', 'running coach' -> 'run coach', 'training plans' -> 'train plans'. A watched topic counts every word that starts with its words, so the topic 'run' fits nearly every SKILL.md; round 3 took care that 'running' does not match 'run'. The user sees the topic and confirms it.",
-   "fix": "Use plain() only when another core word follows and the first word is an action, not for a goal of one word."
-  },
-  {
-   "phase": 15,
-   "id": "A5-3",
-   "severity": "low",
-   "criterion": "P15.6",
-   "title": "Rest of A4-2: the topic 'pdf table extraction' still excludes the best match of the same goal",
-   "evidence": "read_goal('pdf table extraction').topic is unchanged. In round 4 `watch add` and `discover` with this topic left no usable candidate, although find called pdf-tables ('Extract tables from a pdf') the best match with extraction COVERED. Terms and pattern code for this case are the same now.",
-   "fix": "Leave a noun of a verb family out of the topic when two other core words remain, or document it in LIMITS."
+   "title": "'find me a code review skill' still counts 'skill' as a part of the goal, and the wrong skill is the best match (rest of A5-1)",
+   "evidence": "find._SUBJECT takes a stem of review, design, audit, test, scan, build ... directly before 'skill' or 'tool' for an action ('review my skill'), but there it is the noun of the topic: 'code review skill', 'find me a code review skill', 'what is the best code review skill', 'a good security audit skill', 'best web design skill', 'database design skill', 'find me a design skill', 'API test skill', 'I need a code review tool'. All keep 'skill'/'tool' as a core word. Fake world: a/real/skills/code-review (code review of pull requests; 900 stars) and b/meh/skills/skill-notes ('This skill keeps notes. This skill is a tool; the tool stores notes on code and code review. Review them.'; 1 star). `find \"code review\"`: best match code-review 98.5, skill-notes 69.2. `find \"find me a code review skill\"`: 'Best match of 2 read (75.9/100): b/meh/skills/skill-notes', although code-review has the higher score 85.2; it is second with 'skill MISSING'. 'I need a code review tool': the same, 69.2 before 85.2. The bare word 'skill' or 'tool' is also a search of its own. COMMANDS says that 'skill' in 'an excel skill' does not count. Code review and design are built-in topics of this program and among the most common goals. The tests have only topics that are no verb (excel, pdf, kubernetes).",
+   "fix": "Let the action count only at the start of the goal (after the frame), or when a determiner or 'agent' stands between it and 'skill' ('review my skills', 'create a skill', 'evaluate agent skills'); a noun before it ('code review skill') means the topic. For a first word directly before 'skill' ('design skill', 'test skill') prefer the topic, and keep 'write/create/build skills'. Test the phrases above for the same terms as without 'skill' or 'tool'."
   }
  ]
 }
