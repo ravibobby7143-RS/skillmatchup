@@ -1,52 +1,25 @@
 {
  "auditor": "product",
- "loop": 3,
+ "loop": 4,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "P3-1",
+   "id": "P4-1",
    "severity": "medium",
    "criterion": "P15.4",
-   "title": "False MISSING: a goal word in -ing never matches its own plural (listing/listings), and 'compress' does not match 'Compresses'",
-   "evidence": "Fake world, `find \"<goal>\" --allow-network`. 'write a product listing' with 'Write product listings that sell' -> 'No result covers all of the goal. The closest of 1 read misses listing (74/100)'; an installed skill 'Write product listings' is PARTIAL (listing MISSING). 'job posting' with 'Job postings for small firms' -> misses posting. 'compress images' with 'Compresses images to WebP' -> misses compress (71.1/100), an installed 'Compresses images' is PARTIAL. It is no single rare word: wordforms.forms(w) lacks w+'s' for each of listing, posting, briefing, drawing, painting, recording, booking, building, training, rating, heading, filing, finding, warning, rendering, mapping, embedding and others (34 tried; only meeting, landing, setting and wedding, which are in _AS_IT_IS, have it). The other direction works (listings finds listing). RUBRIC.md promises the simple forms. Cause: forms() does roots.discard(w) for every word that ends in s, ing or ed when there is another root: 'listing' then has only the forms of list/liste, and 'compress' (in _FAMILIES, ends in s) only those of compression/compressor; 'embed' loses 'embeds' the same way.",
-   "fix": "Discard w only when w ends in a plural s that bases() took off; always add w+'s' for -ing words; never discard a word that is in _FAMILY. Test listing/listings, posting/postings, compress/compresses, embed/embeds."
+   "title": "A goal whose subject is one of the stop words loses it without a notice, and the wrong skill is the 'Best match' with everything COVERED",
+   "evidence": "Not new in this round (missed in rounds 1-3); the same effect as P2-4 ('a/b testing' became 'testing'). gap._STOP holds skill, agent, claude, tool, new, it, us, to, do; goal_terms drops them and nothing says so. Fake world, `find \"<goal>\" --allow-network`, two candidates each. 'manage my to do list' (without the hyphen) -> words \"manage list\", \"list\"; 'Manage a mailing list' is 'Best match of 2 read (91.1/100)', the real to-do skill is second (90.1); an installed mailing-list skill is COVERED; topic offered: 'list'. 'create a new skill' -> word \"create\"; 'Create SVG icons' is the best match (91.1), the skill-creator is second (90.4), an installed 'Create icons' is COVERED; topic 'create'. 'build an agent with the Claude API' -> \"build api\", \"api\"; 'Build an API with FastAPI' is the best match, the Claude API skill is second, an installed REST skill is COVERED. 'IT support' -> \"support\"; 'Customer support answers' ties with the IT one. Skills, agents and the Claude API are ordinary goals of the people who use this tool. SKILL.md then makes the agent say that they may not need a new skill. The search words are shown first, but COMMANDS.md says of the words that are not used 'the others are named', and neither the report nor the JSON names these.",
+   "fix": "Drop skill/agent/claude/tool/new only where they frame the request ('find me a skill for', 'an agent that can', at the start), and keep them inside the goal; read 'to do list' as 'to-do list'; keep upper-case IT and US. At the least, when such a word was dropped from inside the goal, name it in the 'not searched and not compared' line. Test these four goals."
   },
   {
    "phase": 15,
-   "id": "P3-2",
-   "severity": "medium",
-   "criterion": "P15.4",
-   "title": "False COVERED: 'to-do' matches the plain words 'to do'",
-   "evidence": "New in this round: wordforms.pattern makes every sign in a word optional or a blank, so 'to-do' is `to[-._/ ]?dos?` and is found in 'how to do', 'what to do', 'to do this'. `find \"manage my to-do list\" --allow-network` with the installed skill 'runbook' ('Manage deploys: what to do when they fail, as a list') -> 'what you have: runbook is the closest, COVERED (manage COVERED, to-do COVERED, list COVERED)'; SKILL.md then makes the agent say that the user may not need a new one. The candidate 'incident' ('Manage incidents: how to do a rollback, a list of steps') gets 90.2/100 with all parts COVERED, next to 91.1 for the real to-do skill. Two 'to do' anywhere in a SKILL.md are enough for COVERED. A to-do list is among the most ordinary goals.",
-   "fix": "Do not allow a blank inside words made only of stop words ('to-do': to-do, todo, todos), except in a name, where the signs were turned into blanks. Test 'to-do' against 'what to do'."
-  },
-  {
-   "phase": 15,
-   "id": "P3-3",
-   "severity": "medium",
-   "criterion": "P15.4",
-   "title": "Small words still count as a full part of the goal: against, between, without; and 'set up' misses 'setup'",
-   "evidence": "P2-3 is fixed for 'up' only; 'against' was named there too. `find \"run SQL against Snowflake\" --allow-network` -> searches sent: \"run sql against snowflake\", \"sql\", \"against\", \"snowflake\"; the skill 'Run SQL on Snowflake' is second with 'against: MISSING' (79.1/100), 'Run SQL checks against Snowflake' is the 'Best match' (90.1/100); the installed 'Run Snowflake SQL' is PARTIAL (against MISSING); topic offered: 'sql against snowflake'. 'sync notes between Obsidian and Notion' -> 'No result covers all of the goal ... misses between', one of the three single-word searches is \"between\", topic 'sync notes between'. 'write blog posts without cliches' -> misses without, topic 'blog posts without'. 'set up CI' with a skill ci-setup ('CI setup for GitHub'), also installed -> 'No result covers all of the goal ... misses set', yours PARTIAL.",
-   "fix": "Put the prepositions in _FILL (against, between, without, within, across, through, during, before, after, under, around, among, ...), and read 'set up' as 'setup' before the words are split. Test these sentences."
-  },
-  {
-   "phase": 15,
-   "id": "P3-4",
+   "id": "P4-2",
    "severity": "low",
-   "criterion": "P15.1",
-   "title": "Alternatives with two slashes are taken for a path: 'HTML/CSS/JavaScript' is dropped",
-   "evidence": "`find \"build a website with HTML/CSS/JavaScript\" --allow-network` -> 'left out of the search, never sent: path'; words sent: \"build website\", \"website\"; a WordPress skill is 'Best match', 91.1/100, all COVERED. 'TCP/IP/UDP networking' -> \"networking\". It is announced, but as 'path', and LIMITS.md speaks of real paths only.",
-   "fix": "Say in the notice how to write it (with commas or blanks), or keep short parts without a dot, digit or leading sign that are common technical words; name it in LIMITS.md."
-  },
-  {
-   "phase": 15,
-   "id": "P3-5",
-   "severity": "low",
-   "criterion": "P15.4",
-   "title": "'emails' does not find 'e-mails', and such a skill is not even listed",
-   "evidence": "`find \"write emails\" --allow-network` with one hit 'Write e-mails that get answers' -> nothing is offered, because the only word that says what the goal is about does not match; the reverse ('write e-mails' with 'Write emails') works.",
-   "fix": "Add email / e-mail to the word forms in both directions."
+   "criterion": "P15.6",
+   "title": "For a goal in -ing the offered topic excludes the skill that `find` just called COVERED",
+   "evidence": "Topics count singular and plural only since this round, but the offer copies the form that was typed. 'reviewing contracts' with 'Review contracts for risks' -> 'Best match', reviewing COVERED; the offer is `watch add 'reviewing contracts'`, and gap.loses(gap.check('custom:reviewing contracts', <that skill>)) -> ['reviewing'], a missing required word that keeps it out of the digest. The same for 'automatically generating reports' (topic 'generating reports') and for 'write emails' with a skill that says 'e-mails'. Checked at function level, not through a digest run. 'Find me a skill for ...ing' is the sentence the README and SKILL.md suggest.",
+   "fix": "Offer the plain form of a leading verb ('review contracts'); the prefix rule of a topic then finds reviewing too."
   }
  ]
 }

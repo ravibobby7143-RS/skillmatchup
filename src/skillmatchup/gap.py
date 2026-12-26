@@ -147,7 +147,7 @@ _DO = frozenset("add automatically build change check clean convert create do ea
                 "run save set setup show start turn update use work write writing".split())
 _FILL = frozenset("them they their into onto out via per all don does not no yes want wants wanted needs "
                   "needed using used able every each which while over from but there here these those "
-                  "thing things then than up down off over again only etc "
+                  "way ways thing things then than up down off over again only etc "
                   "against between without within during before after through across under above around among "
                   "toward towards along behind below near since until upon".split())
 _STOP = frozenset("a an and or the for of in on to with my me i skill skills agent agents claude better best new find "
@@ -186,9 +186,32 @@ def label(cid: str) -> str:
 
 
 def core(terms: list[str]) -> list[str]:
-    """The words that say what a goal is about: "extract tables from pdf" is about tables and pdf. Another form of such
-    a verb says what to do only at the start: "extracting tables", but "machine learning", "password manager"."""
-    return [w for i, w in enumerate(terms) if w not in _DO and (i or not wordforms.forms(w) & _DO)] or terms
+    """The words that say what a goal is about: "extract tables from pdf" is about tables and pdf, but "change
+    management", "machine learning" and "running coach" are names."""
+    out = []
+    for i, w in enumerate(terms):
+        after = terms[i + 1] if i + 1 < len(terms) else ""
+        if w in ("file", "files"):
+            name = bool(_NAMED.search(after))
+        elif w in _ALSO_NOUNS:
+            name = not after or bool(_NAMED.search(after))
+        elif w in _DO:
+            name = False
+        else:  # another form of such a verb says what to do only at the start: "extracting tables"
+            verbs = wordforms.forms(w) & _DO
+            name = bool(i or not verbs or verbs & _ALSO_NOUNS)
+        out += [w] if name else []
+    return out or terms
+
+
+_ALSO_NOUNS = frozenset({"build", "change", "open", "process", "run", "work"})
+_NAMED = re.compile(r"(?:ment|ion|ing|manager|converter|organi[sz]er|system|log|logs|process|pipeline|source)$")
+
+
+def plain(word: str) -> str:
+    """ "reviewing contracts" is watched as "review contracts": a topic counts every word that starts with its words."""
+    known = [b for b in wordforms.bases(word) if b != word and word.startswith(b) and (b in _DO or wordforms.known(b))]
+    return max(known, key=len) if word.endswith("ing") and known else word
 
 
 def pattern(word: str) -> str:
@@ -196,6 +219,7 @@ def pattern(word: str) -> str:
 
 
 MOST_WORDS = 10  # of a goal
+_SUBJECTS = frozenset("skill skills agent agents claude tool tools".split())  # "create a skill"; see find._FRAME
 
 
 def goal_terms(text: str) -> list[str]:
@@ -205,7 +229,8 @@ def goal_terms(text: str) -> list[str]:
     text = re.sub(r"\bset(?:ting)?[- ]up\b", "setup", text)
     for w in re.findall(r"\ba/b\b|[\w+#.-]+", text):
         w = w.strip(".-")
-        if (len(w) > 1 or w.isalpha() and w not in "aist") and w not in _STOP and w not in _FILL and w not in out:
+        says = (len(w) > 1 or w.isalpha() and w not in "aist") and (w not in _STOP or w in _SUBJECTS)
+        if says and w not in _FILL and w not in out:
             out.append(w)
     return out
 

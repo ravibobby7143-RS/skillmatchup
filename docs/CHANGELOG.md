@@ -51,6 +51,9 @@ prompt now states — see loop 2.)
   match every skill that says "run": a topic counts singular and plural only. "machine learning" was offered as the topic
   "machine": a form such as "learning" is an action only at the start of a goal. "listing" missed "listings", "to-do" matched "to
   do", and "against" counted as a part of the goal. Rare forms of paths and a list such as HTML/CSS/JavaScript are read right.
+- **Audit round 4** (security PASS, the others FAIL, 3 medium). "skill", "agent" and "Claude" were dropped also where they are what
+  the goal is about: now only in "find me a skill for ...". The topic of "change management" was "management". A watched topic
+  such as "job listings" accepted every skill that says "list". All reports: `audits/raw/*-phase15-loop*.json`.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 

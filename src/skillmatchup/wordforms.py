@@ -94,6 +94,10 @@ _FAMILY = {w: tuple(f) for f in _FAMILIES for w in f}
 _SHORT = re.compile(r"[^aeiou]*[aeiou][^aeiouwxy]")  # one short syllable: "planning" but "making"
 
 
+def known(word: str) -> bool:
+    return word in _FAMILY
+
+
 def bases(word: str) -> frozenset[str]:
     """The word, and what it can be a form of. Some are no words ("extracte"); those are found in no text."""
     w = word.lower()
@@ -179,7 +183,7 @@ def singular_or_plural(word: str) -> str:
     w = word.lower()
     if not (w.isascii() and w.isalpha()):
         return re.escape(word)
-    one = {w} if not w.endswith("s") else {b for b in bases(w) if not b.endswith(("ing", "ed")) or b + "s" == w}
+    one = {w} if not w.endswith("s") else {b for b in bases(w) if not w.endswith(("ings", "eds")) or b + "s" == w}
     return _whole({w} | {f for b in one for f in _inflect(b) if f == b or f.endswith("s")})
 
 

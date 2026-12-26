@@ -46,9 +46,15 @@ _PRIVATE = (
     ("web address", re.compile(r"(?<!\S)[(\"']?(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?/\S*", re.I)),
     ("path and what follows it", re.compile(
         rf"(?<![^\s\"'(=:,<\[{{@*])(?:file:|~\w*|\.{{1,2}}|[a-z]:|[$%]{{?\w+[%}}]?)?[/\\]{_REST}", re.I)),
-    ("path", re.compile(rf"(?<!\S)(?!(?:{_KINDS})(?:/(?:{_KINDS}))+(?![\w/])\S*)\S+[/\\]\S+[/\\]\S*", re.I)),
+    ("path", re.compile(rf"(?<!\S)(?!(?:{_KINDS})(?:/(?:{_KINDS}))+[,;:.!?)]*(?:\s|$))\S+[/\\]\S+[/\\]\S*", re.I)),
     ("long number", re.compile(r"(?<!\w)(?:[a-z]{2}(?=\d\d ?\d{4}))?[+(]{0,2}\d(?:[ ().,/-]{0,3}\d){4,}(?!\w)", re.I)),
 )
+_KIND = r"(?:(?:an?|the|some|any|new|good|better|best|great|free|agent|claude(?: code)?|ai) )*(?:skills?|tools?)"
+# "find me a skill for ..." asks; in "create a skill" the word is what the goal is about
+_FRAME = re.compile(rf"^(?:(?:please|can you|could you|i|i'm|we|need|want|would like|is there|are there|do you have|"
+                    rf"find|search|look|looking|get|show|give|recommend|suggest|me|us|for|to have) )*{_KIND}"
+                    rf"(?: (?:for|with) (?:my agent|claude(?: code)?))?(?:,? (?:for|to|that|which|who|can|could|will|"
+                    rf"helps?|me|us|lets?|i can|with)\b)+", re.I)
 _CODE = re.compile(r"(?=.*\d)[\w+/=.-]{20,}|(?=\w*[a-z])\w*\d{5,}\w*|.{41,}", re.I)
 
 
@@ -77,7 +83,7 @@ class Goal:
     terms: tuple[str, ...]
     core: tuple[str, ...]  # what it is about
     left_out: tuple[str, ...]  # kinds of private things that were found in it
-    ignored: tuple[str, ...]  # words over the limit
+    ignored: tuple[str, ...]  # words over the limit, and "IT"
     near: tuple[str, ...]  # built-in topics it belongs to
 
     @property
@@ -87,7 +93,8 @@ class Goal:
     @property
     def topic(self) -> str:
         """What to watch: few words, because a watched skill has to mention all of them."""
-        words = [w[:-1] if re.fullmatch(r"[a-z]{2}[a-rt-z]s", w) and w != "news" else w for w in self.core[:3]]
+        words = [w if i else gap.plain(w) for i, w in enumerate(self.core[:3])]
+        words = [w[:-1] if re.fullmatch(r"[a-z]{2}[a-rt-z]s", w) and w != "news" else w for w in words]
         return " ".join(words if len(" ".join(words)) <= 80 else words[:1])
 
     @property
@@ -106,6 +113,8 @@ def read_goal(text: str) -> Goal:
     for kind, pattern in _PRIVATE:
         rest, n = pattern.subn(_ending, rest)
         left += [kind] if n else []
+    rest = re.sub(r"\bto do(?= (?:list|app|item|task)s?\b)", "to-do", _FRAME.sub("", rest.strip()), flags=re.I)
+    unsaid = ("IT",) if re.search(r"\bIT\b", rest) and rest != rest.upper() else ()  # no text tells it from "it"
     kept = [_word(x) for x in rest.split()]
     left += [x for _, x in kept if x]
     said_words = tuple(gap.goal_terms(re.sub(r"(?!(?<=\ba)/b\b)[/\\]", " ", " ".join(w for w, _ in kept).lower())))
@@ -114,7 +123,8 @@ def read_goal(text: str) -> Goal:
         raise ValueError("no word to search for; say what the skill should do, e.g. \"extract tables from pdf\"")
     said = " ".join(terms)
     near = [k for k, cat in gap.CATEGORIES.items() if discovery.relevant(cat, said, about=said)]
-    return Goal(text, terms, tuple(gap.core(list(terms))), tuple(dict.fromkeys(left)), said_words[gap.MOST_WORDS:],
+    return Goal(text, terms, tuple(gap.core(list(terms))), tuple(dict.fromkeys(left)),
+                (*unsaid, *said_words[gap.MOST_WORDS:]),
                 tuple(near))
 
 
@@ -364,7 +374,7 @@ def text(d: dict[str, Any], top: int) -> str:
     if d["left_out"]:
         out.append(f"left out of the search, never sent: {', '.join(d['left_out'])}")
     if d["ignored"]:
-        out.append(f"too many words: not searched and not compared: {', '.join(d['ignored'])}")
+        out.append(f"not searched and not compared: {', '.join(d['ignored'])}")
     for i, r in enumerate(d["results"][:top], 1):
         out += ["", *result_text(i, r)]
     out.append("")

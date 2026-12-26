@@ -196,6 +196,7 @@ def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Pa
     "merge \u201c/Users/someone/Smith Co/divorce papers.pdf\u201d into one", "read `~/Smith Docs/papers` now",
     "open file:///Users/someone/Client Smith/divorce papers.pdf now", "tidy ~/Notes on Smith and divorce",
     "path=~/Smith/divorce", "merge \"Smith Docs/divorce papers\" into one", "read clients/smith/divorce for tasks",
+    "read web/react-smith/divorce now", "use 'O'Smith files/divorce' now",
     "summarize 'Smith divorce papers.docx' now", "backup postgres at db.smith-corp.com:5432", "log smith:9200 errors",
     "unpack smith.7z now", "see https://host.example/Client Docs/Smith/divorce.pdf now",
     "tidy /Users/someone/Q3.2025 Smith divorce", "open '~/O'Smith files/divorce.pdf' now",
@@ -221,7 +222,7 @@ def test_words_that_only_look_private_stay() -> None:
 def test_too_many_words_are_named(net: World, capsys: pytest.CaptureFixture[str]) -> None:
     net.add("a/one", "pdf-tables", FULL)
     out = _find(capsys, "one two three four five six seven eight nine ten eleven twelve", "--allow-network")
-    assert "too many words: not searched and not compared: eleven, twelve" in out
+    assert "not searched and not compared: eleven, twelve" in out
     d = _json(capsys, "one two three four five six seven eight nine ten eleven jo@corp.example")
     assert d["ignored"] == ["eleven"] and d["left_out"] == ["e-mail address"]
     long = " ".join("abcdefghijklmnopqrstuvwxyzabcdefghij" + x for x in "xyz")
@@ -481,7 +482,10 @@ def test_a_topic_of_yours_counts_singular_and_plural_only() -> None:
     for topic, text, state in (("sql queries", "Write a SQL query. SQL query.", "COVERED"),
                                ("running", "Run it. Then run the check.", "MISSING"),
                                ("shipping", "Ship it. Ship often.", "MISSING"), ("copies", "a copy, a copy", "COVERED"),
-                               ("query", "Queries. More queries.", "COVERED"), ("notes", "do not, not now", "MISSING")):
+                               ("query", "Queries. More queries.", "COVERED"), ("notes", "do not, not now", "MISSING"),
+                               ("job listings", "List every job. List them.", "MISSING"),
+                               ("recordings", "Record it. Record more.", "MISSING"),
+                               ("recordings", "A recording of a recording", "COVERED")):
         assert gap.check(f"custom:{topic}", text)[-1].status == state, topic
 
 
@@ -493,10 +497,32 @@ def test_to_do_is_not_to_do() -> None:
     assert find.parts(find.read_goal("set up ci"), "x", "Setting up CI", "")["setup"][0] == "COVERED"
 
 
+@pytest.mark.parametrize(("goal", "terms"), [
+    ("find me a skill for extracting tables from PDFs", "extracting tables pdfs"),
+    ("create a new skill", "create skill"),
+    ("I need a better Claude skill that can review code", "review code"), ("a tool to merge pdfs", "merge pdfs"),
+    ("build an agent with the Claude API", "build agent claude api"), ("manage my to do list", "manage to-do list"),
+    ("Is there a skill for my agent for docker", "docker"), ("evaluate agent skills", "evaluate agent skills"),
+    ("find a skill for Claude Code that writes tests", "writes tests"), ("find duplicates", "duplicates")])
+def test_what_only_asks_is_no_part_of_the_goal(goal: str, terms: str) -> None:
+    assert " ".join(find.read_goal(goal).terms) == terms
+
+
+def test_it_support_says_what_it_does_not_search() -> None:
+    assert find.read_goal("IT support").ignored == ("IT",) and not find.read_goal("fix it").ignored
+
+
 @pytest.mark.parametrize(("goal", "topic"), [
     ("machine learning", "machine learning"), ("project management", "project management"),
     ("password manager", "password manager"), ("extracting tables from PDFs", "tables pdf"),
-    ("clean up a CSV file", "csv"), ("create slides", "slides"), ("sql queries", "sql queries")])
+    ("clean up a CSV file", "csv"), ("change management", "change management"),
+    ("file conversion", "file conversion"), ("process automation", "process automation"),
+    ("running coach", "run coach"),
+    ("reviewing contracts", "review contracts"), ("sales process", "sales process"), ("change log", "change log"),
+    ("open source licenses", "open source licenses"), ("the best way to write docs", "doc"),
+    ("making slides", "slides"),
+    ("create documentation", "documentation"), ("change the colors", "colors"),
+    ("create slides", "slides"), ("sql queries", "sql queries")])
 def test_the_topic_is_what_the_goal_is_about(goal: str, topic: str) -> None:
     assert find.read_goal(goal).topic == topic
 

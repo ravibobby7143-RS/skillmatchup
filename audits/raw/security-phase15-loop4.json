@@ -1,0 +1,17 @@
+{
+ "auditor": "security",
+ "verdicts": {
+  "phase15": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "S4-1",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "What is left of S3-1: a folder name with a dot, followed by 'and' or 'with', still leaves the words after it; also a relative path that starts with two technology names",
+   "evidence": "find.read_goal: `summarize ~/Q3.2025 and Smith merger` reports left out 'path and what follows it' but would send 'summarize smith merger'; `~/St.John with Smith` would send 'summarize smith'. _NEXT takes a dot word before and/with/to/... as the end of a file. That cannot be told from `~/clip.mov to gif`, so it is a limit rather than a bug, but LIMITS says only that find can drop more than the path. Second, the new _KINDS exception checks only the start of a token: `web/react-smith/plan tables` would send 'web react-smith plan tables' with no 'left out' line, while `web/react/smith/plan` is left out. Both are rare, and the words are shown before they are sent.",
+   "fix": "Say in LIMITS that words after a folder name with a dot can stay. End the _KINDS exception at the end of the token or a punctuation mark, not at any non-word character."
+  }
+ ]
+}

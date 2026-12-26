@@ -1,0 +1,35 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "Q4-1",
+   "severity": "medium",
+   "criterion": "P15.6/P15.11",
+   "title": "A watched topic with a plural in -ings still matches the bare verb: 'job listings' offers a skill that only says 'list'",
+   "evidence": "The filter in wordforms.singular_or_plural is the wrong way round: for 'listings' it should keep only 'listing', but `not b.endswith(('ing','ed'))` keeps 'list'. That is why a mutation that removes the filter survives. gap.check('custom:job listings', 'Run a job. List every job. List them.') -> listings COVERED; the same for recordings/record, drawings/draw, bookings/book and mappings/map. End to end in the test world: a/cron/job-runner ('Run a job at night. List every job. List them all.') and b/jobs/job-listings; `discover job listings --yes` ranks a/cron FIRST (56.5) with nothing missing, before the real one (50.76), and discovery.usable, the rule for `check` and the digest, holds both. Before phase 15 (028e398) listings was MISSING there and only b/jobs was usable, so this is a regression of earlier behaviour. `find` also proposes such topics (goal 'job listings'). CHANGELOG says 'a topic counts singular and plural only'. The same defect was in 2528c23 and I did not see it in round 3.",
+   "fix": "`{b for b in bases(w) if not w.endswith(('ings', 'eds')) or b + 's' == w}`: tried, all these cases become MISSING and test_phase15.py stays green. Add 'job listings', 'recordings' and 'drawings' to test_a_topic_of_yours_counts_singular_and_plural_only."
+  },
+  {
+   "phase": 15,
+   "id": "Q4-2",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "The exception for HTML/CSS/JavaScript lets a relative path through",
+   "evidence": "`find 'read web/react-smith/notes for tasks' --allow-network` requests https://skills.sh/api/search?q=read%20web%20react-smith%20notes%20tasks and prints no 'left out' line; 'node/web-smith/secret key' and 'html/css.smith/x' too. At 2528c23 these were left out as a path. Cause: after two words of _KINDS the lookahead `(?![\\w/])` accepts '-' and '.', and the rest of the token is no longer looked at. Also untested: without that lookahead 'see web/ios/smith now' sends smith, and the tests stay green. Low because the words are shown and LIMITS says that a path that does not start like one can leave a part behind.",
+   "fix": "Demand the end of the word: `(?=[,;:!?.)\"']*(?:\\s|$))` instead of `(?![\\w/])\\S*`; add both sentences to the test."
+  },
+  {
+   "phase": 15,
+   "id": "Q4-3",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "No test reaches the new rule for an apostrophe in a quoted path",
+   "evidence": "In the single-quote part of _PRIVATE take out `|'(?=\\w)`: tests stay green, because in \"open '~/O'Smith files/divorce.pdf' now\" the rule for paths that start with ~/ does the work. With the mutation \"use 'O'Smith files/divorce' now\" sends o, smith, files, divorce; the current code sends none of them.",
+   "fix": "Add \"use 'O'Smith files/divorce' now\" to test_blanks_and_bare_hosts_do_not_leak."
+  }
+ ]
+}

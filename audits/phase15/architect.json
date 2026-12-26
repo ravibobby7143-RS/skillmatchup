@@ -1,25 +1,25 @@
 {
  "auditor": "architect",
- "loop": 3,
+ "loop": 4,
  "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "A3-1",
+   "id": "A4-1",
    "severity": "medium",
-   "criterion": "P15.11 (earlier phases still hold); CHANGELOG 'Changed'",
-   "title": "The wider word forms of custom topics make an unrelated installed skill 'yours' for the topic, and check then drops the suggestion",
-   "evidence": "gap.category for custom topics now uses wordforms.pattern, and compare.same_job counts an installed skill as being about the topic when its text has the words twice. forms('running') has run/runs/ran, forms('shipping') has ship. Fake world: installed xlsx skill with the text 'run the script. run recalc.py before you finish.', watched topic 'running', found skill running-coach (a running plan). HEAD: `discover running` says 'NONE BETTER: 1 usable candidate(s), none scores higher than what you have'; `check` says 'No action needed' and '1 running candidate(s) found, none scores higher'; `digest --peek` has the con 'what you have (xlsx) scores as high or higher: no reason to switch'. With the pattern of 0.1.2 in the same world: 'NEW: no skill of yours names it or covers its words' and check lists 'REVIEW running'. The same with 'shipping' and a skill that says 'ship' twice. Nearly every SKILL.md says 'run' twice. It hits topics of one word in -ing whose verb is common in instructions. So existing watchlists change their answer after the update.",
-   "fix": "For custom topics add only the plural/singular forms (this covers the 'sql queries' example), not the verb forms of an -ing word; or keep the old pattern in same_job. Test 'running' with an installed skill that only says 'run'."
+   "criterion": "P15.6",
+   "title": "'change management' and 'file management' are offered as the topic 'management' (A3-2 fixed for 'machine learning', still there, and partly new, for other goals)",
+   "evidence": "gap.core drops a word that is itself in _DO at any place, and now keeps the other forms after the first word. When the first word is the noun, it is lost and the general word stays: change management, file management -> topic 'management'; file manager -> 'manager'; file conversion -> 'conversion'; process automation, build automation -> 'automation'; work planning -> 'planning'; learning management system -> 'management system'; running coach -> 'coach'; writing assistant -> 'assistant'. Before this commit (2528c23) 'change management' gave the topic 'change management'. Fake world with a/cm/skills/change-management and b/pw/skills/password-management (more stars): `find \"change management\"` at a terminal asks 'Watch \"management\" as a topic, to hear about new ones?'; after yes the watchlist is custom:management, and after `discover management --yes`, `digest --peek` says 'best management skill found: b/pw/skills/password-management (static 58.5/60, topic fit 10/10)'. The same for 'file management'. The search is hit too: the second search word is 'management', and password-management gets goal fit 30/40 for 'change management'. The new test has only goals whose first word is not in _DO.",
+   "fix": "Drop a leading action word only when at least two other words of the core stay, and never when the goal has two words of which the second is a form of an action, a role or another general noun; simplest for the topic: use the whole goal when it has two words, unless the first is a plain verb followed by its object (create slides). Take file, files, change, process, work, build out of the rule when the next word is a noun form such as management, manager, automation, conversion. Test change management, file management, process automation, running coach, create slides."
   },
   {
    "phase": 15,
-   "id": "A3-2",
-   "severity": "medium",
+   "id": "A4-2",
+   "severity": "low",
    "criterion": "P15.6",
-   "title": "For 'machine learning' find offers to watch 'machine', and the digest then recommends a state-machine skill",
-   "evidence": "gap.core drops every word that shares a form with a verb in _DO, also when it is the noun the goal is about: 'machine learning' -> core and topic 'machine'; 'project management' -> 'project'; 'time management' -> 'time'; 'password manager' -> 'password'. Fake world with a/ml/skills/machine-learning-kit and b/sm/skills/state-machine: `find \"machine learning\"` at a terminal asks 'Watch \"machine\" as a topic, to hear about new ones?'; after yes the watchlist is custom:machine, and after `discover machine --yes` `digest --peek` says 'best machine skill found: b/sm/skills/state-machine (static 58.5/60, topic fit 10/10)'. P15.6 promises to watch the goal. 'learning' and 'management' also count only 1/3 in the goal fit, though RUBRIC gives that weight to words that only say what to do. This was there before round 2 too (_DO_STEMS); I missed it then.",
-   "fix": "Treat a _DO word as an action only at the start of the goal (or when typed as the plain verb); after a word of the core, forms such as learning, management and manager belong to the core. At least build Goal.topic from the first words of the whole goal when it has two or three words. Test machine learning, project management, password manager."
+   "title": "The offered topic can exclude the best match itself: 'pdf table extraction'",
+   "evidence": "Now that 'extraction' stays in the core, the topic is 'pdf table extraction', and a watched topic needs every word, in singular or plural only. Fake world: a/one/skills/pdf-tables ('Extract tables from a pdf ...'). `find \"pdf table extraction\"`: 'Best match of 1 read (86.4/100)', extraction COVERED. After `watch add 'pdf table extraction'` and `discover 'pdf table extraction' --yes` there is no usable candidate for the topic, so the digest stays silent about this skill and others like it. At 2528c23 the topic was 'pdf table'. Low, because `watch add` prints that a skill must mention all of these words.",
+   "fix": "Leave words with a verb family (extraction, editing, conversion) out of Goal.topic when two other core words remain, or say at the offer that the skill must use exactly these words."
   }
  ]
 }

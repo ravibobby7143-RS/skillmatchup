@@ -32,7 +32,7 @@ Read this before you rely on SkillMatchup.
 - **`find` cannot recognise names** of people, firms or projects in your goal. It leaves out addresses (also
   `monday.com`), paths, file names and long numbers and shows the words before it sends them. It cannot see where a path with
   blanks ends, so it can drop more than the path: put a path last. Without quotes it can miss a part of a path that does not
-  start like one (`Tax 2025/plan.md` leaves "tax"), of a file name with blanks, and what follows a blank in a web address.
+  start like one (`Tax 2025/plan.md` leaves "tax"), of a folder with a dot in its name (`~/Q3.2025 and more`), of a file name with blanks, and what follows a blank in a web address.
   It does not recognise a short password or key. After `--allow-network` it does not ask again.
 - **`suggest` knows a fixed list of topics** and reads three kinds of package lists. A field of work it does not know is not
   proposed; add it in your own words. A skill counts for a technology when its name or description mentions it.

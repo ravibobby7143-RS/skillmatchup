@@ -1,43 +1,34 @@
 {
  "auditor": "qa",
- "loop": 3,
- "verdict": "PASS",
+ "loop": 4,
+ "verdict": "FAIL",
  "findings": [
   {
    "phase": 15,
-   "id": "Q3-1",
-   "severity": "low",
-   "criterion": "P15.3",
-   "title": "No test notices when the warning is missing in the 'also read' list",
-   "evidence": "In find.text drop the '[WARNING]  ' part of the lines under 'also read': test_phase15.py stays green. With the original and its copy of test_a_warned_one_comes_last_and_is_no_best and `--top 1`, the current code prints '2. 94.8/100  [WARNING]  copy/cat/skills/pdf-tables'; the mutation prints the copy with its score and no warning. The pick still shows it.",
-   "fix": "In that test also run `--top 1` and assert '[WARNING]  copy/cat'."
+   "id": "Q4-1",
+   "severity": "medium",
+   "criterion": "P15.6/P15.11",
+   "title": "A watched topic with a plural in -ings still matches the bare verb: 'job listings' offers a skill that only says 'list'",
+   "evidence": "The filter in wordforms.singular_or_plural is the wrong way round: for 'listings' it should keep only 'listing', but `not b.endswith(('ing','ed'))` keeps 'list'. That is why a mutation that removes the filter survives. gap.check('custom:job listings', 'Run a job. List every job. List them.') -> listings COVERED; the same for recordings/record, drawings/draw, bookings/book and mappings/map. End to end in the test world: a/cron/job-runner ('Run a job at night. List every job. List them all.') and b/jobs/job-listings; `discover job listings --yes` ranks a/cron FIRST (56.5) with nothing missing, before the real one (50.76), and discovery.usable, the rule for `check` and the digest, holds both. Before phase 15 (028e398) listings was MISSING there and only b/jobs was usable, so this is a regression of earlier behaviour. `find` also proposes such topics (goal 'job listings'). CHANGELOG says 'a topic counts singular and plural only'. The same defect was in 2528c23 and I did not see it in round 3.",
+   "fix": "`{b for b in bases(w) if not w.endswith(('ings', 'eds')) or b + 's' == w}`: tried, all these cases become MISSING and test_phase15.py stays green. Add 'job listings', 'recordings' and 'drawings' to test_a_topic_of_yours_counts_singular_and_plural_only."
   },
   {
    "phase": 15,
-   "id": "Q3-2",
-   "severity": "low",
-   "criterion": "P15.2/P15.3",
-   "title": "No test notices when a search shows the stored score of a watched topic instead of its own",
-   "evidence": "In find.result use c.static for 'score' and 'rubric' instead of judged.static_total: tests stay green. Reproduction: `discover terraform --yes` with two skills of different length, then `find 'terraform big' --limit 1`: the current code shows rubric 51.1, the sum of its components; the mutation shows 46.17 next to components that add up to 51.1. The new test checks the components only.",
-   "fix": "In test_a_watched_topic_keeps_its_score assert that rubric equals the sum of the component points."
-  },
-  {
-   "phase": 15,
-   "id": "Q3-3",
-   "severity": "low",
-   "criterion": "P15.6",
-   "title": "No test covers a skill that belongs to two watched topics (`scored_for`)",
-   "evidence": "In discovery.store always take own[0] as the topic: tests stay green. Reproduction: a long skill found by `discover aws --yes` (with three short ones) and then by `discover terraform --yes`, then `find 'terraform aws' --limit 1`: the current code leaves its stored score at 51.1; with the mutation the search changes it to 41.19 in both topics.",
-   "fix": "Add a second topic to test_a_watched_topic_keeps_its_score."
-  },
-  {
-   "phase": 15,
-   "id": "Q3-4",
+   "id": "Q4-2",
    "severity": "low",
    "criterion": "P15.1",
-   "title": "The new rule for blanks in a web address is not reached by its test",
-   "evidence": "In find._PRIVATE take '(?:.*[/\\\\]\\S*)?' out of the web-address pattern: tests stay green, because the 'path' entry catches the rest of 'https://host.example/Client Docs/Smith/divorce.pdf'. With one slash after the blank, 'see https://host.example/Client/Smith Docs/x now', the mutation sends 'docs x'; the current code sends neither.",
-   "fix": "Use 'https://host.example/a/My Smith/x' in test_blanks_and_bare_hosts_do_not_leak."
+   "title": "The exception for HTML/CSS/JavaScript lets a relative path through",
+   "evidence": "`find 'read web/react-smith/notes for tasks' --allow-network` requests https://skills.sh/api/search?q=read%20web%20react-smith%20notes%20tasks and prints no 'left out' line; 'node/web-smith/secret key' and 'html/css.smith/x' too. At 2528c23 these were left out as a path. Cause: after two words of _KINDS the lookahead `(?![\\w/])` accepts '-' and '.', and the rest of the token is no longer looked at. Also untested: without that lookahead 'see web/ios/smith now' sends smith, and the tests stay green. Low because the words are shown and LIMITS says that a path that does not start like one can leave a part behind.",
+   "fix": "Demand the end of the word: `(?=[,;:!?.)\"']*(?:\\s|$))` instead of `(?![\\w/])\\S*`; add both sentences to the test."
+  },
+  {
+   "phase": 15,
+   "id": "Q4-3",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "No test reaches the new rule for an apostrophe in a quoted path",
+   "evidence": "In the single-quote part of _PRIVATE take out `|'(?=\\w)`: tests stay green, because in \"open '~/O'Smith files/divorce.pdf' now\" the rule for paths that start with ~/ does the work. With the mutation \"use 'O'Smith files/divorce' now\" sends o, smith, files, divorce; the current code sends none of them.",
+   "fix": "Add \"use 'O'Smith files/divorce' now\" to test_blanks_and_bare_hosts_do_not_leak."
   }
  ]
 }
