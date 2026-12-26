@@ -97,9 +97,31 @@ def test_the_yes_is_for_this_search_only(net: World, capsys: pytest.CaptureFixtu
     assert not netguard.has_consent(conn, "github") and not netguard.has_consent(conn, "skills.sh")
 
 
+def test_the_yes_ends_with_the_search_and_covers_two_services() -> None:
+    conn = db.connect()
+    with pytest.raises(KeyboardInterrupt), netguard.once("skills.sh", "github"):
+        assert netguard.has_consent(conn, "github") and netguard.has_consent(conn, "skills.sh")
+        assert not netguard.has_consent(conn, f"github:{digest.PROVENANCE_PURPOSE}")
+        raise KeyboardInterrupt
+    assert not netguard.has_consent(conn, "github") and not netguard.has_consent(conn, "skills.sh")
+
+
+def test_json_and_a_pipe_never_ask(net: World, monkeypatch: pytest.MonkeyPatch,
+                                   capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/one", "pdf-tables", FULL)
+    asked = _answers(monkeypatch)
+    assert _json(capsys, GOAL)["results"]
+    assert json.loads(_find(capsys, "--pick", "1", "--json"))["commands"]
+    _find(capsys, GOAL, "--json", rc=3)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: False)
+    _find(capsys, GOAL, "--allow-network")
+    _find(capsys, "--pick", "1")
+    assert asked == []
+
+
 def test_the_words_shown_are_the_words_sent(net: World, capsys: pytest.CaptureFixture[str]) -> None:
     net.add("a/one", "pdf-tables", FULL)
-    out = _find(capsys, "Extract tables from ACME-invoice-2026.pdf for jo@corp.example, see /Users/jo/secret/x and "
+    out = _find(capsys, "Extract tables from ACME-invoice-2026.pdf for jo@corp.example, see /Users/someone/secret/x and "
                 "https://corp.example/a?t=1, account 12345678", "--allow-network")
     said = re.findall(r'"([^"]*)"', next(x for x in out.splitlines() if "sends these words" in x))
     sent = [urllib.parse.parse_qs(urllib.parse.urlsplit(u).query)["q"][0] for u in net.urls if "/search" in u]
@@ -111,8 +133,8 @@ def test_the_words_shown_are_the_words_sent(net: World, capsys: pytest.CaptureFi
 
 
 @pytest.mark.parametrize(("text", "terms"), [
-    ("convert ~/Documents/Taxes/a.csv to excel", "convert excel"), (r"read C:\Users\jo\x.docx in word", "read word"),
-    ("open '/Users/jo/My Files/plan.md' as slides", "open slides"), ("call +49 170 1234567 with twilio", "call twilio"),
+    ("convert ~/Documents/Taxes/a.csv to excel", "convert excel"), (r"read C:\Users\someone\x.docx in word", "read word"),
+    ("open '/Users/someone/My Files/plan.md' as slides", "open slides"), ("call +49 170 1234567 with twilio", "call twilio"),
     ("use key sk-proj-ab12cd34ef56gh78ij90 with stripe", "key stripe"), ("ssh to 10.0.0.12 for logs", "ssh logs"),
     ("CI/CD for node.js and C++", "ci cd node.js c++"), ("10-K reports for 2025", "10-k reports 2025"),
     ("Q3-board-deck.pptx cleanup", "pptx cleanup"), ("token ghp16C7e42F292c6912E7 github", "token github"),
@@ -128,7 +150,7 @@ def test_a_goal_without_a_word_is_refused(text: str, net: World, capsys: pytest.
 
 def test_odd_options_are_refused(net: World, capsys: pytest.CaptureFixture[str]) -> None:
     for a in ([GOAL, "--limit", "0"], [GOAL, "--top", "0"], [GOAL, "--offline", "--allow-network"],
-              [GOAL, "--pick", "1"], ["--pick", "1", "--allow-network"], ["--pick", "1"]):
+              [GOAL, "--pick", "1"], ["--pick", "1", "--allow-network"], ["--pick", "1", "--offline"], ["--pick", "1"]):
         assert "error:" in _find(capsys, *a, rc=2), a
     assert net.urls == []
 
@@ -145,8 +167,8 @@ def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Pa
 
 
 @pytest.mark.parametrize("text", [
-    "merge /Users/jo/Client Smith/divorce papers.pdf into one", "tidy /Users/jo/Client Smith",
-    "sort C:\\Users\\jo\\My Files\\Smith 2025.docx by date", "zip /Users/jo/Client\\ Smith/x now",
+    "merge /Users/someone/Client Smith/divorce papers.pdf into one", "tidy /Users/someone/Client Smith",
+    "sort C:\\Users\\someone\\My Files\\Smith 2025.docx by date", "zip /Users/someone/Client\\ Smith/x now",
     "scrape intranet.smith-corp.com for prices", "open smith.example/payroll now", "ping fe80::1ff:fe23:4567:890a now",
     "call +1 (415) 555-2671 with twilio", "fix smith.numbers and smith.heic and smith.tar.gz", "see $HOME/jo/smith x"])
 def test_blanks_and_bare_hosts_do_not_leak(text: str) -> None:
@@ -179,6 +201,24 @@ def test_stars_and_installs_do_not_win(net: World, capsys: pytest.CaptureFixture
     assert big["components"]["popularity"]["points"] == 8 > small["components"]["popularity"]["points"]
     assert small["score"] == round(small["rubric"] + small["goal_fit"], 1) and small["goal_fit"] > 35 > big["goal_fit"]
     assert "tables" in big["misses"]
+
+
+def test_the_score_decides_among_equals(net: World, capsys: pytest.CaptureFixture[str]) -> None:
+    """Three that cover everything; the popular one is badly made, and it is neither first nor by its stars second."""
+    net.add("a/good", "extract-pdf-tables", FULL, stars=1, installs=1)
+    net.add("b/long", "extract-pdf-tables-b", FULL + "words go on here. " * 2500, stars=2, installs=2)
+    net.add("c/star", "tables-c", "Extract tables of a pdf. Extract tables of a pdf.\n" + "many other words. " * 9000,
+            stars=90_000, installs=900_000)
+    net.when["skills/tables-c"] = net.when["skills/extract-pdf-tables-b"] = "2020-01-01T00:00:00Z"
+    d = _json(capsys, GOAL)
+    assert _names(d) == ["a/good/skills/extract-pdf-tables", "b/long/skills/extract-pdf-tables-b",
+                         "c/star/skills/tables-c"]
+    scores = [r["score"] for r in d["results"]]
+    stars = [r["components"]["popularity"]["points"] for r in d["results"]]
+    assert scores == sorted(scores, reverse=True) and len(set(scores)) == 3 and stars[2] == max(stars) > stars[0]
+    assert not [r for r in d["results"] if r["misses"]]
+    for n, r in enumerate(d["results"], 1):  # number N is result N
+        assert _find(capsys, "--pick", str(n)).startswith(r["name"] + "  "), n
 
 
 def test_one_that_misses_a_part_comes_after_one_that_covers_all(net: World, capsys: pytest.CaptureFixture[str]) -> None:
@@ -219,6 +259,8 @@ def test_only_warned_ones_are_not_called_the_best() -> None:
     assert "Every result has a warning" in find.headline(d) and "Best" not in find.headline(d)
     assert "No good match" in find.headline({**d, "results": [{**row, "warning": False, "goal_fit": 10}]})
     assert "No result covers all" in find.headline({**d, "results": [{**row, "warning": False, "misses": ["pdf"]}]})
+    both = [{**row, "warning": False, "misses": ["pdf"]}, row]
+    assert "No result without a warning covers all" in find.headline({**d, "results": both})
 
 
 def test_a_blocked_one_is_named_and_never_offered(net: World, capsys: pytest.CaptureFixture[str]) -> None:
@@ -233,8 +275,11 @@ def test_a_blocked_one_is_named_and_never_offered(net: World, capsys: pytest.Cap
 
 def test_the_same_text_twice_in_a_repository_is_shown_once(net: World, capsys: pytest.CaptureFixture[str]) -> None:
     net.add("a/one", "pdf-tables", FULL)
-    net.repos["a/one"]["old/pdf-tables/SKILL.md"] = net.repos["a/one"]["skills/pdf-tables/SKILL.md"]
-    assert len(_json(capsys, GOAL)["results"]) == 1
+    net.repos["a/one"]["skills/pdf-tables-old/SKILL.md"] = net.repos["a/one"]["skills/pdf-tables/SKILL.md"]
+    _index(net, "a/one", "pdf-tables-old", 3)
+    d = _json(capsys, GOAL)
+    paths = {n for (n,) in db.connect().execute("SELECT name FROM candidates")}
+    assert len(d["results"]) == 1 and len(paths) == 2, paths  # both were read
 
 
 # ---- P15.3 what a result says
@@ -312,7 +357,7 @@ def test_no_name_can_draw_a_line_of_its_own(net: World, capsys: pytest.CaptureFi
 def test_the_overlap_names_the_closest_of_yours(net: World, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     home = tmp_path / "me"
     _skill(home, "pdf", "pdf", "Merge PDF files", "Merge a pdf. A table is kept.")
-    _skill(home, "notes", "notes", "Take notes", "extract extract tables tables pdf pdf")  # only mentions them
+    _skill(home, "a-notes", "a-notes", "Extract notes", "extract extract tables tables pdf pdf")  # only mentions them
     net.add("a/one", "pdf-tables", FULL)
     d = _json(capsys, GOAL)
     assert d["installed"] == {"closest": "pdf", "verdict": "PARTIAL",
@@ -468,6 +513,21 @@ def test_a_pick_that_is_blocked_since_is_refused(net: World, tmp_path: Path,
     assert "search first" in _find(capsys, "--pick", "1", rc=2)
 
 
+def test_the_pick_repeats_warnings_and_scan(net: World, capsys: pytest.CaptureFixture[str],
+                                            monkeypatch: pytest.MonkeyPatch) -> None:
+    long = FULL + " ".join(f"step{i} reads page{i} and writes field{i}" for i in range(60))
+    net.add("real/one", "pdf-tables", long, stars=10, installs=50_000)
+    net.add("copy/cat", "pdf-tables", long + "\nNew line.", installs=20,
+            extra={"run.py": "import subprocess\nsubprocess.run(1)\n"})
+    _find(capsys, GOAL, "--allow-network")
+    assert "WARNING: its text is" in _find(capsys, "--pick", "2")
+    _answers(monkeypatch, "")
+    out = _find(capsys, "--pick", "2", rc=1)
+    assert "WARNING: its text is" in out and re.search(r"scan: low: subprocess in run.py:\d", out)
+    guard.note_repo("copy/cat", False)  # found to be gone since
+    assert "no longer offered" in _find(capsys, "--pick", "2", rc=2)
+
+
 def test_an_incomplete_copy_is_not_installed(net: World, tmp_path: Path, capsys: pytest.CaptureFixture[str],
                                              monkeypatch: pytest.MonkeyPatch) -> None:
     net.add("a/one", "pdf-tables", FULL, extra={"tool.zip": "PK"})
@@ -573,6 +633,22 @@ def test_an_incomplete_search_says_so(net: World, capsys: pytest.CaptureFixture[
     net.core = 0
     out = _find(capsys, GOAL, "--allow-network")
     assert "the search was not complete" in out and "hourly quota is used up until" in out
+
+
+def test_a_source_or_hit_that_failed_is_named(net: World, monkeypatch: pytest.MonkeyPatch,
+                                              capsys: pytest.CaptureFixture[str]) -> None:
+    net.add("a/one", "pdf-tables", FULL)
+    net.add("b/two", "pdf-table-tool", FULL + "other")
+
+    def broken(*a: Any, **k: Any) -> Any:
+        raise netguard.NetError("HTTP 503")
+    monkeypatch.setattr(discovery, "search_github", broken)
+    old = discovery.fetch_skill
+    monkeypatch.setattr(discovery, "fetch_skill", lambda conn, c, *a, **k: broken() if c.repo == "b/two" else old(
+        conn, c, *a, **k))
+    out = _find(capsys, GOAL, "--allow-network")
+    assert "incomplete: GitHub could not be asked (HTTP 503)" in out
+    assert "incomplete: 1 hit(s) could not be read: b/two/" in out
 
 
 def test_a_search_that_finds_nothing(net: World, capsys: pytest.CaptureFixture[str]) -> None:

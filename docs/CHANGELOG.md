@@ -34,6 +34,13 @@ prompt now states — see loop 2.)
   section in the agent skill, the README example (`scripts/record_find.py`). Version 0.1.3.
 - Seen in the first live run: for "extract tables from pdf invoices" a well-kept skill that only makes PDFs was first. Skills
   that miss a part of the goal now come after those that cover all of it.
+- **Audit round 1** (four FAIL; no high, 18 medium with the same ones counted by more than one auditor). Goal words matched the
+  start of other words ("go" in "good") and not their own forms ("PDFs", "extracting"): `gap.goal_pattern`. Words after the
+  sixth were dropped without a word: now ten, and the rest are named. Parts of paths with blanks, hosts without a scheme and
+  IPv6 addresses were sent: `find._PRIVATE`, `find._word`. `--pick` could offer another version than the one that was judged:
+  it compares the files. Overlap, pros and cons used two rules and could contradict each other. Tests did not prove the order
+  by score, the number of the pick, or the warnings at the pick. Low: old goals piled up in two files, a search changed the
+  score in a watched topic, a skill's name could pose as a score, and a damaged `find.json` ended in a traceback.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 

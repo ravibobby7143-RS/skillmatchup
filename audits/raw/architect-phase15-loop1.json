@@ -1,0 +1,98 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "A-1",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "Goal words after the sixth are dropped silently, and the result is still called the best match that covers everything",
+   "evidence": "gap._terms cuts at 6 words (out[:6]) and find.read_goal uses it without telling. With the fake world: one skill whose text repeats 'extract tables charts scanned german invoices'; `find \"extract tables charts from scanned german invoices into excel\" --allow-network --json` gives parts = the first six words, no 'excel' anywhere, misses = [], headline 'Best match of 1 read'. A longer goal ('... into excel with ocr') loses excel and ocr. read_goal accepts 300 characters and COMMANDS/RUBRIC promise a verdict for each word of the goal; LIMITS does not mention six words.",
+   "fix": "Raise the limit for goals, or name the words that were not used (text and JSON) and do not claim that every part is covered. Document the limit."
+  },
+  {
+   "phase": 15,
+   "id": "A-2",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "A plain plural of a short word is never found: 'PDFs' is MISSING in a PDF skill",
+   "evidence": "gap.pattern strips the final s only for words longer than 4 letters, so 'pdfs' (also apis, urls, csvs) only matches 'pdfs'. Fake world: skill `pdf` with the text 'Merge pdf files. Merge a pdf. Split pdf. Extracts tables from a pdf; extract every table.' `find \"merge pdf\"`: best match, goal fit 30/40, pdf COVERED. `find \"merge pdfs\"`: goal fit 10/40, pdfs MISSING, 'No good match'. `find \"extracting tables from PDFs\"`, the very phrase in README ('Find me a skill for extracting tables from PDFs'): 6.7/40, extracting and pdfs MISSING, 'No good match'; the goal without the endings gives 28.6/40 and best match. The verdict on what you have uses the same rule. This is the same word, not a synonym as in LIMITS.",
+   "fix": "Strip the plural s from 4 letters on (not 'ss'), and treat -ing forms of the _DO verbs as the verb. Test the README phrase."
+  },
+  {
+   "phase": 15,
+   "id": "A-3",
+   "severity": "medium",
+   "criterion": "P15.2",
+   "title": "Goal words match the beginning of any other word: 'go' is COVERED by 'good'",
+   "evidence": "gap.pattern has no right boundary. Fake world: skill `good-circle-notes`, text 'Good circles. Google it. good circle'. `find \"go ci\" --allow-network`: 'Best match of 1 read', 91.1/100, goal fit 40/40, go COVERED, ci COVERED. Ranking and overlap are wrong for every short word (go, ci, ai, api, git). LIMITS and RUBRIC say words are compared.",
+   "fix": "Add a right boundary with an optional ending (s, es, ed, ing), at least for words up to 4 letters."
+  },
+  {
+   "phase": 15,
+   "id": "A-4",
+   "severity": "medium",
+   "criterion": "P15.7",
+   "title": "One result says that an eval decided REPLACE and also 'never evaluated'",
+   "evidence": "With a decision for exactly this version (as in tests test_an_eval_of_this_version_is_named), text of `find \"extract tables from pdf\"`: 'risks: never evaluated: the score is about the files, not proof that it works' and three lines later 'tested: an eval of exactly this version against yours says REPLACE'. watchlist.judged always appends that risk, and find.result filters only 'NOT read' and 'the scan found'. INCONCLUSIVE and KEEP take the same path.",
+   "fix": "Drop the 'never evaluated' risk in find.result (the field `tested` says it), or only when a verdict exists."
+  },
+  {
+   "phase": 15,
+   "id": "A-5",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "Overlap and pros/cons of the same result contradict each other",
+   "evidence": "Overlap uses find.parts (name/description, or twice in the body), pros and cons use gap.check on the whole file (number of hits). Folder doc-reader, description 'Extract tables from PDF files', body 'Run the reader on the document.': the overlap says COVERED for extract, tables and pdf, the cons say PARTIAL for the same words. The other way round, a skill at the top of a repository (`a/kit/.`, frontmatter name pdf-tables): overlap tables MISSING, pdf PARTIAL; cons 'tables PARTIAL', pros 'covers extract, pdf'. There the skill's own name is not looked at at all (the name passed is '.'), against the documented rule 'in the name or description'.",
+   "fix": "Make the capability lines of pros/cons in find from `got`, and give parts() the frontmatter name (or the repository name for '/.')."
+  },
+  {
+   "phase": 15,
+   "id": "A-6",
+   "severity": "medium",
+   "criterion": "P15.5",
+   "title": "--pick N silently gives another version than the one that was shown",
+   "evidence": "find.json keeps only the URLs; picked() compares only the URL although its message says 'blocked, gone or changed since'. Fake world: find shows a/one/skills/pdf-tables, 90.2/100, commit aaaaaa, all parts covered. The repository then changes the skill to 'Cook soup only.' (commit bbbbbb) and any other command reads it again (`discover pdf --yes`; a scheduled digest does the same). `find --pick 1` prints the steps for commit bbbbbb without a word about the change.",
+   "fix": "Store content_hash and commit per result in find.json; when they differ, refuse with the existing message or say plainly that it changed and show it again."
+  },
+  {
+   "phase": 15,
+   "id": "A-7",
+   "severity": "medium",
+   "criterion": "P15.7",
+   "title": "'you have no docs skill to compare it with' right after naming your skill that covers the whole goal",
+   "evidence": "Installed skill `mine`, description 'Extract tables from PDF files'. `find \"extract tables from pdf\"`: 'what you have: mine is the closest, COVERED (extract COVERED, tables COVERED, pdf COVERED)', then 'tested: untested: you have no docs skill to compare it with' and no eval command. find uses closest() for the overlap but compare.same_job (name only for built-in topics) in _tested, so the command that P15.7 promises for a user who has a skill for the job is missing.",
+   "fix": "Fall back to closest() in _tested, or say that none of yours has it in its name."
+  },
+  {
+   "phase": 15,
+   "id": "A-8",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "A goal's internal id leaks into a command of `check`",
+   "evidence": "`find \"kubernetes helm\"` reads a skill; an installed copy with that source differs from it. `check` then prints UPDATE with `plan ... --category 'goal:kubernetes helm'` (check.py takes candidates.category as it is). gap.category_id makes of it the topic 'custom:goal:kubernetes helm', whose words are 'goal', 'kubernetes', 'helm'.",
+   "fix": "Use gap.label() there, as install_steps does."
+  },
+  {
+   "phase": 15,
+   "id": "A-9",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "find changes the stored rubric score of skills of a watched topic",
+   "evidence": "The static score depends on the median length of the pool, and candidates has one static_score per skill. Watched topic terraform after a digest: terraform-big 39.51. `find \"terraform big\" --limit 1`: terraform-big 49.5 in the watched topic too (its own length is now the median), so it passes the two others (42.1), which had been ahead. `watch list` kept the same best in this test, and digest --peek told nothing. COMMANDS and ARCHITECTURE say that a search is kept apart from what you watch.",
+   "fix": "Score a skill that a watched topic already holds with that topic's median, or keep the score of a goal with the goal."
+  },
+  {
+   "phase": 15,
+   "id": "A-10",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "One-time goals still pile up in topics.json and in by_category",
+   "evidence": "30 different goals that read the same skill: hits.json, tried.json and publishers.json are cut to 20, but discovery.topics() has 30 goal entries and the row's rubric_json.by_category has 30, and both keep growing; every store() checks all of them again. The comment in _remember and the test test_a_search_is_no_topic say that what it keeps does not pile up.",
+   "fix": "Forget old goals in topics.json and in by_category too, and test both."
+  }
+ ]
+}

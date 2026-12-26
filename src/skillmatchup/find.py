@@ -235,7 +235,7 @@ def search(conn: sqlite3.Connection, goal: Goal, items: list[Installed], *, offl
     listed = guard._listed([goal.id])
     gone = {r: guard.why_gone(listed, r) for r in sorted(set(listed) & set(guard._load()["gone"]))}
     for c in found:
-        if (s := stored.get(c.url)) is None:
+        if (s := stored.get(c.url)) is None or guard.vanished(c.url):
             continue
         here = (c.repo.lower(), s.norm_hash)  # the same text twice in one repository is one skill
         if here not in texts:
@@ -288,7 +288,7 @@ def picked(conn: sqlite3.Connection, n: int) -> tuple[str, discovery.Stored]:
                          f"the last search (\"{goal}\") found nothing to pick")
     url, files = urls[n - 1]
     c = next((c for c in discovery.usable(conn, cid, partly=True) if c.url == url), None)
-    if c is None or _files(c) != files:  # another command can have read a newer version meanwhile
+    if c is None or _files(c) != files or guard.vanished(url):  # another command can read a newer version
         raise ValueError(f"result {n} is no longer offered (blocked, gone or changed since): search again")
     return goal, c
 
@@ -330,8 +330,9 @@ def headline(d: dict[str, Any]) -> str:
     if top["goal_fit"] < WEAK:
         return f"No good match: the first of {len(rows)} covers only part of the goal"
     if top["misses"]:
-        return (f"No result covers all of the goal. The closest of {len(rows)} read misses {', '.join(top['misses'])} "
-                f"({top['score']:g}/100): {top['name']}")
+        sure = " without a warning" if any(r["warning"] for r in rows) else ""
+        return (f"No result{sure} covers all of the goal. The closest of {len(rows)} read misses "
+                f"{', '.join(top['misses'])} ({top['score']:g}/100): {top['name']}")
     return f"Best match of {len(rows)} read ({top['score']:g}/100): {top['name']}"
 
 

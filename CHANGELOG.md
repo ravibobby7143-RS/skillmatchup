@@ -3,6 +3,19 @@
 What changes for people who use SkillMatchup. The detailed development log, with every audit finding, is
 [docs/CHANGELOG.md](docs/CHANGELOG.md). Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.3 (2026-12-26)
+
+[Release notes](docs/releases/v0.1.3.md).
+
+### Added
+
+- `find "<goal>"`: searches skills.sh and GitHub for a skill that does what you describe, ranks by how well it covers the goal
+  and by the rubric, and compares it with what you have. It shows the words before they are sent, and leaves out addresses,
+  paths, file names and long numbers.
+- `find --pick <number>`: the steps to take one result: read and pin its files, dry-run, apply, roll back. Each step asks.
+  A result that was changed, blocked or gone since the search is refused.
+- The agent skill answers "find me a skill for ...".
+
 ## 0.1.2 (2026-12-26)
 
 [Release notes](docs/releases/v0.1.2.md).

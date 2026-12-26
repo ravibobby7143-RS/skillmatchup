@@ -1,0 +1,61 @@
+{
+ "auditor": "product",
+ "loop": 1,
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "phase": 15,
+   "id": "P-1",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "Words of a longer goal are dropped without a word, and the result is still 'Best match' with every part COVERED",
+   "evidence": "gap._terms keeps 6 words (out[:6]) and find.read_goal drops one-letter words; no output, option help or doc says so. Fake world `net`: a/one meeting-notes (no Spanish), b/two meeting-notes-spanish (also translates to Spanish). `find \"summarize meeting notes and send them to slack translated to spanish\" --allow-network` -> parts are summarize, meeting, notes, send, them, slack; 'Best match of 2 read: a/one/skills/meeting-notes (77.8/100)', all parts COVERED, no `misses`; the Spanish one, which does the whole job, is second (76.3). 'translated' and 'spanish' appear only in the echoed goal. Also `find \"R programming statistics\"`: 'R' vanishes and a Python statistics skill is the best match, all COVERED. The footer 'skills that cover every part of the goal first' is untrue here.",
+   "fix": "Name the ignored words before the question, in the text output and in --json (e.g. 'not used: translated, spanish (at most 6 words)'), or raise the limit for find; do not spend places on filler such as 'them'. Say it in COMMANDS/LIMITS. Add a test."
+  },
+  {
+   "phase": 15,
+   "id": "P-2",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "The README's own sentence gives false MISSING: 'extracting tables from PDFs' does not match skills that extract tables from a PDF",
+   "evidence": "README and SKILL.md advertise 'Find me a skill for extracting tables from PDFs.' / 'find me a skill for ...', which is naturally followed by '-ing' and plurals. gap.pattern strips a plural s only from words longer than 4 letters, so 'pdfs' never matches 'pdf'; 'extracting' does not match 'extract' and is no _DO word, so it weighs 1 and not the 1/3 RUBRIC.md gives to a word that only says what to do. Fake world: installed skill 'pdf-table-extract' ('Extract tables from a PDF file'), candidate a/one pdf-tables. `find \"extracting tables from PDFs\"` -> 'No good match: the first of 1 covers only part of the goal'; candidate 66.4 with goal fit 13.3/40, extracting MISSING, pdfs MISSING; yours PARTIAL (extracting MISSING, pdfs MISSING). `find \"extract tables from pdf\"` with the same skills -> 'Best match', 90.2, fit 37.1/40, yours COVERED. Likewise 'find me a skill for making slides' ranks a decision-making note skill before a skill that creates slides, because of 'making' ('make' is a stop word, 'making' is not). LIMITS mentions synonyms only.",
+   "fix": "Compare simple word forms the same way on both sides: plural s from 4 letters on (pdfs, apis, apps, logs), -ing/-ed forms of the _DO verbs mapped to the verb, 'making'/'helps' as stop words. Test the README sentence."
+  },
+  {
+   "phase": 15,
+   "id": "P-3",
+   "severity": "medium",
+   "criterion": "P15.4",
+   "title": "COVERED for words that are not there: a goal word matches the beginning of any longer word",
+   "evidence": "gap.pattern has no end boundary. Fake world: installed skill 'python-testing' ('Good Python testing with pytest'); `find \"go testing\"` -> 'what you have: python-testing is the closest, COVERED (go COVERED, testing COVERED)', because 'Good' begins with 'go'. SKILL.md then makes the agent say the user may not need a new skill. Also `find \"cat photos\"` with a skill about photo categories -> 'Best match', goal fit 40/40, cat COVERED. Short words such as go, ai, ui, car, art are ordinary goals. RUBRIC.md says 'each word of the goal ... COVERED (in the name or description, or twice in the text)'; no doc says that a word's beginning is enough.",
+   "fix": "End boundary for short words (e.g. up to 4 letters: the word itself or its plural), prefix match only for longer ones; test 'go' against 'good' and 'cat' against 'category'."
+  },
+  {
+   "phase": 15,
+   "id": "P-4",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "A result denies the skill that the headline names",
+   "evidence": "Installed 'office-helper' ('Read pdf files'); `find \"extract tables from pdf\"` -> 'what you have: office-helper is the closest, PARTIAL (... pdf COVERED)' and 'pdf: COVERED (yours COVERED)', but in the same result 'risks: no skill of yours names it or covers its words' and 'tested: untested: you have no docs skill to compare it with'. watchlist.judged and find._tested use compare.same_job, not find.closest.",
+   "fix": "For a goal leave out that risk line when closest() found one, and word the other as 'none of your skills has docs in its name'."
+  },
+  {
+   "phase": 15,
+   "id": "P-5",
+   "severity": "low",
+   "criterion": "P15.5",
+   "title": "For a skill that was not read completely the printed steps ask for a commit that is not given",
+   "evidence": "a/one pdf-tables with an extra tool.zip; `find --pick 1` prints `trust add <new folder> ... --commit <40-hex sha>` after 'git clone --branch main ...'. find knows the full commit but shows only 12 characters of it in the text (all 40 only in the search with --json), and nothing says where to get the 40 or that the clone may be newer than what was scored. This concerns the first result of the README example (20 files NOT read). With both placeholders filled in by hand all five commands work.",
+   "fix": "Print the full commit that was read and `git checkout <commit>`, and use that commit in `trust add`."
+  },
+  {
+   "phase": 15,
+   "id": "P-6",
+   "severity": "low",
+   "criterion": "P15.8",
+   "title": "SKILL.md step 5 contradicts the way from step 1",
+   "evidence": "Step 1 sends the agent from `find --pick` to items 1 to 5 of step 5. The sentence directly above these items says to take folder, link and commit 'from `digest` or `watch list`. If neither names a folder, the topic is not on the watchlist: offer step 4 for it first'. After a find neither names it (a goal is no topic by design), so an agent following the text offers a watchlist topic before the install the user picked.",
+   "fix": "Write 'from `find --pick`, `digest` or `watch list`'."
+  }
+ ]
+}

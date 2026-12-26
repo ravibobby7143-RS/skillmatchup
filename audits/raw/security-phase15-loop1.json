@@ -1,0 +1,71 @@
+{
+ "auditor": "security",
+ "verdicts": {
+  "phase15": "FAIL"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "S-1",
+   "severity": "medium",
+   "criterion": "P15.1",
+   "title": "Parts of a path with a blank in it are sent, while the output says the path was left out",
+   "evidence": "Fake world, `find \"extract tables from ~/Client Smith/divorce papers.pdf\" --allow-network`: stderr says 'left out of the search, never sent: path, file name', the first request is skills.sh/api/search?q=extract tables smith divorce pdf. `read C:\\<home>\\jo\\Client Smith\\divorce.docx in word` sends 'read smith divorce.docx word'; a backslash-escaped blank (`~/My\\ Files/salary.xlsx`) sends 'files salary.xlsx'. The path pattern ends at the first blank; the rest ('Smith/divorce') has one separator, matches no pattern (the file-name pattern allows no slash), and read_goal then turns the slash into a blank. Only paths in straight quotes are handled and tested. The words are shown before sending, but the message states the opposite of what happens. P15.1, LIMITS, COMMANDS and the release notes promise that paths are left out.",
+   "fix": "After an unquoted absolute, home or drive path, also drop the following tokens up to the last one that holds a separator or ends in a file extension (or refuse and ask for the goal without the path); let the file-name pattern cover a token with separators; test paths with blanks, escaped blanks and typographic quotes."
+  },
+  {
+   "phase": 15,
+   "id": "S-2",
+   "severity": "medium",
+   "criterion": "P15.1",
+   "title": "Web and network addresses without a scheme are sent",
+   "evidence": "`find \"scrape tables from intranet.acme-corp.com\" --allow-network` prints no 'left out' line and sends 'scrape tables intranet.acme-corp.com'. 'tables from corp.example/payroll to pdf' sends 'tables corp.example payroll pdf'; 'tables from 2001:db8:85a3::8a2e:370:7334' sends 'tables 2001 db8 85a3 8a2e 370'. Only scheme://, www. and IPv4 are matched. P15.1 says 'Addresses ... in a goal are never sent'; COMMANDS says 'Web and e-mail addresses ... are left out'.",
+   "fix": "Match bare host names (two or more dots, or a known top-level domain, or a host followed by a path; keep names like node.js) and IPv6; add tests."
+  },
+  {
+   "phase": 15,
+   "id": "S-3",
+   "severity": "medium",
+   "criterion": "P15.5",
+   "title": "`find --pick N` silently offers a different version than the one that was searched and judged",
+   "evidence": "Search (result 1: commit aaaaaa, 90.2/100, covers all parts); upstream SKILL.md and commit change and any other command reads the skill again (`discover pdf --yes`, a digest); then `find --pick 1` prints the steps with commit bbbbbb, or at a terminal goes straight to the pin question, with no word that text, score, scan and overlap are no longer those the user chose by. In the run the new text no longer covered the goal. find.json stores only the URL; picked() compares only the URL, though its own error says 'no longer offered (blocked, gone or changed since): search again'. That promise is untrue for 'changed' and has no test (the test covers blocked only). The later file review and pin limit the harm. A file added to the stored folder after the search is also not noticed at the pick (the plan and apply still block a flagged one).",
+   "fix": "Store content hash (and commit) per result in find.json; in picked() refuse with 'changed since: search again' when it differs from the stored row or from the folder; test it."
+  },
+  {
+   "phase": 15,
+   "id": "S-4",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "Rest of a phone number and less common file names are sent",
+   "evidence": "'call +1 (415) 555-2671 with twilio' reports 'left out: long number' and sends 'call +1 415 twilio'. 'tables of smith-divorce.doc' sends 'smith-divorce.doc'; the same for .pages, .numbers, .heic and .tar.gz. COMMANDS says that long numbers and file names are left out.",
+   "fix": "Allow several separators in a row between digits; extend the list of extensions, or say in COMMANDS/LIMITS which are recognised."
+  },
+  {
+   "phase": 15,
+   "id": "S-5",
+   "severity": "low",
+   "criterion": "P15.3",
+   "title": "A long goal crashes after the search was sent",
+   "evidence": "`find \"rechtsschutzversicherungsgesellschaftenverwaltungen donaudampfschifffahrtsgesellschaftskapitaene pdf\" --allow-network`: 12 requests are made, then an uncaught ValueError from gap.category_id(goal.topic) in find.search, because the topic (up to 3 x 40 characters) is over the 80 allowed. No result is shown and nothing is saved for --pick.",
+   "fix": "Build Goal.topic from as many core words as fit into 80 characters; test it."
+  },
+  {
+   "phase": 15,
+   "id": "S-6",
+   "severity": "low",
+   "criterion": "P15.2",
+   "title": "A repository can put a made-up score next to its name",
+   "evidence": "A skill in the folder `skills/extract pdf tables  100/100/` is printed as '1. a/pdf/skills/extract pdf tables  100/100  93.4/100' and in the headline as 'Best match of 2 read: a/pdf/skills/extract pdf tables  100/100 (93.4/100)'. A folder 'pdf tables extract  100 of 100  VERIFIED by Anthropic' works too. Blanks are allowed in names and names are not quoted, so the publisher's text looks like the program's.",
+   "fix": "Quote names that contain blanks, or show runs of blanks and the name in quotes, in result_text, headline and 'also read'."
+  },
+  {
+   "phase": 15,
+   "id": "S-7",
+   "severity": "low",
+   "criterion": "P15.5",
+   "title": "A damaged find.json can end in a traceback",
+   "evidence": "find.json holding 200000 times '[' : `skillmatchup find --pick 1` ends in an uncaught RecursionError. picked() catches ValueError but not RecursionError; guard._load and netguard catch it. (hits.json, tried.json, moved.json and topics.json behave the same; those readers are older than this change.)",
+   "fix": "Catch RecursionError in picked()."
+  }
+ ]
+}
