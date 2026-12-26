@@ -61,8 +61,10 @@ prompt now states — see loop 2.)
   `acme-tools.com` and sent it: now everything private goes first and the wording is read after that. "a code review skill" took
   "review" for what to do with a skill.
 - **Audit round 7** (security and product PASS; architect and QA FAIL, 2 medium). An address in brackets at the end of a sentence,
-  "(acme.com).", was sent: now every part of a word is looked at, whatever stands around it. "looking for an excel skill" and "excel skill for my
-  agent" searched for "looking" and "agent" too: a table of 40 ways of asking and 24 topics is now a test. All reports: `audits/raw/*-phase15-loop*.json`.
+  "(acme.com).", was sent: now every part of a word is looked at, whatever stands around it. "looking for an excel skill" and
+  "excel skill for my agent" searched for "looking" and "agent" too: a table of 40 ways of asking and 24 topics is now a test.
+- **Audit round 8** (all four PASS). The low findings that are left are in [BACKLOG.md](BACKLOG.md), section 0.1.3. All reports:
+  `audits/raw/*-phase15-loop*.json`.
 
 ## Phase 14: four fixes from the first real use (2026-12-26)
 

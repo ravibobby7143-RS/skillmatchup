@@ -1,34 +1,34 @@
 {
  "auditor": "product",
- "loop": 7,
+ "loop": 8,
  "verdict": "PASS",
  "findings": [
   {
    "phase": 15,
-   "id": "P7-1",
+   "id": "P8-1",
    "severity": "low",
    "criterion": "P15.4",
-   "title": "A few less usual openings still put a small word into the goal",
-   "evidence": "Whole searches in the fake world with the one right skill: 'which skills do I need for data analysis' -> searches \"skills data analysis\", \"skills\", ...; 'misses skills' (77.8/100). 'got a skill for SEO?' -> 'misses got' (71.1). 'skills related to finance' -> parts skills, related, finance; 'No good match' (64.4). By reading the goal only: 'have you got a skill for', 'a skill like ...', 'a skill where I can ...', 'skill: summarize pdf'. The right skill is still found, and the words are shown before they are sent. The usual ways to ask (find me, is there, do you know, what is the best, which skill can help, an X skill, an X review skill) are right now.",
-   "fix": "Let _ASKED also take skill(s)/tool(s) at the start of the goal, before any word; add got, related, have to _FILL."
+   "title": "A greeting with a comma or '!' is a part of the goal",
+   "evidence": "find.read_goal('hey, find me an excel skill').terms -> ('hey', 'excel'); 'Hi! I need a skill for invoices' -> ('hi', 'invoices'). _ASKS knows hi, hey and hello only without a sign after them. A few other wordings are left too: 'have you got a skill for SEO' -> have, got, seo; 'is there anything for SEO' -> anything, seo; 'a skill where I can ...' and 'skill: summarize pdf' keep 'skill'. Checked by reading the goal, not by whole searches; such a word is then compared and can be called MISSING. The words are shown before they are sent.",
+   "fix": "Allow [,.!]* after each word of the opening; add 'have you' and 'anything'."
   },
   {
    "phase": 15,
-   "id": "P7-2",
+   "id": "P8-2",
    "severity": "low",
-   "criterion": "P15.4",
-   "title": "'skills' and 'agents' are still dropped without a notice in some goals that are about them",
-   "evidence": "'find duplicate skills' -> only \"duplicate\" is searched; 'Find duplicate photos' and 'Find duplicate skills' tie at 91.1/100, and the photos are named as the best match. 'AI agents that call tools' is read as a request: only \"call\" is searched, 'Prepare a sales call' (91.1) is before 'Build AI agents that call tools' (90.1). By reading the goal only: 'migrate my skills to Codex', 'translate a skill to German', 'document a skill'. Nothing says that a word was dropped, as it is said for 'IT'.",
-   "fix": "Name the dropped word in the line 'not searched and not compared' when it was not in the opening of the sentence; take 'AI agents that' as an opening only after find, is there and the like."
+   "criterion": "P15.1",
+   "title": "'Node.js/Express' and 'Vue.js/React' are left out as a web address",
+   "evidence": "find.read_goal('build an app with Node.js/Express').terms -> ('build', 'app'), left out: 'web address'; 'Vue.js/React components' -> ('components',). It is announced, but the names that matter are gone. 'Node.js' alone, '.NET/C#' and 'TypeScript/JavaScript' stay. The rule is older than this round.",
+   "fix": "Check the part before the slash against _NAMES first."
   },
   {
    "phase": 15,
-   "id": "P7-3",
+   "id": "P8-3",
    "severity": "low",
    "criterion": "P15.6",
-   "title": "The topic offered for 'a/b testing' is 'testing'",
-   "evidence": "Goal.topic leaves out every word that gap._terms does not know, now also 'a/b': 'A/B testing for landing pages' offers 'testing landing'; for 'a/b testing' that leaves 'testing', which fits every test skill. In round 4 the topic was 'a/b testing landing'. The offer shows the words, so this is only a less useful topic. Read from Goal.topic, not from a digest run.",
-   "fix": "Keep 'a/b' in _terms, or offer no topic when a word that says what the goal is about cannot be watched."
+   "title": "The topic offered for 'a/b testing' is still 'testing'",
+   "evidence": "P7-3, not worked on in this round: gap._terms knows no 'a/b', and Goal.topic leaves it out. The offer shows the words.",
+   "fix": "Keep 'a/b' in _terms, or offer no topic when such a word cannot be watched."
   }
  ]
 }

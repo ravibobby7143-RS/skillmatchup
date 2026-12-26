@@ -1,0 +1,35 @@
+{
+ "auditor": "qa",
+ "verdicts": {
+  "phase15": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "Q8-1",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "An IPv6 address glued to a colon is sent in part, and the new IPv6 rule has no test",
+   "evidence": "find.read_goal('addr:fe80::1ff:fe23:4567:890a now') sends 'addr fe80 1ff now' (the rest is left out and 'network address' is named). Cause: the lookbehind `(?<![\\w:])`. With a blank, a bracket or '=' before it the whole address is left out. Mutation: with the old `(?<!\\S)` test_phase15.py stays green, and '(fe80::1ff:fe23:4567:890a)' then sends fe80 and 1ff. Low: a rare way to write it, the output says that an address was left out, and the words are shown.",
+   "fix": "Allow a word and one colon before the address, and add an IPv6 address to the secrets of test_nothing_around_it_hides_a_private_part."
+  },
+  {
+   "phase": 15,
+   "id": "Q8-2",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "'node.js/express' and 'next.js/react' are taken for a web address and dropped",
+   "evidence": "find.read_goal('node.js/express backend').terms == ('backend',) and 'next.js/react app' == ('app',), left out as 'web address'. _NAMES protects node.js alone only; the pattern for a host with a path takes it before. The output names it, so the user can write it with a blank.",
+   "fix": "Leave out names of _NAMES in the host/path pattern when what follows the slash is a plain word."
+  },
+  {
+   "phase": 15,
+   "id": "Q8-3",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "The new opening rule drops 'top' and 'show' where they are what the goal is about",
+   "evidence": "'top sellers report skill' gives 'sellers report' (at baac8a7: 'top sellers report') and 'show notes skill' gives 'notes' (before: 'show notes'), while 'show notes' without 'skill' keeps both words. The dropped word is not named; the words that are sent are shown.",
+   "fix": "Drop 'show' only before 'me' or 'us', and 'top' only directly before skill(s) or tool(s) or after 'the'; otherwise name it in LIMITS."
+  }
+ ]
+}

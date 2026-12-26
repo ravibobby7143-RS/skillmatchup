@@ -1,25 +1,34 @@
 {
  "auditor": "qa",
- "loop": 7,
- "verdict": "FAIL",
+ "loop": 8,
+ "verdict": "PASS",
  "findings": [
   {
    "phase": 15,
-   "id": "Q7-1",
-   "severity": "medium",
+   "id": "Q8-1",
+   "severity": "low",
    "criterion": "P15.1",
-   "title": "An address, file name or key in brackets at the end of a sentence is sent, with no 'left out' line",
-   "evidence": "Test world: `find 'scrape the prices of our site (smith-corp.com).' --allow-network` requests https://skills.sh/api/search?q=scrape%20prices%20site%20smith-corp.com and prints no 'left out' line. 'clean up the sheet (smith-budget.xlsx).' sends smith-budget.xlsx, and 'key (sk-proj-ab12cd34ef56gh78ij90).' sends the key. Cause: find._word strips brackets first and the full stop after that, so 'smith-corp.com)' is left and no pattern that needs the end of the word matches. Also sent whole: [smith-corp.com], <smith-corp.com>, {smith-corp.com}, **smith-corp.com**, smith-corp.com's, smith-corp.com#top, smith-corp.com?q=1, and with | or a dash behind it. Not new: 1636e27 does the same, and I missed it in the earlier rounds. LIMITS does not name it.",
-   "fix": "`w = re.sub(r'[^\\w+#]+$', '', token.lstrip('\"\\'(),;:!?[]{}<>*'))` in _word: tried, test_phase15.py stays green, and it fixes everything above except 's, #top, ?q=1, | and the dash. For those look for a host name inside the word, not only at its end (not tried). Add '(smith-corp.com).', '[smith-corp.com]' and 'smith-corp.com's' to test_blanks_and_bare_hosts_do_not_leak."
+   "title": "An IPv6 address glued to a colon is sent in part, and the new IPv6 rule has no test",
+   "evidence": "find.read_goal('addr:fe80::1ff:fe23:4567:890a now') sends 'addr fe80 1ff now' (the rest is left out and 'network address' is named). Cause: the lookbehind `(?<![\\w:])`. With a blank, a bracket or '=' before it the whole address is left out. Mutation: with the old `(?<!\\S)` test_phase15.py stays green, and '(fe80::1ff:fe23:4567:890a)' then sends fe80 and 1ff. Low: a rare way to write it, the output says that an address was left out, and the words are shown.",
+   "fix": "Allow a word and one colon before the address, and add an IPv6 address to the secrets of test_nothing_around_it_hides_a_private_part."
   },
   {
    "phase": 15,
-   "id": "Q7-2",
+   "id": "Q8-2",
    "severity": "low",
    "criterion": "P15.4",
-   "title": "Two rules about the word 'skill' or 'tool' have no test",
-   "evidence": "(1) Take the look-ahead out of find._ASKED, so that the word is dropped anywhere: test_phase15.py stays green; 'tool use evaluation' then searches only for 'evaluation', without saying so, and the current code keeps 'tool'. (2) Take the new verbs sync, share, copy, move, remove, delete, backup out of _SUBJECT: tests stay green; 'copy my skills to a new laptop' then loses 'skills'.",
-   "fix": "Add both goals to test_what_only_asks_is_no_part_of_the_goal."
+   "title": "'node.js/express' and 'next.js/react' are taken for a web address and dropped",
+   "evidence": "find.read_goal('node.js/express backend').terms == ('backend',) and 'next.js/react app' == ('app',), left out as 'web address'. _NAMES protects node.js alone only; the pattern for a host with a path takes it before. The output names it, so the user can write it with a blank.",
+   "fix": "Leave out names of _NAMES in the host/path pattern when what follows the slash is a plain word."
+  },
+  {
+   "phase": 15,
+   "id": "Q8-3",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "The new opening rule drops 'top' and 'show' where they are what the goal is about",
+   "evidence": "'top sellers report skill' gives 'sellers report' (at baac8a7: 'top sellers report') and 'show notes skill' gives 'notes' (before: 'show notes'), while 'show notes' without 'skill' keeps both words. The dropped word is not named; the words that are sent are shown.",
+   "fix": "Drop 'show' only before 'me' or 'us', and 'top' only directly before skill(s) or tool(s) or after 'the'; otherwise name it in LIMITS."
   }
  ]
 }

@@ -1,0 +1,26 @@
+{
+ "auditor": "architect",
+ "verdicts": {
+  "phase15": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "A8-1",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "A few openings, and 'X and testing skills', still leave asking words in the goal",
+   "evidence": "I compared 48 topics in 44 ways of asking with the bare topic (2112 pairs): 133 differ. 96 are two openings that _ASKS does not know: 'let's find an excel skill' -> let excel, 'who makes a good excel skill' -> makes excel. 'code review and testing skills' matches _SUBJECT ('and testing skills'), so nothing is taken away: 'I'm looking for code review and testing skills' -> looking code review testing skills. Low: rare wording, and the words are shown before they are sent.",
+   "fix": "Add 'let's' and 'who makes/has' to _ASKS. In _SUBJECT, after 'and', let design/test/audit/review count only with a determiner."
+  },
+  {
+   "phase": 15,
+   "id": "A8-2",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "Some words that belong to the goal are dropped without a word: 'show notes skill', 'help desk', 'US taxes'",
+   "evidence": "'show notes skill' -> notes (_OPENING takes 'show'; the bare goal 'show notes' keeps it). 'help desk skill' -> desk and 'help center tool' -> center: 'help' is a stop word. 'something for US taxes' and 'a skill for will writing' lose 'US' and 'will', which are stop words and are also taken by _FRAME. For 'IT' find says that it is not searched; for these it says nothing. Low: single goals, the user sees the words that are sent, and COMMANDS says that small words do not count.",
+   "fix": "Keep 'help desk', 'help center' and 'show notes' together as 'to-do' and 'setup' are, and name 'US' in capitals as not searched, as 'IT' is."
+  }
+ ]
+}

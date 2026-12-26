@@ -1,16 +1,25 @@
 {
  "auditor": "architect",
- "loop": 7,
- "verdict": "FAIL",
+ "loop": 8,
+ "verdict": "PASS",
  "findings": [
   {
    "phase": 15,
-   "id": "A7-1",
-   "severity": "medium",
-   "criterion": "P15.2/P15.4",
-   "title": "'looking for an excel skill' and 'excel skill for Claude Code' still count the asking words as parts of the goal, and the wrong skill comes first",
-   "evidence": "find._FRAME takes the opening words away only when 'for/that/to ...' follows 'skill' ('looking for a skill for excel' is fine). With the topic before 'skill' only the word 'skill' goes, and the opening or the ending stays as a core word: 'looking for an excel skill' -> looking excel; 'do you have an excel skill?' -> have excel; 'recommend an excel skill' -> recommend excel; 'show me the top excel skills' -> show top excel; 'excel skill for my agent' -> excel agent; 'excel skill for Claude Code' -> excel claude code. I compared 38 topics in 33 ways of asking with the bare topic (1254 pairs): 273 differ. 266 are seven phrasings that fail for every topic (the six above and 'I want a X skill that works offline', where the extra words are a real condition and not an error); the other 7 are single cases. Fake world: a/real/skills/excel-pro (workbooks, formulas, charts, pivot tables; 900 stars) and b/bi/skills/dashboards, written for this test with such everyday words ('Use when the user is looking for a dashboard. Recommend a chart; show the top rows if they have many. Claude Code or another agent can export it to excel.'; 1 star). `find excel` and `find \"find me an excel skill\"`: best match excel-pro 98.5, dashboards 57.9. Each of the six phrases: dashboards (57.9) is first, excel-pro (71.8 to 78.5) second with 'looking', 'have', 'recommend', 'claude, code' ... MISSING, and the headline is 'No good match: the first of 2 covers only part of the goal'. The offered topic is 'looking excel', 'have excel', 'recommend excel'. The same opening words were kept before this commit; I had not tested them.",
-   "fix": "When _ASKED finds 'skill' as a word that only asks, also drop the opening words of _FRAME at the start (with look, looking, have, recommend, show, top) and an ending 'for my agent', 'for Claude', 'for Claude Code'. One table test: topics x ways of asking must give the terms of the bare topic."
+   "id": "A8-1",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "A few openings, and 'X and testing skills', still leave asking words in the goal",
+   "evidence": "I compared 48 topics in 44 ways of asking with the bare topic (2112 pairs): 133 differ. 96 are two openings that _ASKS does not know: 'let's find an excel skill' -> let excel, 'who makes a good excel skill' -> makes excel. 'code review and testing skills' matches _SUBJECT ('and testing skills'), so nothing is taken away: 'I'm looking for code review and testing skills' -> looking code review testing skills. Low: rare wording, and the words are shown before they are sent.",
+   "fix": "Add 'let's' and 'who makes/has' to _ASKS. In _SUBJECT, after 'and', let design/test/audit/review count only with a determiner."
+  },
+  {
+   "phase": 15,
+   "id": "A8-2",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "Some words that belong to the goal are dropped without a word: 'show notes skill', 'help desk', 'US taxes'",
+   "evidence": "'show notes skill' -> notes (_OPENING takes 'show'; the bare goal 'show notes' keeps it). 'help desk skill' -> desk and 'help center tool' -> center: 'help' is a stop word. 'something for US taxes' and 'a skill for will writing' lose 'US' and 'will', which are stop words and are also taken by _FRAME. For 'IT' find says that it is not searched; for these it says nothing. Low: single goals, the user sees the words that are sent, and COMMANDS says that small words do not count.",
+   "fix": "Keep 'help desk', 'help center' and 'show notes' together as 'to-do' and 'setup' are, and name 'US' in capitals as not searched, as 'IT' is."
   }
  ]
 }

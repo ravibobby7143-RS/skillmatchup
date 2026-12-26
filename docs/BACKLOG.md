@@ -43,3 +43,14 @@ How each one works now: [docs/CHANGELOG.md](CHANGELOG.md), phase 14.
 - **Fix:** an online digest announces once when the best skill of a topic is replaced by a higher-scoring one, whatever the age
   of the search result.
 - **Done when (met):** a second look that reads a better, older result gives exactly one finding with its link, and a third look none.
+
+## 0.1.3: low findings of the last audit round
+
+All open. None gives a wrong result for a common goal; the full reports are `audits/raw/*-phase15-loop8.json`.
+
+- **Private parts:** a phone number or IPv6 address between underscores (`_415-555-2671_`), and the first groups of an IPv6
+  address right after a word and a colon, are not left out. `node.js/express` and `asp.net/c#` are left out as web addresses.
+- **Words that only ask:** "hey, find me ...", "let's find ...", "have you got ..." and "who makes ..." leave a small word in the goal.
+- **Words that belong to the goal:** "show notes skill", "top sellers report skill" and "help desk skill" lose their first word
+  without saying so, and "migrate my skills" loses "skills".
+- **Watching:** the topic offered for "a/b testing" is "testing".

@@ -1,0 +1,35 @@
+{
+ "auditor": "product",
+ "verdicts": {
+  "phase15": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "P8-1",
+   "severity": "low",
+   "criterion": "P15.4",
+   "title": "A greeting with a comma or '!' is a part of the goal",
+   "evidence": "find.read_goal('hey, find me an excel skill').terms -> ('hey', 'excel'); 'Hi! I need a skill for invoices' -> ('hi', 'invoices'). _ASKS knows hi, hey and hello only without a sign after them. A few other wordings are left too: 'have you got a skill for SEO' -> have, got, seo; 'is there anything for SEO' -> anything, seo; 'a skill where I can ...' and 'skill: summarize pdf' keep 'skill'. Checked by reading the goal, not by whole searches; such a word is then compared and can be called MISSING. The words are shown before they are sent.",
+   "fix": "Allow [,.!]* after each word of the opening; add 'have you' and 'anything'."
+  },
+  {
+   "phase": 15,
+   "id": "P8-2",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "'Node.js/Express' and 'Vue.js/React' are left out as a web address",
+   "evidence": "find.read_goal('build an app with Node.js/Express').terms -> ('build', 'app'), left out: 'web address'; 'Vue.js/React components' -> ('components',). It is announced, but the names that matter are gone. 'Node.js' alone, '.NET/C#' and 'TypeScript/JavaScript' stay. The rule is older than this round.",
+   "fix": "Check the part before the slash against _NAMES first."
+  },
+  {
+   "phase": 15,
+   "id": "P8-3",
+   "severity": "low",
+   "criterion": "P15.6",
+   "title": "The topic offered for 'a/b testing' is still 'testing'",
+   "evidence": "P7-3, not worked on in this round: gap._terms knows no 'a/b', and Goal.topic leaves it out. The offer shows the words.",
+   "fix": "Keep 'a/b' in _terms, or offer no topic when such a word cannot be watched."
+  }
+ ]
+}

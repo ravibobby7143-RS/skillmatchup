@@ -1,0 +1,17 @@
+{
+ "auditor": "security",
+ "verdicts": {
+  "phase15": "PASS"
+ },
+ "findings": [
+  {
+   "phase": 15,
+   "id": "S8-1",
+   "severity": "low",
+   "criterion": "P15.1",
+   "title": "A phone number or IPv6 address between underscores is sent without a 'left out' line",
+   "evidence": "find.read_goal: `call _415-555-2671_ twilio` would send 'call _415-555-2671_ twilio' with nothing left out; `scrape tables from _2001:db8:bad:cafe::1_` would send '_2001 db8 bad cafe 1_'. The same with two underscores (Markdown emphasis). The long-number and IPv6 patterns use \\w in their look-arounds, and '_' is a \\w character; the host:port pattern already allows for it. Of 16 kinds of private text in 49 pairs of signs these were the only ones that stayed. Low: the form is rare, and the words are shown before they are sent.",
+   "fix": "Use (?<![^\\W_]) and (?![^\\W_]) in both patterns, and add the underscore to the table of signs in the tests."
+  }
+ ]
+}
