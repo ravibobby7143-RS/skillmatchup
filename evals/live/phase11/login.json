@@ -2,15 +2,15 @@
  "what": "optional GitHub login, live",
  "code": [
   "acb04f9b4727f32e6784667d9ad9ba638f5a749f",
-  "e437bdfadab8e319b3dacadb45c80743d6ffa04e"
+  "027719e07de93a9216b1a545fc4d63bde31a704c"
  ],
- "at": "2026-12-23T19:47:04+00:00",
+ "at": "2026-12-26T06:48:39+00:00",
  "without": {
   "signed_in": false,
   "source": null,
   "github_says_limit": 60,
   "discover_exit": 0,
-  "requests": 64,
+  "requests": 49,
   "hosts": [
    "api.github.com",
    "skills.sh"
@@ -25,7 +25,7 @@
   "source": "gh",
   "github_says_limit": 5000,
   "discover_exit": 0,
-  "requests": 215,
+  "requests": 223,
   "hosts": [
    "api.github.com",
    "skills.sh"

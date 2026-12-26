@@ -3,6 +3,8 @@ for one topic, starts it, and removes it again. No notification is shown (switch
 
   python scripts/prove_login_job.py <installed skillmatchup> <new empty state folder> <out.json>
 
+When you have a schedule of your own, the job gets another name and its file another folder, so that yours is never
+touched; it is compared before and after.
 The job is stopped once GitHub answered twice as many requests as it does in an hour without a login.
 Recorded: GitHub's limit as the job saw it, counts and times; no token, no account name, no path of this machine."""
 
@@ -11,9 +13,11 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
+import check_readme as cr
 import prove_watch as pw
 
 ENOUGH = 120  # GitHub gives 60 an hour without a login
@@ -30,8 +34,27 @@ def answers() -> int:
 
 
 def main() -> int:
-    if pw.PLIST.exists() or pw.loaded():
-        sys.exit("refused: a SkillMatchup schedule is already installed on this Mac; not touching it")
+    with tempfile.TemporaryDirectory(prefix="skillmatchup-login-") as t:
+        return proof(Path(t).resolve())
+
+
+def proof(work: Path) -> int:
+    own = cr.yours()
+    label = f"{pw.LABEL}.login-check" if own else pw.LABEL
+    if cr.loaded(f"{pw.DOMAIN}/{label}"):
+        sys.exit(f"refused: {label} is there already; not touching it")
+    env, file = {**os.environ, "SKILLMATCHUP_HOME": str(pw.HOME)}, pw.PLIST
+    if own:
+        (work / "bin").mkdir()
+        (work / "bin" / "launchctl").write_text(cr.OTHER.replace("readme-check", "login-check"), encoding="utf-8")
+        (work / "bin" / "launchctl").chmod(0o755)
+        env |= {"HOME": str(work / "home"), "PATH": f"{work / 'bin'}:{os.environ['PATH']}"}
+        file = work / "home" / "Library" / "LaunchAgents" / f"{pw.LABEL}.plist"
+
+    def schedule(*args: str) -> tuple[int, str]:
+        cp = subprocess.run([str(pw.EXE), "schedule", *args], capture_output=True, text=True, env=env, timeout=700)
+        return cp.returncode, (cp.stdout + cp.stderr).strip()
+
     token = subprocess.run(["gh", "auth", "token", "--hostname", "github.com"], capture_output=True, text=True,
                            check=False).stdout.strip()
     if len(token) < 20:
@@ -40,17 +63,17 @@ def main() -> int:
                                                      ("github.content", "api"))]
     said.append(pw.sr("watch", "add", "kubernetes helm", "--allow-network"))
     try:
-        said.append(pw.sr("schedule", "--install", "--daily", "--online", "--at", "09:00"))
+        said.append(schedule("--install", "--daily", "--online", "--at", "09:00"))
         forced = subprocess.Popen([str(pw.EXE), "schedule", "--run-now"], stdout=subprocess.DEVNULL,
-                                  stderr=subprocess.DEVNULL, env={**os.environ, "SKILLMATCHUP_HOME": str(pw.HOME)})
+                                  stderr=subprocess.DEVNULL, env=env)
         end, in_job = time.time() + 300, ""
         while time.time() < end and answers() < ENOUGH:
             time.sleep(1)
-            in_job = pw.run("launchctl", "print", f"{pw.DOMAIN}/{pw.LABEL}")[1]
+            in_job = pw.run("launchctl", "print", f"{pw.DOMAIN}/{label}")[1]
         running = "state = running" in in_job
         forced.terminate()
     finally:
-        said.append(pw.sr("schedule", "--uninstall"))
+        said.append(schedule("--uninstall"))
     quota = json.loads((pw.HOME / "github_quota.json").read_text())
     signed = {k: v for k, v in quota.items() if k.startswith("core#")}
     log = (pw.HOME / "network.log").read_text()
@@ -67,10 +90,13 @@ def main() -> int:
            "requests": len(log.splitlines()),
            "requests_left_as_the_job_saw_it": left,
            "token_in_output": token in "".join(t for _, t in said) + in_job, "token_in_files": kept,
-           "job_left_behind": pw.PLIST.exists() or pw.loaded()}
+           "job_left_behind": (file.exists() if own else pw.PLIST.exists()) or cr.loaded(f"{pw.DOMAIN}/{label}"),
+           "own_schedule": "none" if not own else "CHANGED" if cr.yours() != own else (
+               "there was one and it is unchanged; the job ran under another name")}
     out["passed"] = bool(running and answers() > 60 and not any(out["exit_codes"]) and left > 60 and not kept
                          and not out["token_in_output"]
-                         and not out["token_in_job_environment"] and not out["job_left_behind"])
+                         and not out["token_in_job_environment"] and not out["job_left_behind"]
+                         and out["own_schedule"] != "CHANGED")
     pw.OUT.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
     if not out["passed"]:

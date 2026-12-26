@@ -199,7 +199,7 @@ def test_offline_uses_what_was_read_and_sends_nothing(world: World, tmp_path: Pa
     "read web/react-smith/divorce now", "use 'O'Smith files/divorce' now",
     "scrape tables from smith-tools.com", "summarize divorce-skills.docx", "scrape tables from smith.tools",
     "find me a skill for smith-tool.com charts", "excel skill of smith.skills/divorce",
-    "summarize 'Smith divorce papers.docx' now", "backup postgres at db.smith-corp.com:5432", "log smith:9200 errors",
+    "summarize 'Smith divorce papers.docx' now", "backup postgres at db.smith-corp.com:5432", "log smith:9200 requests",
     "unpack smith.7z now", "see https://host.example/Client Docs/Smith/divorce.pdf now",
     "tidy /Users/someone/Q3.2025 Smith divorce", "open '~/O'Smith files/divorce.pdf' now",
     "read @~/Smith Co/divorce.pdf",
