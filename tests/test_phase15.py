@@ -542,7 +542,7 @@ def test_it_support_says_what_it_does_not_search() -> None:
     ("clean up a CSV file", "csv"), ("change management", "change management"),
     ("file conversion", "file conversion"), ("process automation", "process automation"),
     ("running coach", "run coach"), ("running", "running"),
-    ("translating menus", "translating menu"),
+    ("translating menus", "translating menus"),
     ("reviewing contracts", "review contracts"), ("sales process", "sales process"), ("change log", "change log"),
     ("open source licenses", "open source licenses"), ("the best way to write docs", "doc"),
     ("making slides", "slides"),
